@@ -150,7 +150,10 @@
 .coordination-board { display: grid; grid-template-columns: repeat(7,minmax(0,1fr)); gap: .18rem; max-width: 25rem; padding: .3rem; border: 1px solid var(--rule); background: #efe3d5; }
 .coordination-cell { display: grid; place-items: center; aspect-ratio: 1; min-height: 2rem; background: #fff7ec; border: 1px solid #d5c2ae; color: #2a231c; font: 700 .9rem/1 var(--mono-cross); }
 .coordination-cell[data-goal=true] { outline: 2px dashed #876042; outline-offset: -4px; }
-.coordination-cell[aria-pressed=true] { color: #fff; background: repeating-linear-gradient(45deg,#795750 0 4px,#5f423b 4px 8px); }
+.coordination-cell:not(.is-anchor)[aria-pressed=true] { color: #fff; background: repeating-linear-gradient(45deg,#795750 0 4px,#5f423b 4px 8px); }
+.coordination-cell.is-anchor { touch-action: none; cursor: grab; }
+.coordination-cell.is-anchor:active { cursor: grabbing; }
+.coordination-cell.is-anchor[aria-pressed=true] { box-shadow: inset 0 0 0 3px #33261c; }
 .coordination-cell[data-agent=a] { background: #e8ba86; }
 .coordination-cell[data-agent=b] { background: #adcfad; }
 .coordination-cell[data-agent=c] { background: #cfc0e1; }
