@@ -39,6 +39,7 @@ for (const project of orderedProjects) {
     href(project.demoUrl, fr(project.demoLabel) || 'Ouvrir la démo'),
     href(project.notebookUrl ?? project.repoUrl ?? project.url, 'Voir le code'),
     href(project.video?.src, 'Voir le parcours en vidéo'),
+    href(project.sampleExport?.href, fr(project.sampleExport?.label)),
     project.privateDemo ? href(`mailto:${profile.email}?subject=${encodeURIComponent('Démonstration — ' + projectName(project, 'fr'))}`, 'Demander une visite') : '',
   ].filter(Boolean);
   const body = [

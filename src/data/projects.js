@@ -105,6 +105,10 @@ export const notableProjects = [
       { src: '/assets/images/projects/school-reporting-tablet.webp', width: 820, height: 1180, alt: l('Sommaire du rapport sur une tablette.', 'School report overview on a tablet.') },
     ],
     video: { src: '/assets/videos/school-reporting-province.mp4', summary: l('Vue provinciale, filtre de validation, ouverture en relecture et export de la synthèse Excel sur base fictive.', 'Provincial dashboard, approval filter, reviewing a report and exporting the fictional Excel summary.') },
+    sampleExport: {
+      href: '/assets/preuves/synthese-provinciale-fictive.xlsx',
+      label: l('Télécharger un export fictif (XLSX)', 'Download a fictional export (XLSX)'),
+    },
   },
   {
     slug: 'tns-prospector', title: l('Prospection TNS', 'TNS Prospector'), status: l('Projet académique terminé', 'Completed academic project'),
