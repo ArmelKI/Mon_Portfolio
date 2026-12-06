@@ -3,7 +3,7 @@ import { Menu, X } from 'lucide-react';
 import { useLanguage } from '../../context/LanguageContext';
 
 const links = [
-  ['projects', '#projets'], ['expertise', '#expertise'], ['journey', '#parcours'], ['credentials', '#certifications'], ['about', '#a-propos'], ['contact', '#contact'],
+  ['workshop', '#atelier'], ['projects', '#projets'], ['journey', '#parcours'], ['contact', '#contact'],
 ];
 
 export default function SiteHeader() {
@@ -57,9 +57,9 @@ export default function SiteHeader() {
 
   return (
     <header className="site-header">
-      <a className="brand" href="#top" aria-label="Armel KI — accueil"><span>AK</span> Armel KI</a>
+      <a className="brand" href="#top" aria-label={language === 'fr' ? 'Armel KI — accueil' : 'Armel KI — home'}><span>AK</span> Armel KI</a>
       <nav className="desktop-nav" aria-label={language === 'fr' ? 'Navigation principale' : 'Main navigation'}>
-        {links.map(([key, href]) => <a key={key} href={href} aria-current={activeHref === href ? 'page' : undefined}>{t.nav[key]}</a>)}
+        {links.map(([key, href]) => <a key={key} href={href} aria-current={activeHref === href ? 'location' : undefined}>{t.nav[key]}</a>)}
         {switcher}
       </nav>
       <button ref={toggleRef} className="menu-toggle" type="button" onClick={() => setOpen(true)} aria-expanded={open} aria-controls="mobile-navigation" aria-label={language === 'fr' ? 'Ouvrir le menu' : 'Open menu'}><Menu /></button>
@@ -67,7 +67,14 @@ export default function SiteHeader() {
         <div className="mobile-nav-backdrop" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) setOpen(false); }}>
           <nav id="mobile-navigation" className="mobile-nav" aria-label={language === 'fr' ? 'Navigation mobile' : 'Mobile navigation'}>
             <button ref={closeRef} className="menu-close" type="button" onClick={() => setOpen(false)} aria-label={language === 'fr' ? 'Fermer le menu' : 'Close menu'}><X /></button>
-            {links.map(([key, href]) => <a key={key} href={href} aria-current={activeHref === href ? 'page' : undefined} onClick={() => setOpen(false)}>{t.nav[key]}</a>)}
+            {links.map(([key, href]) => <a key={key} href={href} aria-current={activeHref === href ? 'location' : undefined} onClick={() => {
+              setOpen(false);
+              window.requestAnimationFrame(() => {
+                const target = document.getElementById(href.slice(1));
+                target?.setAttribute('tabindex', '-1');
+                target?.focus({ preventScroll: true });
+              });
+            }}>{t.nav[key]}</a>)}
             {switcher}
           </nav>
         </div>

@@ -1,24 +1,13 @@
-# Armel KI — Software & AI Engineer
+# Armel KI — L’atelier des décisions
 
-Portfolio personnel d’Armel KI, construit comme un dossier de preuves vivant : produits web et mobile, backend/API, automatisation, data et IA utile.
+Le portfolio réunit trois expériences interactives, les études de cas, les réalisations complémentaires et le parcours d’Armel KI. Le catalogue s’ouvre sur six projets. Les autres sont accessibles par la recherche, les filtres et le bouton de la collection complète.
 
-Le site présente six études de cas principales, sept réalisations publiques complémentaires, quatre projets privés documentés, un parcours interactif et une bibliothèque consultable de 35 certifications. Les statuts et limites sont affichés explicitement afin de distinguer MVP, prototypes, analyses reproductibles et travaux dont le code n'est pas public.
+Les exercices de l’atelier emploient des données fictives. Les fiches renvoient, selon le projet, vers un site public, une démo isolée, une vidéo, un dépôt public ou une visite guidée sur demande.
 
-L’identité visuelle adopte un langage de « product playground » : couleurs franches, formes simples, hiérarchie typographique très marquée et interactions courtes. Cette énergie visuelle sert la lecture des preuves sans transformer le portfolio en site d’agence ni en template gaming.
-
-## Stack
-
-- React 19 + Vite 7
-- Tailwind CSS 3 et CSS éditorial sur mesure
-- Lucide React
-- Données bilingues FR/EN
-- Pré-rendu statique du contenu critique après build
-- Tests Node sur le modèle de contenu et contrôle des liens locaux
-
-## Commandes
+## Développement
 
 ```bash
-npm install
+npm ci
 npm run dev
 npm run lint
 npm test
@@ -27,16 +16,15 @@ npm run build
 npm run preview
 ```
 
-Le build de production injecte un instantané sémantique dans le HTML initial pour exposer le H1, le positionnement et les projets avant l’exécution de React.
+Le site utilise React, Vite et des textes français et anglais. Le build produit aussi un HTML initial en français avec les liens des projets et les médias.
 
-## Contenu et stratégie
+- `src/data/atelier.js` organise le catalogue et les scénarios interactifs.
+- `src/data/projects.js` contient les fiches et les liens publics.
+- `src/data/portfolio.js` et `src/data/certifications.js` documentent le parcours, les compétences et les certifications.
 
-- `PORTFOLIO_MASTER_BRIEF.md` : source de vérité stratégique et factuelle.
-- `MOTION_BRIEF.md` : brief de vidéo courte.
-- `src/data/projects.js` : projets principaux et réalisations complémentaires.
-- `src/data/certifications.js` : bibliothèque complète des certifications.
-- `src/data/profile.js` et `src/data/portfolio.js` : identité, textes bilingues, capacités et parcours.
+## Publication
 
-## Déploiement
+Le portfolio s’exécute sur Vercel à partir de la branche `main`. Les pages indépendantes d’AXIANE Care et de Faso Pratique sont hébergées sur la branche `gh-pages`.
 
-Le site est conçu pour un déploiement statique sur Vercel. Aucune publication ni fusion sur la branche principale n’est automatisée par ce dépôt.
+- [Portfolio](https://armel-ki-portfolio.vercel.app/)
+- [Démonstrations](https://armelki.github.io/Mon_Portfolio/)

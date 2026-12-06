@@ -1,147 +1,145 @@
-import { useState } from 'react';
-import { ArrowUpRight, Github, Mail, MonitorPlay } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { ArrowDown, ArrowUpRight, ChevronDown, Github, Mail, MonitorPlay, Search } from 'lucide-react';
+import { collectionOrder, labObjects, projectFamilies } from '../../data/atelier';
 import { explorations, getText, notableProjects, projects } from '../../data/projects';
 import { profile } from '../../data/profile';
 import { useLanguage } from '../../context/LanguageContext';
-import SectionHeading from '../ui/SectionHeading';
 
-function ActionLink({ href, children, primary = false }) {
-  return <a className={primary ? 'project-link project-link--primary' : 'project-link'} href={href} target="_blank" rel="noreferrer">{children}<ArrowUpRight /></a>;
+const allProjects = [...projects, ...notableProjects, ...explorations];
+const collection = collectionOrder.map((slug) => allProjects.find((project) => project.slug === slug));
+const featuredCount = 6;
+const filters = {
+  all: { fr: 'Tous', en: 'All' },
+  products: { fr: 'Logiciels métier', en: 'Business software' },
+  local: { fr: 'Commerce & services', en: 'Commerce & services' },
+  data: { fr: 'Données & IA', en: 'Data & AI' },
+  tools: { fr: 'Jeux & outils', en: 'Games & tools' },
+};
+
+const normalize = (value) => value.toLocaleLowerCase().normalize('NFD').replace(/\p{Diacritic}/gu, '');
+
+function getLinkedProject() {
+  const slug = window.location.hash.slice(1);
+  return collectionOrder.includes(slug) ? slug : '';
 }
 
-function ProjectMedia({ project, language, demoLabel }) {
-  if (project.media) {
-    return (
-      <figure className="project-media">
-        <img src={project.media.src} alt={getText(project.media.alt, language)} width={project.media.width} height={project.media.height} loading={project.order === 1 ? 'eager' : 'lazy'} decoding="async" />
-        {project.media.caption && <figcaption>{getText(project.media.caption, language)}</figcaption>}
-        {project.slug === 'axinafa-ai' && !project.media.caption && <figcaption>{demoLabel}</figcaption>}
-      </figure>
-    );
-  }
+function ProjectVideo({ project, language, label }) {
   return (
-    <div className="architecture-card" aria-label="Architecture">
-      <div className="architecture-top"><span>Architecture</span><span>{String(project.order).padStart(2, '0')}</span></div>
-      <ol>{project.architecture.map((item, index) => <li key={item}><span>{index + 1}</span><strong>{item}</strong></li>)}</ol>
-    </div>
+    <details className="project-video">
+      <summary><MonitorPlay aria-hidden="true" />{label}<ChevronDown aria-hidden="true" /></summary>
+      <video controls playsInline preload="none" aria-label={`${label} — ${getText(project.title, language)}`}>
+        <source src={project.video.src} type="video/mp4" />
+        <a href={project.video.src}>{label}</a>
+      </video>
+      <p>{getText(project.video.summary, language)}</p>
+    </details>
   );
 }
 
-function ProjectCase({ project, language, copy }) {
-  const requestLabel = language === 'fr' ? 'Demander une démo' : 'Request a demo';
-  const subject = language === 'fr' ? `Demande de démonstration — ${getText(project.title, language)}` : `Demo request — ${getText(project.title, language)}`;
+function ProjectCard({ project, language, linkedProject, t }) {
+  const fr = language === 'fr';
+  const displayTitle = getText(project.title, language).split(' — ')[0];
+  const caseTitle = getText(project.title, language).split(' — ')[1];
+  const github = project.notebookUrl ?? project.repoUrl ?? project.url;
+  const subject = fr ? `Demande de démonstration — ${displayTitle}` : `Demo request — ${displayTitle}`;
+  const email = `mailto:${profile.email}?subject=${encodeURIComponent(subject)}`;
+  const hasCase = Boolean(project.problem);
+  const hasExperiment = labObjects.some((item) => item.slug === project.slug);
+  const family = Object.keys(projectFamilies).find((key) => projectFamilies[key].includes(project.slug));
+  const [detailOpen, setDetailOpen] = useState(false);
+  const open = linkedProject === project.slug || detailOpen;
   return (
-    <article id={project.slug} className={`project-case project-case--${project.tier}`}>
-      <div className="project-visual"><ProjectMedia project={project} language={language} demoLabel={copy.demoData} /></div>
-      <div className="project-copy">
-        <div className="project-meta"><span>{String(project.order).padStart(2, '0')}</span><span>{project.category}</span><strong>{getText(project.status, language)}</strong></div>
-        <h3>{getText(project.title, language)}</h3>
-        <p className="project-summary">{getText(project.summary, language)}</p>
-        <dl className="case-notes">
-          {project.problem && <div><dt>{copy.problem}</dt><dd>{getText(project.problem, language)}</dd></div>}
-          {project.built && <div><dt>{copy.built}</dt><dd>{getText(project.built, language)}</dd></div>}
-          <div><dt>{copy.challenge}</dt><dd>{getText(project.challenge, language)}</dd></div>
-          <div><dt>{copy.result}</dt><dd>{getText(project.result, language)}</dd></div>
-        </dl>
-        <div className="project-state"><span>{copy.state}</span><p>{getText(project.limitations, language)}</p></div>
-        <ul className="tech-list" aria-label="Technologies">{project.stack.map((tech) => <li key={tech}>{tech}</li>)}</ul>
-        <div className="project-actions">
-          {project.demoUrl && <ActionLink href={project.demoUrl} primary><MonitorPlay />{copy.demo}</ActionLink>}
-          {project.privateDemo ? <a className="project-link" href={`mailto:${profile.email}?subject=${encodeURIComponent(subject)}`}><Mail />{requestLabel}<ArrowUpRight /></a> : <ActionLink href={project.notebookUrl ?? project.repoUrl}><Github />{project.notebookUrl ? copy.notebook : copy.code}</ActionLink>}
+    <article id={project.slug} className={`collection-card collection-card--${family}`} aria-labelledby={`title-${project.slug}`}>
+      {project.media ? (
+        <figure className="collection-cover" title={getText(project.media.caption, language) || undefined}>
+          <img src={project.media.src} alt={getText(project.media.alt, language)} width={project.media.width} height={project.media.height} loading="lazy" decoding="async" />
+        </figure>
+      ) : (
+        <div className="collection-cover collection-cover--text" aria-hidden="true"><span>{displayTitle}</span></div>
+      )}
+      <div className="collection-body">
+        <p className="collection-status">{getText(project.status, language)}</p>
+        <h3 id={`title-${project.slug}`}>{displayTitle}</h3>
+        <p className="collection-description">{getText(project.summary ?? project.description, language)}</p>
+        <div className="collection-actions">
+          {project.demoUrl && <a className="project-link project-link--primary" href={project.demoUrl} target="_blank" rel="noreferrer">{getText(project.demoLabel, language) || t.demo}<ArrowUpRight aria-hidden="true" /></a>}
+          {hasExperiment && <a className="project-link" href={`#atelier-${project.slug}`}>{fr ? 'Essayer dans l’atelier' : 'Try in the workshop'}<ArrowUpRight aria-hidden="true" /></a>}
+          {github && <a className="project-link" href={github} target="_blank" rel="noreferrer"><Github aria-hidden="true" />{project.notebookUrl ? t.notebook : t.code}<ArrowUpRight aria-hidden="true" /></a>}
+          {project.privateDemo && <a className="project-link" href={email}><Mail aria-hidden="true" />{fr ? 'Demander une visite' : 'Request a walkthrough'}</a>}
         </div>
+        {project.video && <ProjectVideo project={project} language={language} label={t.video} />}
+        <details className="collection-details" open={open || undefined} onToggle={(event) => {
+          if (linkedProject !== project.slug) setDetailOpen(event.currentTarget.open);
+        }}>
+          <summary>{hasCase ? (fr ? 'Lire l’étude de cas' : 'Read the case study') : (fr ? 'Voir les détails' : 'See details')}<ChevronDown aria-hidden="true" /></summary>
+          {caseTitle && <h4>{caseTitle}</h4>}
+          {hasCase && <dl className="case-notes">
+            {[[t.problem, project.problem], [t.built, project.built], [t.challenge, project.challenge], [t.result, project.result], [t.state, project.limitations]].map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{getText(value, language)}</dd></div>)}
+          </dl>}
+          {project.highlights && <ul className="case-highlights">{getText(project.highlights, language).map((value) => <li key={value}>{value}</li>)}</ul>}
+          <ul className="tech-list" aria-label={fr ? 'Technologies' : 'Technologies'}>{project.stack.map((tech) => <li key={tech}>{tech}</li>)}</ul>
+          {project.media?.caption && <p className="collection-caption">{getText(project.media.caption, language)}</p>}
+        </details>
       </div>
     </article>
-  );
-}
-
-function NotableVisual({ project, language }) {
-  if (project.media) {
-    return <figure className="public-work-media"><img src={project.media.src} alt={getText(project.media.alt, language)} width={project.media.width} height={project.media.height} loading="lazy" decoding="async" /><figcaption>{getText(project.media.caption, language)}</figcaption></figure>;
-  }
-  return (
-    <div className="public-work-evidence" aria-label={getText(project.title, language)}>
-      <span>{getText(project.title, language).split(/\s+/).map((word) => word[0]).join('').slice(0, 2).toUpperCase()}</span><strong>{getText(project.title, language)}</strong>
-      <ul>{getText(project.visual, language).map((item) => <li key={item}>{item}</li>)}</ul>
-    </div>
-  );
-}
-
-function PublicProjectCard({ project, index, language, codeLabel, requestLabel }) {
-  const title = getText(project.title, language);
-  const subject = language === 'fr' ? `Demande de démonstration — ${title}` : `Demo request — ${title}`;
-  return (
-    <article id={project.slug} className="public-work-card">
-      <NotableVisual project={project} language={language} />
-      <div className="public-work-copy">
-        <div className="public-work-meta"><span>{String(index + 1).padStart(2, '0')}</span><strong>{getText(project.status, language)}</strong></div>
-        <h3>{getText(project.title, language)}</h3>
-        <p>{getText(project.description, language)}</p>
-        <ul className="public-work-highlights">{getText(project.highlights, language).map((item) => <li key={item}>{item}</li>)}</ul>
-        <ul className="tech-list">{project.stack.map((tech) => <li key={tech}>{tech}</li>)}</ul>
-        {project.privateDemo
-          ? <a className="public-work-link" href={`mailto:${profile.email}?subject=${encodeURIComponent(subject)}`}><Mail />{requestLabel}<ArrowUpRight /></a>
-          : <a className="public-work-link" href={project.url} target="_blank" rel="noreferrer"><Github />{codeLabel}<ArrowUpRight /></a>}
-      </div>
-    </article>
-  );
-}
-
-function ExplorationGallery({ language }) {
-  const [activeSlug, setActiveSlug] = useState(explorations[0].slug);
-  const activeProject = explorations.find((project) => project.slug === activeSlug) ?? explorations[0];
-  const title = language === 'fr' ? 'D’autres réalisations, à explorer.' : 'More work, ready to explore.';
-  const intro = language === 'fr'
-    ? 'Commerce, réservation, restauration et outils desktop : ces produits complètent les études de cas et montrent la variété des expériences que je conçois et développe.'
-    : 'Commerce, booking, food service and desktop tools: these products complement the case studies and show the variety of experiences I design and develop.';
-  const projectLinkLabel = language === 'fr' ? 'Voir le projet' : 'View project';
-
-  return (
-    <section className="section-shell exploration-section" aria-labelledby="exploration-title">
-      <SectionHeading eyebrow={language === 'fr' ? '03 · Explorer' : '03 · Explore'} title={<span id="exploration-title">{title}</span>} intro={intro} />
-      <div className="exploration-tabs" role="tablist" aria-label={language === 'fr' ? 'Autres réalisations' : 'Other work'}>
-        {explorations.map((project, index) => (
-          <button key={project.slug} type="button" role="tab" aria-selected={project.slug === activeProject.slug} aria-controls="exploration-detail" id={`exploration-tab-${project.slug}`} className={project.slug === activeProject.slug ? 'is-active' : ''} onClick={() => setActiveSlug(project.slug)}>
-            <span>{String(index + 1).padStart(2, '0')}</span>{getText(project.title, language)}
-          </button>
-        ))}
-      </div>
-      <article key={activeProject.slug} id="exploration-detail" className="exploration-detail" role="tabpanel" aria-labelledby={`exploration-tab-${activeProject.slug}`}>
-        <div className="exploration-visual"><NotableVisual project={activeProject} language={language} /></div>
-        <div className="exploration-copy">
-          <p className="exploration-status">{getText(activeProject.status, language)}</p>
-          <h3>{getText(activeProject.title, language)}</h3>
-          <p>{getText(activeProject.description, language)}</p>
-          <ul className="public-work-highlights">{getText(activeProject.highlights, language).map((item) => <li key={item}>{item}</li>)}</ul>
-          <ul className="tech-list">{activeProject.stack.map((tech) => <li key={tech}>{tech}</li>)}</ul>
-          <a className="exploration-project-link" href={activeProject.url} target="_blank" rel="noreferrer" aria-label={`${projectLinkLabel} — ${getText(activeProject.title, language)} (GitHub)`}><Github />{projectLinkLabel}<ArrowUpRight /></a>
-        </div>
-      </article>
-    </section>
   );
 }
 
 export default function ProjectShowcase() {
   const { language, t } = useLanguage();
-  const archiveTitle = language === 'fr' ? 'Quatre projets pour élargir la preuve.' : 'Four projects that broaden the evidence.';
-  const archiveIntro = language === 'fr' ? 'Travail d’équipe, algorithmique, commerce visuel et SaaS métier : des réalisations complémentaires, chacune présentée à son niveau réel de maturité.' : 'Teamwork, algorithms, visual commerce and business SaaS: complementary work, each presented at its actual level of maturity.';
-  const codeLabel = language === 'fr' ? 'Voir le code' : 'View code';
-  const requestLabel = language === 'fr' ? 'Demander une démo' : 'Request a demo';
-  const githubLabel = language === 'fr' ? 'Explorer tous mes dépôts GitHub' : 'Explore all my GitHub repositories';
+  const fr = language === 'fr';
+  const [filter, setFilter] = useState('all');
+  const [query, setQuery] = useState('');
+  const [showAll, setShowAll] = useState(() => collectionOrder.indexOf(getLinkedProject()) >= featuredCount);
+  const [linkedProject, setLinkedProject] = useState(getLinkedProject);
 
+  useEffect(() => {
+    const onHashChange = () => {
+      const slug = getLinkedProject();
+      setLinkedProject(slug);
+      if (slug) {
+        setFilter('all');
+        setQuery('');
+        if (collectionOrder.indexOf(slug) >= featuredCount) setShowAll(true);
+      }
+    };
+    window.addEventListener('hashchange', onHashChange);
+    return () => window.removeEventListener('hashchange', onHashChange);
+  }, []);
+
+  useEffect(() => {
+    if (!linkedProject) return;
+    const frame = window.requestAnimationFrame(() => document.getElementById(linkedProject)?.scrollIntoView());
+    return () => window.cancelAnimationFrame(frame);
+  }, [linkedProject]);
+
+  const needle = normalize(query.trim());
+  const filtered = collection.filter((project) => (filter === 'all' || projectFamilies[filter].includes(project.slug))
+    && normalize([getText(project.title, language), getText(project.summary ?? project.description, language), ...project.stack].join(' ')).includes(needle));
+  const isDefault = filter === 'all' && !needle;
+  const displayed = isDefault && !showAll ? filtered.slice(0, featuredCount) : filtered;
   return (
-    <>
-      <section id="projets" className="section-shell projects-section">
-        <SectionHeading eyebrow={t.projects.eyebrow} title={t.projects.title} intro={t.projects.intro} />
-        <div className="project-stack">{projects.map((project) => <ProjectCase key={project.slug} project={project} language={language} copy={t.projects} />)}</div>
-      </section>
-      <section className="section-shell public-work-section" aria-labelledby="archive-title">
-        <SectionHeading eyebrow={language === 'fr' ? '02 · Compléter' : '02 · Complete'} title={<span id="archive-title">{archiveTitle}</span>} intro={archiveIntro} />
-        <div className="public-work-grid">
-          {notableProjects.map((project, index) => <PublicProjectCard key={project.slug} project={project} index={index} language={language} codeLabel={codeLabel} requestLabel={requestLabel} />)}
+    <section id="projets" className="section-shell collection" aria-labelledby="collection-title">
+      <header className="section-heading">
+        <div><p className="eyebrow">{fr ? 'Réalisations' : 'Selected work'}</p><h2 id="collection-title">{fr ? 'Les projets en détail.' : 'The work in detail.'}</h2></div>
+        <p>{fr ? 'Des logiciels métier, des services de proximité et des outils d’aide à la décision.' : 'Business software, local services and tools for making decisions.'}</p>
+      </header>
+      <div className="collection-toolbar">
+        <div className="filter-row" role="group" aria-label={fr ? 'Filtrer les projets' : 'Filter projects'}>
+          {Object.entries(filters).map(([id, label]) => <button key={id} type="button" aria-pressed={id === filter} onClick={() => { setFilter(id); setLinkedProject(''); }}>{label[language]}</button>)}
         </div>
-        <a className="public-work-link public-work-link--archive" href={profile.socials.github} target="_blank" rel="noreferrer"><Github />{githubLabel}<ArrowUpRight /></a>
-      </section>
-      <ExplorationGallery language={language} />
-    </>
+        <label className="collection-search">
+          <Search aria-hidden="true" />
+          <span className="sr-only">{fr ? 'Rechercher un projet' : 'Search projects'}</span>
+          <input type="search" value={query} onChange={(event) => { setQuery(event.target.value); setLinkedProject(''); }} placeholder={fr ? 'Nom, sujet ou technologie' : 'Name, topic or technology'} />
+        </label>
+      </div>
+      <p className="collection-count" aria-live="polite">{fr ? `${displayed.length} sur ${filtered.length} projets` : `${displayed.length} of ${filtered.length} projects`}</p>
+      <div className="collection-grid">
+        {displayed.map((project) => <ProjectCard key={project.slug} project={project} language={language} linkedProject={linkedProject} t={t.projects} />)}
+      </div>
+      {!displayed.length && <p>{fr ? 'Aucun projet ne correspond à la recherche.' : 'No projects match your search.'}</p>}
+      {isDefault && !showAll && <button className="button button--ghost collection-more" type="button" onClick={() => setShowAll(true)}>{fr ? `Voir les ${filtered.length} projets` : `Show all ${filtered.length} projects`}<ArrowDown aria-hidden="true" /></button>}
+    </section>
   );
 }

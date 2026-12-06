@@ -11,8 +11,8 @@ test('featured project selection stays factual and ordered', () => {
 });
 
 test('notable work remains visually secondary', () => {
-  assert.equal(notableProjects.length, 4);
-  assert.ok(notableProjects.every((item) => item.privateDemo || item.url.startsWith('https://github.com/ArmelKI/')));
+  assert.equal(notableProjects.length, 6);
+  assert.ok(notableProjects.every((item) => item.privateDemo || item.demoUrl?.startsWith('https://') || item.url?.startsWith('https://github.com/ArmelKI/')));
   assert.ok(notableProjects.filter((item) => item.privateDemo).every((item) => !item.url));
 });
 
@@ -21,9 +21,9 @@ test('private work never exposes a fake repository link', () => {
   assert.ok(privateProjects.every((item) => !('url' in item) && !('repoUrl' in item)));
 });
 
-test('explorations stay public and separate from the core selection', () => {
+test('explorations link to public code or offer a private demo', () => {
   assert.equal(explorations.length, 7);
-  assert.ok(explorations.every((item) => item.url.startsWith('https://github.com/ArmelKI/')));
+  assert.ok(explorations.every((item) => item.privateDemo ? !item.url : item.url.startsWith('https://github.com/ArmelKI/')));
 });
 
 test('five credentials lead to the complete library', () => {

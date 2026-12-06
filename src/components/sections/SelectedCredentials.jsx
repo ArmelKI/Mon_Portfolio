@@ -30,9 +30,9 @@ export default function SelectedCredentials() {
     <section id="certifications" className="section-shell credentials-section">
       <SectionHeading eyebrow={t.credentials.eyebrow} title={t.credentials.title} intro={t.credentials.intro} />
       <div className="selected-credentials">
-        {selected.map((item, index) => {
+        {selected.map((item) => {
           const override = credentialOverrides[item.id];
-          return <article key={item.id}><span>{String(index + 1).padStart(2, '0')}</span><div><h3>{item.title}</h3><p>{item.provider} · {getText(override.date, language)}</p><small>{getText(override.note, language)}</small></div><div className="credential-actions"><a href={item.verifyUrl} target="_blank" rel="noreferrer"><ShieldCheck />{t.credentials.verify}</a><a href={item.pdf} target="_blank" rel="noreferrer"><FileText />PDF</a></div></article>;
+          return <article key={item.id}><div><h3>{item.title}</h3><p>{item.provider} · {getText(override.date, language)}</p><small>{getText(override.note, language)}</small></div><div className="credential-actions"><a href={item.verifyUrl} target="_blank" rel="noreferrer"><ShieldCheck />{t.credentials.verify}</a><a href={item.pdf} target="_blank" rel="noreferrer"><FileText />PDF</a></div></article>;
         })}
       </div>
       <button className="library-toggle" type="button" onClick={() => setLibraryOpen((value) => !value)} aria-expanded={libraryOpen} aria-controls="credential-library">

@@ -1,56 +1,50 @@
-import { useMemo, useState } from 'react';
-import { ArrowLeft, ArrowRight } from 'lucide-react';
+import { ArrowDownRight, ChevronDown } from 'lucide-react';
 import { journey } from '../../data/portfolio';
 import { getText } from '../../data/projects';
 import { useLanguage } from '../../context/LanguageContext';
-import SectionHeading from '../ui/SectionHeading';
+
+const milestones = [
+  { date: '2019–2026', place: 'Burkina Faso', title: { fr: 'Auprès des familles', en: 'Working with families' }, entry: journey.experience[6] },
+  { date: '2023', place: 'Chiba, Japon', title: { fr: 'Olympiade de mathématiques', en: 'Mathematics Olympiad' }, entry: journey.distinctions[1] },
+  { date: '2024–2026', place: 'Bobo-Dioulasso', title: { fr: 'Club de génie logiciel', en: 'Software engineering club' }, entry: journey.experience[5] },
+  { date: '2025–2028', place: 'Nancy · Schiltigheim', title: { fr: 'École d’ingénieurs et alternance', en: 'Engineering school and apprenticeship' }, entry: journey.education[0], detail: journey.experience[0] },
+];
 
 export default function ExperienceEducation() {
   const { language, t } = useLanguage();
-  const groups = useMemo(() => [
-    ['experience', t.journey.experience],
-    ['education', t.journey.education],
-    ['distinctions', t.journey.distinctions],
-  ], [t]);
-  const [activeGroup, setActiveGroup] = useState('experience');
-  const [activeIndex, setActiveIndex] = useState(0);
-  const [, activeLabel] = groups.find(([key]) => key === activeGroup) ?? groups[0];
-  const steps = journey[activeGroup];
-  const active = steps[activeIndex] ?? steps[0];
-  const selectGroup = (key) => {
-    setActiveGroup(key);
-    setActiveIndex(0);
-  };
-  const selectRelative = (offset) => setActiveIndex((current) => (current + offset + steps.length) % steps.length);
-
+  const fr = language === 'fr';
   return (
-    <section id="parcours" className="section-shell journey-section">
-      <SectionHeading eyebrow={t.journey.eyebrow} title={t.journey.title} intro={t.journey.intro} />
-      <div className="journey-group-tabs" role="tablist" aria-label={language === 'fr' ? 'Catégories du parcours' : 'Journey categories'}>
-        {groups.map(([key, label]) => <button key={key} type="button" role="tab" aria-selected={activeGroup === key} className={activeGroup === key ? 'is-active' : ''} onClick={() => selectGroup(key)}>{label}</button>)}
-      </div>
-      <div className="journey-explorer" style={{ '--journey-progress': `${steps.length > 1 ? (activeIndex / (steps.length - 1)) * 100 : 0}%` }}>
-        <div className="journey-rail" role="tablist" aria-label={language === 'fr' ? `Étapes : ${activeLabel}` : `Milestones: ${activeLabel}`}>
-          {steps.map((item, index) => (
-            <button key={`${activeGroup}-${getText(item.title, language)}-${index}`} type="button" role="tab" className={index === activeIndex ? 'is-active' : ''} onClick={() => setActiveIndex(index)} aria-selected={index === activeIndex} aria-controls="journey-detail">
-              <span className="journey-marker">{String(index + 1).padStart(2, '0')}</span>
-              <span><small>{activeLabel} · {getText(item.date, language)}</small><strong>{getText(item.title, language)}</strong><em>{getText(item.place, language)}</em></span>
-            </button>
+    <section id="parcours" className="journey-section" aria-labelledby="journey-title">
+      <div className="section-shell journey-inner">
+        <header className="section-heading">
+          <div><p className="eyebrow">{fr ? 'Parcours' : 'Journey'}</p><h2 id="journey-title">{fr ? 'De Bobo à Nancy.' : 'From Bobo to Nancy.'}</h2></div>
+          <p>{fr ? 'Du terrain aux mathématiques, puis à l’ingénierie logicielle et à l’IA.' : 'From community work to mathematics, then software engineering and AI.'}</p>
+        </header>
+        <ol className="journey-milestones">
+          {milestones.map(({ date, place, title, entry, detail }) => (
+            <li key={date + place}>
+              <span className="milestone-meta">{date} · {place === 'Chiba, Japon' && !fr ? 'Chiba, Japan' : place}</span>
+              <h3>{title[language]}</h3>
+              <p>{getText(entry.description, language)}</p>
+              {detail && <p>{getText(detail.description, language)}</p>}
+            </li>
+          ))}
+        </ol>
+        <div className="journey-records">
+          {Object.entries(journey).map(([group, entries]) => (
+            <details key={group}>
+              <summary>{t.journey[group]}<ChevronDown aria-hidden="true" /></summary>
+              <ul>
+                {entries.map((item) => <li key={getText(item.title, language) + getText(item.date, language)}>
+                  <span>{getText(item.date, language)}</span><div><h3>{getText(item.title, language)}</h3><p className="journey-place">{getText(item.place, language)}</p><p>{getText(item.description, language)}</p>
+                    {item.details && <ul>{getText(item.details, language).map((bullet) => <li key={bullet}>{bullet}</li>)}</ul>}
+                  </div>
+                </li>)}
+              </ul>
+            </details>
           ))}
         </div>
-        <article key={`${activeGroup}-${getText(active.title, language)}`} id="journey-detail" className={`journey-detail journey-detail--${activeGroup}`} aria-live="polite">
-          <div className="journey-detail-top"><span>{activeLabel}</span><strong>{String(activeIndex + 1).padStart(2, '0')} / {String(steps.length).padStart(2, '0')}</strong></div>
-          <time>{getText(active.date, language)}</time>
-          <h3>{getText(active.title, language)}</h3>
-          <h4>{getText(active.place, language)}</h4>
-          <p>{getText(active.description, language)}</p>
-          {active.details && <ul className="journey-detail-lines">{getText(active.details, language).map((item) => <li key={item}>{item}</li>)}</ul>}
-          <div className="journey-controls">
-            <button type="button" onClick={() => selectRelative(-1)} aria-label={language === 'fr' ? 'Étape précédente' : 'Previous milestone'}><ArrowLeft /></button>
-            <div aria-hidden="true">{steps.map((_, index) => <i key={index} className={index === activeIndex ? 'is-active' : ''} />)}</div>
-            <button type="button" onClick={() => selectRelative(1)} aria-label={language === 'fr' ? 'Étape suivante' : 'Next milestone'}><ArrowRight /></button>
-          </div>
-        </article>
+        <a className="text-link" href="#certifications">{fr ? 'Voir les certifications' : 'See credentials'} <ArrowDownRight aria-hidden="true" /></a>
       </div>
     </section>
   );

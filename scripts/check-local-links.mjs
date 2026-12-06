@@ -9,8 +9,10 @@ for (const item of certifications) {
   try { await access(resolve('public', item.pdf.slice(1))); } catch { missing.push(item.pdf); }
 }
 for (const project of [...projects, ...notableProjects, ...explorations]) {
-  if (!project.media?.src?.startsWith('/')) continue;
-  try { await access(resolve('public', project.media.src.slice(1))); } catch { missing.push(project.media.src); }
+  for (const asset of [project.media?.src, project.video?.src, project.demoUrl]) {
+    if (!asset?.startsWith('/')) continue;
+    try { await access(resolve('public', asset.slice(1))); } catch { missing.push(asset); }
+  }
 }
 const index = await readFile('index.html', 'utf8');
 for (const path of ['/favicon.svg', '/site.webmanifest', '/assets/images/og-armel-ki.png']) {
