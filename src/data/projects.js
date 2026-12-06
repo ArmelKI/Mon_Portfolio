@@ -124,7 +124,11 @@ export const notableProjects = [
     demoUrl: 'https://glow-soft.vercel.app/',
     description: l('Une boutique de cosmétiques en français et en anglais, avec un catalogue, des fiches produit et un panier. La boutique utilise des données de démonstration.', 'A cosmetics storefront in French and English with a catalog, product pages and a cart. The store uses demonstration data.'),
     highlights: l(['Catalogue bilingue', 'Fiches produit et panier', 'Parcours mobile'], ['Bilingual catalog', 'Product pages and cart', 'Mobile journey']), stack: ['Next.js', 'TypeScript', 'Tailwind CSS'],
-    media: { src: '/assets/images/projects/glow-soft-home.webp', width: 1440, height: 756, alt: l('Maquette réelle ayant guidé l’interface Glow Soft Beauty.', 'Real mockup that guided the Glow Soft Beauty interface.'), caption: l('Maquette source du projet ; données et coordonnées de démonstration.', 'Project source mockup; demonstration data and contact details.') },
+    media: { src: '/assets/images/projects/glow-soft-boutique.webp', width: 1440, height: 900, alt: l('Catalogue Glow Soft Beauty sur la boutique accessible en ligne.', 'Glow Soft Beauty catalogue on the live storefront.'), caption: l('Capture du catalogue en ligne sur ordinateur.', 'Screenshot of the online catalogue on desktop.') },
+    gallery: [
+      { src: '/assets/images/projects/glow-soft-boutique-tablette.webp', width: 820, height: 1180, alt: l('Le catalogue sur tablette.', 'The catalogue on a tablet.') },
+      { src: '/assets/images/projects/glow-soft-panier-mobile.webp', width: 390, height: 844, alt: l('Le panier sur mobile avec un soin ajouté pendant la recette.', 'The mobile cart with a skincare product added during testing.') },
+    ],
   },
   {
     slug: 'le-tiekson', title: 'Le Tiekson', status: l('Site de restaurant en ligne', 'Live restaurant website'),

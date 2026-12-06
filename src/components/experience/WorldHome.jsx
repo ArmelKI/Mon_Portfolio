@@ -3,22 +3,7 @@ import { ArrowDown, ArrowUpRight, CircleStop, Compass, Volume2, VolumeX } from '
 import { journal } from '../../data/traversees';
 import { useLanguage } from '../../context/LanguageContext';
 
-const pitches = [130.81, 146.83, 164.81, 196.0];
-
-function playNote(audio, index) {
-  if (audio?.state !== 'running') return;
-  const instant = audio.currentTime;
-  const oscillator = audio.createOscillator();
-  oscillator.frequency.value = pitches[Math.max(0, index)];
-  const envelope = audio.createGain();
-  envelope.gain.setValueAtTime(.001, instant);
-  envelope.gain.exponentialRampToValueAtTime(.075, instant + .045);
-  envelope.gain.exponentialRampToValueAtTime(.001, instant + .6);
-  oscillator.connect(envelope);
-  envelope.connect(audio.destination);
-  oscillator.start();
-  oscillator.stop(instant + .66);
-}
+import { playNote } from '../../world/terrainAudio';
 
 const getChapter = () => journal.findIndex(item => '#' + item.id === window.location.hash);
 
@@ -99,7 +84,7 @@ export default function WorldHome() {
   useEffect(() => () => { audio.current?.close(); }, []);
 
   function select(index) {
-    history.replaceState(null, '', index < 0 ? '/' : '#' + journal[index].id);
+    history.replaceState(null, '', index < 0 ? '/terrain/' : '#' + journal[index].id);
     discover(index);
   }
 

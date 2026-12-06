@@ -21,10 +21,13 @@ function add(path, title, lead, content) {
 const nav = `<nav aria-label="Navigation principale">${directNav.map(item => href(item.href, item.label.fr)).join(' · ')}</nav>`;
 const chapterList = journal.map((chapter) => `<article id="${chapter.id}"><h2>${escapeHtml(chapter.title)} · ${escapeHtml(chapter.chapter.fr)}</h2><p>${escapeHtml(chapter.story.fr)}</p>${href(chapter.proof.href, chapter.proof.label.fr)}</article>`).join('');
 
-add('/', 'Traversées', 'Des lieux qui m’ont formé aux systèmes que je construis.', `
-  <img src="/assets/images/terrain-poster.webp" alt="" width="1440" height="750" style="max-width:100%;height:auto">
-  <p>${href('/projets/', 'Accès direct aux projets')} · ${href('/parcours/', 'Lire mon parcours')}</p>
-  <ul>${journal.map(chapter => `<li>${href('/parcours/#' + chapter.id, chapter.title + ' · ' + chapter.chapter.fr)}</li>`).join('')}</ul>`);
+const islandLinks = `<ul>${journal.map(chapter => `<li>${href('/parcours/#' + chapter.id, chapter.title + ' · ' + chapter.chapter.fr)}</li>`).join('')}</ul>`;
+add('/', 'Armel KI', 'Ingénierie logicielle, expériences interactives et intelligence artificielle.', `
+  <p>${href('/world/', 'Explorer mon univers')} · ${href('/projets/', 'Voir les projets')}</p>${islandLinks}`);
+add('/world/', 'Armel’s World', 'Quatre îlots pour découvrir mes origines, mon parcours et les systèmes que je construis.', islandLinks + href('/world/bobo/', 'Entrer à Bobo-Dioulasso'));
+add('/world/bobo/', 'Bobo-Dioulasso', journal[0].description.fr, `<p>${href('/parcours/#bobo', 'Lire mon histoire')} · ${href('/projets/faso-pratique/', 'Découvrir Faso Pratique')}</p>`);
+add('/contact/', 'Contact', 'Contacter Armel Stéphane Novak KI pour parler d’un projet.', `<p>${href('mailto:' + profile.email,'M’écrire')} · ${href(profile.socials.linkedin,'LinkedIn')} · ${href(profile.socials.github,'GitHub')}</p>`);
+add('/terrain/', 'Carte', 'Carte des lieux qui m’ont formé.', islandLinks);
 
 add('/projets/', 'Projets', 'Logiciels métier, services de proximité et systèmes d’aide à la décision.', orderedProjects.map(project => `
   <article id="${project.slug}"><h2>${href(projectHref(project.slug), projectName(project,'fr'))}</h2><p>${escapeHtml(fr(project.status))}</p>
@@ -55,7 +58,7 @@ for (const project of orderedProjects) {
 add('/parcours/', 'Parcours', 'De Bobo-Dioulasso à Nancy. Le terrain, les mathématiques et le goût de construire ensemble.',
   chapterList + `<section id="contact"><h2>Contact</h2>${href('mailto:' + profile.email, 'M’écrire')}</section>`);
 
-add('/laboratoire/', 'Laboratoire', 'Des expériences pour comprendre comment les systèmes se comportent.', `
+add('/laboratoire/', 'Armel’s Lab', 'Des expériences pour comprendre comment les systèmes se comportent.', `
   <h2>Coordination d’agents</h2><p>Une expérimentation de planification de trajets sans collision.</p>
   <ul>${labObjects.map(item => `<li>${href(projectHref(item.slug), item.name + ' · ' + item.title.fr)}</li>`).join('')}</ul>
   <noscript>Active JavaScript pour manipuler les expériences interactives.</noscript>`);

@@ -81,14 +81,19 @@ export const journal = [
 ];
 
 export const directNav = [
-  { href: '/', label: words('Traversées', 'Crossings') },
+  { href: '/', label: words('Accueil', 'Home') },
+  { href: '/world/', label: words('Armel’s World', 'Armel’s World') },
   { href: '/projets/', label: words('Projets', 'Projects') },
   { href: '/parcours/', label: words('Parcours', 'Journey') },
-  { href: '/laboratoire/', label: words('Laboratoire', 'Lab') },
+  { href: '/laboratoire/', label: words('Armel’s Lab', 'Armel’s Lab') },
 ];
 
 export function getPage(pathname, hash) {
   const cleanPath = pathname.replace(/\/+$/, '') || '/';
+  if (cleanPath === '/world/bobo') return { kind: 'bobo' };
+  if (cleanPath === '/world') return { kind: 'world' };
+  if (cleanPath === '/contact') return { kind: 'contact' };
+  if (cleanPath === '/terrain') return { kind: 'terrain' };
   if (cleanPath === '/projets') return { kind: 'projects' };
   if (cleanPath === '/parcours') return { kind: 'journey' };
   if (cleanPath === '/laboratoire') return { kind: 'lab' };
@@ -105,5 +110,6 @@ export function getPage(pathname, hash) {
     return { kind: 'journey', redirect: '/parcours/' + (id !== 'parcours' ? hash : '') };
   }
   if (id === 'atelier' || id.startsWith('atelier-')) return { kind: 'lab', redirect: '/laboratoire/' + (id === 'atelier' ? '' : hash) };
-  return { kind: 'world' };
+  if (journal.some(item => item.id === id)) return { kind: 'world', redirect: '/world/' + hash };
+  return { kind: 'home' };
 }

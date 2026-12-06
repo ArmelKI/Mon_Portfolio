@@ -11,6 +11,7 @@ import Contact from '../sections/Contact';
 import Workshop from '../sections/Workshop';
 import Coordination from './Coordination';
 import MatchingLab from './MatchingLab';
+import { CampusStage } from './ArmelWorld';
 
 const normalize = (value) => value.toLocaleLowerCase().normalize('NFD').replace(/\p{Diacritic}/gu, '');
 
@@ -36,7 +37,10 @@ function ProjectThumbnail({ project, language }) {
 export function ProjectsPage() {
   const { language } = useLanguage();
   const fr = language === 'fr';
-  const [chapter, setChapter] = useState('all');
+  const [chapter, setChapter] = useState(() => {
+    const filter = new URLSearchParams(location.search).get('filtre');
+    return filter && (Object.hasOwn(editorial, filter) || Object.hasOwn(themes, filter)) ? filter : 'all';
+  });
   const [search, setSearch] = useState('');
   const groups = { ...editorial, ...themes };
   const cleanSearch = normalize(search.trim());
@@ -49,9 +53,15 @@ export function ProjectsPage() {
 
   return (
     <main id="contenu" className="crossing-content">
-      <PageIntro label={fr ? 'Réalisations' : 'Work'} title={fr ? 'Projets' : 'Projects'}
-        description={fr ? 'Logiciels métier, services de proximité et systèmes d’aide à la décision.' : 'Business software, local services and decision-support systems.'} />
-      <div className="terrain-shell dossier-index">
+      <CampusStage area="showroom">
+        <div className="campus-intro">
+          <p className="scene-kicker">Showroom</p>
+          <h1>{fr ? 'Mes' : 'My'} <em>{fr ? 'projets' : 'projects'}</em></h1>
+          <p>{fr ? 'Des logiciels métier, des services de proximité et des systèmes d’aide à la décision.' : 'Business software, local services and decision-support systems.'}</p>
+          <a className="scene-button scene-button--violet" href="#dossiers">{fr ? 'Ouvrir l’index des projets' : 'Open the project index'}<ArrowDownRight size={16} aria-hidden="true" /></a>
+        </div>
+      </CampusStage>
+      <div id="dossiers" className="terrain-shell dossier-index">
         <div className="dossier-tools">
           <div className="dossier-filters" role="group" aria-label={fr ? 'Filtrer les projets' : 'Filter projects'}>
             <button type="button" aria-pressed={chapter === 'all'} onClick={() => setChapter('all')}>{fr ? 'Tous' : 'All'}</button>
@@ -152,8 +162,22 @@ export function JourneyPage() {
   const fr = language === 'fr';
   return (
     <main id="contenu" className="crossing-content living-journal">
-      <PageIntro label={fr ? 'Parcours' : 'Journey'} title={fr ? 'Ce qui m’a formé.' : 'What shaped me.'}
-        description={fr ? 'Le terrain, les mathématiques et le goût de construire ensemble.' : 'Community work, mathematics and the satisfaction of building together.'} />
+      <div className="universe-journey-header">
+        <CampusStage home>
+          <div className="campus-intro campus-intro--home">
+            <p className="scene-kicker">{fr ? 'Ce qui m’a formé' : 'What shaped me'}</p>
+            <h1>{fr ? 'Mon' : 'My'} <em>{fr ? 'parcours' : 'journey'}</em></h1>
+            <p>{fr ? 'Du Burkina Faso à la France, un parcours guidé par les mathématiques, le terrain et l’envie de construire.' : 'From Burkina Faso to France, a journey guided by mathematics, community work and the desire to build.'}</p>
+            <a className="scene-button scene-button--warm" href="#chapitres">{fr ? 'Découvrir les étapes' : 'Read the chapters'}<ArrowDownRight size={17} aria-hidden="true" /></a>
+          </div>
+        </CampusStage>
+        <div id="chapitres" className="terrain-shell universe-journal-grid">
+          {journal.map((entry, index) => <a href={'#' + entry.id} key={entry.id}>
+            <span aria-hidden="true">{['🇧🇫', '🇯🇵', '🇫🇷', '🇫🇷'][index]}</span>
+            <span><strong>{entry.title}</strong><small>{entry.region[language]}</small></span><ArrowDownRight size={17} aria-hidden="true" />
+          </a>)}
+        </div>
+      </div>
       <div className="terrain-shell journal-body">
         <figure className="journal-portrait"><img src="/assets/images/armel-portrait.webp" alt="Armel Stéphane Novak KI" width="1200" height="1200" /><figcaption>Armel Stéphane Novak KI</figcaption></figure>
         <div>
@@ -184,14 +208,42 @@ export function LabPage() {
   const fr = language === 'fr';
   return (
     <main id="contenu" className="crossing-content">
-      <PageIntro label="Armel KI" title={fr ? 'Laboratoire' : 'Lab'} description={fr ? 'Des expériences pour comprendre comment les systèmes se comportent.' : 'Experiments for understanding how systems behave.'}>
-        <a href="#agents" className="cross-link">{fr ? 'Coordonner des agents' : 'Coordinate agents'} <ArrowDownRight aria-hidden="true" /></a>
-      </PageIntro>
+      <CampusStage area="lab">
+        <div className="campus-intro">
+          <h1>Armel’s <em>Lab</em></h1>
+          <p>{fr ? 'Explore des expériences d’IA, de modélisation et d’algorithmique.' : 'Explore experiments in AI, modelling and algorithms.'}</p>
+          <a className="scene-button scene-button--warm" href="#agents">{fr ? 'Coordonner des agents' : 'Coordinate agents'}<ArrowDownRight size={16} aria-hidden="true" /></a>
+        </div>
+      </CampusStage>
       <Coordination />
       <MatchingLab />
+      <section id="enigme" className="terrain-shell lab-puzzle" aria-labelledby="math-title">
+        <p className="display-kicker">{fr ? 'Mathématiques' : 'Mathematics'}</p>
+        <h2 id="math-title">{fr ? 'Une intégrale à résoudre' : 'An integral to solve'}</h2>
+        <p className="lab-integral" aria-label={fr ? 'Intégrale de 0 à 1 de x fois e puissance x carré' : 'Integral from 0 to 1 of x times e to the power x squared'}>∫<sub>0</sub><sup>1</sup> x e<sup>x²</sup> dx</p>
+        <details><summary>{fr ? 'Voir la solution' : 'Show the solution'}</summary>
+          <p>{fr ? 'Avec u = x², on obtient du = 2x dx. Les bornes restent 0 et 1, et l’intégrale vaut (e − 1) / 2.' : 'Set u = x², which gives du = 2x dx. The bounds remain 0 and 1, and the integral equals (e − 1) / 2.'}</p>
+        </details>
+      </section>
       <Workshop />
     </main>
   );
+}
+
+export function ContactPage() {
+  const { language, t } = useLanguage();
+  const fr = language === 'fr';
+  return <main className="crossing-content" id="contenu">
+    <CampusStage area="contact">
+      <div className="campus-intro">
+        <p className="scene-kicker">Contact</p>
+        <h1>{fr ? 'Restons en' : 'Let’s stay in'} <em>{fr ? 'contact' : 'touch'}</em></h1>
+        <p>{t.contact.body}</p>
+        <a href={'mailto:' + profile.email} className="scene-button scene-button--warm"><Mail size={17} aria-hidden="true" />{t.contact.email}<ArrowUpRight size={16} aria-hidden="true" /></a>
+      </div>
+    </CampusStage>
+    <Contact />
+  </main>;
 }
 
 export function MissingPage() {
