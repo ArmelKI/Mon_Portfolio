@@ -136,6 +136,7 @@
   display: grid;
   grid-template-columns: minmax(14rem, .7fr) minmax(0, 1.3fr);
   gap: clamp(1rem, 6vw, 6rem);
+  padding-top: clamp(1.6rem, 4vw, 3.5rem);
   margin-bottom: clamp(3rem, 8vw, 8.5rem);
   scroll-margin-top: 6rem;
 }

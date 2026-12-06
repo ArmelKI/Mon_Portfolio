@@ -17,6 +17,7 @@ La géométrie des îlots, des salles et de la scène Dioulassoba est originale 
 | Baobab, cascade, étal, lampadaire, maison et moto | Pack 01 fourni par Armel KI. Variantes 02, 02, 04, 02, 04 et 01. | Ressources du portfolio |
 | Personnage de la visite | Maillage et animations originaux dans Blender, d’après la planche du Pack 05 fourni par Armel KI. | Ressource du portfolio |
 | Carnet des racines | Pack 05, carnet et stylo v02, image WebP détourée. Objet illustratif du parcours. | Ressource du portfolio |
+| Cabinet du parcours | Illustration originale générée pour Armel’s World. Le trajet lumineux et les repères sont intégrés dans le site. | Ressource du portfolio |
 | Décodeurs Draco | Version livrée par Three.js, dérivée de Google Draco | [Apache 2.0](./draco/LICENSE) |
 
 Les informations sur la licence CC0 de Poly Haven sont disponibles [sur le site de la bibliothèque](https://polyhaven.com/license).

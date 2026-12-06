@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { flushSync } from 'react-dom';
 import { ArrowDownRight, ArrowLeft, ArrowUpRight, CirclePlay, FileText, Github, Mail, Search } from 'lucide-react';
 import { editorial, journal, orderedProjects, projectHref, projectName, themes } from '../../data/traversees';
 import { chapterHref, journeyChapters, journeyFilters, journeyProfile, journeyTimeline } from '../../data/chapters';
@@ -12,6 +13,7 @@ import Contact from '../sections/Contact';
 import Workshop from '../sections/Workshop';
 import Coordination from './Coordination';
 import MatchingLab from './MatchingLab';
+import JourneyRoom from './JourneyRoom';
 import { CampusStage } from './ArmelWorld';
 
 const normalize = (value) => value.toLocaleLowerCase().normalize('NFD').replace(/\p{Diacritic}/gu, '');
@@ -164,24 +166,16 @@ export function JourneyPage() {
   const fr = language === 'fr';
   const [filter, setFilter] = useState('all');
   const milestones = filter === 'all' ? journeyTimeline : journeyTimeline.filter(step => step.tags.includes(filter));
+
+  function readStop(id) {
+    if (filter !== 'all') flushSync(() => setFilter('all'));
+    const detail = document.getElementById(id)?.querySelector('details');
+    if (detail) detail.open = true;
+  }
+
   return (
     <main id="contenu" className="crossing-content living-journal">
-      <div className="universe-journey-header">
-        <CampusStage home>
-          <div className="campus-intro campus-intro--home">
-            <p className="scene-kicker">{fr ? 'Ce qui m’a formé' : 'What shaped me'}</p>
-            <h1>{fr ? 'Mon' : 'My'} <em>{fr ? 'parcours' : 'journey'}</em></h1>
-            <p>{fr ? 'De l’internat de Toussiana en 2016 aux olympiades de Chiba, puis à l’ingénierie, à l’IA et à l’entrepreneuriat.' : 'From boarding school in Toussiana in 2016 to the Olympiad in Chiba, then on to engineering, AI and entrepreneurship.'}</p>
-            <a className="scene-button scene-button--warm" href="#recits">{fr ? 'Découvrir les récits' : 'Read the chapters'}<ArrowDownRight size={17} aria-hidden="true" /></a>
-          </div>
-        </CampusStage>
-        <div id="chapitres" className="terrain-shell universe-journal-grid">
-          {journal.map((entry, index) => <a href={'#' + entry.id} key={entry.id}>
-            <span aria-hidden="true">{['🇧🇫', '🇯🇵', '🇫🇷', '🇫🇷'][index]}</span>
-            <span><strong>{entry.title}</strong><small>{entry.region[language]}</small></span><ArrowDownRight size={17} aria-hidden="true" />
-          </a>)}
-        </div>
-      </div>
+      <JourneyRoom onRead={readStop} />
       <section id="recits" className="terrain-shell journey-stories" aria-labelledby="journey-stories-title">
         <div className="journey-stories-index">
           <h2 id="journey-stories-title">{fr ? 'Les chapitres' : 'The chapters'}</h2>
@@ -193,7 +187,7 @@ export function JourneyPage() {
           </nav>
           <div className="journey-story-links">
             <a className="cross-link" href="#chronologie">{fr ? 'Voir la chronologie' : 'See the timeline'} <ArrowDownRight size={14} aria-hidden="true" /></a>
-            <a className="cross-link" href="#chapitres">{fr ? 'Parcourir les quatre lieux' : 'Browse the four places'} <ArrowUpRight size={14} aria-hidden="true" /></a>
+            <a className="cross-link" href="#chapitres">{fr ? 'Revenir à la carte' : 'Back to the map'} <ArrowUpRight size={14} aria-hidden="true" /></a>
           </div>
         </div>
         <div className="journey-stories-narrative">

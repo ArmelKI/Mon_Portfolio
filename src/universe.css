@@ -109,14 +109,6 @@
 .scene-icon-link { display: grid; place-items: center; width: 2.45rem; height: 2.45rem; border: 1px solid #d5ace78a; border-radius: 50%; color: #f1e4ff; }
 .scene-icon-link svg { width: 1.11rem; }
 .universe-site :is(.coordination,.dossier-index) { margin-top: 2.65rem; scroll-margin-top: 1rem; }
-.universe-journey-header { padding-bottom: 2rem; color: #fff4ea; background: radial-gradient(ellipse at 66% 122%,#4e3154,#20203a 58%,#131628); }
-.universe-journey-header :is(.page-lede,.display-kicker) { color: #edc8a8; }
-.universe-journey-header .page-intro { padding-bottom: 2.2rem; }
-.universe-journal-grid { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: .63rem; }
-.universe-journal-grid a { min-width: 0; display: flex; align-items: center; gap: .55rem; padding: .67rem .6rem; border-radius: .62rem; background: #f2dbc5; color: #2b222c; text-decoration: none; }
-.universe-journal-grid strong { font-size: .86rem; }
-.universe-journal-grid small { display: block; color: #584652; font-size: .67rem; }
-.universe-journal-grid a > svg { margin-left: auto; flex: none; }
 .lab-puzzle { margin-bottom: 3rem; border-block: 1px solid var(--rule); padding-block: 1.1rem 1.65rem; }
 .lab-puzzle h2 { font: 400 clamp(1.9rem,4.2vw,3.85rem)/1 var(--display-cross); }
 .lab-integral { padding: 1.2rem 0; font: 400 clamp(1.6rem,3vw,3rem)/1.14 Georgia, serif; }
@@ -155,7 +147,7 @@
   .campus-direct nav { gap: .17rem .24rem; }
   .campus-direct a,.campus-direct button { min-height: 2.75rem; padding-inline: .4rem; font-size: .73rem; }
   .universe-recent { display: block; }
-  .recent-cards, .universe-journal-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .recent-cards { grid-template-columns: repeat(2,minmax(0,1fr)); }
   .recent-cards { margin-top: .85rem; }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -163,7 +155,6 @@
 }
 .campus-stage--contact { --local-accent: #ffd2ad; }
 .campus-stage--contact .campus-grading { background: linear-gradient(90deg, #151023f4,#191529a4 20%,transparent 55%),linear-gradient(0deg,#151023ac,transparent 28%); }
-.universe-journal-grid { padding-top: 1.3rem; }
 @media (max-width: 700px) {
   .campus-stage--contact .campus-grading { background: linear-gradient(#181326 0 29%, transparent 56%,#181326 99%); }
 }
