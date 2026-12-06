@@ -22,11 +22,11 @@ export const editorial = {
     title: words('Projets phares', 'Flagship projects'),
     slugs: ['axiane-cabinets', 'le-tiekson', 'fasopport', 'faso-pratique', 'axinafa-ai', 'civilisation', 'ankata'],
   },
-  products: { title: words('Produits & entreprises', 'Products & ventures'), slugs: ['axiane-academy', 'school-reporting', 'rentwise-africa', 'imex-horizon'] },
-  engineering: { title: words('Ingénierie logicielle', 'Software engineering'), slugs: ['pycompressor', 'quick-menu-africa'] },
+  products: { title: words('Produits & entreprises', 'Products & ventures'), slugs: ['axiane-academy', 'school-reporting', 'rentwise-africa'] },
+  engineering: { title: words('Ingénierie logicielle', 'Software engineering'), slugs: ['pycompressor'] },
   academic: { title: words('Projets d’équipe', 'Team projects'), slugs: ['tns-prospector'] },
-  web: { title: words('Applications web & mobiles', 'Web & mobile apps'), slugs: ['glow-soft', 'salon-shine', 'vetements-bf'] },
-  archives: { title: words('Archives', 'Archives'), slugs: ['grill-go', 'delices-de-mira', 'sweet-site-studio'] },
+  web: { title: words('Applications web & mobiles', 'Web & mobile apps'), slugs: ['glow-soft'] },
+  archives: { title: words('Archives', 'Archives'), slugs: ['imex-horizon', 'quick-menu-africa', 'salon-shine', 'grill-go', 'vetements-bf', 'delices-de-mira', 'sweet-site-studio'] },
 };
 
 export const themes = {

@@ -144,6 +144,7 @@ export default function WorldHome() {
           <button type="button" title={fr ? 'Ambiance sonore' : 'Soundscape'} aria-pressed={sound} onClick={toggleAudio}>{sound ? <Volume2 aria-hidden="true" /> : <VolumeX aria-hidden="true" />}{fr ? 'Son' : 'Sound'}</button>
           {chapter >= 0 && <button type="button" onClick={() => select(-1)}><CircleStop aria-hidden="true" />{fr ? 'Vue d’ensemble' : 'Overview'}</button>}
           {!scene && <button type="button" onClick={() => activate(true)}><Compass aria-hidden="true" />{fr ? 'Activer la 3D' : 'Enable 3D'}</button>}
+          {status === 'ready' && <button type="button" onClick={() => { activate(false); setStatus('idle'); }}>{fr ? 'Vue statique' : 'Static view'}</button>}
           {visited.size === journal.length && <a className="cross-link terrain-signal" href="/laboratoire/#agents">{fr ? 'Signal reçu' : 'Signal received'} <ArrowUpRight aria-hidden="true" /></a>}
         </div>
       </section>

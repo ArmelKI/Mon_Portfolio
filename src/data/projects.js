@@ -95,6 +95,7 @@ export const notableProjects = [
   {
     slug: 'school-reporting', title: 'AXIANE School Reporting', privateDemo: true, status: l('Logiciel métier · Recette fictive', 'Business software · Fictional staging data'),
     description: l('Une application Django pour transmettre les rapports de rentrée et consolider les données agrégées à l’échelle provinciale.', 'A Django application for submitting school reports and consolidating aggregate data at provincial level.'),
+    result: l('La recette sur base isolée a validé 100 tests et le parcours de consultation, de relecture et d’export Excel sur des établissements fictifs.', 'Staging on an isolated database passed 100 tests and verified viewing, reviewing and exporting fictional school reports to Excel.'),
     highlights: l(['Brouillon, soumission et revue', 'Consolidation des rapports validés', 'Export Excel'], ['Draft, submission and review', 'Consolidation of approved reports', 'Excel export']),
     stack: ['Django', 'Python', 'PostgreSQL', 'OpenPyXL'],
     architecture: ['Session Django', 'Rapports par établissement', 'Validation provinciale', 'Consolidation et export'],
@@ -108,6 +109,7 @@ export const notableProjects = [
   {
     slug: 'tns-prospector', title: l('Prospection TNS', 'TNS Prospector'), status: l('Projet académique terminé', 'Completed academic project'),
     description: l('Une application d’équipe pour gérer clients, projets, intervenants, interactions, jalons, export CSV et carte des prospects.', 'A team application managing clients, projects, contributors, interactions, milestones, CSV export and a prospect map.'),
+    result: l('La version examinée passe 47 tests sous SQLite, couvrant notamment les clients, les projets, les interactions et la carte.', 'The audited version passes 47 tests using SQLite, including clients, projects, interactions and the map.'),
     highlights: l(['Gestion commerciale', 'Kanban & jalons', 'Suppression cohérente des données'], ['Business management', 'Kanban & milestones', 'Consistent data deletion']), stack: ['Flask', 'PostgreSQL', 'Docker Compose', 'SQLAlchemy'], url: 'https://github.com/ArmelKI/PPII-TNS-Prospector',
     media: { src: '/assets/images/projects/tns-prospector-kanban.webp', width: 2746, height: 1498, alt: l('Vue Kanban de Prospection TNS issue du guide utilisateur.', 'TNS Prospector Kanban view from the user guide.'), caption: l('Capture du guide utilisateur — données de démonstration.', 'User-guide capture — demonstration data.') },
   },
@@ -140,7 +142,9 @@ export const notableProjects = [
     video: { src: '/assets/videos/faso-pratique-parcours.mp4', summary: l('Recherche d’un réparateur à Bobo-Dioulasso, puis enregistrement d’un guide pour le consulter hors ligne.', 'Searching for a repair shop in Bobo-Dioulasso and saving a guide for offline access.') },
   },
   {
-    slug: 'rentwise-africa', title: 'Rentwise Africa', privateDemo: true, status: l('Interface SaaS de gestion locative — démo locale', 'Property-management SaaS interface — local demo'),
+    slug: 'rentwise-africa', title: 'Rentwise Africa', privateDemo: true, status: l('Gestion locative · Bac à sable', 'Property management · Sandbox'),
+    demoUrl: 'https://armelki.github.io/Mon_Portfolio/rentwise/',
+    demoLabel: l('Explorer le bac à sable', 'Explore the sandbox'),
     description: l('Une interface SaaS configurable pour suivre biens, unités, locataires, loyers, contrats, maintenance et rapports.', 'A configurable SaaS interface for tracking properties, units, tenants, rent, contracts, maintenance and reports.'),
     highlights: l(['Dashboard métier', 'Configuration white-label', 'Données locales de démonstration'], ['Business dashboard', 'White-label configuration', 'Local demonstration data']), stack: ['React', 'TypeScript', 'Vite', 'Tailwind CSS', 'Recharts'],
     media: { src: '/assets/images/projects/rentwise-dashboard.webp', width: 1440, height: 857, alt: l('Tableau de bord Rentwise Africa avec données locales de démonstration.', 'Rentwise Africa dashboard with local demonstration data.'), caption: l('Capture de la démo locale — données fictives.', 'Local demo capture — fictional data.') },
@@ -189,6 +193,7 @@ export const explorations = [
     slug: 'pycompressor', title: 'PyCompressor', status: l('Outil desktop fonctionnel', 'Functional desktop tool'),
     description: l('Un utilitaire desktop pour compresser images et PDF sans bloquer l’interface pendant le traitement.', 'A desktop utility that compresses images and PDFs without blocking the interface during processing.'),
     highlights: l(['Fichiers multiples', 'Qualité réglable', 'Traitement asynchrone'], ['Multiple files', 'Adjustable quality', 'Async processing']), stack: ['Python', 'CustomTkinter', 'Pillow', 'pypdf'], url: 'https://github.com/ArmelKI/PyCompressor',
+    result: l('Sur une image RVB de test de 1 200 × 800 pixels, l’export JPEG de qualité 80 réduit le fichier de 1 150 855 à 122 797 octets, à dimensions identiques.', 'On a 1,200 × 800 RGB test image, the quality-80 JPEG export reduced the file from 1,150,855 to 122,797 bytes at the same dimensions.'),
     visual: l(['Images & PDF', 'Qualité 10 → 100', 'Redimensionnement', 'Arrière-plan'], ['Images & PDFs', 'Quality 10 → 100', 'Resizing', 'Background work']),
   },
 ];

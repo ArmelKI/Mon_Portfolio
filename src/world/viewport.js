@@ -81,7 +81,9 @@ export function createViewport(holder, onStation, { reducedMotion = false, onFra
     renderer.render(scene, camera);
     if (onFrame) {
       onFrame(stations.map(station => {
-        projection.copy(station.position).add(new Vector3(0, 3.2, 0)).project(camera);
+        projection.copy(station.position);
+        projection.y += 3.2;
+        projection.project(camera);
         return { x: (projection.x + 1) * .5, y: (1 - projection.y) * .5, visible: projection.z < 1 };
       }));
     }
@@ -191,6 +193,7 @@ export function createViewport(holder, onStation, { reducedMotion = false, onFra
       resizes.disconnect();
       destroy(world);
       renderer.dispose();
+      renderer.forceContextLoss();
       canvas.remove();
       delete holder.dataset.webgl;
     },
