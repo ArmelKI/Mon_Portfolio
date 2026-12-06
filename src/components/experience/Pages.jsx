@@ -126,7 +126,7 @@ export function CasePage({ project }) {
           </section>}
           <aside className="case-system">
             <h2>{fr ? 'Architecture & outils' : 'Architecture & tools'}</h2>
-            {project.architecture?.length && <ol>{project.architecture.map((item, index) => <li key={item}>{item}{index < project.architecture.length - 1 && <ArrowDownRight aria-hidden="true" />}</li>)}</ol>}
+            {project.architecture?.length && <ol>{project.architecture.map((item, index) => <li key={getText(item, 'fr')}>{getText(item, language)}{index < project.architecture.length - 1 && <ArrowDownRight aria-hidden="true" />}</li>)}</ol>}
             <ul className="tech-list">{project.stack.map((item) => <li key={item}>{item}</li>)}</ul>
           </aside>
         </div>
