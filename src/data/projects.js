@@ -209,9 +209,12 @@ export const explorations = [
   {
     slug: 'pycompressor', title: 'PyCompressor', status: l('Outil desktop fonctionnel', 'Functional desktop tool'),
     description: l('Un utilitaire desktop pour compresser images et PDF sans bloquer l’interface pendant le traitement.', 'A desktop utility that compresses images and PDFs without blocking the interface during processing.'),
-    highlights: l(['Fichiers multiples', 'Qualité réglable', 'Traitement asynchrone'], ['Multiple files', 'Adjustable quality', 'Async processing']), stack: ['Python', 'CustomTkinter', 'Pillow', 'pypdf'], url: 'https://github.com/ArmelKI/PyCompressor',
-    result: l('Sur une image RVB de test de 1 200 × 800 pixels, l’export JPEG de qualité 80 réduit le fichier de 1 150 855 à 122 797 octets, à dimensions identiques.', 'On a 1,200 × 800 RGB test image, the quality-80 JPEG export reduced the file from 1,150,855 to 122,797 bytes at the same dimensions.'),
-    visual: l(['Images & PDF', 'Qualité 10 → 100', 'Redimensionnement', 'Arrière-plan'], ['Images & PDFs', 'Quality 10 → 100', 'Resizing', 'Background work']),
+    highlights: l(['Fichiers multiples', 'Qualité réglable', 'Traitement asynchrone'], ['Multiple files', 'Adjustable quality', 'Async processing']), stack: ['Python', 'CustomTkinter', 'Pillow', 'pypdf'], url: 'https://github.com/ArmelKI/PyCompressor/tree/codex/pycompressor-images-fines',
+    result: l('Un JPEG et un PDF de synthèse ont été traités dans l’application. Sur ce lot, la taille totale a baissé de 70,6 % avec le réglage de qualité à 80, sans redimensionnement.', 'The app processed a synthetic JPEG and PDF. This batch was 70.6% smaller at quality 80, with resizing disabled.'),
+    media: { src: '/assets/images/projects/pycompressor-resultat.webp', width: 840, height: 640, alt: l('PyCompressor affiche les deux fichiers compressés et l’espace économisé.', 'PyCompressor displays both compressed files and the space saved.'), caption: l('Capture réelle de l’application à la fin du traitement, sur deux fichiers de synthèse.', 'Actual application screenshot after processing two synthetic files.') },
+    gallery: [
+      { src: '/assets/images/projects/pycompressor-selection.webp', width: 840, height: 640, alt: l('Un JPEG et un PDF sont sélectionnés avant la compression.', 'A JPEG and a PDF are selected before compression.') },
+    ],
   },
 ];
 
