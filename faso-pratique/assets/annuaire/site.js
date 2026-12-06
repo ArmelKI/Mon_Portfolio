@@ -1,0 +1,89 @@
+"use strict";
+
+const networkStatus = document.querySelector(".network");
+function showNetworkStatus() {
+  networkStatus.hidden = navigator.onLine;
+}
+window.addEventListener("online", showNetworkStatus);
+window.addEventListener("offline", showNetworkStatus);
+showNetworkStatus();
+
+const copyButton = document.querySelector(".copy-link");
+if (copyButton && navigator.clipboard) {
+  const link = document.querySelector("#share-url");
+  const feedback = copyButton.nextElementSibling;
+  copyButton.hidden = false;
+  copyButton.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(link.value);
+      feedback.textContent = "Lien copié.";
+    } catch {
+      link.select();
+      feedback.textContent = "Le lien est sélectionné. Copiez-le depuis votre navigateur.";
+    }
+  });
+}
+
+const correction = document.querySelector("[data-correction]");
+if (correction) {
+  const feedback = correction.querySelector(".feedback");
+  correction.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    feedback.hidden = false;
+    feedback.textContent = "Envoi en cours…";
+    const data = new FormData(correction);
+    const editable = Array.from(correction.elements).filter((control) => control.type !== "hidden");
+    editable.forEach((control) => { control.disabled = true; });
+    try {
+      const response = await fetch(correction.action, {
+        method: "POST",
+        headers: { Accept: "application/json" },
+        body: data,
+      });
+      const result = await response.json();
+      if (response.ok && result.receipt) {
+        window.location.assign(result.receipt);
+        return;
+      }
+      feedback.textContent = result.message || "Envoi à vérifier. Réessayez depuis ce formulaire.";
+    } catch {
+      feedback.textContent = "Envoi à vérifier. Réessayez sans modifier votre saisie.";
+    }
+    editable.forEach((control) => { control.disabled = false; });
+    feedback.focus();
+  });
+}
+
+const printGuide = document.querySelector("[data-guide-print]");
+if (printGuide && typeof window.print === "function") {
+  printGuide.hidden = false;
+  printGuide.addEventListener("click", () => window.print());
+}
+
+const favorite = document.querySelector("[data-favorite-add]");
+if (favorite) {
+  const button = favorite.querySelector("button");
+  const feedback = document.querySelector("[data-favorite-status]");
+  favorite.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    button.disabled = true;
+    feedback.hidden = false;
+    feedback.textContent = "Ajout en cours…";
+    try {
+      const response = await fetch(favorite.action, {
+        method: "POST", headers: { Accept: "application/json" }, body: new FormData(favorite),
+      });
+      if (response.status === 403 || response.status === 404) {
+        feedback.textContent = "Rechargez cette fiche pour vérifier sa disponibilité et votre connexion au compte.";
+      } else {
+        if (!response.ok) throw new Error("favorite_unavailable");
+        const { destination } = await response.json();
+        window.location.assign(destination);
+        return;
+      }
+    } catch {
+      feedback.textContent = "Ajout à vérifier. Réessayez après reconnexion.";
+    }
+    button.disabled = false;
+  });
+}
