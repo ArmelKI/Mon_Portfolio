@@ -10,7 +10,7 @@ export const projects = [
     challenge: l('Orchestrer scheduler, files de traitement, scraping, parsing IA et règles métier sans masquer les raisons d’une correspondance.', 'Orchestrating scheduling, processing queues, scraping, AI parsing and business rules without hiding why a match was produced.'),
     result: l('Un produit full-stack où l’IA intervient dans une chaîne opérationnelle observable, au service d’une décision compréhensible.', 'A full-stack product where AI participates in an observable operational workflow and supports understandable decisions.'),
     limitations: l('Produit en développement avancé ; aucune adoption, mise en production ou performance commerciale n’est revendiquée.', 'Product in advanced development; no adoption, production use or commercial performance is claimed.'),
-    stack: ['Laravel', 'Vue 3', 'TypeScript', 'PostgreSQL', 'Docker', 'LLM'], architecture: ['API Laravel', 'Workers spécialisés', 'PostgreSQL', 'Frontend Vue 3'],
+    stack: ['Laravel', 'Vue 3', 'TypeScript', 'PostgreSQL', 'Docker', 'LLM'], architecture: ['API Laravel', l('Workers spécialisés', 'Dedicated workers'), 'PostgreSQL', 'Frontend Vue 3'],
     media: { src: '/assets/images/projects/fasopport-home.webp', width: 1440, height: 1000, alt: l('Accueil réel de Fas’Opport présentant les parcours entreprise et candidat.', 'Real Fas’Opport home page showing company and candidate journeys.'), caption: l('Capture réelle du produit en développement.', 'Real capture of the product in development.') },
   },
   {
@@ -38,7 +38,7 @@ export const projects = [
     challenge: l('Recalculer les montants depuis la base, protéger la dernière unité disponible et intégrer recherche PostgreSQL, stock et calcul de fret.', 'Recomputing amounts from the database, protecting the last available unit and integrating PostgreSQL search, stock and freight calculations.'),
     result: l('Un socle transactionnel complet qui dépasse la simple vitrine e-commerce et relie parcours client et opérations internes.', 'A complete transactional foundation that goes beyond an e-commerce storefront and connects customer journeys with internal operations.'),
     limitations: l('Produit privé en développement ; tarifs, contenus et données restent à valider et aucune mise en production n’est affirmée.', 'Private product in development; pricing, content and data remain to be validated and no production use is claimed.'),
-    stack: ['Next.js', 'TypeScript', 'PostgreSQL', 'Prisma', 'Better Auth', 'PDF'], architecture: ['Next.js App Router', 'Prisma + PostgreSQL', 'RBAC', 'Transactions métier'],
+    stack: ['Next.js', 'TypeScript', 'PostgreSQL', 'Prisma', 'Better Auth', 'PDF'], architecture: ['Next.js App Router', 'Prisma + PostgreSQL', 'RBAC', l('Transactions métier', 'Business transactions')],
     media: { src: '/assets/images/projects/imex-horizon-hero.webp', width: 1200, height: 1200, alt: l('Visuel logistique versionné dans le projet IM-EX Horizon Business.', 'Logistics visual versioned in the IM-EX Horizon Business project.'), caption: l('Asset réel du produit ; démonstration de la plateforme sur demande.', 'Real product asset; platform demonstration available on request.') },
   },
   {
@@ -55,7 +55,7 @@ export const projects = [
     challenge: l('Isoler les données de chaque cabinet tout en gardant des parcours publics simples, des droits fins et un socle testable.', 'Isolating each practice’s data while keeping public journeys simple, permissions granular and the platform testable.'),
     result: l('Un produit full-stack navigable, documenté et couvert par des parcours desktop et mobile réels.', 'A navigable, documented full-stack product with real desktop and mobile journeys.'),
     limitations: l('La démo publique simule la réservation dans un cabinet fictif. Le tableau de bord se découvre en démonstration guidée.', 'The public demo simulates booking at a fictional practice. The dashboard is available in a guided demo.'),
-    stack: ['Next.js', 'TypeScript', 'Django REST', 'PostgreSQL', 'TOTP'], architecture: ['Next.js multi-tenant', 'API Django REST', 'PostgreSQL', 'RBAC & TOTP'],
+    stack: ['Next.js', 'TypeScript', 'Django REST', 'PostgreSQL', 'TOTP'], architecture: [l('Next.js multi-tenant', 'Multi-tenant Next.js'), 'API Django REST', 'PostgreSQL', 'RBAC & TOTP'],
     media: { src: '/assets/images/projects/axiane-cabinets-dashboard.webp', width: 1440, height: 1000, alt: l('Tableau de bord d’AXIANE Care avec données fictives.', 'AXIANE Care dashboard with fictional data.'), caption: l('Capture réelle du prototype — cabinet et données fictifs.', 'Real prototype capture — fictional practice and data.') },
   },
   {
@@ -69,7 +69,7 @@ export const projects = [
     challenge: l('Faire cohabiter de nombreux rôles et workflows tout en encadrant le tuteur et la correction IA par le contexte et la validation humaine.', 'Supporting many roles and workflows while constraining AI tutoring and grading through context and human validation.'),
     result: l('Une plateforme fonctionnelle avec un modèle de données riche, des parcours complets et une IA intégrée à des usages pédagogiques précis.', 'A functional platform with a rich data model, complete journeys and AI integrated into specific learning use cases.'),
     limitations: l('Le lien ouvre la version de recette. Les parcours authentifiés se découvrent en démonstration guidée.', 'The link opens the staging version. Authenticated workflows are available in a guided demo.'),
-    stack: ['Next.js', 'TypeScript', 'Prisma', 'PostgreSQL', 'Auth.js', 'Mistral'], architecture: ['Next.js App Router', 'Prisma + PostgreSQL', 'Auth.js multi-rôles', 'Services IA encadrés'],
+    stack: ['Next.js', 'TypeScript', 'Prisma', 'PostgreSQL', 'Auth.js', 'Mistral'], architecture: ['Next.js App Router', 'Prisma + PostgreSQL', l('Auth.js multi-rôles', 'Multi-role Auth.js'), l('Services IA encadrés', 'Constrained AI services')],
     media: { src: '/assets/images/projects/axiane-academy-catalog.webp', width: 1440, height: 1000, alt: l('Catalogue réel d’AXIANE Academy avec filtres et parcours de formation.', 'Real AXIANE Academy catalog with filters and learning paths.'), caption: l('Capture du catalogue d’AXIANE Academy.', 'AXIANE Academy catalog capture.') },
   },
   {
@@ -81,7 +81,7 @@ export const projects = [
     challenge: l('Proposer une aide compréhensible sans service externe : règles déterministes et facteurs du score exposés.', 'Providing understandable help without an external service: deterministic rules with exposed score factors.'),
     result: l('Un prototype navigable qui transforme des saisies quotidiennes en synthèse visuelle et document exportable.', 'A navigable prototype that turns daily entries into a visual summary and exportable document.'),
     limitations: l('Données locales et catégorisation à règles ; OCR, Mobile Money et LLM ne sont pas actifs.', 'Local data and rule-based categorization; OCR, Mobile Money and LLMs are not active.'),
-    stack: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Recharts', 'jsPDF'], architecture: ['Next.js', 'Règles déterministes', 'LocalStorage', 'Recharts + jsPDF'],
+    stack: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Recharts', 'jsPDF'], architecture: ['Next.js', l('Règles déterministes', 'Deterministic rules'), 'LocalStorage', 'Recharts + jsPDF'],
     repoUrl: 'https://github.com/ArmelKI/AxiNafa-AI', demoUrl: 'https://axinafa-ai.vercel.app/dashboard',
     video: {
       src: '/assets/videos/axinafa-parcours.mp4',
