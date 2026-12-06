@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { ArrowDown, ArrowDownRight, ArrowLeft, ArrowRight, ArrowUp, ArrowUpRight, Compass, Footprints, Gamepad2, Globe2, Layers3, LocateFixed, MapPin, Minus, Moon, Plus, Sun, Volume2, VolumeX } from 'lucide-react';
 import { journal, orderedProjects, projectHref, projectName } from '../../data/traversees';
+import { chapterHref, journeyChapters, journeyProfile } from '../../data/chapters';
 import { profile } from '../../data/profile';
 import { getText } from '../../data/projects';
 import { boboMarkers, podiums, workstations } from '../../world/campusData';
@@ -60,6 +61,8 @@ export function CampusStage({ area = 'world', home = false, children }) {
   const initialSelection = useRef(picked);
   const interaction = useRef(null);
   const selection = entries.find(item => item.id === picked);
+  const placeChapter = area === 'world' ? journeyChapters.find(chapter => chapter.places.includes(selection?.id)) : null;
+  const rootsStop = area === 'bobo' && selection?.id === 'bobo';
 
   function discover(id) {
     if (home) {
@@ -173,7 +176,8 @@ export function CampusStage({ area = 'world', home = false, children }) {
       {!classic && status === 'ready' && <div className="campus-panel">
         {walkError && <p className="campus-walk glass-scene" role="status">{fr ? 'Les déplacements sont indisponibles. Tu peux toujours tourner la caméra.' : 'Walking is unavailable. You can still orbit the camera.'}</p>}
         {mode === 'walk' && <div className="campus-walk glass-scene">
-          <p>{fr ? 'Flèches ou ZQSD pour marcher. Glisse pour regarder. E pour interagir.' : 'Arrow keys or WASD to walk. Drag to look. E to interact.'}</p>
+          <p className="campus-keyboard-hint">{fr ? 'Flèches ou ZQSD pour marcher. Glisse pour regarder. E pour interagir.' : 'Arrow keys or WASD to walk. Drag to look. E to interact.'}</p>
+          {area === 'bobo' && <p className="campus-touch-hint">{fr ? 'Maintiens une flèche. Glisse sur le décor pour regarder.' : 'Hold an arrow. Drag the scene to look around.'}</p>}
           <div className="campus-directions">{movement.map(([id, Icon, a, b]) => <button key={id} type="button"
             onPointerDown={event => { event.currentTarget.setPointerCapture(event.pointerId); engine.current?.direction(id, true); }}
             onPointerUp={() => engine.current?.direction(id, false)} onPointerCancel={() => engine.current?.direction(id, false)}
@@ -198,6 +202,8 @@ export function CampusStage({ area = 'world', home = false, children }) {
         <h2>{selection.label[language]}</h2>
         {selection.description && <p>{selection.description[language]}</p>}
         {area === 'world' && selection.id === 'bobo' && <a className="campus-entry-action" href="/world/bobo/">{fr ? 'Entrer à Bobo-Dioulasso' : 'Enter Bobo-Dioulasso'}<ArrowRight size={17} aria-hidden="true" /></a>}
+        {placeChapter && <a className="campus-entry-action" href={chapterHref(placeChapter.id)}>{placeChapter.title[language]}<ArrowUpRight size={16} aria-hidden="true" /></a>}
+        {rootsStop && <a className="campus-entry-action" href={chapterHref('toussiana')}>{fr ? 'Ouvrir le carnet de Toussiana' : 'Open the Toussiana notebook'}<ArrowUpRight size={16} aria-hidden="true" /></a>}
         <a href={selection.target ?? selection.proof.href}>{selection.proof?.label[language] ?? (fr ? 'Ouvrir' : 'Open')}<ArrowUpRight size={16} aria-hidden="true" /></a>
       </article>}
       {area === 'world' && !home && <div className="campus-progress glass-scene"><span style={{ '--progress': seen.size * 25 + '%' }} aria-hidden="true">{seen.size}/4</span><strong>{fr ? 'Explore les quatre îlots' : 'Explore all four islands'}</strong></div>}
@@ -234,7 +240,7 @@ export function CinematicHome() {
       <div className="campus-intro campus-intro--home">
         <p className="universe-badge"><span />{fr ? 'Portfolio 3D interactif' : 'Interactive 3D portfolio'}</p>
         <h1>{fr ? 'Bonjour, je suis' : 'Hi, I’m'} <em>Armel KI</em></h1>
-        <p>{fr ? 'Je construis des logiciels, des expériences interactives et des systèmes d’intelligence artificielle.' : 'I build software, interactive experiences and artificial intelligence systems.'}</p>
+        <p>{journeyProfile.role[language]}</p>
         <div className="universe-buttons">
           <a className="scene-button scene-button--warm" href="/world/">{fr ? 'Explorer mon univers' : 'Explore my world'} <ArrowRight size={16} aria-hidden="true" /></a>
           <a className="scene-button scene-button--outline" href="/projets/#dossiers"><Layers3 size={15} aria-hidden="true" />{fr ? 'Voir les projets' : 'See my projects'}</a>

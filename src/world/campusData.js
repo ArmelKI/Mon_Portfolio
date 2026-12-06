@@ -14,6 +14,10 @@ export const boboMarkers = [
   { id: 'bobo', x: .9, z: 3.1, tint: '#ffc580' },
   { id: 'marche', x: 4.41, z: 6.46, tint: '#c0a3ff' },
 ];
+export const boboBaobabs = [
+  { x: -7.08, z: 1.48, height: 6.35, rotation: .41, trunk: 2.45 },
+  { x: 7.13, z: 2.91, height: 4.65, rotation: 2.63, trunk: 1.72 },
+];
 export const workstations = [
   { id: 'agents', icon: 'agents', x: -5.7, target: '#agents', label: { fr: 'Simulation multi-agents', en: 'Multi-agent simulation' } },
   { id: 'algorithm', icon: 'code', x: -2.7, target: '#atelier-civilisation', label: { fr: 'Algorithmes', en: 'Algorithms' } },

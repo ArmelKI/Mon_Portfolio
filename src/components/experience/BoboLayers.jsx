@@ -1,14 +1,17 @@
 import { useEffect, useRef, useState } from 'react';
 import { ArrowDownRight, ArrowLeft, ArrowRight, ArrowUpRight, Box, BookOpen, Compass, MapPin, Moon, Plus, Store, Sun, Volume2, VolumeX } from 'lucide-react';
 import { useLanguage } from '../../context/LanguageContext';
+import { chapterHref } from '../../data/chapters';
 import { playNote } from '../../world/terrainAudio';
 
 const scenes = [
   {
     id: 'histoire', icon: BookOpen, x: '55%', y: '55%', mobileX: '43%', mobileY: '54%',
-    title: { fr: 'Mes racines', en: 'My roots' },
-    text: { fr: 'Mes études scientifiques et le club de génie logiciel m’ont donné le goût de construire en équipe.', en: 'Science studies and the software engineering club sparked my interest in building things as a team.' },
-    action: { fr: 'Lire mon parcours', en: 'Read my journey' }, href: '/parcours/#bobo',
+    title: { fr: 'Carnet des racines', en: 'Roots notebook' },
+    text: { fr: 'Le récit commence en 2016, à l’internat de Toussiana. Au fil des pages, il passe par les campagnes de prévention à Houndé, puis mes études à Bobo.', en: 'The story starts in 2016 at boarding school in Toussiana. Its pages lead through prevention campaigns in Houndé and my studies in Bobo.' },
+    action: { fr: 'Toussiana · 2016', en: 'Toussiana · 2016' }, href: chapterHref('toussiana'),
+    related: { fr: 'Houndé · 2019', en: 'Houndé · 2019', href: chapterHref('hounde-prevention') },
+    image: 'carnet.webp',
   },
   {
     id: 'annuaire', icon: Store, x: '65%', y: '78%', mobileX: '57%', mobileY: '76%',
@@ -141,10 +144,12 @@ export default function BoboLayers() {
         </button>)}
       </div>}
       {selected && <article className="bobo-layer-entry glass-scene" id="bobo-stop" aria-labelledby="bobo-stop-title">
+        {selected.image && <img className="bobo-entry-object" src={art + selected.image} alt="" width="166" height="151" />}
         <h2 ref={entryHeading} tabIndex={-1} id="bobo-stop-title">{selected.title[language]}</h2>
         <button type="button" className="campus-info-close" onClick={dismiss} aria-label={fr ? 'Fermer le dossier' : 'Close entry'}>×</button>
         <p>{selected.text[language]}</p>
         <a href={selected.href}>{selected.action[language]}<ArrowUpRight size={15} aria-hidden="true" /></a>
+        {selected.related && <a href={selected.related.href}>{selected.related[language]}<ArrowUpRight size={15} aria-hidden="true" /></a>}
       </article>}
       {!classic && <div className="bobo-layer-tools campus-controls glass-scene" role="group" aria-label={fr ? 'Point de vue et ambiance' : 'Viewpoint and atmosphere'}>
         <button type="button" onClick={() => setClose(!closeView)} aria-pressed={closeView}><Plus size={18} aria-hidden="true" />{closeView ? (fr ? 'Plan large' : 'Wide view') : (fr ? 'Se rapprocher' : 'Move closer')}</button>
@@ -156,6 +161,7 @@ export default function BoboLayers() {
       <nav aria-label={fr ? 'Explorer Bobo-Dioulasso' : 'Explore Bobo-Dioulasso'}>
         <a href="/world/"><ArrowLeft size={16} aria-hidden="true" />{fr ? 'Revenir aux îlots' : 'Back to the islands'}</a>
         {scenes.map(entry => <a key={entry.id} href={entry.href}>{entry.title[language]}</a>)}
+        <a href={chapterHref('hounde-prevention')}>Houndé</a>
       </nav>
       <button className="campus-classic" type="button" onClick={() => { pick(null); setClassic(!classic); }} aria-pressed={classic}>{classic ? (fr ? 'Vue cinématique' : 'Cinematic view') : (fr ? 'Vue classique' : 'Classic view')}</button>
     </div>

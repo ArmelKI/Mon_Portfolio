@@ -1,5 +1,6 @@
-import { Box3, PMREMGenerator, RepeatWrapping, SRGBColorSpace, TextureLoader, Vector2, Vector3 } from 'three';
+import { Box3, InstancedMesh, Object3D, PMREMGenerator, RepeatWrapping, SRGBColorSpace, TextureLoader, Vector2, Vector3 } from 'three';
 import { HDRLoader } from 'three/addons/loaders/HDRLoader.js';
+import { boboBaobabs } from './campusData';
 
 const path = '/assets/world/bobo/';
 const materials = {
@@ -19,9 +20,43 @@ const materials = {
 };
 
 const foliage = [
-  { source: 'acacia.glb', instances: [[-7.5,-2.63,5.7,.53],[7.12,-4.2,5.07,-1.2],[-7.14,4.31,3.72,.54],[7.8,3.14,3.15,2.1],[-4.75,-6.76,3.06,.25]] },
+  { source: 'acacia.glb', instances: [[-7.35,-3.04,4.85,.53],[7.12,-4.2,5.07,-1.2],[-4.75,-6.76,3.06,.25]] },
+  { source: 'baobab.glb', instances: boboBaobabs.map(({ x, z, height, rotation }) => [x, z, height, rotation]) },
   { source: 'shrub.glb', instances: [[-5.8,4.15,.88,0],[5.3,6.1,.68,2],[-7.4,1.14,1.09,.9],[6.68,-2.14,.86,1.6],[6.59,4.89,.61,1.2],[-3.4,6.85,.71,.73],[-6.3,-4.32,.93,.8],[5.28,-5.69,.75,.91],[1.87,8.64,.74,2.72],[7.53,1.24,.89,.53]] },
 ];
+const grassPatches = [
+  [-7.55,3.32,.37],[-7.19,3.75,.26],[-6.85,4.09,.22],[-7.75,.59,.32],[-7.91,-.15,.42],
+  [-7.4,-5.24,.32],[-6.72,-5.5,.39],[-5.58,-6.18,.23],[-5.14,-7.12,.27],[-4.57,-7.34,.40],
+  [-4.26,6.51,.27],[-3.63,6.4,.22],[-5.6,5.9,.38],[-5.92,5.17,.23],[-5.45,3.87,.28],
+  [-3.02,7.36,.34],[-2.35,8.27,.28],[.37,8.73,.32],[.78,8.65,.24],
+  [2.77,7.78,.24],[3.25,8.03,.30],[4.12,8.12,.29],[5.53,7.38,.29],[5.69,6.96,.21],
+  [6.9,5.76,.36],[7.44,4.66,.35],[7.88,3.8,.29],[7.75,2.06,.31],[7.45,1.3,.32],
+  [7.75,-1.48,.36],[6.68,-5.57,.30],[5.93,-6.86,.27],[4.18,-7.21,.26],[-1.71,-8.12,.35],
+];
+
+function scatterGrass(scene, root, smallScreen) {
+  const meshes = [];
+  root.traverse(object => { if (object.isMesh) meshes.push(object); });
+  const patches = smallScreen ? grassPatches.filter((_, index) => index % 2 === 0) : grassPatches;
+  for (const [variant, source] of meshes.entries()) {
+    const placements = patches.filter((_, index) => index % meshes.length === variant);
+    if (!placements.length) continue;
+    source.geometry.computeBoundingBox();
+    const { min, max } = source.geometry.boundingBox;
+    const tuft = new InstancedMesh(source.geometry, source.material, placements.length);
+    const plant = new Object3D();
+    placements.forEach(([x, z, height], index) => {
+      const scale = height / (max.y - min.y);
+      plant.position.set(x, .011 - min.y * scale, z);
+      plant.rotation.y = index * 2.399 + variant;
+      plant.scale.setScalar(scale);
+      plant.updateMatrix();
+      tuft.setMatrixAt(index, plant.matrix);
+    });
+    tuft.receiveShadow = !smallScreen;
+    scene.add(tuft);
+  }
+}
 
 export async function finishBobo(scene, island, sky, loader, renderer, signal) {
   const textures = new TextureLoader();
@@ -36,16 +71,19 @@ export async function finishBobo(scene, island, sky, loader, renderer, signal) {
     })),
   ]));
   const texturesReady = Promise.all(Object.entries(jobs).map(async ([name, promise]) => [name, await promise]));
-  const vegetationReady = Promise.all(foliage.map(async plant => [plant.instances, (await loader.loadAsync(path + plant.source)).scene]));
+  const vegetationReady = Promise.allSettled(foliage.map(async plant => [plant, (await loader.loadAsync(path + plant.source)).scene]));
+  const grassReady = loader.loadAsync(path + 'herbes.glb').then(gltf => gltf.scene);
   const environmentReady = new HDRLoader().loadAsync(path + 'safari-sunset.hdr');
   const panoramaReady = textures.loadAsync('/assets/images/universe/bobo/horizon.webp');
-  const settled = await Promise.allSettled([texturesReady, vegetationReady, environmentReady, panoramaReady]);
-  const [tileSets, plantSets, hdr, panorama] = settled.map(result => result.status === 'fulfilled' ? result.value : null);
+  const settled = await Promise.allSettled([texturesReady, vegetationReady, environmentReady, panoramaReady, grassReady]);
+  const [tileSets, vegetation, hdr, panorama, grass] = settled.map(result => result.status === 'fulfilled' ? result.value : null);
+  const plantSets = vegetation.flatMap(result => result.status === 'fulfilled' ? [result.value] : []);
   if (signal.aborted) {
     tileSets?.forEach(([, maps]) => maps.forEach(map => map.dispose()));
     hdr?.dispose();
     panorama?.dispose();
-    if (plantSets) for (const [, root] of plantSets) releasePlant(root);
+    for (const [, root] of plantSets) releasePlant(root);
+    if (grass) releasePlant(grass);
     return false;
   }
   if (tileSets) {
@@ -60,9 +98,9 @@ export async function finishBobo(scene, island, sky, loader, renderer, signal) {
       mesh.material.needsUpdate = true;
     });
   }
-  if (plantSets) for (const [instances, root] of plantSets) {
+  for (const [{ instances, source }, root] of plantSets) {
     root.updateMatrixWorld(true);
-    if (instances === foliage[0].instances) {
+    if (source === 'acacia.glb') {
       root.traverse(child => { if (child.isMesh) child.material.color.multiplyScalar(.63); });
     }
     const bounds = new Box3().setFromObject(root);
@@ -77,6 +115,7 @@ export async function finishBobo(scene, island, sky, loader, renderer, signal) {
       scene.add(clone);
     }
   }
+  if (grass) scatterGrass(scene, grass, matchMedia('(max-width: 700px)').matches);
   if (hdr) {
     const pmrem = new PMREMGenerator(renderer);
     const lighting = pmrem.fromEquirectangular(hdr);
@@ -94,7 +133,7 @@ export async function finishBobo(scene, island, sky, loader, renderer, signal) {
     signal.addEventListener('abort', () => panorama.dispose(), { once:true });
   }
   renderer.shadowMap.needsUpdate = true;
-  return Boolean(tileSets && plantSets && hdr && panorama);
+  return Boolean(tileSets && plantSets.length === foliage.length && grass && hdr && panorama);
 }
 
 function releasePlant(root) {

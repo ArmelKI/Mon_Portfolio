@@ -186,12 +186,19 @@
 .campus-stage--bobo[data-motion=walk] .campus-intro h1 em { display: inline; }
 .campus-stage--bobo[data-motion=walk] .campus-intro > p:not(.scene-kicker),
 .campus-stage--bobo[data-motion=walk] .campus-intro .universe-buttons { display: none; }
+.campus-walk .campus-touch-hint { display: none; }
 .campus-info .campus-entry-action { display: flex; padding-top: .21rem; font-size: .9rem; color: #ffe1aa; }
 @media (max-width: 700px) {
   .campus-stage--bobo { min-height: 36.6rem; height: auto; }
   .campus-stage--bobo .campus-window { inset-block-start: 10.77rem; }
-  .campus-stage--bobo[data-motion=walk] .campus-window { inset-block-start: 3.6rem; }
   .campus-stage--bobo .campus-grading { background: linear-gradient(#1b172b 0 25%,#1b172b5c 46%,transparent 66%,#161326 99%); }
+  .campus-stage--bobo[data-motion=walk] { display: flex; flex-direction: column; }
+  .campus-stage--bobo[data-motion=walk] .campus-window { position: relative; inset: auto; flex: 1 0 21rem; }
+  .campus-stage--bobo[data-motion=walk] .campus-intro { position: absolute; inset: 0 auto auto 0; }
+  .campus-stage--bobo[data-motion=walk] .campus-panel { position: relative; inset: auto; padding: .35rem .5rem .4rem; }
+  .campus-stage--bobo[data-motion=walk] .campus-grading { background: linear-gradient(#151024b3,transparent 27%,transparent 68%,#161326 80%); }
+  .campus-stage--bobo .campus-keyboard-hint { display: none; }
+  .campus-stage--bobo .campus-touch-hint { display: block; }
 }
 .bobo-layered { --sway-x: 0; --sway-y: 0; --view: 1; position: relative; isolation: isolate; overflow: clip; min-height: 37rem; height: min(57vw,48rem); background: #17172a; color: #fff5e9; }
 .bobo-layered[data-close=true] { --view: 1.18; }
@@ -235,6 +242,8 @@
 .bobo-layer-entry h2 { font-size: 1.37rem; margin-bottom: .28rem; line-height: 1.16; }
 .bobo-layer-entry p { font-size: .83rem; color: #e5dcf4; line-height: 1.45; }
 .bobo-layer-entry a { display: inline-flex; min-height: 2.5rem; align-items: center; gap: .35rem; color: #ffe4c3; }
+.bobo-layer-entry a + a { margin-left: .85rem; }
+.bobo-entry-object { float: right; width: clamp(2.6rem, 8.5vw, 4.5rem); height: auto; margin: .55rem 0 0 .45rem; }
 .bobo-layer-tools { position: absolute; z-index: 2; bottom: clamp(.66rem,2.1vw,1.5rem); right: clamp(.65rem,2vw,2rem); }
 .bobo-layer-tools button:first-child { padding-inline: .5rem; }
 .bobo-dust span { position: absolute; top: var(--spark-y); left: var(--spark-x); width: .22rem; height: .22rem; border-radius: 50%; background: #ffdb9a; box-shadow: 0 0 .65rem .14rem #ffbe76b4; animation: bobo-spark var(--spark-speed) ease-in-out var(--spark-lag) infinite; }

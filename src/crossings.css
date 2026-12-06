@@ -132,7 +132,60 @@
 .dossier-card-body h3 svg { width: 1rem; height: 1rem; flex: none; }
 .dossier-card-body > p:last-child { color: var(--guide); font-size: .88rem; line-height: 1.54; }
 
+.journey-stories {
+  display: grid;
+  grid-template-columns: minmax(14rem, .7fr) minmax(0, 1.3fr);
+  gap: clamp(1rem, 6vw, 6rem);
+  margin-bottom: clamp(3rem, 8vw, 8.5rem);
+  scroll-margin-top: 6rem;
+}
+.journey-stories-index { align-self: start; }
+.journey-stories-index h2 { margin: 0 0 .9rem; font: 400 clamp(2.4rem, 5vw, 4.7rem)/.95 var(--display-cross); letter-spacing: -.03em; }
+.journey-stories-index nav { display: grid; margin: 0 0 .65rem; }
+.journey-stories-index nav a { display: flex; justify-content: space-between; align-items: center; gap: .45rem; border-top: 1px solid var(--rule); padding: .62rem 0; min-height: 3rem; text-decoration: none; }
+.journey-stories-index nav a:hover strong { text-decoration: underline; text-underline-offset: .21rem; }
+.journey-stories-index nav svg { flex: 0 0 1rem; color: var(--rust); }
+.journey-stories-index nav strong, .journey-stories-index nav small { display: block; }
+.journey-stories-index nav small { margin-top: .16rem; color: var(--guide); line-height: 1.35; }
+.journey-story { border-top: 1px solid var(--rule); padding: clamp(1rem, 2.8vw, 2.1rem) 0; scroll-margin-top: 6rem; }
+.journey-story:target { border-color: var(--rust); }
+.journey-story h3 { margin: 0 0 .48rem; font: 400 clamp(1.65rem, 3.25vw, 2.9rem)/1.07 var(--display-cross); }
+.journey-story p { margin: 0; max-width: 62ch; line-height: 1.68; color: var(--guide); }
+.journey-story-links { display: flex; align-items: center; flex-wrap: wrap; column-gap: 1.4rem; margin-top: .35rem; }
+.journey-chronology { margin-bottom: clamp(3rem, 8vw, 8.5rem); scroll-margin-top: 6rem; }
+.journey-chronology > h2 { margin: 0 0 1.15rem; font: 400 clamp(2.4rem, 5vw, 4.7rem)/.95 var(--display-cross); letter-spacing: -.03em; }
+.journey-filters { display: flex; flex-wrap: wrap; gap: .45rem; }
+.journey-filters button { min-height: 2.75rem; padding: .35rem .85rem; border: 1px solid var(--rule); border-radius: 2rem; background: transparent; color: var(--guide); font: inherit; font-size: .86rem; cursor: pointer; }
+.journey-filters button[aria-pressed=true] { border-color: var(--rust); color: var(--rust); }
+.journey-filter-count { margin: .55rem 0 1rem; color: var(--guide); font-size: .85rem; }
+.journey-chronology > ol { padding: 0; margin: 0; list-style: none; }
+.journey-chronology li {
+  display: grid;
+  grid-template-columns: minmax(9rem, .42fr) minmax(0, 1fr);
+  gap: clamp(.55rem, 3vw, 2rem);
+  padding: clamp(1rem, 2.8vw, 2rem) 0;
+  border-top: 1px solid var(--rule);
+  scroll-margin-top: 6rem;
+}
+.journey-step-meta { color: var(--rust); font-size: .88rem; font-weight: 720; line-height: 1.4; margin: .25rem 0 0; }
+.journey-step-meta span { display: block; color: var(--guide); margin-top: .28rem; font-weight: 550; }
+.journey-chronology li h3 { margin: 0 0 .45rem; font: 400 clamp(1.42rem, 3vw, 2.45rem)/1.1 var(--display-cross); }
+.journey-chronology li div p { margin: 0; max-width: 62ch; color: var(--guide); line-height: 1.63; }
+.journey-step-detail { margin-top: .5rem; }
+.journey-step-detail summary { width: fit-content; padding: .68rem 0; color: var(--rust); cursor: pointer; }
+.journey-step-detail .cross-link + .cross-link { margin-left: .85rem; }
+.journey-chronology li:target { border-color: var(--rust); }
 .journal-body { display: grid; grid-template-columns: minmax(12rem,.37fr) minmax(0,1fr); align-items: start; gap: clamp(1.2rem, 8vw, 7rem); margin-bottom: clamp(2rem,6vw,5rem); }
+@media (min-width: 1000px) and (min-height: 850px) {
+  .journey-stories-index { position: sticky; top: 5.2rem; }
+}
+@media (max-width: 720px) {
+  .journey-stories { grid-template-columns: minmax(0, 1fr); }
+  .journey-stories-index nav { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 .85rem; }
+  .journey-chronology li { grid-template-columns: minmax(0, 1fr); }
+  .journey-step-meta span { display: inline-block; margin: 0 0 0 .65rem; }
+  .journey-story, .journey-chronology, .journey-chronology li { scroll-margin-top: 7.3rem; }
+}
 .journal-portrait { position: sticky; top: 2rem; }
 .journal-portrait img { width: 100%; height: auto; border: 6px solid #fff9eb; box-shadow: 0px 8px 22px #6545323b; }
 .journal-portrait figcaption { color: var(--guide); padding-top: .4rem; font: 580 .67rem/1.4 var(--mono-cross); }

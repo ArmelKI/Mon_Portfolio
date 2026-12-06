@@ -39,6 +39,10 @@ export async function makeWalkPhysics(colliders, spawn) {
       player.setTranslation({ x, y: .85, z }, true);
       world.step();
     },
+    sightDistance(origin, direction, length) {
+      const hit = world.castRay(new RAPIER.Ray(origin, direction), length, true, undefined, undefined, capsule, player);
+      return hit ? Math.max(.6, hit.timeOfImpact - .14) : length;
+    },
     dispose() { world.free(); },
   };
 }

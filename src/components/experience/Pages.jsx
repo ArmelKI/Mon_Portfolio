@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { ArrowDownRight, ArrowLeft, ArrowUpRight, CirclePlay, FileText, Github, Mail, Search } from 'lucide-react';
 import { editorial, journal, orderedProjects, projectHref, projectName, themes } from '../../data/traversees';
+import { chapterHref, journeyChapters, journeyFilters, journeyProfile, journeyTimeline } from '../../data/chapters';
 import { getText } from '../../data/projects';
 import { profile } from '../../data/profile';
 import { useLanguage } from '../../context/LanguageContext';
@@ -161,6 +162,8 @@ export function CasePage({ project }) {
 export function JourneyPage() {
   const { language } = useLanguage();
   const fr = language === 'fr';
+  const [filter, setFilter] = useState('all');
+  const milestones = filter === 'all' ? journeyTimeline : journeyTimeline.filter(step => step.tags.includes(filter));
   return (
     <main id="contenu" className="crossing-content living-journal">
       <div className="universe-journey-header">
@@ -168,8 +171,8 @@ export function JourneyPage() {
           <div className="campus-intro campus-intro--home">
             <p className="scene-kicker">{fr ? 'Ce qui m’a formé' : 'What shaped me'}</p>
             <h1>{fr ? 'Mon' : 'My'} <em>{fr ? 'parcours' : 'journey'}</em></h1>
-            <p>{fr ? 'Du Burkina Faso à la France, un parcours guidé par les mathématiques, le terrain et l’envie de construire.' : 'From Burkina Faso to France, a journey guided by mathematics, community work and the desire to build.'}</p>
-            <a className="scene-button scene-button--warm" href="#chapitres">{fr ? 'Découvrir les étapes' : 'Read the chapters'}<ArrowDownRight size={17} aria-hidden="true" /></a>
+            <p>{fr ? 'De l’internat de Toussiana en 2016 aux olympiades de Chiba, puis à l’ingénierie, à l’IA et à l’entrepreneuriat.' : 'From boarding school in Toussiana in 2016 to the Olympiad in Chiba, then on to engineering, AI and entrepreneurship.'}</p>
+            <a className="scene-button scene-button--warm" href="#recits">{fr ? 'Découvrir les récits' : 'Read the chapters'}<ArrowDownRight size={17} aria-hidden="true" /></a>
           </div>
         </CampusStage>
         <div id="chapitres" className="terrain-shell universe-journal-grid">
@@ -179,21 +182,68 @@ export function JourneyPage() {
           </a>)}
         </div>
       </div>
+      <section id="recits" className="terrain-shell journey-stories" aria-labelledby="journey-stories-title">
+        <div className="journey-stories-index">
+          <h2 id="journey-stories-title">{fr ? 'Les chapitres' : 'The chapters'}</h2>
+          <nav aria-labelledby="journey-stories-title">
+            {journeyChapters.map(chapter => <a href={chapterHref(chapter.id)} key={chapter.id}>
+              <span><strong>{chapter.title[language]}</strong><small>{chapter.summary[language]}</small></span>
+              <ArrowDownRight size={16} aria-hidden="true" />
+            </a>)}
+          </nav>
+          <div className="journey-story-links">
+            <a className="cross-link" href="#chronologie">{fr ? 'Voir la chronologie' : 'See the timeline'} <ArrowDownRight size={14} aria-hidden="true" /></a>
+            <a className="cross-link" href="#chapitres">{fr ? 'Parcourir les quatre lieux' : 'Browse the four places'} <ArrowUpRight size={14} aria-hidden="true" /></a>
+          </div>
+        </div>
+        <div className="journey-stories-narrative">
+          {journeyChapters.map(chapter => <article id={chapter.id} className="journey-story" key={chapter.id}>
+            <h3>{chapter.title[language]}</h3>
+            <p>{chapter.story[language]}</p>
+            <div className="journey-story-links">
+              {chapter.links.map(link => <a className="cross-link" href={link.href} key={link.href}>{link.label[language]} <ArrowUpRight size={14} aria-hidden="true" /></a>)}
+            </div>
+          </article>)}
+        </div>
+      </section>
+      <section id="chronologie" className="terrain-shell journey-chronology" aria-labelledby="chronology-title">
+        <h2 id="chronology-title">{fr ? 'Les étapes du parcours' : 'Journey timeline'}</h2>
+        <div className="journey-filters" role="group" aria-label={fr ? 'Filtrer les étapes' : 'Filter milestones'}>
+          {Object.entries(journeyFilters).map(([id, label]) => <button key={id} type="button" aria-pressed={filter === id} onClick={() => setFilter(id)}>{label[language]}</button>)}
+        </div>
+        <p className="journey-filter-count" role="status">{fr ? `${milestones.length} étapes` : `${milestones.length} milestones`}</p>
+        <ol>
+          {milestones.map(step => <li key={step.id} id={step.id}>
+            <p className="journey-step-meta">{step.period[language]}{step.place && <span>{step.place}</span>}</p>
+            <div>
+              <h3>{step.title[language]}</h3>
+              <p>{step.summary[language]}</p>
+              <details className="journey-step-detail">
+                <summary>{fr ? 'Lire cette étape' : 'Read this milestone'}</summary>
+                <p>{step.detail[language]}</p>
+                {step.links?.map(link => <a className="cross-link" key={link.href} href={link.href}>{link.label[language]} <ArrowUpRight size={14} aria-hidden="true" /></a>)}
+              </details>
+              <a className="cross-link" href={chapterHref(step.chapter)}>
+                {journeyChapters.find(chapter => chapter.id === step.chapter).title[language]}<ArrowUpRight size={14} aria-hidden="true" />
+              </a>
+            </div>
+          </li>)}
+        </ol>
+      </section>
       <div className="terrain-shell journal-body">
-        <figure className="journal-portrait"><img src="/assets/images/armel-portrait.webp" alt="Armel Stéphane Novak KI" width="1200" height="1200" /><figcaption>Armel Stéphane Novak KI</figcaption></figure>
+        <figure className="journal-portrait"><img src="/assets/images/armel-portrait.webp" alt="Armel Stéphane Novak KI" width="1200" height="1200" loading="lazy" decoding="async" /><figcaption>Armel Stéphane Novak KI</figcaption></figure>
         <div>
+          <article id="portrait" className="journal-entry">
+            <p className="display-kicker">{fr ? 'À propos' : 'About me'}</p>
+            <h2>{journeyProfile.motto[language]}</h2>
+            <p>{journeyProfile.long[language]}</p>
+          </article>
           {journal.map((entry) => <article id={entry.id} className="journal-entry" key={entry.id}>
             <p className="display-kicker">{entry.title} · {entry.region[language]}</p>
             <h2>{entry.chapter[language]}</h2>
             <p>{entry.story[language]}</p>
             <a className="cross-link" href={entry.proof.href}>{entry.proof.label[language]}<ArrowUpRight aria-hidden="true" /></a>
           </article>)}
-          <article id="horizon" className="journal-entry">
-            <p className="display-kicker">{fr ? 'Ambitions' : 'Ambitions'}</p>
-            <h2>{fr ? 'Construire pour le Burkina Faso et l’Afrique.' : 'Building for Burkina Faso and Africa.'}</h2>
-            <p>{fr ? 'Je veux approfondir les systèmes de décision et la coordination entre agents, puis éprouver ces idées dans des services utiles, sur le terrain. L’entrepreneuriat m’intéresse comme moyen de faire durer ce travail.' : 'I want to deepen my understanding of decision systems and coordination between agents, then test these ideas in useful services in the field. I see entrepreneurship as a way to sustain that work.'}</p>
-            <a className="cross-link" href="/laboratoire/">{fr ? 'Voir les expériences' : 'See the experiments'}<ArrowUpRight aria-hidden="true" /></a>
-          </article>
         </div>
       </div>
       <ExperienceEducation />

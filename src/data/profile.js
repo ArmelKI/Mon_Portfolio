@@ -1,7 +1,7 @@
 export const profile = {
   shortName: 'Armel KI',
   fullName: 'Armel Stéphane Novak KI',
-  role: 'Software & AI Engineer',
+  role: 'Computer science engineering student',
   school: 'Télécom Nancy',
   email: 'kiarmelstephanenovak@gmail.com',
   siteUrl: 'https://armel-ki-portfolio.vercel.app/',

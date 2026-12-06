@@ -9,7 +9,7 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { gsap } from 'gsap';
 import { workstationTexture } from './labScreens';
 import { cliffMist, fallingWater, halo, skyDome } from './atmosphere';
-import { boboMarkers, districtSites, podiums, workstations } from './campusData';
+import { boboBaobabs, boboMarkers, districtSites, podiums, workstations } from './campusData';
 
 const store = new URL('/assets/world/', location.origin);
 const manifest = { world: [...districtSites.map(item => item.id), 'avatar'], bobo: ['bobo/dioulassoba', 'avatar'], lab: ['lab', 'avatar'], showroom: ['showroom', 'avatar'], contact: ['contact', 'avatar'] };
@@ -185,7 +185,8 @@ export async function createCampus(holder, area, options) {
   let walk = null;
   let playerAt = { x: spawn[0], y: spawn[1], z: spawn[2] };
   const models = new Map(files);
-  const avatar = models.get('avatar');
+  let avatar = models.get('avatar');
+  let visitor = null;
   avatar.visible = false;
   scene.add(avatar);
   const points = new Map();
@@ -229,6 +230,9 @@ export async function createCampus(holder, area, options) {
     [[0,-2.5,10.45,5.25,3],[-3.97,4.88,2.63,1.46,1.56],[3.54,3.96,2.21,1.65,1.54],
       [5.45,4.68,1.98,1.48,1.55],[5.85,1.69,1.75,1.38,1.55],[-6.21,2.42,1.48,1.38,1.56],
       [-6.8,-2.15,2.3,1.8,1.95],[6.75,-2.83,2.18,2.35,2.31]].forEach(args => solid(colliders, ...args));
+    for (const { x, z, trunk } of boboBaobabs) {
+      colliders.push({ type: 'cylinder', x, y: 1.15, z, width: trunk, height: 2.3 });
+    }
     for (const { id, x, z, tint } of boboMarkers) {
       const beacon = colorBeacon(tint);
       beacon.position.set(x, .06, z);
@@ -361,7 +365,7 @@ export async function createCampus(holder, area, options) {
 
   let motion = 'orbit';
   let yaw = Math.PI;
-  let pitch = -.17;
+  let pitch = isBobo ? -.04 : -.17;
   let vertical = 0;
   let visible = true;
   let frame = 0;
@@ -375,6 +379,9 @@ export async function createCampus(holder, area, options) {
   const ray = new Raycaster();
   const heading = new Vector3();
   const look = new Vector3();
+  const cameraGoal = new Vector3();
+  const cameraShoulder = new Vector3();
+  const cameraRay = new Vector3();
   const watch = new IntersectionObserver(([event]) => { visible = event.isIntersecting; });
   watch.observe(holder);
   function resize() {
@@ -413,10 +420,26 @@ export async function createCampus(holder, area, options) {
   async function setMode(next) {
     if (motion === next) return true;
     if (next === 'walk' && !walk) {
-      const { makeWalkPhysics } = await import('./walkPhysics');
-      const instance = await makeWalkPhysics(colliders, spawn);
-      if (signal.aborted) { instance.dispose(); return false; }
-      walk = instance;
+      const character = isBobo ? import('./boboVisitor').then(({ loadBoboVisitor }) => loadBoboVisitor(reducedMotion)) : null;
+      const physics = import('./walkPhysics').then(({ makeWalkPhysics }) => makeWalkPhysics(colliders, spawn));
+      const [motionEngine, newVisitor] = await Promise.allSettled([physics, character]);
+      if (signal.aborted || motionEngine.status === 'rejected') {
+        motionEngine.value?.dispose();
+        if (newVisitor.value) {
+          newVisitor.value.dispose();
+          disposeTree(newVisitor.value.object);
+        }
+        if (signal.aborted) return false;
+        throw motionEngine.reason;
+      }
+      walk = motionEngine.value;
+      if (newVisitor.value) {
+        visitor = newVisitor.value;
+        scene.remove(avatar);
+        disposeTree(avatar);
+        avatar = visitor.object;
+        scene.add(avatar);
+      }
     }
     motion = next;
     orbit.enabled = motion === 'orbit';
@@ -489,7 +512,7 @@ export async function createCampus(holder, area, options) {
     const drive = Number(active.has('forward')) - Number(active.has('back'));
     const strafe = Number(active.has('right')) - Number(active.has('left'));
     heading.set(Math.sin(yaw), 0, Math.cos(yaw));
-    const pace = dt * 5.05 / (drive && strafe ? Math.SQRT2 : 1);
+    const pace = dt * (isBobo ? 2.48 : 5.05) / (drive && strafe ? Math.SQRT2 : 1);
     vertical = Math.max(-18, vertical - dt * 13);
     const moved = walk.move({
       x: (drive * heading.x - strafe * heading.z) * pace,
@@ -498,13 +521,27 @@ export async function createCampus(holder, area, options) {
     }, dt);
     if (moved.grounded) vertical = 0;
     const at = moved.position;
+    const actualPace = Math.hypot(at.x - playerAt.x, at.z - playerAt.z) / Math.max(dt, .001);
     playerAt = at;
     if (at.y < -6) go(spawn[0], spawn[2]);
-    avatar.position.set(at.x, at.y - .82 + (!reducedMotion && (drive || strafe) ? Math.sin(elapsed * 12) * .022 : 0), at.z);
+    const bob = !visitor && !reducedMotion && (drive || strafe) ? Math.sin(elapsed * 12) * .022 : 0;
+    avatar.position.set(at.x, at.y - .82 + bob, at.z);
     avatar.rotation.y = yaw + Math.PI;
-    const chase = area === 'world' ? 5.7 : 4.45;
-    camera.position.lerp(new Vector3(at.x - heading.x * chase, at.y + 2.72 + pitch * 2, at.z - heading.z * chase), reducedMotion ? 1 : .31);
-    look.set(at.x + heading.x * 2.7, at.y + .25 - pitch * 2.9, at.z + heading.z * 2.7);
+    visitor?.update(dt, actualPace);
+    const chase = isBobo ? 3.65 : area === 'world' ? 5.7 : 4.45;
+    cameraGoal.set(at.x - heading.x * chase, at.y + (isBobo ? 1.94 : 2.72) + pitch * 2, at.z - heading.z * chase);
+    if (isBobo) {
+      cameraShoulder.set(at.x, at.y + .51, at.z);
+      cameraRay.subVectors(cameraGoal, cameraShoulder);
+      const range = cameraRay.length();
+      const clearance = walk.sightDistance(cameraShoulder, cameraRay.normalize(), range);
+      cameraGoal.copy(cameraShoulder).addScaledVector(cameraRay, clearance);
+      look.set(at.x + heading.x * 2.12, at.y + .10 - pitch * 2.7, at.z + heading.z * 2.12);
+      camera.position.lerp(cameraGoal, clearance < range || reducedMotion ? 1 : .31);
+    } else {
+      look.set(at.x + heading.x * 2.7, at.y + .25 - pitch * 2.9, at.z + heading.z * 2.7);
+      camera.position.lerp(cameraGoal, reducedMotion ? 1 : .31);
+    }
     camera.lookAt(look);
     canvas.dataset.position = [at.x, at.y, at.z].map(value => value.toFixed(2)).join(',');
   }
@@ -557,6 +594,7 @@ export async function createCampus(holder, area, options) {
       watch.disconnect();
       orbit.dispose();
       walk?.dispose();
+      visitor?.dispose();
       disposeTree(scene);
       renderer.dispose();
       canvas.remove();

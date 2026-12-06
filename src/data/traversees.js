@@ -58,7 +58,7 @@ export const journal = [
     chapter: words('Penser par la preuve', 'Thinking through proof'),
     description: words('J’ai représenté le Burkina Faso à l’Olympiade internationale de mathématiques en 2023.', 'I represented Burkina Faso at the International Mathematical Olympiad in 2023.'),
     story: words('J’aime le moment où un raisonnement devient assez clair pour être expliqué et vérifié. Je retrouve ce plaisir quand je teste un algorithme, un parcours utilisateur ou les hypothèses derrière une décision.', 'I enjoy the point at which a line of reasoning becomes clear enough to explain and verify. I find the same satisfaction in testing an algorithm, a user journey or the assumptions behind a decision.'),
-    proof: { href: 'https://www.imo-official.org/results/individual/country/BFA/', label: words('Consulter le registre officiel de l’IMO', 'See the official IMO record') },
+    proof: { href: 'https://www.imo-official.org/results/individual/year/2023/', label: words('Consulter le registre officiel de l’IMO', 'See the official IMO record') },
   },
   {
     id: 'nancy',
