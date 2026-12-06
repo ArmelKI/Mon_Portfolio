@@ -1,61 +1,79 @@
-import { readFile, writeFile } from 'node:fs/promises';
-import { explorations, getText, notableProjects, projects } from '../src/data/projects.js';
-import { profile, siteCopy } from '../src/data/profile.js';
-import { collectionOrder, labObjects } from '../src/data/atelier.js';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { getText } from '../src/data/projects.js';
+import { profile } from '../src/data/profile.js';
+import { labObjects } from '../src/data/atelier.js';
+import { directNav, journal, orderedProjects, projectHref, projectName } from '../src/data/traversees.js';
 
-const language = 'fr';
-const copy = siteCopy[language];
-const target = new URL('../dist/index.html', import.meta.url);
+const dist = new URL('../dist/', import.meta.url);
+const html = await readFile(new URL('index.html', dist), 'utf8');
 const root = '<div id="root"></div>';
-const html = await readFile(target, 'utf8');
+const escapeHtml = (text) => String(text)
+  .replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
+const href = (url, label) => url ? `<a href="${escapeHtml(url)}">${escapeHtml(label)}</a>` : '';
+const fr = (localized) => getText(localized, 'fr');
+const site = profile.siteUrl.replace(/\/$/, '');
 
-const escapeHtml = (value) => String(value)
-  .replaceAll('&', '&amp;')
-  .replaceAll('<', '&lt;')
-  .replaceAll('>', '&gt;')
-  .replaceAll('"', '&quot;');
-const localized = (value) => escapeHtml(getText(value, language));
-const link = (url, label) => url ? `<a href="${escapeHtml(url)}">${escapeHtml(label)}</a>` : '';
-const projectList = (items) => items.map((project) => {
-  const actions = [
-    link(project.demoUrl, getText(project.demoLabel, language) || copy.projects.demo),
-    link(project.notebookUrl ?? project.repoUrl ?? project.url, project.notebookUrl ? copy.projects.notebook : copy.projects.code),
-    link(project.video?.src, copy.projects.video),
+const pages = [];
+function add(path, title, lead, content) {
+  pages.push({ path, title, lead, content });
+}
+
+const nav = `<nav aria-label="Navigation principale">${directNav.map(item => href(item.href, item.label.fr)).join(' · ')}</nav>`;
+const chapterList = journal.map((chapter) => `<article id="${chapter.id}"><h2>${escapeHtml(chapter.title)} · ${escapeHtml(chapter.chapter.fr)}</h2><p>${escapeHtml(chapter.story.fr)}</p>${href(chapter.proof.href, chapter.proof.label.fr)}</article>`).join('');
+
+add('/', 'Traversées', 'Des lieux qui m’ont formé aux systèmes que je construis.', `
+  <img src="/assets/images/terrain-poster.webp" alt="" width="1440" height="750" style="max-width:100%;height:auto">
+  <p>${href('/projets/', 'Accès direct aux projets')} · ${href('/parcours/', 'Lire mon parcours')}</p>
+  <ul>${journal.map(chapter => `<li>${href('/parcours/#' + chapter.id, chapter.title + ' · ' + chapter.chapter.fr)}</li>`).join('')}</ul>`);
+
+add('/projets/', 'Projets', 'Logiciels métier, services de proximité et systèmes d’aide à la décision.', orderedProjects.map(project => `
+  <article id="${project.slug}"><h2>${href(projectHref(project.slug), projectName(project,'fr'))}</h2><p>${escapeHtml(fr(project.status))}</p>
+  <p>${escapeHtml(fr(project.summary ?? project.description))}</p></article>`).join(''));
+
+for (const project of orderedProjects) {
+  const overview = fr(project.summary ?? project.description);
+  const links = [
+    href(project.demoUrl, fr(project.demoLabel) || 'Ouvrir la démo'),
+    href(project.notebookUrl ?? project.repoUrl ?? project.url, 'Voir le code'),
+    href(project.video?.src, 'Voir le parcours en vidéo'),
+    project.privateDemo ? href(`mailto:${profile.email}?subject=${encodeURIComponent('Démonstration — ' + projectName(project, 'fr'))}`, 'Demander une visite') : '',
   ].filter(Boolean);
+  const body = [
+    ['Le problème', project.problem],
+    ['Ce que j’ai construit', project.built],
+    ['Difficulté technique', project.challenge],
+    ['Résultat démontrable', project.result],
+    ['État du projet', project.limitations],
+  ].filter(([, copy]) => copy).map(([title, copy]) => `<section><h2>${title}</h2><p>${escapeHtml(fr(copy))}</p></section>`).join('');
+  add(projectHref(project.slug), projectName(project, 'fr'), overview, `
+    <p>${escapeHtml(fr(project.status))}</p>
+    ${links.length ? `<p>${links.join(' · ')}</p>` : ''}
+    ${project.media ? `<figure><img src="${escapeHtml(project.media.src)}" alt="${escapeHtml(fr(project.media.alt))}" width="${project.media.width}" height="${project.media.height}" style="max-width:100%;height:auto"></figure>` : ''}
+    ${body}<p>${escapeHtml(project.stack.join(' · '))}</p>`);
+}
 
-  return `<article id="${escapeHtml(project.slug)}">
-    <h3>${localized(project.title)}</h3>
-    <p>${localized(project.status)}</p>
-    <p>${localized(project.summary ?? project.description)}</p>
-    ${actions.length ? `<p>${actions.join(' · ')}</p>` : ''}
-  </article>`;
-}).join('');
+add('/parcours/', 'Parcours', 'De Bobo-Dioulasso à Nancy. Le terrain, les mathématiques et le goût de construire ensemble.',
+  chapterList + `<section id="contact"><h2>Contact</h2>${href('mailto:' + profile.email, 'M’écrire')}</section>`);
 
-const allProjects = [...projects, ...notableProjects, ...explorations];
-const collection = collectionOrder.map((slug) => allProjects.find((project) => project.slug === slug));
-
-const snapshot = `<div id="root"><main id="main-content" style="max-width:1120px;margin:auto;padding:48px 20px;font-family:system-ui;color:#271d32">
-  <header id="top">
-    <p>Armel KI · Logiciel &amp; IA</p>
-    <h1>L’atelier des décisions.</h1>
-    <p>Je construis des outils pour décider et agir sur le terrain.</p>
-    <p>${link('#atelier', 'Découvrir l’atelier')} · ${link('#projets', 'Voir les projets')} · ${link('#contact', copy.contact.email)}</p>
-  </header>
-  <section id="atelier">
-    <h2>À toi de jouer.</h2>
-    <ul>${labObjects.map((item) => `<li id="atelier-${item.slug}">${link('#' + item.slug, item.name + ' · ' + item.title.fr)}</li>`).join('')}</ul>
-    <noscript>Active JavaScript pour manipuler les objets de l’atelier. Les fiches, liens et vidéos restent accessibles ci-dessous.</noscript>
-  </section>
-  <section id="projets">
-    <h2>Les projets en détail.</h2>
-    ${projectList(collection)}
-  </section>
-  <section id="parcours"><h2>De Bobo à Nancy.</h2><p>Travail communautaire au Burkina Faso, Olympiade internationale de mathématiques à Chiba, club de génie logiciel à Bobo-Dioulasso, cycle ingénieur à Télécom Nancy et alternance chez Sopra Steria Next.</p></section>
-  <section id="expertise"><h2>${escapeHtml(copy.capabilities.title)}</h2><p>${escapeHtml(copy.capabilities.intro)}</p></section>
-  <section id="certifications"><h2>${escapeHtml(copy.credentials.title)}</h2><p>${escapeHtml(copy.credentials.intro)}</p></section>
-  <section id="a-propos"><h2>${escapeHtml(copy.about.title)}</h2><p>${escapeHtml(copy.about.body)}</p></section>
-  <section id="contact"><h2>${escapeHtml(copy.contact.title)}</h2><p>${link(`mailto:${profile.email}`, copy.contact.email)} · ${link(profile.socials.github, 'GitHub')}</p></section>
-</main></div>`;
+add('/laboratoire/', 'Laboratoire', 'Des expériences pour comprendre comment les systèmes se comportent.', `
+  <h2>Coordination d’agents</h2><p>Une expérimentation de planification de trajets sans collision.</p>
+  <ul>${labObjects.map(item => `<li>${href(projectHref(item.slug), item.name + ' · ' + item.title.fr)}</li>`).join('')}</ul>
+  <noscript>Active JavaScript pour manipuler les expériences interactives.</noscript>`);
 
 if (!html.includes(root)) throw new Error('Vite build is missing the root mount point.');
-await writeFile(target, html.replace(root, () => snapshot));
+for (const { path, title, lead, content } of pages) {
+  const absolute = site + path;
+  const folder = new URL('.' + path, dist);
+  await mkdir(folder, { recursive: true });
+  const result = html
+    .replace(/<title>[^<]*<\/title>/u, () => `<title>${escapeHtml(title)} — Armel KI</title>`)
+    .replace(/<meta name="description" content="[^"]*"\s*\/>/u, () => `<meta name="description" content="${escapeHtml(lead)}" />`)
+    .replace(/<link rel="canonical" href="[^"]*"\s*\/>/u, () => `<link rel="canonical" href="${absolute}" />`)
+    .replace(/<meta property="og:url" content="[^"]*"\s*\/>/u, () => `<meta property="og:url" content="${absolute}" />`)
+    .replace(/<meta (property="og:title"|name="twitter:title") content="[^"]*"\s*\/>/gu, (_match, tag) => `<meta ${tag} content="${escapeHtml(title)} — Armel KI" />`)
+    .replace(/<meta (property="og:description"|name="twitter:description") content="[^"]*"\s*\/>/gu, (_match, tag) => `<meta ${tag} content="${escapeHtml(lead)}" />`)
+    .replace(root, () => `<div id="root"><main id="contenu" style="max-width:1120px;margin:auto;padding:28px 20px;font-family:system-ui">${nav}<h1>${escapeHtml(title)}</h1><p>${escapeHtml(lead)}</p>${content}</main></div>`);
+  await writeFile(new URL('index.html', folder), result);
+}
+const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pages.map(({ path }) => `  <url><loc>${site + path}</loc></url>`).join('\n')}\n</urlset>\n`;
+await writeFile(new URL('sitemap.xml', dist), sitemap);

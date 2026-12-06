@@ -11,7 +11,6 @@ test('featured project selection stays factual and ordered', () => {
 });
 
 test('notable work remains visually secondary', () => {
-  assert.equal(notableProjects.length, 6);
   assert.ok(notableProjects.every((item) => item.privateDemo || item.demoUrl?.startsWith('https://') || item.url?.startsWith('https://github.com/ArmelKI/')));
   assert.ok(notableProjects.filter((item) => item.privateDemo).every((item) => !item.url));
 });

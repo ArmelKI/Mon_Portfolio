@@ -14,17 +14,20 @@ export const projects = [
     media: { src: '/assets/images/projects/fasopport-home.webp', width: 1440, height: 1000, alt: l('Accueil réel de Fas’Opport présentant les parcours entreprise et candidat.', 'Real Fas’Opport home page showing company and candidate journeys.'), caption: l('Capture réelle du produit en développement.', 'Real capture of the product in development.') },
   },
   {
-    slug: 'ankata', order: 2, tier: 'primary', privateDemo: true, status: l('MVP personnel avancé', 'Advanced personal MVP'), category: 'Mobile & Backend',
+    slug: 'ankata', order: 2, tier: 'primary', privateDemo: true, status: l('MVP · Démo Flutter', 'MVP · Flutter demo'), category: 'Mobile & Backend',
+    demoUrl: 'https://armelki.github.io/Mon_Portfolio/ankata/',
+    demoLabel: l('Comparer les trajets', 'Compare trips'),
     title: l('Ankata — réserver et suivre un trajet depuis une seule application', 'Ankata — booking and tracking a trip in one application'),
     summary: l('Une application Flutter reliée à une API Express/PostgreSQL pour rechercher un trajet, réserver, gérer son billet et interagir avec les compagnies.', 'A Flutter app connected to an Express/PostgreSQL API to search, book, manage a ticket and interact with transport companies.'),
     problem: l('Les parcours de recherche, réservation et suivi d’un trajet sont souvent dispersés. Ankata les réunit dans une expérience mobile cohérente.', 'Trip search, booking and tracking are often fragmented. Ankata brings them into one coherent mobile experience.'),
     built: l('Application multi-écrans, API métier, authentification JWT, persistance PostgreSQL, réservations, favoris, avis, profils, notifications et billets PDF/QR.', 'Multi-screen app, business API, JWT authentication, PostgreSQL persistence, bookings, favorites, reviews, profiles, notifications and PDF/QR tickets.'),
     challenge: l('Maintenir des états métier cohérents entre l’application, l’API et la base, avec validation, sécurité, journalisation, tests et CI.', 'Keeping business state consistent across the app, API and database, with validation, security, logging, tests and CI.'),
     result: l('Un MVP mobile et backend documenté qui couvre le parcours de réservation de bout en bout.', 'A documented mobile and backend MVP covering the booking journey end to end.'),
-    limitations: l('Projet personnel ; paiements et notifications externes restent simulés et aucune exploitation réelle n’est affirmée.', 'Personal project; payments and external notifications remain simulated and no real-world operation is claimed.'),
+    limitations: l('La démo permet de comparer des départs et de consulter un récapitulatif avec des compagnies fictives. Elle s’exécute sans API de production et le parcours s’arrête au récapitulatif.', 'The demo compares departures and displays a summary for fictional carriers. It runs without a production API and ends at the trip summary.'),
     stack: ['Flutter', 'Dart', 'Riverpod', 'Node.js', 'Express', 'PostgreSQL'], architecture: ['Flutter + Riverpod', 'API REST Express', 'PostgreSQL', 'JWT + services'],
     repoUrl: 'https://github.com/ArmelKI/Ankata',
-    media: { src: '/assets/images/projects/ankata-logo.webp', width: 1100, height: 1100, alt: l('Logo de l’application Ankata.', 'Ankata app logo.'), caption: l('Logo de l’application Flutter.', 'Logo of the Flutter app.') },
+    media: { src: '/assets/images/projects/ankata-departs.webp', width: 430, height: 890, alt: l('Résultats de recherche Ankata entre Ouagadougou et Bobo-Dioulasso.', 'Ankata search results between Ouagadougou and Bobo-Dioulasso.'), caption: l('Départs et tarifs du jeu de données fictif.', 'Departures and prices in the fictional dataset.') },
+    gallery: [{ src: '/assets/images/projects/ankata-recapitulatif.webp', width: 430, height: 890, alt: l('Récapitulatif de trajet dans la version web d’Ankata.', 'Trip summary in the Ankata web demo.') }],
   },
   {
     slug: 'imex-horizon', order: 3, tier: 'primary', privateDemo: true, status: l('Plateforme full-stack privée en développement', 'Private full-stack platform in development'), category: 'Commerce & Logistique',
@@ -89,6 +92,19 @@ export const projects = [
 ];
 
 export const notableProjects = [
+  {
+    slug: 'school-reporting', title: 'AXIANE School Reporting', privateDemo: true, status: l('Logiciel métier · Recette fictive', 'Business software · Fictional staging data'),
+    description: l('Une application Django pour transmettre les rapports de rentrée et consolider les données agrégées à l’échelle provinciale.', 'A Django application for submitting school reports and consolidating aggregate data at provincial level.'),
+    highlights: l(['Brouillon, soumission et revue', 'Consolidation des rapports validés', 'Export Excel'], ['Draft, submission and review', 'Consolidation of approved reports', 'Excel export']),
+    stack: ['Django', 'Python', 'PostgreSQL', 'OpenPyXL'],
+    architecture: ['Session Django', 'Rapports par établissement', 'Validation provinciale', 'Consolidation et export'],
+    media: { src: '/assets/images/projects/school-reporting-province.webp', width: 1440, height: 960, alt: l('Tableau de pilotage provincial avec des établissements fictifs.', 'Provincial dashboard with fictional schools.'), caption: l('Vue de la recette locale. Établissements et chiffres fictifs.', 'Local staging view. Fictional schools and figures.') },
+    gallery: [
+      { src: '/assets/images/projects/school-reporting-mobile.webp', width: 429, height: 915, alt: l('Sommaire du rapport sur un téléphone.', 'School report overview on a phone.') },
+      { src: '/assets/images/projects/school-reporting-tablet.webp', width: 820, height: 1180, alt: l('Sommaire du rapport sur une tablette.', 'School report overview on a tablet.') },
+    ],
+    video: { src: '/assets/videos/school-reporting-province.mp4', summary: l('Vue provinciale, filtre de validation, ouverture en relecture et export de la synthèse Excel sur base fictive.', 'Provincial dashboard, approval filter, reviewing a report and exporting the fictional Excel summary.') },
+  },
   {
     slug: 'tns-prospector', title: l('Prospection TNS', 'TNS Prospector'), status: l('Projet académique terminé', 'Completed academic project'),
     description: l('Une application d’équipe pour gérer clients, projets, intervenants, interactions, jalons, export CSV et carte des prospects.', 'A team application managing clients, projects, contributors, interactions, milestones, CSV export and a prospect map.'),

@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Armel KI · Trois directions</title>
+  <link rel="stylesheet" href="/maquettes/maquettes.css">
+</head>
+<body>
+  <main id="proposal" data-direction="traversees">
+    <div class="scene" id="scene" aria-hidden="true"></div>
+    <header class="mast">
+      <a class="brand" href="/">AK<span>Armel KI</span></a>
+      <nav aria-label="Directions artistiques" class="alternatives">
+        <button data-mode="traversees" type="button" aria-pressed="true">Traversées</button>
+        <button data-mode="interferences" type="button" aria-pressed="false">Interférences</button>
+        <button data-mode="correspondances" type="button" aria-pressed="false">Correspondances</button>
+      </nav>
+      <div class="mast-actions"><button type="button" id="sound" aria-pressed="false">Son</button><button type="button" id="language" lang="en">EN</button></div>
+    </header>
+    <section class="story" aria-live="polite">
+      <p class="overline" id="label">Burkina Faso ↔ France</p>
+      <h1 id="title">Traversées</h1>
+      <p class="lede" id="lede">Des lieux qui m’ont formé aux systèmes que je construis.</p>
+      <div class="actions">
+        <button type="button" class="primary" id="enter">Commencer la traversée <span aria-hidden="true">↗</span></button>
+        <a id="direct" href="/#projets">Accès direct aux projets <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+    <div class="station-note" id="station-note" aria-live="polite"></div>
+    <figure class="real-portrait"><img src="/assets/images/armel-portrait.webp" alt="Armel Stéphane Novak KI" width="1200" height="1200"><figcaption>Armel Stéphane Novak KI</figcaption></figure>
+    <footer class="flight">
+      <nav id="stations" aria-label="Stations de l’expérience"></nav>
+      <button id="reset" type="button">Revenir à la vue d’ensemble</button>
+    </footer>
+  </main>
+  <script type="module" src="/maquettes/maquettes.js"></script>
+</body>
+</html>

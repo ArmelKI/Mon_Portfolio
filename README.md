@@ -1,8 +1,6 @@
-# Armel KI — L’atelier des décisions
+# Traversées — Armel KI
 
-Le portfolio réunit trois expériences interactives, les études de cas, les réalisations complémentaires et le parcours d’Armel KI. Le catalogue s’ouvre sur six projets. Les autres sont accessibles par la recherche, les filtres et le bouton de la collection complète.
-
-Les exercices de l’atelier emploient des données fictives. Les fiches renvoient, selon le projet, vers un site public, une démo isolée, une vidéo, un dépôt public ou une visite guidée sur demande.
+Un paysage interactif met en relation quatre étapes du parcours d’Armel. L’index des projets, les fiches partageables et le laboratoire sont accessibles par des liens directs. Les scènes 3D sont chargées à la demande dans un module séparé de l’application et le paysage possède une version illustrée statique.
 
 ## Développement
 
@@ -16,15 +14,13 @@ npm run build
 npm run preview
 ```
 
-Le site utilise React, Vite et des textes français et anglais. Le build produit aussi un HTML initial en français avec les liens des projets et les médias.
+- `src/world/` contient les scènes Three.js, leurs contrôles et la planification de trajets sans collision.
+- `src/data/traversees.js` organise les chapitres, dossiers et routes du portfolio.
+- `src/data/projects.js` définit les preuves, les liens publics et l’état déclaré des projets.
+- `scripts/prerender.mjs` produit le HTML et les métadonnées propres à chaque route publique.
+- La route `/maquettes/` est exploratoire et se teste avec Vite en développement.
 
-- `src/data/atelier.js` organise le catalogue et les scénarios interactifs.
-- `src/data/projects.js` contient les fiches et les liens publics.
-- `src/data/portfolio.js` et `src/data/certifications.js` documentent le parcours, les compétences et les certifications.
-
-## Publication
-
-Le portfolio s’exécute sur Vercel à partir de la branche `main`. Les pages indépendantes d’AXIANE Care et de Faso Pratique sont hébergées sur la branche `gh-pages`.
+Le portfolio est hébergé sur Vercel. Les démonstrations indépendantes et jeux de données fictifs sont publiés à part dans GitHub Pages.
 
 - [Portfolio](https://armel-ki-portfolio.vercel.app/)
-- [Démonstrations](https://armelki.github.io/Mon_Portfolio/)
+- [Démonstrations isolées](https://armelki.github.io/Mon_Portfolio/)

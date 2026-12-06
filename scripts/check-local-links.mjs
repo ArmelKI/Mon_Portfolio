@@ -9,7 +9,7 @@ for (const item of certifications) {
   try { await access(resolve('public', item.pdf.slice(1))); } catch { missing.push(item.pdf); }
 }
 for (const project of [...projects, ...notableProjects, ...explorations]) {
-  for (const asset of [project.media?.src, project.video?.src, project.demoUrl]) {
+  for (const asset of [project.media?.src, project.video?.src, project.demoUrl, ...(project.gallery ?? []).map(item => item.src)]) {
     if (!asset?.startsWith('/')) continue;
     try { await access(resolve('public', asset.slice(1))); } catch { missing.push(asset); }
   }

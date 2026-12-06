@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { ArrowDownRight, ArrowRight, Flag, MoveRight, RotateCcw, UserRound } from 'lucide-react';
 import { boardShape, initialBarriers, labObjects, rateTender, scenarioTenders, shortestPath } from '../../data/atelier';
 import { useLanguage } from '../../context/LanguageContext';
+import { projectHref } from '../../data/traversees';
 
 function Ledger({ fr }) {
   const [kind, setKind] = useState('stock');
@@ -132,7 +133,7 @@ export default function Workshop() {
           <article id="workshop-experiment" className={`experiment experiment--${object.id}`}>
             <header><span>{fr ? 'Exercice interactif · Données fictives' : 'Interactive exercise · Sample data'}</span><h3>{object.title[language]}</h3></header>
             <Interaction key={object.id} fr={fr} />
-            <a className="text-link workshop-project-link" href={`#${object.slug}`}>{fr ? 'Découvrir le projet' : 'Explore the project'} <ArrowDownRight aria-hidden="true" /></a>
+            <a className="text-link workshop-project-link" href={projectHref(object.slug)}>{fr ? 'Découvrir le projet' : 'Explore the project'} <ArrowDownRight aria-hidden="true" /></a>
           </article>
         </div>
       </div>

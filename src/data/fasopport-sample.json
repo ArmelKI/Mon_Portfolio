@@ -1,0 +1,78 @@
+{
+    "maintenance": {
+        "network": {
+            "score": 91,
+            "points": {
+                "sector": 30,
+                "region": 15,
+                "type": 15,
+                "procedure": 8,
+                "buyer": 7,
+                "amount": 10,
+                "keywords": 6
+            }
+        },
+        "workshop": {
+            "score": 33,
+            "points": {
+                "sector": 0,
+                "region": 0,
+                "type": 15,
+                "procedure": 8,
+                "buyer": 0,
+                "amount": 10,
+                "keywords": 0
+            }
+        },
+        "equipment": {
+            "score": 22,
+            "points": {
+                "sector": 0,
+                "region": 15,
+                "type": 0,
+                "procedure": 0,
+                "buyer": 7,
+                "amount": 0,
+                "keywords": 0
+            }
+        }
+    },
+    "training": {
+        "network": {
+            "score": 42,
+            "points": {
+                "sector": 0,
+                "region": 15,
+                "type": 15,
+                "procedure": 5,
+                "buyer": 7,
+                "amount": 0,
+                "keywords": 0
+            }
+        },
+        "workshop": {
+            "score": 88,
+            "points": {
+                "sector": 30,
+                "region": 15,
+                "type": 15,
+                "procedure": 5,
+                "buyer": 7,
+                "amount": 10,
+                "keywords": 6
+            }
+        },
+        "equipment": {
+            "score": 37,
+            "points": {
+                "sector": 0,
+                "region": 15,
+                "type": 0,
+                "procedure": 5,
+                "buyer": 7,
+                "amount": 10,
+                "keywords": 0
+            }
+        }
+    }
+}
