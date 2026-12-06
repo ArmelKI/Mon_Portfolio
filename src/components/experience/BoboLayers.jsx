@@ -5,33 +5,43 @@ import { playNote } from '../../world/terrainAudio';
 
 const scenes = [
   {
-    id: 'histoire', icon: BookOpen, left: 55, top: 52,
+    id: 'histoire', icon: BookOpen, x: '55%', y: '55%', mobileX: '43%', mobileY: '54%',
     title: { fr: 'Mes racines', en: 'My roots' },
     text: { fr: 'Mes études scientifiques et le club de génie logiciel m’ont donné le goût de construire en équipe.', en: 'Science studies and the software engineering club sparked my interest in building things as a team.' },
     action: { fr: 'Lire mon parcours', en: 'Read my journey' }, href: '/parcours/#bobo',
   },
   {
-    id: 'annuaire', icon: Store, left: 82, top: 72,
+    id: 'annuaire', icon: Store, x: '65%', y: '78%', mobileX: '57%', mobileY: '76%',
     title: { fr: 'Faso Pratique', en: 'Faso Pratique' },
     text: { fr: 'Un annuaire de proximité et des guides qu’on peut enregistrer pour les lire hors connexion.', en: 'A local directory and practical guides you can save and read offline.' },
-    action: { fr: 'Essayer la démo', en: 'Try the demo' }, href: '/projets/faso-pratique/',
+    action: { fr: 'Découvrir le projet', en: 'See the project' }, href: '/projets/faso-pratique/',
   },
   {
-    id: 'ville', icon: Compass, left: 69, top: 38,
-    title: { fr: 'Tourner autour du décor', en: 'Orbit the scene' },
-    text: { fr: 'Contemple la mosquée depuis un autre angle, ou parcours l’îlot à pied dans la version 3D.', en: 'See the mosque from another angle or navigate the island on foot in the 3D view.' },
+    id: 'ville', icon: Compass, x: '89%', y: '63%', mobileX: '83%', mobileY: '56%',
+    title: { fr: 'Le belvédère', en: 'The overlook' },
+    text: { fr: 'Depuis le belvédère, passe en 3D pour faire le tour de la mosquée et descendre vers le marché.', en: 'From the overlook, switch to 3D to circle the mosque and walk down to the market.' },
     action: { fr: 'Explorer la scène 3D', en: 'Explore the 3D scene' }, href: '/world/bobo/?vue=3d',
   },
 ];
 
 const art = '/assets/images/universe/bobo/';
 const dust = [[37,70],[48,31],[60,38],[73,22],[86,42],[90,53],[51,76],[67,66],[64,27],[79,31]];
+const props = {
+  baobab: [160, 145], maison: [152, 141], etal: [154, 146],
+  moto: [143, 139], lanterne: [91, 152], cascade: [160, 148],
+};
 
 function LayerImage({ name, eager = false, ...props }) {
   return <picture {...props} aria-hidden="true">
     <source media="(max-width: 700px)" srcSet={art + name + '-mobile.webp'} />
     <img alt="" src={art + name + '.webp'} draggable="false" loading={eager ? 'eager' : 'lazy'} fetchPriority={eager ? 'high' : undefined} decoding="async" />
   </picture>;
+}
+
+function VillageProp({ name }) {
+  const [width, height] = props[name];
+  return <img className={'bobo-prop bobo-prop--' + name} src={art + name + '.webp'}
+    alt="" width={width} height={height} decoding="async" draggable="false" />;
 }
 
 export default function BoboLayers() {
@@ -45,9 +55,14 @@ export default function BoboLayers() {
   const stage = useRef(null);
   const audio = useRef(null);
   const frame = useRef(0);
+  const activeMarker = useRef(null);
+  const entryHeading = useRef(null);
   const selected = scenes.find(entry => entry.id === picked);
 
   useEffect(() => () => { cancelAnimationFrame(frame.current); audio.current?.close(); }, []);
+  useEffect(() => {
+    if (selected) entryHeading.current?.focus({ preventScroll: true });
+  }, [selected]);
 
   function parallax(event, reset = false) {
     if (event.pointerType === 'touch' || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -62,8 +77,15 @@ export default function BoboLayers() {
     });
   }
 
-  function discover(entry) {
-    pick(picked === entry.id ? null : entry.id);
+  function dismiss() {
+    pick(null);
+    activeMarker.current?.focus({ preventScroll: true });
+  }
+
+  function discover(entry, marker) {
+    activeMarker.current = marker;
+    if (picked === entry.id) { dismiss(); return; }
+    pick(entry.id);
     playNote(audio.current, scenes.indexOf(entry));
   }
 
@@ -81,20 +103,25 @@ export default function BoboLayers() {
     <section ref={stage} className="bobo-layered" aria-labelledby="bobo-title"
       data-close={closeView} data-night={night} data-classic={classic}
       onPointerMove={parallax} onPointerLeave={event => parallax(event,true)}
-      onKeyDown={event => { if (event.key === 'Escape') pick(null); }}>
+      onKeyDown={event => { if (event.key === 'Escape' && selected) dismiss(); }}>
       {!classic && <div className="bobo-depth" aria-hidden="true">
         <LayerImage className="bobo-far" name="horizon" eager />
         <div className="bobo-haze" />
         <LayerImage className="bobo-monument" name="monument" eager />
         <div className="bobo-grounding" />
+        <div className="bobo-village bobo-village--rear">
+          <VillageProp name="baobab" />
+          <VillageProp name="maison" />
+          <VillageProp name="cascade" />
+        </div>
         <LayerImage className="bobo-foreground" name="premier-plan" eager />
+        <div className="bobo-village bobo-village--front">
+          <VillageProp name="etal" />
+          <VillageProp name="moto" />
+          <VillageProp name="lanterne" />
+          <i className="bobo-lantern-light" />
+        </div>
         <div className="bobo-dust">{dust.map(([x, y], i) => <span key={x} style={{ '--spark-x': x + '%', '--spark-y': y + '%', '--spark-lag': (-.81*i) + 's', '--spark-speed': (4.4+i*.61) + 's' }} />)}</div>
-      </div>}
-      {!classic && <div className="bobo-layer-pins">
-        {scenes.map(({ icon: Icon, ...entry }) => <button key={entry.id} type="button" className="bobo-layer-pin"
-          style={{ '--pin-x': entry.left + '%', '--pin-y': entry.top + '%' }} onClick={() => discover(entry)} aria-pressed={picked === entry.id}>
-          <Icon size={16} aria-hidden="true" /><span>{entry.title[language]}</span>
-        </button>)}
       </div>}
       <div className="bobo-layer-copy">
         <p className="scene-kicker"><MapPin size={14} aria-hidden="true" /> Burkina Faso</p>
@@ -105,9 +132,17 @@ export default function BoboLayers() {
           <a className="scene-button scene-button--outline" href="/parcours/#bobo">{fr ? 'Lire mon histoire' : 'Read my story'} <ArrowDownRight size={16} aria-hidden="true" /></a>
         </div>
       </div>
-      {selected && <article className="bobo-layer-entry glass-scene" aria-live="polite">
-        <button type="button" className="campus-info-close" onClick={() => pick(null)} aria-label={fr ? 'Fermer le dossier' : 'Close entry'}>×</button>
-        <h2>{selected.title[language]}</h2>
+      {!classic && <div className="bobo-layer-pins">
+        {scenes.map(({ icon: Icon, ...entry }) => <button key={entry.id} type="button" className="bobo-layer-pin"
+          style={{ '--pin-x': entry.x, '--pin-y': entry.y, '--mobile-pin-x': entry.mobileX, '--mobile-pin-y': entry.mobileY }}
+          onClick={event => discover(entry, event.currentTarget)} aria-expanded={picked === entry.id}
+          aria-controls={picked === entry.id ? 'bobo-stop' : undefined}>
+          <Icon size={16} aria-hidden="true" /><span>{entry.title[language]}</span>
+        </button>)}
+      </div>}
+      {selected && <article className="bobo-layer-entry glass-scene" id="bobo-stop" aria-labelledby="bobo-stop-title">
+        <h2 ref={entryHeading} tabIndex={-1} id="bobo-stop-title">{selected.title[language]}</h2>
+        <button type="button" className="campus-info-close" onClick={dismiss} aria-label={fr ? 'Fermer le dossier' : 'Close entry'}>×</button>
         <p>{selected.text[language]}</p>
         <a href={selected.href}>{selected.action[language]}<ArrowUpRight size={15} aria-hidden="true" /></a>
       </article>}
@@ -122,7 +157,7 @@ export default function BoboLayers() {
         <a href="/world/"><ArrowLeft size={16} aria-hidden="true" />{fr ? 'Revenir aux îlots' : 'Back to the islands'}</a>
         {scenes.map(entry => <a key={entry.id} href={entry.href}>{entry.title[language]}</a>)}
       </nav>
-      <button className="campus-classic" type="button" onClick={() => setClassic(!classic)} aria-pressed={classic}>{classic ? (fr ? 'Vue cinématique' : 'Cinematic view') : (fr ? 'Vue classique' : 'Classic view')}</button>
+      <button className="campus-classic" type="button" onClick={() => { pick(null); setClassic(!classic); }} aria-pressed={classic}>{classic ? (fr ? 'Vue cinématique' : 'Cinematic view') : (fr ? 'Vue classique' : 'Classic view')}</button>
     </div>
   </main>;
 }

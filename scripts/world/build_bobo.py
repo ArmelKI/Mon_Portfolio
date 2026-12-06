@@ -10,7 +10,7 @@ from mathutils import Vector
 from mathutils.bvhtree import BVHTree
 
 sys.path.insert(0, str(Path(__file__).parent))
-from build import Model, material
+from build import Model, PALETTE, material
 
 args = sys.argv[sys.argv.index("--") + 1:]
 output, originals, source = map(lambda value: Path(value).resolve(), args[:3])
@@ -19,32 +19,57 @@ source.mkdir(parents=True, exist_ok=True)
 
 SURFACES = {
     "clay": "clay", "clay_warm": "clay", "clay_shadow": "clay", "plaster": "clay",
+    "clay_tower": "clay", "terracotta": "clay",
     "rock": "rock", "rock_mid": "rock", "rock_edge": "rock",
     "sand": "sand", "sand_lit": "sand", "wood": "wood", "wood_lit": "wood",
 }
+PALETTE.update({
+    "clay_tower": ("ae673b", .93), "terracotta": ("9a502e", .92),
+    "cloth_gold": ("e1a34b", .93), "cloth_wine": ("733955", .95),
+    "millet": ("e4ad55", .9), "produce": ("a94e37", .87), "leaf": ("52643b", .93),
+})
 
 def section(x, y, z, width, depth, rough):
     return [(x+dx*width + rough[i]*.05, y+dy*depth + rough[i]*.06, z)
             for i,(dx,dy) in enumerate([(-.42,-.50),(.37,-.50),(.50,-.37),(.50,.37),(.37,.50),(-.39,.50),(-.50,.36),(-.50,-.34)])]
 
+def rounded_section(x, y, z, width, depth, rough, ring):
+    outline = []
+    for i, jitter in enumerate(rough):
+        angle = math.tau * i / len(rough)
+        horiz = math.copysign(abs(math.cos(angle)) ** .49, math.cos(angle))
+        along = math.copysign(abs(math.sin(angle)) ** .49, math.sin(angle))
+        radial = 1 + .022 * jitter + .018 * math.sin(i*1.41 + ring*.38)
+        outline.append((x + horiz*width*.5*radial, y + along*depth*.5*radial, z))
+    return outline
+
 def tower(m, x, y, width, height, depth):
     rough = [m.random.uniform(-1,1) for i in range(8)]
+    wall_variation = [m.random.uniform(-1,1) for i in range(28)]
     tiers = []
-    for i in range(9):
-        t = i / 8
-        scale = 1 - .53 * (t ** .73)
-        tiers.append(section(x+.08*t,y+.09*t,height*t,width*scale,depth*scale,rough))
-    m.loft("clay_warm",tiers)
+    for i in range(16):
+        t = i / 15
+        scale = 1 - .60 * (t ** .78)
+        tiers.append(rounded_section(x+.18*t,y+.09*t,height*t,width*scale,depth*scale,wall_variation,i))
+    m.loft("clay_tower",tiers)
+    for dx, dy, peak in [(-.15,-.14,.42),(.18,-.15,.62),(-.13,.14,.48),(.18,.16,.34)]:
+        px, py = x+dx*width+.18, y+dy*depth+.09
+        m.loft("clay_tower",[section(px,py,height-.23,.37,.36,rough),
+                             section(px,py,height-.07,.32,.30,rough),
+                             section(px,py,height+peak*.61,.18,.17,rough),
+                             section(px,py,height+peak,.07,.07,rough)])
     for i in range(7):
         z=.86+i*(height-.9)/7
-        edge=(1-.43*(z/height))
+        t=z/height
+        edge=1-.60*(t**.78)
+        center_x, center_y=x+.18*t,y+.09*t
         for j in (-.39,-.07,.23):
-            m.beam("wood_lit",(x+width*edge*j,y-depth*edge*.45,z),
-                   (x+width*edge*j+.05,y-depth*edge*.54-.36-.06*(i%2),z+.025),.051,8,.76)
+            m.beam("wood_lit",(center_x+width*edge*j,center_y-depth*edge*.34,z),
+                   (center_x+width*edge*j+.05,center_y-depth*edge*.54-.36-.06*(i%2),z+.025),.051,8,.76)
         for side in (-1,1):
-            m.beam("wood",(x+side*width*edge*.4,y-.12,z),(x+side*(width*edge*.52+.32),y-.09,z+.044),.046,7,.64)
-    for torch_x,torch_y in [(-.18,-.21),(.13,-.19),(-.19,.21),(.17,.18)]:
-        m.beam("wood_lit",(x+torch_x,y+torch_y,height-.15),(x+torch_x*1.14,y+torch_y*1.16,height+.5),.05,7,.58)
+            m.beam("wood",(center_x+side*width*edge*.34,center_y-.11,z),
+                   (center_x+side*(width*edge*.51+.33),center_y-.09,z+.044),.046,7,.64)
+    m.beam("wood_lit",(x+.12,y+.08,height-.2),(x+.15,y+.13,height+.63),.043,7,.56)
     for xx in (x-width*.27,x+width*.28):
         rib = [section(xx,y-depth*.48,.18,width*.25,.55,rough),
                section(xx,y-depth*.47,height*.36,width*.18,.38,rough),
@@ -57,6 +82,14 @@ def abutment(m,x,y,h):
     m.loft("clay_warm",[section(x,y,0,.62,.97,rough),section(x,y+.10,h*.50,.49,.73,rough),section(x,y+.20,h-.18,.27,.39,rough),section(x,y+.21,h,.18,.27,rough)])
     m.ellipse("clay_warm",x,y+.21,h,.115,.15,.145,10)
 
+def clay_jar(m, x, y, z, radius, height, open_top=True):
+    profile = [(0,.64),(.07,.81),(.24,1),(.48,1.05),(.67,.96),(.85,.67),(1,.72)]
+    if open_top:
+        profile.extend([(1,.60),(.93,.59),(.76,.55)])
+    rings = [[(x+radius*r*math.cos(i*math.tau/14),
+               y+radius*r*math.sin(i*math.tau/14), z+height*u) for i in range(14)] for u,r in profile]
+    m.loft("terracotta", rings)
+
 def awning(m, x, y, width, depth, color):
     # Sagging canvas with unequal eaves. Longitudinal strips are separate material islands.
     ground=0
@@ -64,20 +97,36 @@ def awning(m, x, y, width, depth, color):
     for px,py,pz in poles: m.beam("wood",(px,py,ground),(px,py,pz),.061,8,.77)
     m.beam("wood_lit",poles[0],poles[1],.047,6)
     m.beam("wood_lit",poles[2],poles[3],.049,6)
-    for i in range(9):
-        fractions=(i/9,(i+1)/9)
-        for j in range(5):
-            def pt(t,v):
-                return (x+width*(t-.5),y+depth*(v-.5),
-                        1.53 + .41*v - .096*math.sin(math.pi*t)*math.sin(math.pi*v)+.038*math.sin(t*21))
-            patch=[pt(fractions[0],j/5),pt(fractions[1],j/5),pt(fractions[1],(j+1)/5),pt(fractions[0],(j+1)/5)]
-            m.mesh("cream" if i%4==0 else color,patch,[(0,1,2,3)])
-    m.panel("wood",x,y,.6,width*.79,depth*.53,.13,.06)
-    for i in range(4):
-        xx=x+(i-1.5)*width*.165
-        m.ellipse("wood_lit",xx,y-.08,.77,.13,.12,.068,10)
-        for j in range(3):
-            m.ellipse(m.random.choice(("amber","moss_lit","fabric")),xx+(j-1)*.059,y-.075,.821,.042,.049,.043,7)
+    stripe_colors = (color,"cloth_gold","cloth_wine",color,"cream")
+    def canvas(t, v):
+        return (x+width*(t-.5), y+depth*(v-.5),
+                1.55 + .38*v - .12*math.sin(math.pi*t)*math.sin(math.pi*v)+.052*math.sin(t*23+v*2))
+    for i in range(15):
+        left, right = i/15, (i+1)/15
+        stripe = stripe_colors[i % len(stripe_colors)]
+        for j in range(8):
+            low, high = j/8, (j+1)/8
+            m.mesh(stripe,[canvas(left,low),canvas(right,low),canvas(right,high),canvas(left,high)],[(0,1,2,3)])
+        a,b = canvas(left,0),canvas(right,0)
+        eave = [(a[0],a[1]-.027,a[2]-.16),(b[0],b[1]-.027,b[2]-.16),
+                ((a[0]+b[0])/2,a[1]-.035,min(a[2],b[2])-.235)]
+        m.mesh(stripe,[a,eave[0],eave[2],eave[1],b],[(0,1,2,3,4)])
+    for v in (.04,.91):
+        for i in range(15):
+            m.beam("wood_lit",canvas(i/15,v),canvas((i+1)/15,v),.018,5)
+    for i in range(7):
+        m.panel("wood_lit",x+(i-3)*width*.105,y,.64,width*.10,depth*.54,.064,.017)
+    for i in range(5):
+        xx = x+(i-2)*width*.15
+        yy = y-.07 + .12*(i%2)
+        clay_jar(m,xx,yy,.70,.115,.102,False)
+        produce = ("millet","leaf","produce")[i%3]
+        for j in range(7):
+            a = math.tau * j / 7
+            m.ellipse(produce,xx+math.cos(a)*.078,yy+math.sin(a)*.075,.825+.014*(j%3),.043,.043,.039,6)
+        m.ellipse(produce,xx,yy,.861,.042,.048,.037,6)
+    for dx in (-.35,.33):
+        clay_jar(m, x+width*dx, y-depth*.34, 0, .185, .36)
 
 def house(m,x,y,w,d,h):
     rough=[.12,.28,-.43,.43,.3,-.48,.65,.3]
@@ -89,6 +138,8 @@ def house(m,x,y,w,d,h):
     for i in range(5):
         xx=x+w*(i*.18-.36)
         m.beam("wood",(xx,f+.13,h-.16),(xx,f-.21,h-.12),.043,7,.65)
+    clay_jar(m,x+w*.35,f-.19,0,.24,.55)
+    clay_jar(m,x+w*.48,f-.12,0,.15,.34)
 
 def landscape():
     m=Model(4606)
@@ -99,7 +150,7 @@ def landscape():
     m.panel("clay_shadow",0,2.5,2.73,9.95,4.99,.23,.14)
     tower(m,-1.46,1.62,2.64,6.83,2.46)
     tower(m,2.34,1.98,2.03,5.59,2.25)
-    for x,y,h in [(-4.75,.34,3.55),(-3.64,.38,3.15),(-2.87,.35,2.74),(-.31,-.02,3.05),(.58,.13,3.36),(1.2,.23,3.34),(3.36,.63,2.94),(4.19,.60,3.61),(4.90,.82,3.39)]:
+    for x,y,h in [(-4.75,.34,3.55),(-3.64,.38,3.15),(-2.87,.35,2.74),(-1.04,-.02,3.05),(1.16,.13,3.36),(1.99,.23,3.34),(3.36,.63,2.94),(4.19,.60,3.61),(4.90,.82,3.39)]:
         abutment(m,x,y,h)
     for side in (1,-1):
         for j in range(6):
@@ -108,10 +159,14 @@ def landscape():
             x=-4.55+j*1.3
             xx=x+side*.04
             m.beam("wood",(xx,5.02,2.24),(xx,5.37,2.24),.049,7)
-    m.arch("clay_shadow",.05,-.159,.022,1.46,1.90,.17)
-    m.arch("turquoise",.05,-.285,.07,.87,1.52,.092)
+    m.arch("clay_warm",.05,-.20,.04,1.49,2.06,.22)
+    m.arch("clay_shadow",.05,-.332,.042,1.18,1.9,.062)
+    m.arch("turquoise",.05,-.38,.10,.95,1.67,.022)
     for x in (-.31,-.13,.05,.23,.40):
-        m.beam("wood_lit",(x,-.344,.12),(x,-.344,1.24),.013,5)
+        arch_height=1.285+math.sqrt(.475**2-(x-.05)**2)
+        m.beam("wood",(x,-.395,.12),(x,-.395,arch_height),.009,5)
+    m.panel("clay_shadow",.05,-.44,.016,1.27,.47,.084,.025)
+    m.ellipse("gold",.03,-.415,.77,.033,.02,.031,8)
     for x in (-3.90,-2.36,2.68,3.96):
         m.arch("ink",x,-.163,1.49,.27,.51,.035)
         m.ellipse("clay_shadow",x,-.18,1.41,.18,.2,.044,8)
@@ -163,7 +218,7 @@ def bake(objects):
             vertical=normal.cross(transverse)
             index=max(range(3),key=lambda axis:abs(normal[axis]))
             axes=[axis for axis in range(3) if axis!=index]
-            scale=.91 if obj.name in {"clay","clay_warm","clay_shadow","plaster"} else .45
+            scale=.91 if SURFACES.get(obj.name) == "clay" else .45
             for loop in face.loop_indices:
                 p=mesh.vertices[mesh.loops[loop].vertex_index].co
                 uv.data[loop].uv=(p[axes[0]]*scale,p[axes[1]]*scale)
@@ -176,8 +231,9 @@ def bake(objects):
                 shade=max(.43,1-.67*blocked/len(offsets))
                 shade*=rng.uniform(.968,1)
                 ao.data[loop].color=(shade,shade,shade,1)
-        if obj.name.startswith("moss"):
-            for face in mesh.polygons: face.use_smooth=True
+        if obj.name.startswith("moss") or obj.name in {"clay_tower", "terracotta"}:
+            for face in mesh.polygons:
+                face.use_smooth=abs(face.normal.z)<.93 or obj.name.startswith("moss")
 
 def prepare_material(obj):
     slug=SURFACES.get(obj.name)
@@ -284,5 +340,6 @@ env.image=bpy.data.images.load(str(output/"safari-sunset.hdr"))
 env.image.pack()
 world.node_tree.links.new(env.outputs["Color"],world.node_tree.nodes["Background"].inputs["Color"])
 bpy.ops.wm.save_as_mainfile(filepath=str(source/"dioulassoba.blend"),compress=True)
-prop(originals/"acacia.glb","acacia.glb")
-prop(originals/"searsia_lucida/searsia_lucida.gltf","shrub.glb","searsia_lucida_a")
+if "--skip-props" not in args[3:]:
+    prop(originals/"acacia.glb","acacia.glb")
+    prop(originals/"searsia_lucida/searsia_lucida.gltf","shrub.glb","searsia_lucida_a")

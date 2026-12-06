@@ -10,6 +10,10 @@ export const districtSites = [
 ];
 
 export const podiums = ['axiane-cabinets', 'fasopport', 'ankata', 'faso-pratique', 'civilisation'];
+export const boboMarkers = [
+  { id: 'bobo', x: .9, z: 3.1, tint: '#ffc580' },
+  { id: 'marche', x: 4.41, z: 6.46, tint: '#c0a3ff' },
+];
 export const workstations = [
   { id: 'agents', icon: 'agents', x: -5.7, target: '#agents', label: { fr: 'Simulation multi-agents', en: 'Multi-agent simulation' } },
   { id: 'algorithm', icon: 'code', x: -2.7, target: '#atelier-civilisation', label: { fr: 'Algorithmes', en: 'Algorithms' } },

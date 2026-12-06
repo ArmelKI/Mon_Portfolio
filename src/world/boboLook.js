@@ -6,6 +6,8 @@ const materials = {
   clay: ['clay', '#ffe4ba', .53],
   clay_warm: ['clay', '#ffcc95', .65],
   clay_shadow: ['clay', '#d2a183', .52],
+  clay_tower: ['clay', '#f7cb9e', .72],
+  terracotta: ['clay', '#c69372', .62],
   plaster: ['clay', '#fff1d2', .43],
   rock: ['rock', '#958081', .83],
   rock_mid: ['rock', '#bb957e', .81],
@@ -21,7 +23,7 @@ const foliage = [
   { source: 'shrub.glb', instances: [[-5.8,4.15,.88,0],[5.3,6.1,.68,2],[-7.4,1.14,1.09,.9],[6.68,-2.14,.86,1.6],[6.59,4.89,.61,1.2],[-3.4,6.85,.71,.73],[-6.3,-4.32,.93,.8],[5.28,-5.69,.75,.91],[1.87,8.64,.74,2.72],[7.53,1.24,.89,.53]] },
 ];
 
-export async function finishBobo(scene, island, loader, renderer, signal) {
+export async function finishBobo(scene, island, sky, loader, renderer, signal) {
   const textures = new TextureLoader();
   const maxAnisotropy = Math.min(6, renderer.capabilities.getMaxAnisotropy());
   const jobs = Object.fromEntries(['clay','rock','sand','wood'].map(name => [name,
@@ -36,11 +38,13 @@ export async function finishBobo(scene, island, loader, renderer, signal) {
   const texturesReady = Promise.all(Object.entries(jobs).map(async ([name, promise]) => [name, await promise]));
   const vegetationReady = Promise.all(foliage.map(async plant => [plant.instances, (await loader.loadAsync(path + plant.source)).scene]));
   const environmentReady = new HDRLoader().loadAsync(path + 'safari-sunset.hdr');
-  const settled = await Promise.allSettled([texturesReady, vegetationReady, environmentReady]);
-  const [tileSets, plantSets, hdr] = settled.map(result => result.status === 'fulfilled' ? result.value : null);
+  const panoramaReady = textures.loadAsync('/assets/images/universe/bobo/horizon.webp');
+  const settled = await Promise.allSettled([texturesReady, vegetationReady, environmentReady, panoramaReady]);
+  const [tileSets, plantSets, hdr, panorama] = settled.map(result => result.status === 'fulfilled' ? result.value : null);
   if (signal.aborted) {
     tileSets?.forEach(([, maps]) => maps.forEach(map => map.dispose()));
     hdr?.dispose();
+    panorama?.dispose();
     if (plantSets) for (const [, root] of plantSets) releasePlant(root);
     return false;
   }
@@ -83,8 +87,14 @@ export async function finishBobo(scene, island, loader, renderer, signal) {
     pmrem.dispose();
     signal.addEventListener('abort', () => lighting.dispose(), { once:true });
   }
+  if (panorama) {
+    panorama.colorSpace = SRGBColorSpace;
+    sky.material.uniforms.panorama.value = panorama;
+    sky.material.uniforms.hasPanorama.value = true;
+    signal.addEventListener('abort', () => panorama.dispose(), { once:true });
+  }
   renderer.shadowMap.needsUpdate = true;
-  return Boolean(tileSets && plantSets && hdr);
+  return Boolean(tileSets && plantSets && hdr && panorama);
 }
 
 function releasePlant(root) {

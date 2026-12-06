@@ -8,8 +8,8 @@ import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { gsap } from 'gsap';
 import { workstationTexture } from './labScreens';
-import { fallingWater, halo, skyDome } from './atmosphere';
-import { districtSites, podiums, workstations } from './campusData';
+import { cliffMist, fallingWater, halo, skyDome } from './atmosphere';
+import { boboMarkers, districtSites, podiums, workstations } from './campusData';
 
 const store = new URL('/assets/world/', location.origin);
 const manifest = { world: [...districtSites.map(item => item.id), 'avatar'], bobo: ['bobo/dioulassoba', 'avatar'], lab: ['lab', 'avatar'], showroom: ['showroom', 'avatar'], contact: ['contact', 'avatar'] };
@@ -23,6 +23,7 @@ const palette = {
   evening: { bg: '#121b3c', fog: '#1e2a53', key: '#ffd0a0', fill: '#a5baff', energy: 3.5, ambient: 1.55 },
   day: { bg: '#779ed0', fog: '#93afcd', key: '#fff0d3', fill: '#c4e3ff', energy: 3.25, ambient: 2.05 },
 };
+const boboEvening = { bg: '#292239', fog: '#78617c', key: '#ffc292', fill: '#b8bcff', energy: 3.65, ambient: .94 };
 const mobile = () => matchMedia('(max-width: 700px)').matches;
 
 function beam(from, to, width, material) {
@@ -112,7 +113,7 @@ export async function createCampus(holder, area, options) {
   const isBobo = area === 'bobo';
   const exterior = area === 'world' || isBobo;
   const firstView = isBobo
-    ? { point: new Vector3(9.8, 6.75, 18.1), at: new Vector3(-1.6, 1.6, -1.65) }
+    ? { point: new Vector3(11.9, 8.15, 21.3), at: new Vector3(-1.55, .50, -1.25) }
     : area === 'world'
     ? { point: new Vector3(-5.3, 35, 57), at: new Vector3(-5.3, -.04, 0) }
     : { point: new Vector3(-4.3, 5.6, 15.6), at: new Vector3(-1.6, 1.28, -.8) };
@@ -139,6 +140,7 @@ export async function createCampus(holder, area, options) {
   renderer.shadowMap.autoUpdate = false;
   renderer.shadowMap.needsUpdate = true;
   const scene = new Scene();
+  let boboNeedsRender = true;
   const camera = new PerspectiveCamera(38, 1, .12, 230);
   camera.position.copy(firstView.point);
   const sun = new DirectionalLight('#ffd0a0', 3.5);
@@ -168,6 +170,7 @@ export async function createCampus(holder, area, options) {
   canvas.setAttribute('aria-label', options.canvasLabel);
   holder.replaceChildren(canvas);
   const orbit = new OrbitControls(camera, canvas);
+  if (isBobo && reducedMotion) orbit.addEventListener('change', () => { boboNeedsRender = true; });
   orbit.target.copy(firstView.at);
   orbit.maxPolarAngle = Math.PI * .505;
   orbit.minPolarAngle = .23;
@@ -226,21 +229,39 @@ export async function createCampus(holder, area, options) {
     [[0,-2.5,10.45,5.25,3],[-3.97,4.88,2.63,1.46,1.56],[3.54,3.96,2.21,1.65,1.54],
       [5.45,4.68,1.98,1.48,1.55],[5.85,1.69,1.75,1.38,1.55],[-6.21,2.42,1.48,1.38,1.56],
       [-6.8,-2.15,2.3,1.8,1.95],[6.75,-2.83,2.18,2.35,2.31]].forEach(args => solid(colliders, ...args));
-    const beacon = colorBeacon('#ffc580');
-    beacon.position.set(.9,.06,3.1);
-    beacon.userData.pick = 'bobo';
-    points.set('bobo', beacon.position);
-    picks.push(beacon);
-    beacons.push(beacon);
-    scene.add(beacon);
-    sun.position.set(-11, 12, 8);
+    for (const { id, x, z, tint } of boboMarkers) {
+      const beacon = colorBeacon(tint);
+      beacon.position.set(x, .06, z);
+      beacon.userData.pick = id;
+      points.set(id, beacon.position);
+      picks.push(beacon);
+      beacons.push(beacon);
+      scene.add(beacon);
+    }
+    sun.position.set(12, 11, 8);
     sun.shadow.camera.left = -14;
     sun.shadow.camera.right = 14;
     sun.shadow.camera.top = 13;
     sun.shadow.camera.bottom = -13;
     sun.shadow.normalBias = .018;
     sun.shadow.mapSize.set(1536,1536);
-    renderer.toneMappingExposure = 1.20;
+    renderer.toneMappingExposure = 1.11;
+    bounce.intensity = .32;
+    switchLighting(false);
+    const fall = fallingWater({ width: 1.06, drop: 6.7, tint: '#c4e0e7', rockLip: 1.92, density: .55 });
+    fall.position.set(4.65, -3.36, 9.77);
+    fall.rotation.y = .45;
+    const stream = fallingWater({ width: .87, drop: 1.27, tint: '#acc7c2', rockLip: 0, density: .53 });
+    stream.position.set(4.38, .025, 9.17);
+    stream.rotation.set(Math.PI / 2, 0, -.45);
+    scene.add(fall, stream);
+    const vapor = halo('#c2b9d1', 4.7, .28);
+    vapor.position.set(5.4, -6.25, 11.35);
+    scene.add(vapor);
+    const mist = cliffMist();
+    mist.position.set(0, -6.9, 0);
+    scene.add(mist);
+    falls.push(fall, stream, mist);
     const lamps = [[-4.51,2.04],[4.66,2.46],[1.84,7.2]];
     for (const [x,z] of lamps) {
       const light = new PointLight('#ffc07f', 18, 8, 2);
@@ -252,8 +273,12 @@ export async function createCampus(holder, area, options) {
     }
     const sculptingLoader = new GLTFLoader().setDRACOLoader(new DRACOLoader().setDecoderPath('/assets/world/draco/').setWorkerLimit(1));
     holder.dataset.art = 'loading';
-    import('./boboLook').then(({ finishBobo }) => finishBobo(scene, island, sculptingLoader, renderer, signal))
-      .then(finished => { if (!signal.aborted) holder.dataset.art = finished ? 'ready' : 'partial'; })
+    import('./boboLook').then(({ finishBobo }) => finishBobo(scene, island, sky, sculptingLoader, renderer, signal))
+      .then(finished => {
+        if (signal.aborted) return;
+        boboNeedsRender = true;
+        holder.dataset.art = finished ? 'ready' : 'partial';
+      })
       .catch(() => { if (!signal.aborted) holder.dataset.art = 'partial'; })
       .finally(() => sculptingLoader.dracoLoader.dispose());
   } else {
@@ -359,6 +384,7 @@ export async function createCampus(holder, area, options) {
     camera.aspect = width / height;
     camera.fov = area === 'world' && width < height ? 50 : 39;
     camera.updateProjectionMatrix();
+    boboNeedsRender = true;
   }
   const resizeObserver = new ResizeObserver(resize);
   resizeObserver.observe(holder);
@@ -445,7 +471,7 @@ export async function createCampus(holder, area, options) {
   }, useSignal);
 
   function switchLighting(day) {
-    const desired = palette[day ? 'day' : 'evening'];
+    const desired = day ? palette.day : isBobo ? boboEvening : palette.evening;
     scene.background.set(desired.bg);
     fog.color.set(desired.fog);
     sun.color.set(desired.key);
@@ -455,6 +481,7 @@ export async function createCampus(holder, area, options) {
     if (stars) stars.visible = !day;
     if (sky) sky.material.uniforms.day.value = Number(day);
     renderer.shadowMap.needsUpdate = true;
+    boboNeedsRender = true;
   }
 
   function walking(dt) {
@@ -489,7 +516,11 @@ export async function createCampus(holder, area, options) {
     last = stamp;
     elapsed += dt;
     if (motion === 'walk') walking(dt);
-    else orbit.update();
+    else {
+      orbit.update();
+      if (isBobo && reducedMotion && !boboNeedsRender) return;
+    }
+    boboNeedsRender = false;
     if (!reducedMotion && globe) globe.rotation.y = elapsed * .34;
     if (!reducedMotion && sky) sky.material.uniforms.time.value = elapsed;
     if (!reducedMotion) for (const waterfall of falls) waterfall.material.uniforms.time.value = elapsed;
@@ -500,7 +531,7 @@ export async function createCampus(holder, area, options) {
       animatingMonitor.update(step);
     }
     renderer.render(scene, camera);
-    if (options.onProject && motion === 'orbit' && area === 'world') {
+    if (options.onProject && motion === 'orbit' && exterior) {
       for (const [id, point] of points) {
         const projected = new Vector3(point.x, point.y + .8, point.z).project(camera);
         const x = (1 + projected.x) / 2, y = (1 - projected.y) / 2;

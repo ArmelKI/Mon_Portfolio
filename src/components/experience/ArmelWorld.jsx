@@ -3,7 +3,7 @@ import { ArrowDown, ArrowDownRight, ArrowLeft, ArrowRight, ArrowUp, ArrowUpRight
 import { journal, orderedProjects, projectHref, projectName } from '../../data/traversees';
 import { profile } from '../../data/profile';
 import { getText } from '../../data/projects';
-import { podiums, workstations } from '../../world/campusData';
+import { boboMarkers, podiums, workstations } from '../../world/campusData';
 import { useLanguage } from '../../context/LanguageContext';
 import { playNote } from '../../world/terrainAudio';
 
@@ -16,7 +16,14 @@ const featured = podiums.map(slug => orderedProjects.find(item => item.slug === 
 const projectImages = Object.fromEntries(featured.map(item => [item.slug, item.media.src]));
 const rooms = {
   lab: workstations,
-  bobo: [sites[0]],
+  bobo: [
+    { ...sites[0], tint: boboMarkers[0].tint, label: { fr: 'Mes racines', en: 'My roots' } },
+    {
+      id: 'marche', tint: boboMarkers[1].tint, label: { fr: 'Au marché', en: 'The market' },
+      description: { fr: 'Faso Pratique réunit des commerces, des services de proximité et des guides qu’on peut enregistrer pour les lire hors connexion.', en: 'Faso Pratique brings together shops, local services and practical guides you can save and read offline.' },
+      proof: { href: '/projets/faso-pratique/', label: { fr: 'Découvrir Faso Pratique', en: 'See Faso Pratique' } },
+    },
+  ],
   contact: [{ id: 'email', label: { fr: 'Correspondance', en: 'Correspondence' }, target: 'mailto:' + profile.email }],
   showroom: featured.map(project => ({ id: project.slug, label: { fr: projectName(project, 'fr'), en: projectName(project, 'en') }, target: projectHref(project.slug) })),
 };
@@ -145,17 +152,19 @@ export function CampusStage({ area = 'world', home = false, children }) {
     if (area === 'world') history.replaceState(null, '', home ? '/' : '/world/');
     engine.current?.focus(null);
   }
-  const label = area === 'world' ? (fr ? 'Les quatre îlots' : 'The four islands') : area === 'lab' ? (fr ? 'Postes du laboratoire' : 'Lab workstations') : area === 'contact' ? (fr ? 'Pavillon de contact' : 'Contact pavilion') : (fr ? 'Projets exposés' : 'Projects on display');
+  const label = area === 'world' ? (fr ? 'Les quatre îlots' : 'The four islands') :
+    area === 'bobo' ? 'Bobo-Dioulasso' : area === 'lab' ? (fr ? 'Postes du laboratoire' : 'Lab workstations') :
+      area === 'contact' ? (fr ? 'Pavillon de contact' : 'Contact pavilion') : (fr ? 'Projets exposés' : 'Projects on display');
 
   return <>
-    <section className={`campus-stage campus-stage--${area}${home ? ' campus-stage--home' : ''}`} data-rendering={status} data-classic={classic} aria-label={label}>
+    <section className={`campus-stage campus-stage--${area}${home ? ' campus-stage--home' : ''}`} data-rendering={status} data-classic={classic} data-motion={mode} aria-label={label}>
       <div className="campus-window" ref={scene} />
       <div className="campus-grading" aria-hidden="true" />
       {children}
-      {area === 'world' && status === 'ready' && mode === 'orbit' && <div className="campus-pins">{entries.map(item => <button
+      {(area === 'world' || area === 'bobo') && status === 'ready' && mode === 'orbit' && <div className="campus-pins">{entries.map(item => <button
         key={item.id} type="button" className="campus-pin" ref={node => { pins.current[item.id] = node; }}
         style={{ '--pin-accent': item.tint }} onClick={() => discover(item.id)} aria-pressed={picked === item.id} data-visible="false">
-        <MapPin size={14} aria-hidden="true" />{item.title}<span aria-hidden="true">{item.flag}</span></button>)}</div>}
+        <MapPin size={14} aria-hidden="true" />{item.label[language]}{item.flag && <span aria-hidden="true">{item.flag}</span>}</button>)}</div>}
       {!classic && status !== 'ready' && <div className="campus-status glass-scene" role="status">
         {status === 'idle' ? <button type="button" onClick={() => request(true)}>{fr ? 'Activer la scène 3D' : 'Enable the 3D scene'}</button> :
           status === 'loading' ? <><span className="campus-loading" />{fr ? 'Chargement des décors 3D…' : 'Loading the 3D environments…'}</> :

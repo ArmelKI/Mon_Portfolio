@@ -11,6 +11,8 @@ La géométrie des îlots, des salles et de la scène Dioulassoba est originale 
 | Roche | [Rock Face 03, Poly Haven](https://polyhaven.com/a/rock_face_03) | CC0 1.0 |
 | Bois | [Wood Planks Dirt, Rob Tuytel / Poly Haven](https://polyhaven.com/a/wood_planks_dirt) | CC0 1.0 |
 | Éclairage ambiant HDR | [Safari Sunset, Dimitrios Savva et Jarod Guest / Poly Haven](https://polyhaven.com/a/safari_sunset) | CC0 1.0 |
+| Horizon illustré de Bobo | Illustration originale générée pour Armel’s World. Projection partielle dans la vue 3D, composition en couches dans la vue hybride. | Ressource du portfolio |
+| Baobab, cascade, étal, lampadaire, maison et moto | Pack 01 fourni par Armel KI. Variantes 02, 02, 04, 02, 04 et 01. | Ressources du portfolio |
 | Décodeurs Draco | Version livrée par Three.js, dérivée de Google Draco | [Apache 2.0](./draco/LICENSE) |
 
 Les informations sur la licence CC0 de Poly Haven sont disponibles [sur le site de la bibliothèque](https://polyhaven.com/license).
