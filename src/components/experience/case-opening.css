@@ -1,0 +1,65 @@
+.case-opening { width: var(--shell-cross); margin: clamp(.85rem,3vw,2rem) auto clamp(1.3rem,4vw,3.8rem); }
+.case-opening h1 { font: 400 clamp(4.05rem,10vw,8.35rem)/.82 var(--display-cross); letter-spacing: -.032em; margin: .35rem 0 .65rem; overflow-wrap: anywhere; }
+.case-opening-label { display: flex; align-items: center; gap: .42rem; font-size: .79rem; font-weight: 690; }
+.case-opening-label svg, .case-opening-action svg { flex: 0 0 auto; }
+.case-opening-action { display: inline-flex; align-items: center; justify-content: space-between; gap: .55rem; min-height: 2.85rem; padding: .38rem .72rem; font-size: .87rem; font-weight: 735; text-decoration: none; }
+.trip-opening { color: #fff0dc; background: #2e211d; border: 1px solid #6c4739; display: grid; grid-template-columns: minmax(0, .87fr) minmax(0, 1.13fr); min-width: 0; }
+.trip-copy { align-self: center; padding: clamp(1.05rem,4vw,4.2rem); }
+.trip-copy .case-opening-label { color: #f0ba95; }
+.trip-copy h1 { color: #fac18d; }
+.trip-line { display: flex; flex-wrap: wrap; align-items: center; gap: .42rem; border-block: 1px solid #a87d66; padding-block: .52rem; margin-block: .85rem; font-size: clamp(.9rem,2.1vw,1.35rem); font-weight: 715; }
+.trip-copy p:not(.case-opening-label,.trip-line) { color: #f4e1d1; max-width: 40ch; line-height: 1.47; }
+.trip-copy .case-opening-action { margin-block: .9rem .5rem; color: #2a1c17; background: #ffca98; }
+.trip-copy .case-opening-action:hover { background: #ffe2bd; }
+.trip-copy .case-opening-note { font-size: .79rem; }
+.trip-evidence { display: grid; justify-items: center; align-content: start; gap: .55rem; padding: clamp(.8rem,2.5vw,1.8rem); border-inline-start: 1px dashed #c69676; background: #3a2823; }
+.trip-steps { width: 100%; display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: .35rem; }
+.trip-steps button { min-height: 2.75rem; min-width: 0; padding: .22rem .3rem; border: 1px solid #be9479; color: #fff2e4; font-weight: 670; font-size: clamp(.7rem,2vw,.86rem); }
+.trip-steps button[aria-pressed=true], .trip-steps button:hover { color: #241913; background: #ffca98; }
+.trip-opening :focus-visible { outline-color: #ffca98; }
+.trip-image { width: 100%; display: grid; justify-items: center; margin: 0; gap: .5rem; }
+.trip-image img { display: block; width: auto; height: clamp(16rem,39vh,22rem); max-width: 100%; object-fit: contain; border-radius: .65rem; outline: 1px solid #e8c1a8; background: #fff8f1; }
+.trip-image figcaption { color: #f1dfd1; align-self: start; min-height: 2.4rem; max-width: 47ch; text-align: center; font-size: .77rem; }
+.kanban-opening { padding: clamp(1.05rem,4vw,3.5rem); background: #e8e7f2; border-block: 1px solid #b5b1c8; }
+.kanban-copy { display: grid; grid-template-columns: minmax(0,1fr) minmax(11rem,.62fr); gap: .35rem 1.3rem; align-items: end; }
+.kanban-copy .case-opening-label { grid-column: 1/-1; color: #583f74; }
+.kanban-copy h1 { color: #2c263f; font-size: clamp(3.35rem,8vw,6.6rem); line-height: .96; }
+.kanban-copy > p:last-child { color: #3b3650; padding-bottom: .65rem; font-size: .93rem; }
+.kanban-desk { display: grid; gap: .6rem; padding: .85rem; background: #f8f6fc; border: 1px solid #ada7c1; color: #2d243b; }
+.kanban-desk-header { display: flex; align-items: flex-start; justify-content: space-between; gap: .45rem; }
+.kanban-desk-header p { color: #5b4472; font-size: .72rem; font-weight: 700; }
+.kanban-desk-header h2 { font: 400 clamp(1.85rem,4.7vw,3.1rem)/.96 var(--display-cross); }
+.kanban-desk > p { font-size: .83rem; }
+.kanban-reset { display: grid; place-items: center; min-height: 2.75rem; min-width: 2.75rem; border: 1px solid #afa4c2; background: #ede8f3; }
+.kanban-columns { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: .35rem; }
+.kanban-columns button { display: flex; flex-direction: column; min-width: 0; min-height: 6rem; align-items: flex-start; gap: .3rem; padding: clamp(.32rem,1vw,.65rem); text-align: start; border: 1px solid #b3a9c5; background: #f3eff8; }
+.kanban-columns button[aria-pressed=true] { border-color: #573b78; background: #e6dcef; }
+.kanban-columns button > span:first-child { font-size: .77rem; font-weight: 730; }
+.kanban-task { display: flex; flex-wrap: wrap; align-items: flex-start; gap: .28rem; width: 100%; min-width: 0; padding: .32rem; background: white; border: 1px solid #c9bad9; font-size: .74rem; line-height: 1.17; overflow-wrap: anywhere; }
+.kanban-status { display: flex; align-items: center; gap: .3rem; }
+.kanban-desk .case-opening-action { justify-self: start; color: #fff1e0; background: #4a3363; }
+.kanban-desk .case-opening-action:hover { background: #69477f; }
+.sales-opening { color: #f4efd6; background: #243328; padding: clamp(1.05rem,4vw,3.6rem); }
+.sales-opening h1 { color: #dce8b6; }
+.sales-heading p:last-of-type { max-width: 66ch; }
+.sales-jump { min-height: 2.75rem; display: inline-flex; align-items: center; gap: .35rem; margin-top: .4rem; font-size: .84rem; font-weight: 700; }
+.sales-opening .axinafa-trial { margin: .7rem 0 0; padding: 1rem 0 0; background: transparent; border-top: 1px solid #81a272; align-items: start; }
+.sales-opening .axinafa-trial h2 { font-size: clamp(2.1rem,4.3vw,4rem); }
+.sales-opening :focus-visible { outline-color: #dfefb3; }
+.case-file > .case-actions:first-child { margin-block: 0 1rem; }
+@media (max-width: 700px) {
+  .trip-opening, .kanban-copy { grid-template-columns: minmax(0,1fr); }
+  .trip-evidence { border-inline-start: 0; border-top: 1px dashed #c69676; }
+  .kanban-copy h1 { margin-block: .2rem .25rem; }
+}
+@media (max-width: 400px) {
+  .kanban-columns { grid-template-columns: 1fr; }
+  .kanban-columns button { min-height: 2.75rem; flex-direction: row; align-items: center; justify-content: space-between; gap: .5rem; }
+  .kanban-columns button > span:first-child { white-space: nowrap; }
+  .kanban-task { flex-wrap: nowrap; width: auto; }
+  .kanban-task svg { flex: 0 0 auto; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .trip-image, .kanban-task { animation: case-step-in .23s ease-out both; }
+  @keyframes case-step-in { from { opacity: .63; translate: 0 .25rem; } }
+}

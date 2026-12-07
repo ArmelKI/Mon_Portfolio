@@ -21,8 +21,8 @@ import NeuralLab from './NeuralLab';
 import QuorumLab from './QuorumLab';
 import ProjectReel from './ProjectReel';
 import ProjectStage from './ProjectStage';
-import { hasProjectStage } from '../../data/project-compositions';
-import AxinafaTrial from './AxinafaTrial';
+import { hasProjectStage, openingProjects } from '../../data/project-compositions';
+import CaseOpening from './CaseOpening';
 import SqlCompilerProof from './SqlCompilerProof';
 import './motion-rooms.css';
 
@@ -56,7 +56,7 @@ export function ProjectsPage() {
     return filter && (Object.hasOwn(editorial, filter) || Object.hasOwn(themes, filter)) ? filter : 'all';
   });
   const [search, setSearch] = useState('');
-  const [withDemo, setWithDemo] = useState(false);
+  const [withDemo, setWithDemo] = useState(() => new URLSearchParams(location.search).get('demo') === '1');
   const groups = { ...editorial, ...themes };
   const cleanSearch = normalize(search.trim());
   const matches = orderedProjects.filter(project => (chapter === 'all' || groups[chapter].slugs.includes(project.slug))
@@ -118,7 +118,6 @@ function CaseActions({ project, language, copy }) {
   const visit = encodeURIComponent((fr ? 'Démonstration — ' : 'Walkthrough — ') + projectName(project, language));
   return (
     <div className="case-actions">
-      {project.slug === 'axinafa-ai' && <a className="cross-button cross-button--primary" href="#operation">{fr ? 'Analyser une opération' : 'Analyse an operation'}<ArrowDownRight aria-hidden="true" /></a>}
       {project.slug === 'fasopport' && <a className="cross-button cross-button--primary" href="/laboratoire/#rapprochement">{fr ? 'Comparer des profils fictifs' : 'Compare sample profiles'} <ArrowUpRight aria-hidden="true" /></a>}
       {project.demoUrl && <a className="cross-button cross-button--primary" href={project.demoUrl} target={project.demoUrl.startsWith('/laboratoire/') ? undefined : '_blank'} rel="noreferrer">{getText(project.demoLabel, language) || copy.demo}<ArrowUpRight aria-hidden="true" /></a>}
       {project.recordedProof === 'sql67' && <a className="cross-button cross-button--primary" href="#execution">{fr ? 'Comparer les exécutions' : 'Compare runs'}<ArrowDownRight aria-hidden="true" /></a>}
@@ -135,17 +134,18 @@ export function CasePage({ project }) {
   const fr = language === 'fr';
   const notes = [[t.projects.problem, project.problem], [t.projects.built, project.built], [t.projects.challenge, project.challenge], [t.projects.result, project.result], [t.projects.state, project.limitations]].filter(([, value]) => value);
   const images = [project.media, ...(project.gallery ?? [])].filter(Boolean);
-  const stage = hasProjectStage(project);
+  const hasOpening = openingProjects.includes(project.slug);
+  const stage = !hasOpening && hasProjectStage(project);
+  const actions = <CaseActions project={project} language={language} copy={t.projects} />;
   return (
     <main id="contenu" className="crossing-content case-page">
       <div className="case-top terrain-shell"><a className="cross-link" href="/projets/"><ArrowLeft aria-hidden="true" />{fr ? 'Tous les projets' : 'All projects'}</a></div>
-      <PageIntro label={getText(project.status, language)} title={projectName(project, language)}
-        description={getText(project.summary ?? project.description, language)}>
-        <CaseActions project={project} language={language} copy={t.projects} />
-      </PageIntro>
+      {hasOpening ? <CaseOpening project={project} language={language} />
+        : <PageIntro label={getText(project.status, language)} title={projectName(project, language)}
+          description={getText(project.summary ?? project.description, language)}>{actions}</PageIntro>}
       <div className="terrain-shell case-file">
+        {hasOpening && actions}
         {stage && <ProjectStage project={project} language={language} />}
-        {project.slug === 'axinafa-ai' && <AxinafaTrial />}
         {images.length > 1
           ? <CaseGallery key={project.slug} images={images} label={projectName(project, language)} language={language} />
           : !stage && project.media && <figure className={`case-image case-image--${project.slug}`}><ProjectThumbnail project={project} language={language} />{project.media.caption && <figcaption>{getText(project.media.caption, language)}</figcaption>}</figure>}

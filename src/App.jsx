@@ -5,11 +5,12 @@ import { directNav, getPage } from './data/traversees';
 import { profile } from './data/profile';
 import PortfolioHome from './components/experience/PortfolioHome';
 import LibraryRoom from './components/experience/LibraryRoom';
+import PortfolioGuide from './components/experience/PortfolioGuide';
 import { CasePage, ContactPage, JourneyPage, LabPage, MissingPage, ProjectsPage } from './components/experience/Pages';
 
 const headerIcons = [Home, Layers3, Route, FlaskConical, LibraryBig];
 
-function PortalHeader() {
+function PortalHeader({ project }) {
   const { language, setLanguage } = useLanguage();
   const fr = language === 'fr';
   return (
@@ -24,7 +25,10 @@ function PortalHeader() {
           })}
           <a href="/contact/" aria-current={location.pathname === '/contact/' ? 'page' : undefined}><Mail aria-hidden="true" />Contact</a>
         </nav>
-        <button type="button" className="cross-language" lang={fr ? 'en' : 'fr'} onClick={() => setLanguage(fr ? 'en' : 'fr')} aria-label={fr ? 'Switch to English' : 'Passer en français'}><Globe2 size={13} aria-hidden="true" />{fr ? 'FR' : 'EN'}</button>
+        <div className="portal-tools">
+          <PortfolioGuide project={project?.slug} />
+          <button type="button" className="cross-language" lang={fr ? 'en' : 'fr'} onClick={() => setLanguage(fr ? 'en' : 'fr')} aria-label={fr ? 'Switch to English' : 'Passer en français'}><Globe2 size={13} aria-hidden="true" />{fr ? 'FR' : 'EN'}</button>
+        </div>
       </div>
     </header>
   );
@@ -75,7 +79,7 @@ export default function App() {
   return (
     <div className="crossing-site universe-site" data-view={kind}>
       <a className="skip-link" href="#contenu">{t.skip}</a>
-      <PortalHeader />
+      <PortalHeader project={project} />
       {content}
       <PortalFooter />
     </div>

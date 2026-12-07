@@ -1,0 +1,94 @@
+import { useState } from 'react';
+import { ArrowDown, ArrowRight, ArrowUpRight, BusFront, CalendarDays, Check, ClipboardList, RotateCcw } from 'lucide-react';
+import { getText } from '../../data/projects';
+import AxinafaTrial from './AxinafaTrial';
+import './case-opening.css';
+
+const tripSteps = [
+  { fr: 'Départs', en: 'Departures' },
+  { fr: 'Place', en: 'Seat' },
+  { fr: 'Récapitulatif', en: 'Summary' },
+];
+
+function TripOpening({ project, language }) {
+  const fr = language === 'fr';
+  const [step, setStep] = useState(0);
+  const image = [project.media, ...project.gallery][step];
+  return <section className="case-opening trip-opening" aria-labelledby="trip-title">
+    <div className="trip-copy">
+      <p className="case-opening-label"><BusFront size={17} aria-hidden="true" />{fr ? 'Application Flutter' : 'Flutter app'}</p>
+      <h1 id="trip-title">Ankata</h1>
+      <p className="trip-line">Ouagadougou <ArrowRight size={20} aria-hidden="true" /> Bobo-Dioulasso</p>
+      <p>{fr ? 'Comparer les départs, voir les places disponibles et retrouver son choix avant de payer. C’est le trajet que j’ai voulu rendre plus simple avec Ankata.' : 'Compare departures, see which seats are available and review your selection before paying. That is the journey I set out to simplify with Ankata.'}</p>
+      <a className="case-opening-action" href={project.demoUrl} target="_blank" rel="noreferrer">{fr ? 'Choisir un trajet dans Ankata' : 'Choose a trip in Ankata'}<ArrowUpRight size={18} aria-hidden="true" /></a>
+      <p className="case-opening-note">{fr ? 'La démo utilise des trajets, tarifs et places fictifs. L’essai se termine au récapitulatif.' : 'The demo uses fictional routes, fares and seats. It ends on the trip summary.'}</p>
+    </div>
+    <div className="trip-evidence">
+      <div className="trip-steps" role="group" aria-label={fr ? 'Étapes du trajet dans Ankata' : 'Ankata trip steps'}>
+        {tripSteps.map((label, index) => <button key={label.en} type="button" aria-pressed={step === index} onClick={() => setStep(index)}>{label[language]}</button>)}
+      </div>
+      <figure key={image.src} className="trip-image">
+        <img src={image.src} alt={getText(image.alt, language)} width={image.width} height={image.height} decoding="async" />
+        <figcaption>{getText(image.caption ?? image.alt, language)}</figcaption>
+      </figure>
+    </div>
+  </section>;
+}
+
+const columns = [
+  { fr: 'À venir', en: 'Upcoming' },
+  { fr: 'En cours', en: 'In progress' },
+  { fr: 'Terminé', en: 'Done' },
+];
+
+function KanbanOpening({ project, language }) {
+  const fr = language === 'fr';
+  const [selected, setSelected] = useState(0);
+  const task = fr ? 'Valider le brief de l’atelier' : 'Approve the workshop brief';
+  return <section className="case-opening kanban-opening" aria-labelledby="kanban-opening-title">
+    <div className="kanban-copy">
+      <p className="case-opening-label"><ClipboardList size={17} aria-hidden="true" />{fr ? 'Projet d’équipe · Télécom Nancy' : 'Team project · Télécom Nancy'}</p>
+      <h1 id="kanban-opening-title">{fr ? 'Prospection TNS' : 'TNS Prospector'}</h1>
+      <p>{fr ? 'Après un rendez-vous avec un client, l’équipe doit passer de la discussion au travail à faire. Le Kanban permet à chacun de voir les prochaines échéances et ce qui a déjà commencé.' : 'After meeting a client, the team needs to turn the conversation into action. The board helps everyone see upcoming milestones and what is already in progress.'}</p>
+    </div>
+    <div className="kanban-desk">
+      <div className="kanban-desk-header">
+        <div><p>{fr ? 'Essai rapide · Dossier fictif' : 'Quick trial · Fictional case'}</p><h2>{fr ? 'Portail des ateliers' : 'Workshop portal'}</h2></div>
+        <button type="button" className="kanban-reset" onClick={() => setSelected(0)} aria-label={fr ? 'Réinitialiser le jalon' : 'Reset the milestone'}><RotateCcw size={19} aria-hidden="true" /></button>
+      </div>
+      <p>{fr ? 'Déplace le jalon en choisissant une colonne.' : 'Move the milestone by choosing a column.'}</p>
+      <div className="kanban-columns" role="group" aria-label={fr ? 'Statut du jalon' : 'Milestone status'}>
+        {columns.map((label, index) => <button key={label.en} type="button" aria-pressed={selected === index} aria-label={label[language]} onClick={() => setSelected(index)}>
+          <span>{label[language]}</span>
+          {selected === index && <span className="kanban-task"><CalendarDays size={16} aria-hidden="true" /><strong>{task}</strong></span>}
+        </button>)}
+      </div>
+      <p className="kanban-status" role="status"><Check size={17} aria-hidden="true" />{task} · {columns[selected][language]}</p>
+      <a className="case-opening-action" href={project.demoUrl} target="_blank" rel="noreferrer">{fr ? 'Ouvrir la démo complète' : 'Open the full demo'}<ArrowUpRight size={18} aria-hidden="true" /></a>
+    </div>
+  </section>;
+}
+
+function SalesOpening({ language }) {
+  const fr = language === 'fr';
+  return <section className="case-opening sales-opening" aria-labelledby="sales-title">
+    <div className="sales-heading">
+      <p className="case-opening-label">{fr ? 'Carnet d’activité · Prototype de concours' : 'Sales journal · Competition prototype'}</p>
+      <h1 id="sales-title">AxiNafa</h1>
+      <p>{fr ? 'Une commerçante vient de vendre deux bouteilles de jus. Comment garder une trace de cette vente pour l’intégrer plus tard à son dossier de financement ?' : 'A shopkeeper just sold two bottles of juice. How can she keep a record of the sale to include in a future financing file?'}</p>
+      <a className="sales-jump" href="#operation">{fr ? 'Analyser une opération' : 'Analyse an operation'}<ArrowDown size={17} aria-hidden="true" /></a>
+    </div>
+    <AxinafaTrial />
+  </section>;
+}
+
+const openings = {
+  ankata: TripOpening,
+  'tns-prospector': KanbanOpening,
+  'axinafa-ai': SalesOpening,
+};
+
+export default function CaseOpening({ project, language }) {
+  const Opening = openings[project.slug];
+  return <Opening project={project} language={language} />;
+}
