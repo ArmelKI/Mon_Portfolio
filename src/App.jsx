@@ -1,16 +1,17 @@
 import { useEffect } from 'react';
-import { ArrowUpRight, FlaskConical, Github, Globe2, Home, Layers3, Linkedin, Mail, Route } from 'lucide-react';
+import { ArrowUpRight, FlaskConical, Github, Globe2, Home, Layers3, LibraryBig, Linkedin, Mail, Route } from 'lucide-react';
 import { useLanguage } from './context/LanguageContext';
 import { directNav, getPage } from './data/traversees';
 import { profile } from './data/profile';
-import { BoboDiorama, CinematicHome, CinematicWorld } from './components/experience/ArmelWorld';
+import { BoboDiorama, CinematicWorld } from './components/experience/ArmelWorld';
+import PortfolioHome from './components/experience/PortfolioHome';
 import BoboLayers from './components/experience/BoboLayers';
 import BoboArrival from './components/experience/BoboArrival';
 import LibraryRoom from './components/experience/LibraryRoom';
 import WorldHome from './components/experience/WorldHome';
 import { CasePage, ContactPage, JourneyPage, LabPage, MissingPage, ProjectsPage } from './components/experience/Pages';
 
-const headerIcons = [Home, Globe2, Layers3, Route, FlaskConical];
+const headerIcons = [Home, Globe2, Layers3, Route, FlaskConical, LibraryBig];
 
 function PortalHeader() {
   const { language, setLanguage } = useLanguage();
@@ -67,7 +68,7 @@ export default function App() {
     document.title = `${label} — Armel KI`;
   }, [kind, language, project]);
 
-  let content = <CinematicHome />;
+  let content = <PortfolioHome />;
   if (kind === 'world') content = <CinematicWorld />;
   if (kind === 'bobo') {
     const view = new URLSearchParams(location.search).get('vue');

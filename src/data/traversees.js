@@ -87,6 +87,7 @@ export const directNav = [
   { href: '/projets/', label: words('Projets', 'Projects') },
   { href: '/parcours/', label: words('Parcours', 'Journey') },
   { href: '/laboratoire/', label: words('Armel’s Lab', 'Armel’s Lab') },
+  { href: '/bibliotheque/', label: words('Bibliothèque', 'Library') },
 ];
 
 export function getPage(pathname, hash) {

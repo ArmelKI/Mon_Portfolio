@@ -97,6 +97,10 @@ export const projects = [
       summary: l('Une dépense fictive est catégorisée par règles. Le tableau de bord se met à jour, les facteurs du pré-score sont visibles et un dossier PDF est exporté.', 'A fictional expense is categorized with rules. The dashboard updates, the preliminary score factors are visible, and the sample PDF is exported.'),
     },
     media: { src: '/assets/images/axinafa-app.png', width: 1440, height: 1000, alt: l('Dashboard AxiNafa avec données fictives et score explicable.', 'AxiNafa dashboard with fictional data and an explainable score.') },
+    gallery: [
+      { src: '/assets/images/projects/axinafa-saisie.webp', width: 860, height: 1860, alt: l('Une vente fictive de jus saisie sur mobile et catégorisée avant enregistrement.', 'A fictional juice sale entered on mobile and categorised before saving.') },
+      { src: '/assets/images/projects/axinafa-score.webp', width: 860, height: 1860, alt: l('Le pré-score et les facteurs qui expliquent sa valeur, sur données fictives.', 'The preliminary score and the factors behind it, using fictional data.') },
+    ],
   },
 ];
 

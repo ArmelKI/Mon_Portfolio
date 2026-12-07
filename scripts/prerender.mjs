@@ -34,7 +34,7 @@ const credentialLinks = certifications.filter(item => selectedCredentialIds.incl
 
 const islandLinks = `<ul>${journal.map(chapter => `<li>${href('/parcours/#' + chapter.id, chapter.title + ' · ' + chapter.chapter.fr)}</li>`).join('')}</ul>`;
 add('/', 'Armel KI', journeyProfile.short.fr, `
-  <p>${href(boboVisitHref, 'Entrer à Bobo')} · ${href('/world/', 'Explorer mon univers')} · ${href('/projets/', 'Voir les projets')}</p>${islandLinks}`);
+  <p>${href('/parcours/#voyage', 'Suivre mon parcours')} · ${href('/projets/axinafa-ai/', 'Découvrir AxiNafa')} · ${href('/projets/', 'Voir les projets')} · ${href(boboVisitHref, 'Entrer à Bobo')}</p>`);
 add('/world/', 'Armel’s World', 'Quatre îlots pour découvrir mes origines, mon parcours et les systèmes que je construis.', islandLinks + href('/world/bobo/', 'Entrer à Bobo-Dioulasso') + ' · ' + href('/bibliotheque/', 'Visiter la bibliothèque'));
 add('/world/bobo/', 'Bobo-Dioulasso', journal[0].description.fr, `<p>${href(chapterHref('toussiana'), 'Toussiana · 2016')} · ${href(chapterHref('hounde-prevention'), 'Houndé · 2019')} · ${href('/parcours/#bobo', 'Lire mon histoire')} · ${href('/projets/faso-pratique/', 'Découvrir Faso Pratique')}</p>`);
 add('/contact/', 'Contact', 'Contacter Armel Stéphane Novak KI pour parler d’un projet.', `<p>${href('mailto:' + profile.email,'M’écrire')} · ${href(profile.socials.linkedin,'LinkedIn')} · ${href(profile.socials.github,'GitHub')}</p>`);
@@ -63,12 +63,12 @@ for (const project of orderedProjects) {
   add(projectHref(project.slug), projectName(project, 'fr'), overview, `
     <p>${escapeHtml(fr(project.status))}</p>
     ${links.length ? `<p>${links.join(' · ')}</p>` : ''}
-    ${project.media ? `<figure><img src="${escapeHtml(project.media.src)}" alt="${escapeHtml(fr(project.media.alt))}" width="${project.media.width}" height="${project.media.height}" style="max-width:100%;height:auto"></figure>` : ''}
+    ${[project.media, ...(project.gallery ?? [])].filter(Boolean).map(image => `<figure><img src="${escapeHtml(image.src)}" alt="${escapeHtml(fr(image.alt))}" width="${image.width}" height="${image.height}" loading="lazy" style="max-width:100%;height:auto;max-height:85vh;object-fit:contain"><figcaption>${escapeHtml(fr(image.caption ?? image.alt))}</figcaption></figure>`).join('')}
     ${body}<p>${escapeHtml(project.stack.join(' · '))}</p>`);
 }
 
 add('/parcours/', 'Parcours', 'De l’internat de Toussiana en 2016 aux olympiades de Chiba, puis à l’ingénierie, à l’IA et à l’entrepreneuriat.',
-  storyIndex + stories + `<section id="chronologie"><h2>Les étapes du parcours</h2><ol>${milestones}</ol></section>
+  storyIndex + stories + `<section id="voyage"><div id="chronologie"><h2>Les étapes du parcours</h2><ol>${milestones}</ol></div></section>
   <article id="portrait"><h2>${escapeHtml(journeyProfile.motto.fr)}</h2><p>${escapeHtml(journeyProfile.long.fr)}</p></article>
   <section id="chapitres"><h2>Les quatre lieux</h2>${chapterList}</section><section id="certifications"><h2>Certifications</h2><ul>${credentialLinks}</ul>${href('/bibliotheque/', 'Entrer dans la bibliothèque')}</section><section id="contact"><h2>Contact</h2>${href('mailto:' + profile.email, 'M’écrire')}</section>`);
 

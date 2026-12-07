@@ -14,6 +14,7 @@ import Workshop from '../sections/Workshop';
 import Coordination from './Coordination';
 import MatchingLab from './MatchingLab';
 import JourneyRoom from './JourneyRoom';
+import CaseGallery from './CaseGallery';
 import { CampusStage } from './ArmelWorld';
 
 const normalize = (value) => value.toLocaleLowerCase().normalize('NFD').replace(/\p{Diacritic}/gu, '');
@@ -123,6 +124,7 @@ export function CasePage({ project }) {
   const { language, t } = useLanguage();
   const fr = language === 'fr';
   const notes = [[t.projects.problem, project.problem], [t.projects.built, project.built], [t.projects.challenge, project.challenge], [t.projects.result, project.result], [t.projects.state, project.limitations]].filter(([, value]) => value);
+  const images = [project.media, ...(project.gallery ?? [])].filter(Boolean);
   return (
     <main id="contenu" className="crossing-content case-page">
       <div className="case-top terrain-shell"><a className="cross-link" href="/projets/"><ArrowLeft aria-hidden="true" />{fr ? 'Tous les projets' : 'All projects'}</a></div>
@@ -131,7 +133,9 @@ export function CasePage({ project }) {
         <CaseActions project={project} language={language} copy={t.projects} />
       </PageIntro>
       <div className="terrain-shell case-file">
-        {project.media && <figure className={`case-image case-image--${project.slug}`}><ProjectThumbnail project={project} language={language} />{project.media.caption && <figcaption>{getText(project.media.caption, language)}</figcaption>}</figure>}
+        {images.length > 1
+          ? <CaseGallery key={project.slug} images={images} label={projectName(project, language)} language={language} />
+          : project.media && <figure className={`case-image case-image--${project.slug}`}><ProjectThumbnail project={project} language={language} />{project.media.caption && <figcaption>{getText(project.media.caption, language)}</figcaption>}</figure>}
         <div className="case-file-body">
           {notes.length > 0 && <section aria-label={fr ? 'Étude de cas' : 'Case study'}>
             {notes.map(([heading, content]) => <div className="case-section" key={heading}><h2>{heading}</h2><p>{getText(content, language)}</p></div>)}
@@ -149,13 +153,6 @@ export function CasePage({ project }) {
           <h2 id="video-title">{fr ? 'Parcours filmé' : 'Recorded walkthrough'}</h2>
           <p>{getText(project.video.summary, language)}</p>
           <video controls playsInline preload="none" aria-labelledby="video-title"><source src={project.video.src} type="video/mp4" /><a href={project.video.src}>{fr ? 'Ouvrir la vidéo' : 'Open the video'}</a></video>
-        </section>}
-        {project.gallery?.length > 0 && <section className="case-gallery" aria-labelledby="gallery-title">
-          <h2 id="gallery-title">{fr ? 'Autres vues du parcours' : 'More views of the journey'}</h2>
-          <div>{project.gallery.map(item => <figure key={item.src}>
-            <img src={item.src} alt={getText(item.alt, language)} width={item.width} height={item.height} loading="lazy" decoding="async" />
-            <figcaption>{getText(item.alt, language)}</figcaption>
-          </figure>)}</div>
         </section>}
       </div>
     </main>

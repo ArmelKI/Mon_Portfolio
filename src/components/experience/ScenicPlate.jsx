@@ -22,7 +22,7 @@ function resetDepth(event) {
   event.currentTarget.style.removeProperty('--plate-y');
 }
 
-export default function ScenicPlate({ area, home, entries, language, picked, onPick, images }) {
+export default function ScenicPlate({ area, entries, language, picked, onPick, images }) {
   const plate = scenicPlates[area];
   if (!plate) return null;
   const imageBase = `/assets/images/universe/scenes/${plate}`;
@@ -47,7 +47,7 @@ export default function ScenicPlate({ area, home, entries, language, picked, onP
         const [x, y] = pins[entry.id];
         const style = { '--site-x': x + '%', '--site-y': y + '%', '--site-mobile-x': ((x - 19) / .81) + '%', '--pin-accent': entry.tint };
         const body = <><Icon size={15} aria-hidden="true" />{entry.label[language]}</>;
-        if (home || area !== 'world') return <a className="scenic-pin" href={home ? '/world/#' + entry.id : entry.target} key={entry.id} style={style}>{body}</a>;
+        if (area !== 'world') return <a className="scenic-pin" href={entry.target} key={entry.id} style={style}>{body}</a>;
         return <button type="button" className="scenic-pin" key={entry.id} style={style} onClick={() => onPick(entry.id)} aria-pressed={picked === entry.id}>{body}</button>;
       })}
     </div>

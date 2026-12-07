@@ -18,19 +18,19 @@ export const journeyChapters = [
     id: 'mathematiques', places: ['chiba'], title: text('Les mathématiques', 'Mathematics'),
     summary: text('De la résolution de problèmes aux olympiades de Chiba.', 'From problem solving to the Olympiad in Chiba.'),
     story: text(
-      'En juillet 2023, j’ai représenté le Burkina Faso à l’Olympiade internationale de mathématiques à Chiba, au Japon. Ce qui me plaît dans une preuve, c’est de pouvoir reprendre le raisonnement étape par étape et expliquer ce qui le fait tenir. J’applique cette même exigence quand je teste un algorithme.',
-      'In July 2023, I represented Burkina Faso at the International Mathematical Olympiad in Chiba, Japan. What I enjoy about proof is being able to retrace an argument step by step and explain why it works. I bring the same discipline to testing an algorithm.',
+      'En juillet 2023, j’ai représenté le Burkina Faso à l’Olympiade internationale de mathématiques à Chiba, au Japon. Deux ans plus tard, à Bobo, j’ai remporté le premier prix des Olympiades de culture générale et de mathématiques du MJRA.',
+      'In July 2023, I represented Burkina Faso at the International Mathematical Olympiad in Chiba, Japan. Two years later, in Bobo, I won first prize in the MJRA General Knowledge and Mathematics Olympiad.',
     ),
-    links: [link('https://www.imo-official.org/results/individual/year/2023/', 'Consulter le registre officiel de l’IMO', 'See the official IMO record'), link('/laboratoire/#enigme', 'Résoudre une intégrale', 'Solve an integral')],
+    links: [link('https://www.imo-official.org/results/individual/country/BFA/', 'Consulter le registre officiel de l’IMO', 'See the official IMO record'), link('https://www.linkedin.com/in/armel-stephane-novak-ki/recent-activity/all/', 'Retrouver mon annonce du prix MJRA', 'Find my post about the MJRA award'), link('/laboratoire/#enigme', 'Résoudre une intégrale', 'Solve an integral')],
   },
   {
     id: 'engagement', places: ['bobo'], title: text('Mon engagement', 'Community and leadership'),
     summary: text('Le Club de génie logiciel et les campagnes de prévention.', 'The Software Engineering Club and community prevention campaigns.'),
     story: text(
-      'À Houndé, j’ai participé de 2019 à 2026 à des campagnes saisonnières de chimioprévention du paludisme, en accompagnant les familles sur le terrain. Au lycée de Bobo, j’ai été trésorier puis président du bureau des élèves. À la CPGE MENAPLN Bobo, j’ai présidé le Club de génie logiciel et animé des ateliers de développement.',
-      'From 2019 to 2026, I worked with families in Houndé as part of seasonal malaria prevention campaigns. At school in Bobo, I served as treasurer and then president of the student association. At CPGE MENAPLN Bobo, I chaired the Software Engineering Club and led development workshops.',
+      'À Houndé, j’ai accompagné des familles lors des campagnes saisonnières de prévention du paludisme, de 2019 à 2026. À Bobo, j’ai présidé le Club de génie logiciel en prépa puis rejoint l’équipe d’organisation du forum 10 000 Codeurs du 28 juin 2025, où des jeunes pouvaient découvrir les métiers du numérique. En 2026, avec Abdoul Rafic Nignan, j’ai réalisé « 120 secondes chrono », une vidéo sur les usages responsables du numérique.',
+      'From 2019 to 2026, I worked with families in Houndé during seasonal malaria prevention campaigns. In Bobo, I chaired the Software Engineering Club while in preparatory classes and joined the organising team for the 10,000 Coders forum on 28 June 2025, where young people could explore careers in tech. In 2026, Abdoul Rafic Nignan and I made “120 secondes chrono”, a short video about using technology responsibly.',
     ),
-    links: [link('https://www.linkedin.com/posts/armel-st%C3%A9phane-novak-ki-40a780275_leadership-softwareengineering-innovation-activity-7294729340783583233-2wBP', 'Lire mon annonce au club', 'Read my club announcement')],
+    links: [link('https://www.linkedin.com/posts/armel-st%C3%A9phane-novak-ki-40a780275_leadership-softwareengineering-innovation-activity-7294729340783583233-2wBP', 'Lire mon annonce au club', 'Read my club announcement'), link('https://10000codeurs.com/bobo-dioulasso/', 'Voir le programme du forum à Bobo', 'See the Bobo forum programme'), link('https://fr.linkedin.com/posts/armel-stephane-novak-ki_cette-vid%C3%A9o-m%C3%A9rite-d%C3%AAtre-mont%C3%A9e-%C3%A0-toute-activity-7528153333547839488-exbb', 'Retrouver « 120 secondes chrono »', 'Find “120 secondes chrono”')],
   },
   {
     id: 'etudes', places: ['bobo', 'nancy'], title: text('Mon parcours académique', 'My education'),
@@ -280,8 +280,8 @@ export const journeyTimeline = [
       "Second preparatory year, with a growing focus on computing.",
     ),
     detail: text(
-      "En deuxième année de classes préparatoires, j’ai poursuivi mes études en mathématiques et en physique tout en approfondissant la programmation orientée objet, les bases de données et les premières notions d’IA et de big data. J’ai également assumé des responsabilités dans la vie étudiante, notamment pour les 72H des CPGE à Bobo-Dioulasso.",
-      "In my second preparatory year, I continued studying mathematics and physics while exploring object-oriented programming, databases, and introductory AI and big data. I also took on student responsibilities, including external relations for the 72H des CPGE event in Bobo-Dioulasso.",
+      "En deuxième année de prépa, entre les cours de maths et de physique, j’ai essayé d’entraîner mes premiers réseaux antagonistes génératifs (GAN) dans des notebooks. J’ai aussi approfondi la programmation orientée objet et les bases de données, et assuré les relations extérieures pour les 72H des CPGE à Bobo-Dioulasso.",
+      "In my second preparatory year, between mathematics and physics classes, I tried training my first generative adversarial networks (GANs) in notebooks. I also studied object-oriented programming and databases, and handled external relations for the 72H des CPGE event in Bobo-Dioulasso.",
     ),
   },
   {

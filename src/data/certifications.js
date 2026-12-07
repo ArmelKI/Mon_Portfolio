@@ -370,13 +370,14 @@ export const certifications = [
     {
         id: 31,
         featured: true,
-        title: "Project Management (Fundamentals)",
+        title: "MOOC Gestion de projet — Parcours classique",
         provider: "Centrale Lille (MOOC GdP)",
-        date: "Oct 29, 2025",
+        date: "Dec 3, 2025",
         category: "management",
         skills: ["Project Management", "WBS", "Risk Management"],
-        description: "Comprehensive training in project management methodologies and tools.",
-        pdf: "/assets/documents/Attestation de réussite MOOC GdP.pdf"
+        description: "Completed the classical track of session 26, with specialisations in entrepreneurship and agile project management with Scrum.",
+        pdf: "/assets/documents/mooc-gestion-de-projet-session-26.pdf",
+        verifyUrl: "https://certification.gestiondeprojet.pm/GdP26AP/GdP26PC-KIgJxOolA.pdf"
     },
     {
         id: 32,

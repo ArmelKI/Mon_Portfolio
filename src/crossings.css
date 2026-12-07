@@ -255,12 +255,24 @@
 }
 
 .terrain-signal { color: var(--rust); font: 660 .75rem/1.4 var(--mono-cross); }
-.case-gallery { margin-top: 3.65rem; }
-.case-gallery h2 { margin-bottom: .95rem; font: 400 clamp(1.9rem, 3.6vw, 3.45rem)/1 var(--display-cross); }
-.case-gallery > div { display: flex; flex-wrap: wrap; align-items: flex-start; gap: .9rem 1.65rem; }
-.case-gallery figure { min-width: 0; max-width: min(100%, 28rem); }
-.case-gallery img { width: auto; height: auto; max-height: 32rem; border: 1px solid var(--rule); }
-.case-gallery figcaption { margin-top: .35rem; color: var(--guide); font-size: .79rem; }
+.case-captures { padding: clamp(.8rem, 2.8vw, 2rem); color: #fff1de; background: #17213a; min-width: 0; }
+.case-captures-tools { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .4rem 1rem; margin-bottom: .65rem; }
+.case-captures-tools h2 { font: 400 clamp(1.55rem, 3vw, 2.65rem)/1.02 var(--display-cross); }
+.case-captures-tools [role=group] { display: flex; align-items: center; gap: .3rem; }
+.case-captures-tools button { display: grid; place-items: center; min-width: 2.75rem; min-height: 2.75rem; border: 1px solid #8799b8; color: inherit; }
+.case-captures-tools button[aria-pressed=true], .case-captures-tools button:hover:not(:disabled) { color: #1c1821; background: #ffcb94; border-color: #ffcb94; }
+.case-captures-tools button:disabled { opacity: .46; cursor: default; }
+.case-captures-counter { min-width: 3.2rem; text-align: center; font-size: .82rem; font-variant-numeric: tabular-nums; }
+.case-captures-track {
+  position: relative; display: flex; margin: 0; padding: 0; list-style: none;
+  overflow: auto hidden; overscroll-behavior-x: contain; scroll-snap-type: x mandatory;
+  scrollbar-color: #a4b3ce #101728;
+}
+.case-captures-track li { flex: 0 0 100%; min-width: 0; scroll-snap-align: start; }
+.case-captures-track img { width: 100%; height: clamp(17rem, 55vh, 36rem); display: block; object-fit: contain; background: #101728; }
+.case-captures-track figcaption { min-height: 3.4rem; display: flex; align-items: center; padding: .5rem .3rem; color: #e0e5f0; font-size: .84rem; }
+.case-captures .case-capture-open { color: #ffcb94; min-height: 2.75rem; }
+.case-captures :focus-visible { outline: 2px solid #ffcb94; outline-offset: 3px; }
 
 .matching-panel { border: 1px solid var(--rule); padding: 1rem; background: #fff7eb; }
 .matching-controls { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: .45rem; }

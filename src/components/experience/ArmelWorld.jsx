@@ -1,9 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { ArrowDown, ArrowDownRight, ArrowLeft, ArrowRight, ArrowUp, ArrowUpRight, Compass, Footprints, Gamepad2, Globe2, Layers3, LibraryBig, LocateFixed, MapPin, Minus, Moon, Plus, Sun, Volume2, VolumeX } from 'lucide-react';
 import { boboVisitHref, journal, orderedProjects, projectHref, projectName } from '../../data/traversees';
-import { chapterHref, journeyChapters, journeyProfile } from '../../data/chapters';
+import { chapterHref, journeyChapters } from '../../data/chapters';
 import { profile } from '../../data/profile';
-import { getText } from '../../data/projects';
 import { boboMarkers, podiums, scenicPlates, workstations } from '../../world/campusData';
 import { useLanguage } from '../../context/LanguageContext';
 import { playNote } from '../../world/terrainAudio';
@@ -41,7 +40,7 @@ function previouslyDiscovered() {
 
 const movement = [['forward', ArrowUp, 'Avancer', 'Forward'], ['left', ArrowLeft, 'Gauche', 'Left'], ['back', ArrowDown, 'Reculer', 'Back'], ['right', ArrowRight, 'Droite', 'Right']];
 
-export function CampusStage({ area = 'world', home = false, children }) {
+export function CampusStage({ area = 'world', children }) {
   const { language } = useLanguage();
   const fr = language === 'fr';
   const entries = rooms[area] ?? sites;
@@ -67,10 +66,6 @@ export function CampusStage({ area = 'world', home = false, children }) {
   const rootsStop = area === 'bobo' && selection?.id === 'bobo';
 
   function discover(id) {
-    if (home) {
-      location.assign('/world/#' + id);
-      return;
-    }
     const match = entries.find(item => item.id === id);
     if (!match) return;
     setPicked(id);
@@ -82,9 +77,9 @@ export function CampusStage({ area = 'world', home = false, children }) {
 
   useEffect(() => { interaction.current = discover; });
   useEffect(() => {
-    if (area !== 'world' || home) return;
+    if (area !== 'world') return;
     try { sessionStorage.setItem(discoveredKey, JSON.stringify([...seen])); } catch { /* Optional visit progress. */ }
-  }, [area, home, seen]);
+  }, [area, seen]);
   useEffect(() => {
     if (!requested || classic) return;
     const abort = new AbortController();
@@ -114,14 +109,14 @@ export function CampusStage({ area = 'world', home = false, children }) {
   }, [area, classic, requested]);
   useEffect(() => () => { audio.current?.close(); }, []);
   useEffect(() => {
-    if (home || area !== 'world') return;
+    if (area !== 'world') return;
     function openHash() {
       const id = localHash();
       if (journal.some(item => item.id === id)) interaction.current?.(id);
     }
     window.addEventListener('hashchange', openHash);
     return () => window.removeEventListener('hashchange', openHash);
-  }, [area, home]);
+  }, [area]);
 
   async function switchMode() {
     const next = mode === 'orbit' ? 'walk' : 'orbit';
@@ -160,7 +155,7 @@ export function CampusStage({ area = 'world', home = false, children }) {
   }
   function reset() {
     setPicked(null);
-    if (area === 'world') history.replaceState(null, '', home ? '/' : '/world/');
+    if (area === 'world') history.replaceState(null, '', '/world/');
     engine.current?.focus(null);
   }
   const label = area === 'world' ? (fr ? 'Les quatre îlots' : 'The four islands') :
@@ -168,9 +163,9 @@ export function CampusStage({ area = 'world', home = false, children }) {
       area === 'contact' ? (fr ? 'Pavillon de contact' : 'Contact pavilion') : (fr ? 'Projets exposés' : 'Projects on display');
 
   return <>
-    <section className={`campus-stage campus-stage--${area}${home ? ' campus-stage--home' : ''}`} data-rendering={status} data-classic={classic}
+    <section className={`campus-stage campus-stage--${area}`} data-rendering={status} data-classic={classic}
       data-illustrated={illustrated && !classic && status !== 'ready'} data-motion={mode} aria-label={label}>
-      {illustrated && !classic && status !== 'ready' && <ScenicPlate area={area} home={home} entries={entries} language={language} picked={picked} onPick={discover} images={projectImages} />}
+      {illustrated && !classic && status !== 'ready' && <ScenicPlate area={area} entries={entries} language={language} picked={picked} onPick={discover} images={projectImages} />}
       <div className="campus-window" ref={scene} />
       <div className="campus-grading" aria-hidden="true" />
       {children}
@@ -207,7 +202,7 @@ export function CampusStage({ area = 'world', home = false, children }) {
           {illustrated && <button type="button" aria-label={fr ? 'Revenir à la vue illustrée' : 'Return to the illustrated view'} onClick={showIllustration}><ArrowLeft size={17} aria-hidden="true" /></button>}
         </div>
       </div>}
-      {selection && !home && <article className="campus-info glass-scene" aria-live="polite">
+      {selection && <article className="campus-info glass-scene" aria-live="polite">
         {selection.region && <p className="scene-kicker">{selection.region[language]}</p>}
         <button type="button" className="campus-info-close" onClick={reset} aria-label={fr ? 'Fermer le dossier' : 'Close entry'}>×</button>
         <h2>{selection.label[language]}</h2>
@@ -217,52 +212,16 @@ export function CampusStage({ area = 'world', home = false, children }) {
         {rootsStop && <a className="campus-entry-action" href={chapterHref('toussiana')}>{fr ? 'Ouvrir le carnet de Toussiana' : 'Open the Toussiana notebook'}<ArrowUpRight size={16} aria-hidden="true" /></a>}
         <a href={selection.target ?? selection.proof.href}>{selection.proof?.label[language] ?? (fr ? 'Ouvrir' : 'Open')}<ArrowUpRight size={16} aria-hidden="true" /></a>
       </article>}
-      {area === 'world' && !home && <div className="campus-progress glass-scene"><span style={{ '--progress': seen.size * 25 + '%' }} aria-hidden="true">{seen.size}/4</span><strong>{fr ? 'Explore les quatre îlots' : 'Explore all four islands'}</strong></div>}
+      {area === 'world' && <div className="campus-progress glass-scene"><span style={{ '--progress': seen.size * 25 + '%' }} aria-hidden="true">{seen.size}/4</span><strong>{fr ? 'Explore les quatre îlots' : 'Explore all four islands'}</strong></div>}
     </section>
     <div className="campus-direct">
-      <nav aria-label={label}>{entries.map(item => home || illustrated && area !== 'world' ?
-        <a href={home ? '/world/#' + item.id : item.target} key={item.id}>{home && <MapPin size={15} aria-hidden="true" />}{item.label[language]}</a>
+      <nav aria-label={label}>{entries.map(item => illustrated && area !== 'world' ?
+        <a href={item.target} key={item.id}>{item.label[language]}</a>
         : <button type="button" key={item.id} aria-pressed={picked === item.id} onClick={() => discover(item.id)}>{item.label[language]}</button>)}</nav>
       <button className="campus-classic" type="button" onClick={toggleClassic} aria-pressed={classic}>{classic ? (fr ? 'Vue immersive' : 'Immersive view') : (fr ? 'Vue classique' : 'Classic view')}</button>
-      {area === 'world' && !home && seen.size === sites.length && <a href="/laboratoire/#agents"><Compass size={17} aria-hidden="true" />{fr ? 'Signal reçu' : 'Signal received'}</a>}
+      {area === 'world' && seen.size === sites.length && <a href="/laboratoire/#agents"><Compass size={17} aria-hidden="true" />{fr ? 'Signal reçu' : 'Signal received'}</a>}
     </div>
   </>;
-}
-
-function RecentProjects() {
-  const { language } = useLanguage();
-  const fr = language === 'fr';
-  const recent = ['school-reporting', 'faso-pratique', 'axinafa-ai', 'ankata'].map(slug => orderedProjects.find(item => item.slug === slug));
-  return <section className="universe-recent" aria-labelledby="recent-title">
-    <div><h2 id="recent-title">{fr ? 'Projets récents' : 'Recent projects'}</h2><p>{fr ? 'Des logiciels métier, des services de proximité et des prototypes d’IA.' : 'Business software, local services and AI prototypes.'}</p></div>
-    <div className="recent-cards">{recent.map(item => {
-      const media = item.cover ?? item.media;
-      return <a key={item.slug} href={projectHref(item.slug)} aria-label={projectName(item, language)}>
-      <img src={media.src} alt={getText(media.alt, language)} width={media.width} height={media.height} loading="lazy" decoding="async" />
-      <span>{projectName(item, language)} <ArrowUpRight size={14} aria-hidden="true" /></span>
-    </a>;
-    })}</div>
-    <a className="scene-icon-link" href="/projets/" aria-label={fr ? 'Tous les projets' : 'All projects'}><ArrowRight aria-hidden="true" /></a>
-  </section>;
-}
-
-export function CinematicHome() {
-  const { language } = useLanguage();
-  const fr = language === 'fr';
-  return <main className="universe-home" id="contenu">
-    <CampusStage home>
-      <div className="campus-intro campus-intro--home">
-        <p className="scene-kicker">{fr ? 'Ingénierie · IA · logiciel' : 'Engineering · AI · software'}</p>
-        <h1>{fr ? 'Bonjour, je suis' : 'Hi, I’m'} <em>Armel KI</em></h1>
-        <p>{journeyProfile.role[language]}</p>
-        <div className="universe-buttons">
-          <a className="scene-button scene-button--warm" href={boboVisitHref}>{fr ? 'Entrer à Bobo' : 'Enter Bobo'} <ArrowRight size={16} aria-hidden="true" /></a>
-          <a className="scene-button scene-button--outline" href="/projets/#dossiers"><Layers3 size={15} aria-hidden="true" />{fr ? 'Voir les projets' : 'See my projects'}</a>
-        </div>
-      </div>
-    </CampusStage>
-    <RecentProjects />
-  </main>;
 }
 
 export function CinematicWorld() {
