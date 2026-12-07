@@ -1,4 +1,5 @@
 import { atlasStops, places } from './journey-atlas.js';
+import { caseStoryFor } from './case-stories.js';
 import { journeyProfile, journeyTimeline } from './chapters.js';
 import { certifications } from './certifications.js';
 import { getText } from './projects.js';
@@ -124,13 +125,18 @@ function projectAnswer(project, intent, language) {
     copy = project.limitations ?? (trials.length ? project.video?.summary ?? overview : word('La fiche décrit ce qui est présenté publiquement et les preuves disponibles.', 'The case study describes what is publicly available and the evidence you can inspect.'));
     links = [...trials, file];
   }
-  if (intent === 'contribution') copy = personalContributions[project.slug] ?? word(
-    'Cette fiche décrit le travail réalisé sur le projet. La répartition détaillée des contributions individuelles y reste à préciser.',
-    'This case study explains the work done on the project. It does not yet document a detailed split of individual contributions.',
-  );
+  const story = caseStoryFor(project.slug);
+  if (intent === 'contribution') {
+    copy = story?.contribution ?? personalContributions[project.slug] ?? word(
+      'Cette fiche décrit le travail réalisé sur le projet. La répartition détaillée des contributions individuelles y reste à préciser.',
+      'This case study explains the work done on the project. It does not yet document a detailed split of individual contributions.',
+    );
+    if (story) links = [link(`${projectHref(project.slug)}#narrative-title`, word('Lire le récit du projet', 'Read the project story')), ...trials.slice(0, 2)];
+  }
   if (intent === 'technical') {
     const stack = technical.map(item => getText(item, language)).join(' · ');
     copy = [project.challenge ? getText(project.challenge, language) : '', stack].filter(Boolean).join(' ');
+    if (story) links = [link(`${projectHref(project.slug)}#architecture`, word('Consulter les détails techniques', 'Read the technical details')), file];
   }
   if (intent === 'code') {
     copy = code ? project.built ?? overview : word('La fiche rassemble les preuves publiques disponibles, dont les captures ou démonstrations quand elles existent.', 'The case study gathers the available public evidence, including screenshots or demos where available.');

@@ -1,0 +1,52 @@
+.case-narrative { --case-accent: #764829; margin-block: 0 clamp(1.35rem, 3.2vw, 3.3rem); color: var(--ink-cross); }
+.case-narrative h2 { margin: 0 0 .7rem; font: 400 clamp(2.4rem, 5vw, 4.65rem)/.95 var(--display-cross); letter-spacing: -.025em; text-wrap: balance; }
+.case-narrative p { max-width: 62ch; }
+.story-contribution { display: grid; gap: .28rem; max-width: 52ch; }
+.story-contribution strong { color: var(--case-accent); font: 700 .74rem/1.3 var(--mono-cross); text-transform: uppercase; }
+.story-steps { display: grid; margin: 0; padding: 0; list-style: none; }
+.story-steps li { min-width: 0; }
+.story-steps h3 { margin: 0 0 .3rem; font-weight: 720; font-size: 1.05rem; }
+.story-steps p { font-size: .9rem; }
+.story-step-number { display: grid; place-items: center; width: 1.9rem; height: 1.9rem; border: 1px solid currentColor; border-radius: 50%; color: var(--case-accent); font: 690 .8rem/1 var(--mono-cross); }
+.story-evidence-note { margin-block: .8rem 1rem; color: var(--guide); font-size: .85rem; max-width: 74ch; }
+.case-narrative .cross-link { min-height: 2.75rem; }
+.trip-narrative { border-top: 1px solid #ad8569; padding-top: clamp(1.1rem, 3vw, 2.6rem); }
+.trip-narrative header { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .66fr); gap: .6rem 1.2rem; align-items: start; }
+.trip-narrative .story-steps { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .8rem; margin-top: 1.35rem; }
+.trip-narrative .story-steps li { display: grid; align-content: start; gap: .65rem; border-block: 1px dashed #aa8167; padding: .8rem .35rem; }
+.kanban-narrative { --case-accent: #553b70; display: grid; grid-template-columns: minmax(0, .88fr) minmax(0, 1.12fr); gap: clamp(1.2rem, 3vw, 3rem); padding: clamp(1rem, 3vw, 2.4rem); background: #e8e7f2; }
+.kanban-narrative .story-steps { margin-top: 1rem; border-top: 1px solid #ada6be; }
+.kanban-narrative .story-steps li { display: flex; align-items: start; gap: .65rem; padding-block: .62rem; border-bottom: 1px solid #ada6be; }
+.kanban-narrative .story-step-number { flex: 0 0 auto; }
+.kanban-narrative .case-screen { margin-top: 0; }
+.kanban-narrative .case-screen h2 { font-size: clamp(1.8rem, 4vw, 3.2rem); }
+.sales-narrative { --case-accent: #315742; }
+.sales-factors { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); padding: clamp(.85rem, 2.5vw, 2.2rem); margin-block: 1rem; gap: clamp(.65rem, 2vw, 1.55rem); list-style: none; background: #243328; color: #f1e9d4; }
+.sales-factors li { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: .38rem .55rem; min-width: 0; align-content: start; }
+.sales-factors li > span { color: #dce8b6; font-weight: 710; white-space: nowrap; }
+.sales-factors li > p, .factor-track { grid-column: 1/-1; }
+.sales-factors p { font-size: .84rem; }
+.factor-track { height: .42rem; background: #4a6552; }
+.factor-track > div { height: 100%; background: #dce8b6; }
+.care-narrative { --case-accent: #26574c; border-block: 1px solid #7d9e91; padding-block: clamp(1.15rem, 2.7vw, 2.7rem); }
+.care-narrative .story-steps { grid-template-columns: repeat(3,minmax(0,1fr)); gap: .35rem; margin-block: 1.2rem; }
+.care-narrative .story-steps li { display: flex; align-items: start; gap: .6rem; padding: .75rem; background: #dce8de; }
+.care-narrative .story-step-number { flex: 0 0 auto; border-radius: 0; }
+.care-narrative-note { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: .8rem 1.4rem; }
+.care-narrative-note > div { border-inline-start: 1px solid #7d9e91; padding-inline-start: 1rem; }
+.care-narrative-note .cross-link { display: flex; width: fit-content; }
+.case-source-gallery { margin-block: 1.1rem; }
+.case-source-gallery summary { cursor: pointer; min-height: 2.75rem; padding: .55rem .65rem; background: #dce8de; font-weight: 680; }
+.case-source-gallery summary svg { display: inline-block; vertical-align: middle; }
+.case-narrative + .case-screen { margin-top: 0; }
+.case-narrative ~ .case-actions { margin-block: 1.15rem; }
+.case-story-technical { margin-block: 1.25rem 0; border-top: 1px solid var(--rule); }
+.case-story-technical summary { cursor: pointer; min-height: 2.75rem; padding-block: .65rem; font-weight: 680; }
+@media (max-width: 740px) {
+  .trip-narrative header, .kanban-narrative, .care-narrative-note, .care-narrative .story-steps, .sales-factors { grid-template-columns: 1fr; }
+  .trip-narrative .story-steps { grid-template-columns: 1fr; gap: 0; }
+  .trip-narrative .story-steps li { display: flex; gap: .65rem; border-top: 0; }
+  .trip-narrative .story-steps li:first-child { border-top: 1px dashed #aa8167; }
+  .trip-narrative .story-step-number { flex: 0 0 auto; }
+  .care-narrative-note > div { border-inline-start: 0; padding-inline-start: 0; }
+}

@@ -1,5 +1,5 @@
-import { useEffect, useRef, useState } from 'react';
-import { ArrowDown, ArrowDownRight, ArrowUpRight, Globe2, MapPin } from 'lucide-react';
+import { memo, useEffect, useRef, useState } from 'react';
+import { ArrowDown, ArrowDownRight, ArrowRight, ArrowUpRight, BusFront, Globe2, MapPin, Plane } from 'lucide-react';
 import { useLanguage } from '../../context/LanguageContext';
 import { journeyTimeline } from '../../data/chapters';
 import { atlasStops, mapHeight, mapPoint, mapWidth, photos, places, projection, views } from '../../data/journey-atlas';
@@ -9,6 +9,8 @@ const stops = atlasStops.map(stop => ({ ...journeyTimeline.find(step => step.id 
 const frames = Object.fromEntries(Object.entries(views).map(([id, view]) => [id, projection(view)]));
 const limit = (value) => Math.max(0, Math.min(1, value));
 const curve = (value) => value * value * (3 - 2 * value);
+const departAt = .27;
+const arriveAt = .73;
 
 function blendFrames(start, end, position) {
   return Object.fromEntries(Object.keys(start).map(key => [key, start[key] + (end[key] - start[key]) * curve(position)]));
@@ -19,9 +21,9 @@ function getMapFrame(index, progress, overview, reducedMotion) {
   const destination = stops[index].location.region;
   const origin = stops[index - 1]?.location.region ?? destination;
   if (origin === destination || reducedMotion) return frames[destination];
-  if (progress < .38) return blendFrames(frames[origin], frames.world, limit(progress / .38));
-  if (progress < .62) return frames.world;
-  return blendFrames(frames.world, frames[destination], limit((progress - .62) / .32));
+  if (progress < departAt) return blendFrames(frames[origin], frames.world, progress / departAt);
+  if (progress < arriveAt) return frames.world;
+  return blendFrames(frames.world, frames[destination], (progress - arriveAt) / (1 - arriveAt));
 }
 
 function leg(from, to, frame, progress = 1) {
@@ -30,11 +32,17 @@ function leg(from, to, frame, progress = 1) {
   const local = from.region === to.region;
   const peak = local ? (from.lat + to.lat) / 2 : Math.min(66, Math.max(from.lat, to.lat) + 13);
   const [middleX, middleY] = mapPoint({ lon: (from.lon + to.lon) / 2, lat: peak }, frame);
-  const rest = 1 - progress;
+  const controlX = x1 + (middleX - x1) * progress;
+  const controlY = y1 + (middleY - y1) * progress;
+  const tailX = middleX + (x2 - middleX) * progress;
+  const tailY = middleY + (y2 - middleY) * progress;
+  const x = controlX + (tailX - controlX) * progress;
+  const y = controlY + (tailY - controlY) * progress;
   return {
     path: `M${x1} ${y1}Q${middleX} ${middleY} ${x2} ${y2}`,
-    x: rest * rest * x1 + 2 * rest * progress * middleX + progress * progress * x2,
-    y: rest * rest * y1 + 2 * rest * progress * middleY + progress * progress * y2,
+    segment: `M${x1} ${y1}Q${controlX} ${controlY} ${x} ${y}`,
+    x, y,
+    angle: Math.atan2(tailY - controlY, tailX - controlX) * 180 / Math.PI,
   };
 }
 
@@ -70,13 +78,20 @@ function useStoryScroll(list) {
   return state;
 }
 
+const AtlasLand = memo(function AtlasLand({ countries, region }) {
+  const highlightedCountries = views[region].countries;
+  return countries.map(country => <path key={country.id} d={country.d}
+    className={highlightedCountries.includes(country.id) ? 'atlas-land atlas-land-current' : 'atlas-land'}
+    vectorEffect="non-scaling-stroke" />);
+});
+
 function Atlas({ index, progress, overview, reducedMotion, countries }) {
   const current = stops[index];
   const frame = getMapFrame(index, progress, overview, reducedMotion);
   const previous = stops[index - 1];
-  const travel = overview || reducedMotion ? 1 : limit((progress - .14) / .57);
+  const longHaul = previous && previous.location.region !== current.location.region;
+  const travel = overview || reducedMotion ? 1 : longHaul ? limit((progress - departAt) / (arriveAt - departAt)) : limit(progress / .83);
   const route = previous && leg(previous.location, current.location, frame, travel);
-  const highlight = views[current.location.region].countries;
   const viewScale = frame.xScale;
   const gridStep = viewScale < 8 ? 20 : viewScale < 30 ? 5 : 1;
   const grid = [];
@@ -98,15 +113,16 @@ function Atlas({ index, progress, overview, reducedMotion, countries }) {
     : place.region === current.location.region || place.region === previous?.location.region);
   const labelPositions = [];
   const pins = visiblePlaces.sort(([first], [second]) => Number(second === current.at) - Number(first === current.at));
+  const travelling = route && travel > 0 && travel < 1;
   return <svg className="journey-atlas-map" viewBox={`0 0 ${mapWidth} ${mapHeight}`} preserveAspectRatio={overview ? 'xMidYMid meet' : 'xMidYMid slice'} aria-hidden="true">
     <rect width={mapWidth} height={mapHeight} className="atlas-sea" />
     <g className="atlas-grid">{grid}</g>
     <g transform={`translate(${frame.x} ${frame.y}) scale(${frame.xScale} ${frame.yScale})`}>
-      {countries.map(country => <path key={country.id} d={country.d} className={highlight.includes(country.id) ? 'atlas-land atlas-land-current' : 'atlas-land'} vectorEffect="non-scaling-stroke" />)}
+      <AtlasLand countries={countries} region={current.location.region} />
     </g>
     {overview && stops.slice(1).map((stop, step) => <path key={stop.id} d={leg(stops[step].location, stop.location, frame).path} className="atlas-travel atlas-travel-history" />)}
-    {route && <path pathLength={1} strokeDasharray={1} strokeDashoffset={1 - travel} d={route.path} className="atlas-travel" />}
-    {route && travel > 0 && travel < 1 && <circle className="atlas-traveller" cx={route.x} cy={route.y} r={5} />}
+    {route && !overview && travel < 1 && <path d={route.path} className="atlas-travel atlas-travel-ahead" />}
+    {route && travel > 0 && <path d={route.segment} className="atlas-travel atlas-travel-past" />}
     {pins.map(([id, place]) => {
       const [x, y] = mapPoint(place, frame);
       const active = id === current.at;
@@ -123,6 +139,12 @@ function Atlas({ index, progress, overview, reducedMotion, countries }) {
         {showLabel && <text x={dx} y={place.dy} textAnchor={dx < 0 ? 'end' : 'start'}>{place.name}</text>}
       </g>;
     })}
+    {travelling && <g className="atlas-traveller" transform={`translate(${route.x} ${route.y})`}>
+      <circle r={15} />
+      {longHaul
+        ? <g transform={`rotate(${route.angle + 45})`}><Plane x={-10} y={-10} width={20} height={20} /></g>
+        : <BusFront x={-10} y={-10} width={20} height={20} />}
+    </g>}
   </svg>;
 }
 
@@ -145,6 +167,7 @@ export default function JourneyRoom({ onRead }) {
   const [countries, setCountries] = useState([]);
   const [reducedMotion, setReducedMotion] = useState(() => matchMedia('(prefers-reduced-motion: reduce)').matches);
   const active = stops[index];
+  const departure = stops[index - 1]?.location.name;
   useEffect(() => {
     let active = true;
     import('../../data/journey-geography.json').then(geography => {
@@ -195,6 +218,10 @@ export default function JourneyRoom({ onRead }) {
         </div>
         <div id="journey-map-panel">
           <Atlas index={index} progress={progress} overview={overview} reducedMotion={reducedMotion} countries={countries} />
+          <p className="journey-map-leg">
+            {departure ? <><span>{departure}</span><ArrowRight size={14} aria-hidden="true" /><strong>{active.location.name}</strong></>
+              : <span>{fr ? 'Burkina Faso · Départ du récit' : 'Burkina Faso · The journey begins'}</span>}
+          </p>
           <div className="journey-atlas-footer">
             <a href="https://www.naturalearthdata.com/">Natural Earth</a><a href="https://www.geonames.org/">GeoNames</a>
           </div>

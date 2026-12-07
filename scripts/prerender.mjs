@@ -1,5 +1,7 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { getText } from '../src/data/projects.js';
+import { caseStoryFor, caseStoryText } from '../src/data/case-stories.js';
+import { atlasStops, places } from '../src/data/journey-atlas.js';
 import { profile } from '../src/data/profile.js';
 import { labObjects } from '../src/data/atelier.js';
 import { chapterHref, journeyChapters, journeyProfile, journeyTimeline } from '../src/data/chapters.js';
@@ -30,6 +32,7 @@ const milestones = journeyTimeline.map(step => `<li id="${step.id}"><h3>${escape
   <p>${escapeHtml([step.period.fr, step.place].filter(Boolean).join(' · '))}</p><p>${escapeHtml(step.summary.fr)}</p>
   <details><summary>Lire cette étape</summary><p>${escapeHtml(step.detail.fr)}</p>${(step.links ?? []).map(link => href(link.href, link.label.fr)).join(' · ')}</details>
   ${href(chapterHref(step.chapter), journeyChapters.find(chapter => chapter.id === step.chapter).title.fr)}</li>`).join('');
+const stops = atlasStops.map(stop => `<li id="escale-${stop.id}">${escapeHtml(places[stop.at].name)} · ${href('#' + stop.id, stop.title.fr)}</li>`).join('');
 const credentialLinks = certifications.filter(item => selectedCredentialIds.includes(item.id))
   .map(item => `<li>${item.verifyUrl ? href(item.verifyUrl, item.title) : escapeHtml(item.title)} · ${href(item.pdf, 'PDF')}</li>`).join('');
 
@@ -47,6 +50,7 @@ add('/projets/', 'Projets', 'Logiciels métier, services de proximité et systè
 
 for (const project of orderedProjects) {
   const overview = fr(project.summary ?? project.description);
+  const story = caseStoryFor(project.slug);
   const links = [
     href(project.demoUrl, fr(project.demoLabel) || 'Ouvrir la démo'),
     href(project.notebookUrl ?? project.repoUrl ?? project.url, 'Voir le code'),
@@ -64,15 +68,17 @@ for (const project of orderedProjects) {
   add(projectHref(project.slug), projectName(project, 'fr'), overview, `
     <p>${escapeHtml(fr(project.status))}</p>
     ${links.length ? `<p>${links.join(' · ')}</p>` : ''}
-    ${[project.media, ...(project.gallery ?? [])].filter(Boolean).map(image => `<figure><img src="${escapeHtml(image.src)}" alt="${escapeHtml(fr(image.alt))}" width="${image.width}" height="${image.height}" loading="lazy" style="max-width:100%;height:auto;max-height:85vh;object-fit:contain"><figcaption>${escapeHtml(fr(image.caption ?? image.alt))}</figcaption></figure>`).join('')}
+    ${story ? `<section><h2 id="narrative-title">${escapeHtml(fr(story.title))}</h2>${caseStoryText(story, 'fr').map(line => `<p>${escapeHtml(line)}</p>`).join('')}</section>` : ''}
+    <div id="captures">${[project.media, ...(project.gallery ?? [])].filter(Boolean).map(image => `<figure><img src="${escapeHtml(image.src)}" alt="${escapeHtml(fr(image.alt))}" width="${image.width}" height="${image.height}" loading="lazy" style="max-width:100%;height:auto;max-height:85vh;object-fit:contain"><figcaption>${escapeHtml(fr(image.caption ?? image.alt))}</figcaption></figure>`).join('')}</div>
     ${project.slug === 'sql67' ? `<section id="execution"><h2>Trois exécutions du compilateur</h2>${Object.values(sqlProof.examples).map(run => `<pre>${escapeHtml(run.query)}</pre><pre>${escapeHtml(run.output)}</pre>`).join('')}</section>` : ''}
-    ${body}<p>${escapeHtml(project.stack.join(' · '))}</p>`);
+    ${project.video ? `<section id="video"><h2>Parcours filmé</h2><p>${escapeHtml(fr(project.video.summary))}</p>${href(project.video.src, 'Ouvrir la vidéo')}</section>` : ''}
+    ${body}<p id="architecture">${escapeHtml(project.stack.join(' · '))}</p>`);
 }
 
 add('/parcours/', 'Parcours', 'De l’internat de Toussiana en 2016 aux olympiades de Chiba, puis à l’ingénierie logicielle et à l’IA.',
-  storyIndex + stories + `<section id="voyage"><div id="chronologie"><h2>Les étapes du parcours</h2><ol>${milestones}</ol></div></section>
+  storyIndex + stories + `<section id="voyage"><h2>Les étapes sur la carte</h2><ol>${stops}</ol></section><section id="chronologie"><h2>La chronologie</h2><ol>${milestones}</ol></section>
   <article id="portrait"><h2>${escapeHtml(journeyProfile.motto.fr)}</h2><p>${escapeHtml(journeyProfile.long.fr)}</p></article>
-  <section id="chapitres"><h2>Les quatre lieux</h2>${chapterList}</section><section id="certifications"><h2>Certifications</h2><ul>${credentialLinks}</ul>${href('/bibliotheque/', 'Entrer dans la bibliothèque')}</section><section id="contact"><h2>Contact</h2>${href('mailto:' + profile.email, 'M’écrire')}</section>`);
+  <section id="chapitres"><h2>Les lieux du parcours</h2>${chapterList}</section><section id="certifications"><h2>Certifications</h2><ul>${credentialLinks}</ul>${href('/bibliotheque/', 'Entrer dans la bibliothèque')}</section><section id="contact"><h2>Contact</h2>${href('mailto:' + profile.email, 'M’écrire')}</section>`);
 
 add('/bibliotheque/', 'Ma bibliothèque', `${certifications.length} certifications avec attestations et liens de vérification.`,
   `<section id="certifications"><h2>Catalogue des certifications</h2><ul>${certifications.map(item => `<li><strong>${escapeHtml(item.title)}</strong> · ${escapeHtml(item.provider)} · ${href(item.pdf, 'Attestation PDF')} ${href(item.verifyUrl, 'Vérifier')}</li>`).join('')}</ul></section>`);

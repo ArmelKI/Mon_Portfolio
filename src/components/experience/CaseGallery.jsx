@@ -42,7 +42,7 @@ export default function CaseGallery({ images, label, language }) {
   }
 
   const screenshots = fr ? 'Captures de l’application' : 'Application screenshots';
-  return <section className="case-captures" aria-label={`${screenshots} — ${label}`}>
+  return <section id="captures" className="case-captures" aria-label={`${screenshots} — ${label}`}>
     <header className="case-captures-tools">
       <h2>{screenshots}</h2>
       <div role="group" aria-label={fr ? 'Commandes des captures' : 'Screenshot controls'}>

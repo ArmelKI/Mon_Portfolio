@@ -20,7 +20,7 @@ function TripOpening({ project, language }) {
       <h1 id="trip-title">Ankata</h1>
       <p className="trip-line">Ouagadougou <ArrowRight size={20} aria-hidden="true" /> Bobo-Dioulasso</p>
       <p>{fr ? 'Comparer les départs, voir les places disponibles et retrouver son choix avant de payer. C’est le trajet que j’ai voulu rendre plus simple avec Ankata.' : 'Compare departures, see which seats are available and review your selection before paying. That is the journey I set out to simplify with Ankata.'}</p>
-      <a className="case-opening-action" href={project.demoUrl} target="_blank" rel="noreferrer">{fr ? 'Choisir un trajet dans Ankata' : 'Choose a trip in Ankata'}<ArrowUpRight size={18} aria-hidden="true" /></a>
+      <a className="case-opening-action" href={project.demoUrl} target="_blank" rel="noreferrer">{getText(project.demoLabel, language)}<ArrowUpRight size={18} aria-hidden="true" /></a>
       <p className="case-opening-note">{fr ? 'La démo utilise des trajets, tarifs et places fictifs. L’essai se termine au récapitulatif.' : 'The demo uses fictional routes, fares and seats. It ends on the trip summary.'}</p>
     </div>
     <div className="trip-evidence">
@@ -64,7 +64,7 @@ function KanbanOpening({ project, language }) {
         </button>)}
       </div>
       <p className="kanban-status" role="status"><Check size={17} aria-hidden="true" />{task} · {columns[selected][language]}</p>
-      <a className="case-opening-action" href={project.demoUrl} target="_blank" rel="noreferrer">{fr ? 'Ouvrir la démo complète' : 'Open the full demo'}<ArrowUpRight size={18} aria-hidden="true" /></a>
+      <a className="case-opening-action" href={project.demoUrl} target="_blank" rel="noreferrer">{getText(project.demoLabel, language)}<ArrowUpRight size={18} aria-hidden="true" /></a>
     </div>
   </section>;
 }
