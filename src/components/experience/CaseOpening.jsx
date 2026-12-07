@@ -82,10 +82,44 @@ function SalesOpening({ language }) {
   </section>;
 }
 
+const careHandoffs = [
+  { fr: 'Consultation', en: 'Consultation', note: { fr: 'Le praticien retrouve l’historique, rédige son compte rendu et transmet la demande d’examen.', en: 'The practitioner reviews the history, writes the consultation notes and sends the lab request.' } },
+  { fr: 'Laboratoire', en: 'Lab', note: { fr: 'L’équipe du laboratoire retrouve la demande dans son espace de travail.', en: 'The lab team finds the request in its own workspace.' } },
+  { fr: 'Pharmacie', en: 'Pharmacy', note: { fr: 'La pharmacie prépare l’ordonnance et enregistre le lot délivré.', en: 'The pharmacy prepares the prescription and records the batch dispensed.' } },
+];
+
+function CareOpening({ project, language }) {
+  const fr = language === 'fr';
+  const [selected, setSelected] = useState(0);
+  const image = [project.media, ...project.gallery][selected];
+
+  return <section className="case-opening care-opening" aria-labelledby="care-opening-title">
+    <div className="care-heading">
+      <div>
+        <p className="case-opening-label">{getText(project.status, language)}</p>
+        <h1 id="care-opening-title">AXIANE Care</h1>
+      </div>
+      <p>{fr ? 'Une consultation peut générer un examen et une ordonnance. Comment chaque équipe retrouve-t-elle ce qu’elle doit traiter ?' : 'A consultation can lead to a lab request and a prescription. How does each team find the information it needs?'}</p>
+    </div>
+    <div className="care-handoffs">
+      <div className="care-controls" role="group" aria-label={fr ? 'Espaces professionnels' : 'Professional workspaces'}>
+        {careHandoffs.map((item, index) => <button key={item.en} type="button" aria-pressed={selected === index} onClick={() => setSelected(index)}>
+          <strong>{item[language]}</strong><span>{item.note[language]}</span>
+        </button>)}
+      </div>
+      <figure className="care-screen" aria-live="polite">
+        <img key={image.src} src={image.src} width={image.width} height={image.height} alt={getText(image.alt, language)} decoding="async" />
+        <figcaption><span className="care-mobile-note">{careHandoffs[selected].note[language]} </span><span>{fr ? 'Capture de recette · Données fictives.' : 'Staging screenshot · Fictional data.'}</span></figcaption>
+      </figure>
+    </div>
+  </section>;
+}
+
 const openings = {
   ankata: TripOpening,
   'tns-prospector': KanbanOpening,
   'axinafa-ai': SalesOpening,
+  'axiane-cabinets': CareOpening,
 };
 
 export default function CaseOpening({ project, language }) {

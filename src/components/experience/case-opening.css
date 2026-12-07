@@ -46,11 +46,32 @@
 .sales-opening .axinafa-trial { margin: .7rem 0 0; padding: 1rem 0 0; background: transparent; border-top: 1px solid #81a272; align-items: start; }
 .sales-opening .axinafa-trial h2 { font-size: clamp(2.1rem,4.3vw,4rem); }
 .sales-opening :focus-visible { outline-color: #dfefb3; }
+.care-opening { color: #183833; background: #e6eee6; border-top: 4px solid #2d6356; padding: clamp(1.05rem,3vw,2.7rem); }
+.care-heading { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: .45rem 1rem; margin-bottom: clamp(.85rem,2vw,1.55rem); }
+.care-heading h1 { font-size: clamp(2.85rem,7vw,7.15rem); line-height: .96; margin-bottom: 0; }
+.care-heading > p { max-width: 39ch; font-size: .94rem; }
+.care-opening .case-opening-label { color: #3e645a; }
+.care-handoffs { display: grid; grid-template-columns: minmax(12rem,.37fr) minmax(0,1fr); gap: clamp(.75rem,2.4vw,2rem); align-items: start; }
+.care-controls { display: grid; border-top: 1px solid #7d9e91; }
+.care-controls button { display: grid; gap: .28rem; min-height: 2.75rem; padding: .65rem .6rem; text-align: start; border-bottom: 1px solid #7d9e91; border-inline-start: 3px solid transparent; }
+.care-controls button[aria-pressed=true], .care-controls button:hover { border-inline-start-color: #256d5e; background: #cce0d4; }
+.care-controls button strong { font-size: .95rem; }
+.care-controls button span { font-size: .76rem; line-height: 1.35; }
+.care-screen { margin: 0; }
+.care-screen img { display: block; width: 100%; height: auto; aspect-ratio: 8/5; object-fit: contain; background: #f9fbf9; border: 1px solid #72988c; }
+.care-screen figcaption { margin-top: .5rem; font-size: .77rem; }
+.care-mobile-note { display: none; }
 .case-file > .case-actions:first-child { margin-block: 0 1rem; }
 @media (max-width: 700px) {
-  .trip-opening, .kanban-copy { grid-template-columns: minmax(0,1fr); }
+  .trip-opening, .kanban-copy, .care-handoffs { grid-template-columns: minmax(0,1fr); }
   .trip-evidence { border-inline-start: 0; border-top: 1px dashed #c69676; }
   .kanban-copy h1 { margin-block: .2rem .25rem; }
+  .care-controls { grid-template-columns: repeat(3,minmax(0,1fr)); border-top: 0; }
+  .care-controls button { border-inline-start: 0; border-bottom-width: 3px; align-content: center; padding-inline: .33rem; }
+  .care-controls button[aria-pressed=true], .care-controls button:hover { border-bottom-color: #256d5e; }
+  .care-controls button strong { font-size: clamp(.7rem,2.5vw,.9rem); }
+  .care-controls button span { display: none; }
+  .care-mobile-note { display: block; margin-bottom: .28rem; font-weight: 650; }
 }
 @media (max-width: 400px) {
   .kanban-columns { grid-template-columns: 1fr; }
@@ -60,6 +81,6 @@
   .kanban-task svg { flex: 0 0 auto; }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .trip-image, .kanban-task { animation: case-step-in .23s ease-out both; }
+  .trip-image, .kanban-task, .care-screen img { animation: case-step-in .23s ease-out both; }
   @keyframes case-step-in { from { opacity: .63; translate: 0 .25rem; } }
 }
