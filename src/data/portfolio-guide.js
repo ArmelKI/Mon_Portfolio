@@ -40,6 +40,7 @@ const projectAliases = {
 };
 
 const personalContributions = {
+  'imex-horizon': word('Armel a développé la recherche du catalogue, le panier achat et devis, et le transfert des articles sélectionnés vers le formulaire de sourcing.', 'Armel built catalogue search, the purchase and quote cart, and the handoff from selected items to the sourcing form.'),
   civilisation: word(
     'Armel a travaillé sur l’IA du jeu, le comportement des barbares, le Makefile et des extensions, dans le cadre d’un projet d’équipe à Télécom Nancy.',
     'Armel worked on the game AI, barbarian behaviour, the Makefile and extensions as part of a team project at Télécom Nancy.',
