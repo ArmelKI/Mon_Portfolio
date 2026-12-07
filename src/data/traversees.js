@@ -23,7 +23,7 @@ export const editorial = {
     title: words('Projets phares', 'Flagship projects'),
     slugs: ['axiane-cabinets', 'le-tiekson', 'fasopport', 'faso-pratique', 'axinafa-ai', 'civilisation', 'ankata'],
   },
-  products: { title: words('Produits & entreprises', 'Products & ventures'), slugs: ['axiane-academy', 'school-reporting', 'rentwise-africa'] },
+  products: { title: words('Logiciels métier', 'Business software'), slugs: ['axiane-academy', 'school-reporting', 'rentwise-africa'] },
   engineering: { title: words('Ingénierie logicielle', 'Software engineering'), slugs: ['sql67', 'pycompressor', 'advent-of-code'] },
   academic: { title: words('Projets d’équipe', 'Team projects'), slugs: ['tns-prospector'] },
   web: { title: words('Applications web & mobiles', 'Web & mobile apps'), slugs: ['glow-soft', 'salon-shine', 'grill-go'] },

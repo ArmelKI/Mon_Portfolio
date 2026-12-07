@@ -51,15 +51,6 @@ export const journeyChapters = [
     links: [link('/projets/tns-prospector/', 'Voir le projet collectif de prospection', 'Explore the team prospecting project'), link('/laboratoire/#agents', 'Tester la coordination d’agents', 'Try agent coordination')],
   },
   {
-    id: 'entreprises', places: ['bobo'], title: text('Projets et initiatives', 'Projects and initiatives'),
-    summary: text('AXIANE et Le Tiekson, des produits ancrés dans des usages concrets.', 'AXIANE and Le Tiekson, products grounded in everyday use.'),
-    story: text(
-      'J’ai piloté des projets numériques chez AXIANE Agency, dont des produits pour la formation et la santé. Avec KIA Consulting, que j’ai créé, j’ai accompagné des étudiants africains dans leurs démarches d’études à l’international. À Bobo-Dioulasso, Le Tiekson m’a donné un autre terrain de travail, avec une carte et un parcours de commande liés à la vie d’un restaurant.',
-      'I led digital projects at AXIANE Agency, including products for education and healthcare. Through KIA Consulting, which I founded, I helped African students with the process of studying abroad. Le Tiekson in Bobo-Dioulasso gave me another setting to work in, with a menu and ordering flow shaped by day-to-day restaurant operations.',
-    ),
-    links: [link('/projets/axiane-academy/', 'Voir AXIANE Academy', 'Explore AXIANE Academy'), link('/projets/axiane-cabinets/', 'Découvrir AXIANE Care', 'Explore AXIANE Care'), link('/projets/le-tiekson/', 'Découvrir Le Tiekson', 'Explore Le Tiekson')],
-  },
-  {
     id: 'bibliotheque', places: [], title: text('Ma bibliothèque', 'My library'),
     summary: text('Les formations et ressources qui accompagnent ma pratique.', 'Courses and resources that inform my work.'),
     story: text(
@@ -94,7 +85,6 @@ export const journeyFilters = {
   experiences: text("Expériences", "Experience"),
   distinctions: text("Distinctions", "Honours"),
   engagement: text("Engagement", "Community work"),
-  entrepreneuriat: text("Initiatives", "Initiatives"),
 };
 
 export const journeyTimeline = [
@@ -338,8 +328,8 @@ export const journeyTimeline = [
   {
     id: "axiane-kia",
     place: null,
-    chapter: "entreprises",
-    tags: ["experiences", "entrepreneuriat"],
+    chapter: "travail-et-recherche",
+    tags: ["experiences"],
     period: text(
       "Sept. 2025 – sept. 2026",
       "Sep 2025 – Sep 2026",
@@ -353,35 +343,13 @@ export const journeyTimeline = [
       "Software development and team coordination.",
     ),
     detail: text(
-      "Avec AXIANE Agency, j’ai participé à la direction et au développement d’une agence spécialisée dans les solutions numériques. Cette expérience associe le développement logiciel, les projets d’IA et de data, la coordination d’une équipe et l’accompagnement de la transformation numérique.",
-      "With AXIANE Agency, I contributed to leading and developing an agency focused on digital solutions. The experience combines software development, AI and data projects, team coordination and support for digital transformation.",
+      "Chez AXIANE Agency, j’ai développé des logiciels pour la formation et la santé, et coordonné une équipe pluridisciplinaire sur des projets de développement et d’IA appliquée.",
+      "At AXIANE Agency, I developed software for education and healthcare, and coordinated a multidisciplinary team on software and applied AI projects.",
     ),
     links: [
       link("/projets/axiane-academy/", "Découvrir AXIANE Academy", "Explore AXIANE Academy"),
       link("/projets/axiane-cabinets/", "Découvrir AXIANE Care", "Explore AXIANE Care"),
     ],
-  },
-  {
-    id: "kia-consulting",
-    place: null,
-    chapter: "entreprises",
-    tags: ["entrepreneuriat"],
-    period: text(
-      "Sept. 2025 – sept. 2026",
-      "Sep 2025 – Sep 2026",
-    ),
-    title: text(
-      "Fonder KIA Consulting",
-      "Founding KIA Consulting",
-    ),
-    summary: text(
-      "Conseil académique et orientation internationale.",
-      "Academic advising and international education guidance.",
-    ),
-    detail: text(
-      "J’ai créé KIA Consulting pour accompagner des étudiants africains dans leurs démarches d’études supérieures à l’étranger : choix d’établissement, préparation de dossiers et mise en relation avec des structures d’accueil et d’anciens étudiants.",
-      "I founded KIA Consulting to support African students pursuing higher education abroad: choosing institutions, preparing applications and connecting with host organisations and former students.",
-    ),
   },
   {
     id: "wp-ai",
