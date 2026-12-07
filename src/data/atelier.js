@@ -1,14 +1,14 @@
 export const collectionOrder = [
   'axiane-cabinets', 'le-tiekson', 'axinafa-ai', 'faso-pratique', 'axiane-academy', 'fasopport',
   'civilisation', 'glow-soft', 'school-reporting', 'rentwise-africa', 'ankata', 'imex-horizon', 'tns-prospector',
-  'quick-menu-africa', 'salon-shine', 'grill-go', 'vetements-bf', 'delices-de-mira', 'sweet-site-studio', 'pycompressor',
+  'quick-menu-africa', 'salon-shine', 'grill-go', 'vetements-bf', 'delices-de-mira', 'sweet-site-studio', 'sql67', 'pycompressor', 'advent-of-code',
 ];
 
 export const projectFamilies = {
   products: ['axiane-cabinets', 'axiane-academy', 'ankata', 'imex-horizon', 'school-reporting', 'rentwise-africa', 'tns-prospector', 'quick-menu-africa'],
   local: ['le-tiekson', 'faso-pratique', 'glow-soft', 'salon-shine', 'grill-go', 'vetements-bf', 'delices-de-mira', 'sweet-site-studio'],
   data: ['axinafa-ai', 'fasopport'],
-  tools: ['civilisation', 'pycompressor'],
+  tools: ['civilisation', 'sql67', 'pycompressor', 'advent-of-code'],
 };
 
 export const labObjects = [

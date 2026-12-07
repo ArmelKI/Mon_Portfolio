@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { flushSync } from 'react-dom';
-import { ArrowDownRight, ArrowLeft, ArrowUpRight, CirclePlay, FileText, Github, Mail, Search } from 'lucide-react';
+import { Activity, ArrowDownRight, ArrowLeft, ArrowUpRight, CirclePlay, FileText, Github, GitFork, Mail, Network, Search } from 'lucide-react';
 import { editorial, journal, orderedProjects, projectHref, projectName, themes } from '../../data/traversees';
 import { chapterHref, journeyChapters, journeyFilters, journeyProfile, journeyTimeline } from '../../data/chapters';
 import { getText } from '../../data/projects';
@@ -15,7 +15,11 @@ import Coordination from './Coordination';
 import MatchingLab from './MatchingLab';
 import JourneyRoom from './JourneyRoom';
 import CaseGallery from './CaseGallery';
-import { CampusStage } from './ArmelWorld';
+import GradientLab from './GradientLab';
+import ConnectionsLab from './ConnectionsLab';
+import ProjectReel from './ProjectReel';
+import SqlCompilerProof from './SqlCompilerProof';
+import './motion-rooms.css';
 
 const normalize = (value) => value.toLocaleLowerCase().normalize('NFD').replace(/\p{Diacritic}/gu, '');
 
@@ -47,10 +51,11 @@ export function ProjectsPage() {
     return filter && (Object.hasOwn(editorial, filter) || Object.hasOwn(themes, filter)) ? filter : 'all';
   });
   const [search, setSearch] = useState('');
+  const [withDemo, setWithDemo] = useState(false);
   const groups = { ...editorial, ...themes };
   const cleanSearch = normalize(search.trim());
   const matches = orderedProjects.filter(project => (chapter === 'all' || groups[chapter].slugs.includes(project.slug))
-    && (chapter !== 'all' || cleanSearch || !editorial.archives.slugs.includes(project.slug))
+    && (!withDemo || project.demoUrl)
     && normalize([getText(project.title, language), getText(project.summary ?? project.description, language), ...project.stack].join(' ')).includes(cleanSearch));
   const groupsToShow = chapter !== 'all'
     ? [[chapter, groups[chapter]]]
@@ -58,14 +63,7 @@ export function ProjectsPage() {
 
   return (
     <main id="contenu" className="crossing-content">
-      <CampusStage area="showroom">
-        <div className="campus-intro">
-          <p className="scene-kicker">Showroom</p>
-          <h1>{fr ? 'Mes' : 'My'} <em>{fr ? 'projets' : 'projects'}</em></h1>
-          <p>{fr ? 'Des logiciels métier, des services de proximité et des systèmes d’aide à la décision.' : 'Business software, local services and decision-support systems.'}</p>
-          <a className="scene-button scene-button--violet" href="#dossiers">{fr ? 'Ouvrir l’index des projets' : 'Open the project index'}<ArrowDownRight size={16} aria-hidden="true" /></a>
-        </div>
-      </CampusStage>
+      <ProjectReel language={language} />
       <div id="dossiers" className="terrain-shell dossier-index">
         <div className="dossier-tools">
           <div className="dossier-filters" role="group" aria-label={fr ? 'Filtrer les projets' : 'Filter projects'}>
@@ -73,6 +71,7 @@ export function ProjectsPage() {
             {Object.entries(groups).map(([id, group]) => <button key={id} type="button" aria-pressed={chapter === id} onClick={() => setChapter(id)}>{group.title[language]}</button>)}
           </div>
           <label className="dossier-search"><Search aria-hidden="true" /><span className="sr-only">{fr ? 'Rechercher un projet' : 'Search projects'}</span><input type="search" value={search} placeholder={fr ? 'Nom, sujet ou technologie' : 'Name, topic or technology'} onChange={event => setSearch(event.target.value)} /></label>
+          <label className="dossier-demo-filter"><input type="checkbox" checked={withDemo} onChange={event => setWithDemo(event.target.checked)} />{fr ? 'Avec une démo' : 'With a demo'}</label>
         </div>
         <p className="dossier-count" aria-live="polite">{matches.length} {fr ? 'projets' : 'projects'}</p>
         {groupsToShow.map(([key, group]) => {
@@ -111,7 +110,8 @@ function CaseActions({ project, language, copy }) {
   return (
     <div className="case-actions">
       {project.slug === 'fasopport' && <a className="cross-button cross-button--primary" href="/laboratoire/#rapprochement">{fr ? 'Comparer des profils fictifs' : 'Compare sample profiles'} <ArrowUpRight aria-hidden="true" /></a>}
-      {project.demoUrl && <a className="cross-button cross-button--primary" href={project.demoUrl} target="_blank" rel="noreferrer">{getText(project.demoLabel, language) || copy.demo}<ArrowUpRight aria-hidden="true" /></a>}
+      {project.demoUrl && <a className="cross-button cross-button--primary" href={project.demoUrl} target={project.demoUrl.startsWith('/laboratoire/') ? undefined : '_blank'} rel="noreferrer">{getText(project.demoLabel, language) || copy.demo}<ArrowUpRight aria-hidden="true" /></a>}
+      {project.recordedProof === 'sql67' && <a className="cross-button cross-button--primary" href="#execution">{fr ? 'Comparer les exécutions' : 'Compare runs'}<ArrowDownRight aria-hidden="true" /></a>}
       {project.video && <a className="cross-button cross-button--paper" href="#video"><CirclePlay aria-hidden="true" />{fr ? 'Voir le parcours' : 'Watch the walkthrough'}</a>}
       {project.sampleExport && <a className="cross-button cross-button--paper" href={project.sampleExport.href} download><FileText aria-hidden="true" />{getText(project.sampleExport.label, language)}</a>}
       {code && <a className="cross-button cross-button--paper" href={code} target="_blank" rel="noreferrer"><Github aria-hidden="true" />{copy.code}</a>}
@@ -136,6 +136,7 @@ export function CasePage({ project }) {
         {images.length > 1
           ? <CaseGallery key={project.slug} images={images} label={projectName(project, language)} language={language} />
           : project.media && <figure className={`case-image case-image--${project.slug}`}><ProjectThumbnail project={project} language={language} />{project.media.caption && <figcaption>{getText(project.media.caption, language)}</figcaption>}</figure>}
+        {project.slug === 'sql67' && <SqlCompilerProof />}
         <div className="case-file-body">
           {notes.length > 0 && <section aria-label={fr ? 'Étude de cas' : 'Case study'}>
             {notes.map(([heading, content]) => <div className="case-section" key={heading}><h2>{heading}</h2><p>{getText(content, language)}</p></div>)}
@@ -251,13 +252,20 @@ export function LabPage() {
   const fr = language === 'fr';
   return (
     <main id="contenu" className="crossing-content">
-      <CampusStage area="lab">
-        <div className="campus-intro">
+      <section className="lab-opening">
+        <div>
           <h1>Armel’s <em>Lab</em></h1>
-          <p>{fr ? 'Explore des expériences d’IA, de modélisation et d’algorithmique.' : 'Explore experiments in AI, modelling and algorithms.'}</p>
-          <a className="scene-button scene-button--warm" href="#agents">{fr ? 'Coordonner des agents' : 'Coordinate agents'}<ArrowDownRight size={16} aria-hidden="true" /></a>
+          <p>{fr ? 'Change les paramètres et regarde comment les algorithmes réagissent.' : 'Change the settings and see how the algorithms respond.'}</p>
         </div>
-      </CampusStage>
+        <nav className="lab-stations" aria-label={fr ? 'Expériences du laboratoire' : 'Lab experiments'}>
+          <a href="#gradient"><Activity aria-hidden="true" /><span>{fr ? 'Trouver un minimum' : 'Find a minimum'}</span><ArrowDownRight aria-hidden="true" /></a>
+          <a href="#connexions"><Network aria-hidden="true" /><span>{fr ? 'Relier dix stations' : 'Connect ten stations'}</span><ArrowDownRight aria-hidden="true" /></a>
+          <a href="#agents"><Network aria-hidden="true" /><span>{fr ? 'Coordonner trois agents' : 'Coordinate three agents'}</span><ArrowDownRight aria-hidden="true" /></a>
+          <a href="#rapprochement"><GitFork aria-hidden="true" /><span>{fr ? 'Comparer des scores' : 'Compare scores'}</span><ArrowDownRight aria-hidden="true" /></a>
+        </nav>
+      </section>
+      <GradientLab />
+      <ConnectionsLab />
       <Coordination />
       <MatchingLab />
       <section id="enigme" className="terrain-shell lab-puzzle" aria-labelledby="math-title">
@@ -277,14 +285,9 @@ export function ContactPage() {
   const { language, t } = useLanguage();
   const fr = language === 'fr';
   return <main className="crossing-content" id="contenu">
-    <CampusStage area="contact">
-      <div className="campus-intro">
-        <p className="scene-kicker">Contact</p>
-        <h1>{fr ? 'Restons en' : 'Let’s stay in'} <em>{fr ? 'contact' : 'touch'}</em></h1>
-        <p>{t.contact.body}</p>
-        <a href={'mailto:' + profile.email} className="scene-button scene-button--warm"><Mail size={17} aria-hidden="true" />{t.contact.email}<ArrowUpRight size={16} aria-hidden="true" /></a>
-      </div>
-    </CampusStage>
+    <PageIntro label="Contact" title={fr ? 'Restons en contact.' : 'Let’s stay in touch.'} description={t.contact.body}>
+      <a href={'mailto:' + profile.email} className="cross-button cross-button--primary"><Mail size={17} aria-hidden="true" />{t.contact.email}<ArrowUpRight size={16} aria-hidden="true" /></a>
+    </PageIntro>
     <Contact />
   </main>;
 }

@@ -5,7 +5,8 @@ import { labObjects } from '../src/data/atelier.js';
 import { chapterHref, journeyChapters, journeyProfile, journeyTimeline } from '../src/data/chapters.js';
 import { certifications } from '../src/data/certifications.js';
 import { selectedCredentialIds } from '../src/data/portfolio.js';
-import { boboVisitHref, directNav, journal, orderedProjects, projectHref, projectName } from '../src/data/traversees.js';
+import sqlProof from '../src/data/sql67-examples.json' with { type: 'json' };
+import { directNav, journal, orderedProjects, projectHref, projectName } from '../src/data/traversees.js';
 
 const dist = new URL('../dist/', import.meta.url);
 const html = await readFile(new URL('index.html', dist), 'utf8');
@@ -34,9 +35,9 @@ const credentialLinks = certifications.filter(item => selectedCredentialIds.incl
 
 const islandLinks = `<ul>${journal.map(chapter => `<li>${href('/parcours/#' + chapter.id, chapter.title + ' · ' + chapter.chapter.fr)}</li>`).join('')}</ul>`;
 add('/', 'Armel KI', journeyProfile.short.fr, `
-  <p>${href('/parcours/#voyage', 'Suivre mon parcours')} · ${href('/projets/axinafa-ai/', 'Découvrir AxiNafa')} · ${href('/projets/', 'Voir les projets')} · ${href(boboVisitHref, 'Entrer à Bobo')}</p>`);
-add('/world/', 'Armel’s World', 'Quatre îlots pour découvrir mes origines, mon parcours et les systèmes que je construis.', islandLinks + href('/world/bobo/', 'Entrer à Bobo-Dioulasso') + ' · ' + href('/bibliotheque/', 'Visiter la bibliothèque'));
-add('/world/bobo/', 'Bobo-Dioulasso', journal[0].description.fr, `<p>${href(chapterHref('toussiana'), 'Toussiana · 2016')} · ${href(chapterHref('hounde-prevention'), 'Houndé · 2019')} · ${href('/parcours/#bobo', 'Lire mon histoire')} · ${href('/projets/faso-pratique/', 'Découvrir Faso Pratique')}</p>`);
+  <p>${href('/parcours/#voyage', 'Suivre mon parcours')} · ${href('/projets/axinafa-ai/', 'Découvrir AxiNafa')} · ${href('/projets/', 'Voir les projets')}</p>`);
+add('/world/', 'Parcours', 'De Toussiana à l’ingénierie.', href('/parcours/#voyage', 'Suivre le parcours'));
+add('/world/bobo/', 'Bobo-Dioulasso', journal[0].description.fr, href('/parcours/#lycee-scientifique', 'Lire l’étape de Bobo-Dioulasso'));
 add('/contact/', 'Contact', 'Contacter Armel Stéphane Novak KI pour parler d’un projet.', `<p>${href('mailto:' + profile.email,'M’écrire')} · ${href(profile.socials.linkedin,'LinkedIn')} · ${href(profile.socials.github,'GitHub')}</p>`);
 add('/terrain/', 'Carte', 'Carte des lieux qui m’ont formé.', islandLinks);
 
@@ -64,10 +65,11 @@ for (const project of orderedProjects) {
     <p>${escapeHtml(fr(project.status))}</p>
     ${links.length ? `<p>${links.join(' · ')}</p>` : ''}
     ${[project.media, ...(project.gallery ?? [])].filter(Boolean).map(image => `<figure><img src="${escapeHtml(image.src)}" alt="${escapeHtml(fr(image.alt))}" width="${image.width}" height="${image.height}" loading="lazy" style="max-width:100%;height:auto;max-height:85vh;object-fit:contain"><figcaption>${escapeHtml(fr(image.caption ?? image.alt))}</figcaption></figure>`).join('')}
+    ${project.slug === 'sql67' ? `<section id="execution"><h2>Trois exécutions du compilateur</h2>${Object.values(sqlProof.examples).map(run => `<pre>${escapeHtml(run.query)}</pre><pre>${escapeHtml(run.output)}</pre>`).join('')}</section>` : ''}
     ${body}<p>${escapeHtml(project.stack.join(' · '))}</p>`);
 }
 
-add('/parcours/', 'Parcours', 'De l’internat de Toussiana en 2016 aux olympiades de Chiba, puis à l’ingénierie, à l’IA et à l’entrepreneuriat.',
+add('/parcours/', 'Parcours', 'De l’internat de Toussiana en 2016 aux olympiades de Chiba, puis à l’ingénierie logicielle et à l’IA.',
   storyIndex + stories + `<section id="voyage"><div id="chronologie"><h2>Les étapes du parcours</h2><ol>${milestones}</ol></div></section>
   <article id="portrait"><h2>${escapeHtml(journeyProfile.motto.fr)}</h2><p>${escapeHtml(journeyProfile.long.fr)}</p></article>
   <section id="chapitres"><h2>Les quatre lieux</h2>${chapterList}</section><section id="certifications"><h2>Certifications</h2><ul>${credentialLinks}</ul>${href('/bibliotheque/', 'Entrer dans la bibliothèque')}</section><section id="contact"><h2>Contact</h2>${href('mailto:' + profile.email, 'M’écrire')}</section>`);
@@ -77,6 +79,7 @@ add('/bibliotheque/', 'Ma bibliothèque', `${certifications.length} certificatio
 
 add('/laboratoire/', 'Armel’s Lab', 'Des expériences pour comprendre comment les systèmes se comportent.', `
   <h2>Coordination d’agents</h2><p>Une expérimentation de planification de trajets sans collision.</p>
+  <h2 id="connexions">Relier les stations</h2><p>Une visualisation de l’algorithme de Kruskal appliqué à dix points fictifs.</p>
   <ul>${labObjects.map(item => `<li>${href(projectHref(item.slug), item.name + ' · ' + item.title.fr)}</li>`).join('')}</ul>
   <noscript>Active JavaScript pour manipuler les expériences interactives.</noscript>`);
 

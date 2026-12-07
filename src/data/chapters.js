@@ -12,7 +12,7 @@ export const journeyChapters = [
       'J’ai fait mes années de collège à l’internat de Toussiana. J’y ai été délégué de promotion et je me suis engagé dans le scoutisme, le secourisme et la Jeunesse lasallienne. Au Lycée scientifique régional de Bobo, les mathématiques et la physique ont ensuite pris une place centrale dans mes études.',
       'I spent my lower secondary school years at a boarding school in Toussiana, where I represented my year group and took part in scouting, first aid and Lasallian Youth. At the regional science lycée in Bobo, mathematics and physics then became central to my education.',
     ),
-    links: [link('/world/bobo/', 'Visiter Bobo-Dioulasso', 'Visit Bobo-Dioulasso'), link('/projets/faso-pratique/', 'Découvrir Faso Pratique', 'Explore Faso Pratique')],
+    links: [link('/parcours/#escale-lycee-scientifique', 'Retrouver Bobo sur la carte', 'Find Bobo on the map'), link('/projets/faso-pratique/', 'Découvrir Faso Pratique', 'Explore Faso Pratique')],
   },
   {
     id: 'mathematiques', places: ['chiba'], title: text('Les mathématiques', 'Mathematics'),
@@ -51,7 +51,7 @@ export const journeyChapters = [
     links: [link('/projets/tns-prospector/', 'Voir le projet collectif de prospection', 'Explore the team prospecting project'), link('/laboratoire/#agents', 'Tester la coordination d’agents', 'Try agent coordination')],
   },
   {
-    id: 'entreprises', places: ['bobo'], title: text('Mes entreprises', 'My ventures'),
+    id: 'entreprises', places: ['bobo'], title: text('Projets et initiatives', 'Projects and initiatives'),
     summary: text('AXIANE et Le Tiekson, des produits ancrés dans des usages concrets.', 'AXIANE and Le Tiekson, products grounded in everyday use.'),
     story: text(
       'J’ai piloté des projets numériques chez AXIANE Agency, dont des produits pour la formation et la santé. Avec KIA Consulting, que j’ai créé, j’ai accompagné des étudiants africains dans leurs démarches d’études à l’international. À Bobo-Dioulasso, Le Tiekson m’a donné un autre terrain de travail, avec une carte et un parcours de commande liés à la vie d’un restaurant.',
@@ -81,8 +81,8 @@ export const journeyChapters = [
     id: 'horizon', places: [], title: text('Mon horizon', 'My horizon'),
     summary: text('Approfondir la recherche et construire des services utiles au Burkina Faso.', 'Deepening my research and building useful services for Burkina Faso.'),
     story: text(
-      'Je veux approfondir les systèmes de décision et la coordination entre agents. Je veux aussi éprouver ces idées dans des services utiles au Burkina Faso et en Afrique. L’entrepreneuriat m’intéresse parce qu’il oblige à penser à l’usage, mais aussi à la manière dont un produit est maintenu après sa première version.',
-      'I want to deepen my understanding of decision systems and coordination between agents, and put those ideas to work in useful services for Burkina Faso and Africa. Entrepreneurship interests me because it makes me think about how a product is used and how it is maintained after its first release.',
+      'Je veux approfondir les systèmes de décision et la coordination entre agents. Je veux aussi éprouver ces idées dans des services utiles au Burkina Faso et en Afrique. Je m’intéresse à la façon dont un produit est utilisé et maintenu après sa première version.',
+      'I want to deepen my understanding of decision systems and coordination between agents, and put those ideas to work in useful services for Burkina Faso and Africa. I am interested in how a product is used and maintained after its first release.',
     ),
     links: [link('/laboratoire/', 'Voir les expériences', 'Explore experiments'), link('/contact/', 'Me contacter', 'Get in touch')],
   },
@@ -94,7 +94,7 @@ export const journeyFilters = {
   experiences: text("Expériences", "Experience"),
   distinctions: text("Distinctions", "Honours"),
   engagement: text("Engagement", "Community work"),
-  entrepreneuriat: text("Entrepreneuriat", "Entrepreneurship"),
+  entrepreneuriat: text("Initiatives", "Initiatives"),
 };
 
 export const journeyTimeline = [
@@ -349,8 +349,8 @@ export const journeyTimeline = [
       "Leading projects at AXIANE Agency",
     ),
     summary: text(
-      "Développement de logiciels, coordination d’équipe et entrepreneuriat technologique.",
-      "Software development, team coordination and technology entrepreneurship.",
+      "Développement de logiciels et coordination d’équipe.",
+      "Software development and team coordination.",
     ),
     detail: text(
       "Avec AXIANE Agency, j’ai participé à la direction et au développement d’une agence spécialisée dans les solutions numériques. Cette expérience associe le développement logiciel, les projets d’IA et de data, la coordination d’une équipe et l’accompagnement de la transformation numérique.",
@@ -448,8 +448,8 @@ export const journeyTimeline = [
       "Continue exploring science and build useful products.",
     ),
     detail: text(
-      "Je souhaite continuer à approfondir l’intelligence artificielle et l’ingénierie logicielle, entreprendre et contribuer au développement technologique du Burkina Faso et de l’Afrique. Mon objectif est de transformer des idées en systèmes robustes, utiles et accessibles.",
-      "I want to deepen my understanding of artificial intelligence and software engineering, pursue entrepreneurship and contribute to technological development in Burkina Faso and across Africa. My goal is to turn ideas into robust, useful and accessible systems.",
+      "Je souhaite continuer à approfondir l’intelligence artificielle et l’ingénierie logicielle et contribuer au développement technologique du Burkina Faso et de l’Afrique. Mon objectif est de transformer des idées en systèmes robustes, utiles et accessibles.",
+      "I want to deepen my understanding of artificial intelligence and software engineering and contribute to technological development in Burkina Faso and across Africa. My goal is to turn ideas into robust, useful and accessible systems.",
     ),
     links: [
       link("/laboratoire/", "Voir les expériences", "Explore the experiments"),
@@ -463,15 +463,15 @@ export const journeyProfile = {
     "Understand the world. Build what comes next.",
   ),
   role: text(
-    "Élève-ingénieur en informatique · Apprenti IA & Smart Ops · Entrepreneur",
-    "Computer science engineering student · AI & Smart Ops apprentice · Entrepreneur",
+    "Élève-ingénieur en informatique · Apprenti IA & Smart Ops",
+    "Computer science engineering student · AI & Smart Ops apprentice",
   ),
   short: text(
-    "Élève-ingénieur à Télécom Nancy, apprenti en IA chez Sopra Steria Next et entrepreneur burkinabè. Je développe des logiciels et explore les systèmes intelligents, avec une ambition particulière pour le Burkina Faso et l’Afrique.",
-    "Computer science engineering student at Télécom Nancy, AI apprentice at Sopra Steria Next and Burkinabè entrepreneur. I build software and explore intelligent systems, with a particular ambition for Burkina Faso and Africa.",
+    "Élève-ingénieur à Télécom Nancy, apprenti en IA chez Sopra Steria Next. Je développe des logiciels et explore les systèmes intelligents, avec une ambition particulière pour le Burkina Faso et l’Afrique.",
+    "Computer science engineering student at Télécom Nancy, AI apprentice at Sopra Steria Next. I build software and explore intelligent systems, with a particular ambition for Burkina Faso and Africa.",
   ),
   long: text(
-    "J’ai grandi au Burkina Faso. À l’internat de Toussiana, puis au Lycée Scientifique Régional de Bobo, j’ai associé études, vie collective, sport et responsabilités. Les mathématiques m’ont conduit jusqu’à Chiba en 2023 pour représenter mon pays aux Olympiades internationales. En parallèle, mes expériences à Houndé, dans la prévention du paludisme et le commerce, m’ont placé au contact de réalités quotidiennes. Les classes préparatoires à Bobo m’ont ensuite amené à approfondir l’informatique et à m’investir dans le Club de Génie Logiciel. Depuis mon arrivée à Télécom Nancy en 2025, je poursuis cette trajectoire à travers les projets logiciels, la gestion de projet et l’IA. Après un stage appliqué aux données minières chez WP AI Consulting, je poursuis ma formation en apprentissage chez Sopra Steria Next. Mes initiatives entrepreneuriales prolongent cette démarche : identifier des problèmes, concevoir des solutions et les confronter à leurs usages. Je souhaite continuer à apprendre, à entreprendre et à contribuer au développement technologique de mon pays et du continent.",
-    "I grew up in Burkina Faso. At boarding school in Toussiana and later at the Lycée Scientifique Régional de Bobo, I combined studies, community life, sport and responsibilities. Mathematics took me to Chiba in 2023 to represent my country at the International Mathematical Olympiad. Alongside school, my experiences in malaria prevention and sales in Houndé brought me closer to everyday needs. My preparatory studies in Bobo then led me deeper into computing and into the Software Engineering Club. Since joining Télécom Nancy in 2025, I have continued along this path through software projects, project management and AI. After an internship applying AI to mining data at WP AI Consulting, I continued my education as an apprentice at Sopra Steria Next. My entrepreneurial initiatives extend this approach: identify problems, design solutions and test them against real needs. I want to keep learning, building businesses and contributing to technological development in my country and across the continent.",
+    "J’ai grandi au Burkina Faso. À l’internat de Toussiana, puis au Lycée Scientifique Régional de Bobo, j’ai associé études, vie collective, sport et responsabilités. Les mathématiques m’ont conduit jusqu’à Chiba en 2023 pour représenter mon pays aux Olympiades internationales. En parallèle, mes expériences à Houndé, dans la prévention du paludisme et le commerce, m’ont placé au contact de réalités quotidiennes. Les classes préparatoires à Bobo m’ont ensuite amené à approfondir l’informatique et à m’investir dans le Club de Génie Logiciel. Depuis mon arrivée à Télécom Nancy en 2025, je poursuis cette trajectoire à travers les projets logiciels, la gestion de projet et l’IA. Après un stage appliqué aux données minières chez WP AI Consulting, je poursuis ma formation en apprentissage chez Sopra Steria Next. Je souhaite continuer à apprendre et à contribuer au développement technologique de mon pays et du continent.",
+    "I grew up in Burkina Faso. At boarding school in Toussiana and later at the Lycée Scientifique Régional de Bobo, I combined studies, community life, sport and responsibilities. Mathematics took me to Chiba in 2023 to represent my country at the International Mathematical Olympiad. Alongside school, my experiences in malaria prevention and sales in Houndé brought me closer to everyday needs. My preparatory studies in Bobo then led me deeper into computing and into the Software Engineering Club. Since joining Télécom Nancy in 2025, I have continued along this path through software projects, project management and AI. After an internship applying AI to mining data at WP AI Consulting, I continued my education as an apprentice at Sopra Steria Next. I want to keep learning and contributing to technological development in my country and across the continent.",
   ),
 };

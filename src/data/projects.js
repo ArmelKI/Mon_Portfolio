@@ -106,6 +106,27 @@ export const projects = [
 
 export const notableProjects = [
   {
+    slug: 'sql67', title: l('Compilateur SQL67', 'SQL67 compiler'), recordedProof: 'sql67',
+    status: l('Projet académique en équipe', 'Academic team project'),
+    description: l('Un compilateur qui transforme des requêtes SQL en programmes C autonomes, exécutés ensuite sur des fichiers CSV.', 'A compiler that turns SQL queries into standalone C programs that run on CSV files.'),
+    built: l('J’ai travaillé sur le tri, la pagination, les conversions numériques et la couverture des cas limites du premier fragment.', 'I worked on sorting, pagination, numeric conversions and edge-case coverage for the first language fragment.'),
+    result: l('Trois requêtes ont été compilées et exécutées sur un jeu de données fictif. La fiche montre les sorties produites par les binaires C.', 'Three queries were compiled and executed against a fictional dataset. This case study shows the outputs produced by the C binaries.'),
+    stack: ['Python', 'C99', 'Make', 'CSV'],
+    architecture: [l('Analyse de la requête', 'Query parsing'), l('Génération de C', 'C generation'), l('Compilation native', 'Native compilation'), l('Lecture CSV et résultats', 'CSV input and results')],
+    cover: { src: '/assets/images/projects/sql67-execution.webp', width: 1282, height: 454, alt: l('Comparaison d’une requête paginée et de sa sortie enregistrée par le compilateur SQL67.', 'A paginated query and its recorded SQL67 compiler output.') },
+  },
+  {
+    slug: 'advent-of-code', title: 'Advent of Code',
+    status: l('Exercices d’algorithmique', 'Algorithm exercises'),
+    description: l('Des exercices en Python, dont un problème de connectivité résolu en triant les distances puis en fusionnant des groupes.', 'Python exercises, including a connectivity problem solved by sorting distances and merging groups.'),
+    challenge: l('Identifier la liaison qui réunit les derniers groupes. Une structure Union-Find permet de détecter les groupes déjà connectés.', 'Identify the connection that joins the last groups. A union-find data structure identifies groups that are already connected.'),
+    result: l('La visualisation du Lab reprend le même principe, pas à pas, sur dix points fictifs en deux dimensions.', 'The Lab visualisation shows the same method step by step on ten fictional two-dimensional points.'),
+    demoUrl: '/laboratoire/#connexions',
+    demoLabel: l('Relier les stations', 'Connect the stations'),
+    stack: ['Python', 'Union-Find', 'Kruskal'],
+    cover: { src: '/assets/images/projects/aoc-connexions.webp', width: 724, height: 423, alt: l('L’algorithme a relié les dix points fictifs dans le Lab.', 'The algorithm has connected all ten fictional points in the Lab.') },
+  },
+  {
     slug: 'school-reporting', title: 'AXIANE School Reporting', privateDemo: true, status: l('Logiciel métier · Recette fictive', 'Business software · Fictional staging data'),
     description: l('Une application Django pour transmettre les rapports de rentrée et consolider les données agrégées à l’échelle provinciale.', 'A Django application for submitting school reports and consolidating aggregate data at provincial level.'),
     result: l('La recette sur base isolée a validé 100 tests et le parcours de consultation, de relecture et d’export Excel sur des établissements fictifs.', 'Staging on an isolated database passed 100 tests and verified viewing, reviewing and exporting fictional school reports to Excel.'),
@@ -205,10 +226,17 @@ export const explorations = [
     media: { src: '/assets/images/projects/sweet-site-home.webp', width: 1440, height: 1000, alt: l('Accueil de Sweet Site Studio exécuté depuis le dépôt public.', 'Sweet Site Studio home screen run from the public repository.') },
   },
   {
-    slug: 'salon-shine', title: 'Salon Shine', status: l('Application de réservation & gestion', 'Booking & management application'),
+    slug: 'salon-shine', title: 'Salon Shine', status: l('Réservation · Démo publique', 'Booking · Public demo'),
+    demoUrl: 'https://armelki.github.io/Mon_Portfolio/salon-shine/#/rdv',
+    demoLabel: l('Essayer la réservation', 'Try booking'),
     description: l('Une expérience de salon qui relie services, galerie, avant/après, prise de rendez-vous et administration.', 'A salon experience connecting services, gallery, before/after, booking and administration.'),
     highlights: l(['Services & galerie', 'Rendez-vous', 'Espace administration'], ['Services & gallery', 'Booking', 'Admin area']), stack: ['React', 'TypeScript', 'Tailwind', 'Motion'], url: 'https://github.com/ArmelKI/salon-shine',
+    limitations: l('La démo reproduit la sélection du service, du jour, de l’heure et la confirmation locale d’un créneau fictif. Elle désactive les envois WhatsApp et l’administration.', 'The sandbox includes service selection, a date and time, and local confirmation for a fictional appointment. WhatsApp messages and administration are disabled.'),
     media: { src: '/assets/images/projects/salon-shine-home.webp', width: 1440, height: 1000, alt: l('Accueil de Salon Shine exécuté depuis le dépôt public.', 'Salon Shine home screen run from the public repository.') },
+    gallery: [
+      { src: '/assets/images/projects/salon-shine-reservation.webp', width: 1440, height: 1000, alt: l('Confirmation d’un créneau fictif après le choix du service et de l’heure.', 'Confirmation of a fictional appointment after choosing the service and time.') },
+      { src: '/assets/images/projects/salon-shine-reservation-mobile.webp', width: 390, height: 844, alt: l('Récapitulatif du créneau fictif sur mobile.', 'Fictional booking summary on mobile.') },
+    ],
   },
   {
     slug: 'grill-go', title: 'Grill Go', status: l('Application de commande restauration', 'Restaurant ordering application'),

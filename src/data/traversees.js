@@ -24,16 +24,16 @@ export const editorial = {
     slugs: ['axiane-cabinets', 'le-tiekson', 'fasopport', 'faso-pratique', 'axinafa-ai', 'civilisation', 'ankata'],
   },
   products: { title: words('Produits & entreprises', 'Products & ventures'), slugs: ['axiane-academy', 'school-reporting', 'rentwise-africa'] },
-  engineering: { title: words('Ingénierie logicielle', 'Software engineering'), slugs: ['pycompressor'] },
+  engineering: { title: words('Ingénierie logicielle', 'Software engineering'), slugs: ['sql67', 'pycompressor', 'advent-of-code'] },
   academic: { title: words('Projets d’équipe', 'Team projects'), slugs: ['tns-prospector'] },
-  web: { title: words('Applications web & mobiles', 'Web & mobile apps'), slugs: ['glow-soft'] },
-  archives: { title: words('Archives', 'Archives'), slugs: ['imex-horizon', 'quick-menu-africa', 'salon-shine', 'grill-go', 'vetements-bf', 'delices-de-mira', 'sweet-site-studio'] },
+  web: { title: words('Applications web & mobiles', 'Web & mobile apps'), slugs: ['glow-soft', 'salon-shine'] },
+  archives: { title: words('Archives', 'Archives'), slugs: ['imex-horizon', 'quick-menu-africa', 'grill-go', 'vetements-bf', 'delices-de-mira', 'sweet-site-studio'] },
 };
 
 export const themes = {
   data: { title: words('IA & données', 'AI & data'), slugs: ['fasopport', 'axinafa-ai', 'axiane-academy'] },
-  collaborative: { title: words('Académiques & collaboratifs', 'Academic & team projects'), slugs: ['civilisation', 'tns-prospector'] },
-  experiments: { title: words('Expérimentations', 'Experiments'), slugs: ['civilisation', 'axinafa-ai', 'pycompressor', 'quick-menu-africa'] },
+  collaborative: { title: words('Académiques & collaboratifs', 'Academic & team projects'), slugs: ['civilisation', 'tns-prospector', 'sql67'] },
+  experiments: { title: words('Expérimentations', 'Experiments'), slugs: ['civilisation', 'axinafa-ai', 'pycompressor', 'quick-menu-africa', 'advent-of-code'] },
 };
 
 export const journal = [
@@ -83,7 +83,6 @@ export const journal = [
 
 export const directNav = [
   { href: '/', label: words('Accueil', 'Home') },
-  { href: '/world/', label: words('Armel’s World', 'Armel’s World') },
   { href: '/projets/', label: words('Projets', 'Projects') },
   { href: '/parcours/', label: words('Parcours', 'Journey') },
   { href: '/laboratoire/', label: words('Armel’s Lab', 'Armel’s Lab') },
@@ -92,10 +91,12 @@ export const directNav = [
 
 export function getPage(pathname, hash) {
   const cleanPath = pathname.replace(/\/+$/, '') || '/';
-  if (cleanPath === '/world/bobo') return { kind: 'bobo' };
-  if (cleanPath === '/world') return { kind: 'world' };
+  const places = { bobo: 'lycee-scientifique', chiba: 'imo-2023', nancy: 'telecom-nancy', schiltigheim: 'sopra-smart-ops' };
+  const place = hash.slice(1);
+  const stop = Object.hasOwn(places, place) ? places[place] : null;
+  if (cleanPath === '/world/bobo') return { kind: 'journey', redirect: '/parcours/#escale-lycee-scientifique' };
+  if (cleanPath === '/world' || cleanPath === '/terrain') return { kind: 'journey', redirect: stop ? '/parcours/#escale-' + stop : '/parcours/#voyage' };
   if (cleanPath === '/contact') return { kind: 'contact' };
-  if (cleanPath === '/terrain') return { kind: 'terrain' };
   if (cleanPath === '/projets') return { kind: 'projects' };
   if (cleanPath === '/parcours') return { kind: 'journey' };
   if (cleanPath === '/bibliotheque') return { kind: 'library' };
@@ -113,6 +114,6 @@ export function getPage(pathname, hash) {
     return { kind: 'journey', redirect: '/parcours/' + (id !== 'parcours' ? hash : '') };
   }
   if (id === 'atelier' || id.startsWith('atelier-')) return { kind: 'lab', redirect: '/laboratoire/' + (id === 'atelier' ? '' : hash) };
-  if (journal.some(item => item.id === id)) return { kind: 'world', redirect: '/world/' + hash };
+  if (stop) return { kind: 'journey', redirect: '/parcours/#escale-' + stop };
   return { kind: 'home' };
 }

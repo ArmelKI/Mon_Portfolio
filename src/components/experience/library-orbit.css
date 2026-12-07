@@ -1,0 +1,66 @@
+.library-observatory {
+  position: relative; isolation: isolate; display: grid;
+  grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(1.25rem, 3vw, 3rem);
+  align-items: center; padding: clamp(2.1rem, 5vw, 4.7rem) max(5vw, calc((100% - 78rem) / 2));
+  color: #faefde; background: radial-gradient(ellipse at 74% 52%, #332a55, #181a2f 66%, #15192a); overflow: clip;
+}
+.library-observatory::before {
+  content: ''; pointer-events: none; position: absolute; z-index: -1; inset: 0;
+  background: repeating-linear-gradient(114deg, transparent 0 54px, #d6cdf614 54px 55px);
+  mask-image: linear-gradient(90deg, transparent, black);
+}
+.observatory-kicker { color: #ffc386; font-size: .75rem; font-weight: 750; letter-spacing: .14em; text-transform: uppercase; }
+.observatory-intro h1 {
+  margin: .4rem 0 1rem; font: 400 clamp(3.9rem, 7.5vw, 7.35rem)/.84 var(--display-cross); letter-spacing: -.045em;
+}
+.observatory-intro h1 em { color: #ffc386; }
+.observatory-intro > p:not(.observatory-kicker) { color: #e3dcf1; max-width: 39ch; font-size: clamp(.98rem, 1.55vw, 1.16rem); }
+.observatory-shelves { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .55rem; margin-top: 1.3rem; max-width: 26rem; }
+.observatory-shelves button {
+  display: flex; justify-content: space-between; align-items: center; gap: .5rem; min-height: 2.85rem;
+  padding: .5rem .7rem; border: 1px solid #736882; border-left: 3px solid var(--shelf-color); color: inherit;
+  background: #232239; text-align: left; font-size: .83rem; font-weight: 690;
+}
+.observatory-shelves button span:last-child { color: var(--shelf-color); font-variant-numeric: tabular-nums; }
+.observatory-shelves button[aria-pressed=true], .observatory-shelves button:hover { border-color: var(--shelf-color); background: #393052; }
+.observatory-links { display: flex; flex-wrap: wrap; gap: .25rem .95rem; margin-top: .6rem; }
+.observatory-links a, .orbit-actions a { display: inline-flex; align-items: center; gap: .35rem; min-height: 2.75rem; color: #ffe1b9; text-underline-offset: .22em; text-decoration: underline; font-size: .82rem; font-weight: 700; }
+.credential-orbit { position: relative; isolation: isolate; min-height: clamp(24rem, 42vw, 34rem); display: grid; place-items: center; }
+.orbital-graphic { position: absolute; z-index: -1; inset: 0; display: grid; place-items: center; pointer-events: none; }
+.orbital-graphic svg { width: min(100%, 37rem); height: 100%; }
+.orbit-guide, .orbit-cross { stroke: #77738d; stroke-width: 1; opacity: .48; }
+.orbit-cross { stroke-dasharray: 2 9; }
+.orbit-inner, .orbit-outer { transform-origin: 50% 50%; stroke: var(--shelf-color); }
+.orbit-inner > circle:first-child { opacity: .64; }
+.orbit-outer > circle:first-child { stroke-dasharray: 17 2 4 2; opacity: .72; }
+.orbit-light { fill: var(--shelf-color); stroke: var(--shelf-color); }
+.orbit-node { fill: #2a233e; stroke-width: 1.5; }
+.orbit-provider text { fill: #faefde; stroke: #222137; stroke-width: 6; paint-order: stroke; stroke-linejoin: round; font: 680 15px system-ui, sans-serif; transform-origin: 0 0; }
+.orbit-card { width: min(73%, 21rem); background: #19192b; border: 1px solid var(--shelf-color); box-shadow: .36rem .36rem 0 color-mix(in srgb, var(--shelf-color) 45%, transparent); }
+.orbit-card-content { min-height: 12.35rem; padding: 1rem clamp(.8rem, 2.2vw, 1.4rem) .5rem; }
+.orbit-card-content p:first-child { display: flex; align-items: center; gap: .4rem; color: var(--shelf-color); font-size: .8rem; font-weight: 750; }
+.orbit-card h2 { margin: .43rem 0; font: 400 clamp(1.75rem, 3.6vw, 2.65rem)/.95 var(--display-cross); overflow-wrap: anywhere; }
+.orbit-skills { color: #d3cfe8; font-size: .79rem; }
+.orbit-actions { display: flex; flex-wrap: wrap; gap: 0 .75rem; }
+.orbit-controls { display: flex; align-items: center; gap: .42rem; padding: .55rem .7rem; border-top: 1px solid #68607d; }
+.orbit-controls button { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border: 1px solid #877a9f; color: #fff1db; }
+.orbit-controls button[aria-pressed=true], .orbit-controls button:hover { color: #19192b; background: var(--shelf-color); }
+.orbit-controls span { font-size: .8rem; letter-spacing: .04em; font-variant-numeric: tabular-nums; }
+.library-observatory :focus-visible { outline: 2px solid #ffc386; outline-offset: 3px; }
+@media (prefers-reduced-motion: no-preference) {
+  .orbit-inner { animation: credential-spin 30s linear infinite reverse paused; }
+  .orbit-outer { animation: credential-spin 50s linear infinite paused; }
+  .orbit-provider text { animation: credential-spin 50s linear infinite reverse paused; }
+  .credential-orbit[data-spin=true] :is(.orbit-inner, .orbit-outer, .orbit-provider text) { animation-play-state: running; }
+  .orbit-card-content { animation: orbit-card-in .37s ease-out both; }
+  @keyframes credential-spin { to { transform: rotate(360deg); } }
+  @keyframes orbit-card-in { from { opacity: .5; transform: translateY(.35rem); } }
+}
+@media (max-width: 755px) {
+  .library-observatory { grid-template-columns: minmax(0, 1fr); gap: .7rem; }
+  .observatory-intro h1 { font-size: clamp(3.3rem, 12.6vw, 5.2rem); }
+  .credential-orbit { min-height: clamp(19rem, 92vw, 28rem); }
+  .orbit-provider { display: none; }
+  .orbit-card { width: min(88%, 21rem); }
+  .orbit-card-content { min-height: 10.1rem; }
+}

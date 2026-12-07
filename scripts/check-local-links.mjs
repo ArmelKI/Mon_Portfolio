@@ -2,6 +2,7 @@ import { access, readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { certifications } from '../src/data/certifications.js';
 import { explorations, projects, notableProjects } from '../src/data/projects.js';
+import { getPage } from '../src/data/traversees.js';
 
 const missing = [];
 for (const item of certifications) {
@@ -11,6 +12,8 @@ for (const item of certifications) {
 for (const project of [...projects, ...notableProjects, ...explorations]) {
   for (const asset of [project.cover?.src, project.media?.src, project.video?.src, project.demoUrl, ...(project.gallery ?? []).map(item => item.src)]) {
     if (!asset?.startsWith('/')) continue;
+    const url = new URL(asset, 'https://portfolio.example');
+    if (getPage(url.pathname, url.hash).kind !== 'missing') continue;
     try { await access(resolve('public', asset.slice(1))); } catch { missing.push(asset); }
   }
 }

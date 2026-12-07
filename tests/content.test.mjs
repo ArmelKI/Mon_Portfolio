@@ -10,8 +10,9 @@ test('featured project selection stays factual and ordered', () => {
   assert.equal(projects.filter((item) => item.privateDemo).length, 5);
 });
 
-test('notable work remains visually secondary', () => {
-  assert.ok(notableProjects.every((item) => item.privateDemo || item.demoUrl?.startsWith('https://') || item.url?.startsWith('https://github.com/ArmelKI/')));
+test('notable work has a reachable proof', () => {
+  assert.ok(notableProjects.every((item) => item.privateDemo || item.recordedProof
+    || item.demoUrl?.startsWith('https://') || item.demoUrl?.startsWith('/laboratoire/#') || item.url?.startsWith('https://github.com/ArmelKI/')));
   assert.ok(notableProjects.filter((item) => item.privateDemo).every((item) => !item.url));
 });
 

@@ -201,7 +201,16 @@
 .coordination-priority { display: grid; gap: .1rem; width: max-content; color: var(--guide); font: 610 .74rem/1.45 var(--mono-cross); margin-block: .9rem .4rem;}
 .coordination-priority select { border: 1px solid var(--rule); background: #fff8ed; min-height: 2.75rem; padding: .3rem .6rem; }
 .coordination-copy .coordination-result { color: var(--rust); font-weight: 650; }
-.coordination-board { display: grid; grid-template-columns: repeat(7,minmax(0,1fr)); gap: .18rem; max-width: 25rem; padding: .3rem; border: 1px solid var(--rule); background: #efe3d5; }
+.coordination-board { position: relative; display: grid; grid-template-columns: repeat(7,minmax(0,1fr)); gap: .18rem; max-width: 25rem; padding: .3rem; border: 1px solid var(--rule); background: #efe3d5; }
+.coordination-pieces { position: absolute; inset: .3rem; pointer-events: none; }
+.coordination-piece {
+  position: absolute; transform: translate(-50%,-50%); display: grid; place-items: center;
+  width: 10.1%; aspect-ratio: 1; border-radius: 50%; color: #141a29; background: #ffd5a1;
+  border: 1px solid #141a29; box-shadow: .1rem .15rem 0 #30273355; font: 800 .85rem/1 var(--mono-cross);
+}
+.coordination-piece[data-piece=b] { background: #abebc7; }
+.coordination-piece[data-piece=c] { background: #d7c4f6; }
+@media (prefers-reduced-motion: no-preference) { .coordination-piece { transition: left .42s ease-in-out, top .42s ease-in-out; } }
 .coordination-cell { display: grid; place-items: center; aspect-ratio: 1; min-height: 2rem; background: #fff7ec; border: 1px solid #d5c2ae; color: #2a231c; font: 700 .9rem/1 var(--mono-cross); }
 .coordination-cell[data-goal=true] { outline: 2px dashed #876042; outline-offset: -4px; }
 .coordination-cell:not(.is-anchor)[aria-pressed=true] { color: #fff; background: repeating-linear-gradient(45deg,#795750 0 4px,#5f423b 4px 8px); }
@@ -273,6 +282,8 @@
 .case-captures-track figcaption { min-height: 3.4rem; display: flex; align-items: center; padding: .5rem .3rem; color: #e0e5f0; font-size: .84rem; }
 .case-captures .case-capture-open { color: #ffcb94; min-height: 2.75rem; }
 .case-captures :focus-visible { outline: 2px solid #ffcb94; outline-offset: 3px; }
+.dossier-demo-filter { min-height: 2.75rem; display: flex; align-items: center; gap: .5rem; color: var(--guide); font-size: .85rem; font-weight: 680; }
+.dossier-demo-filter input { width: 1.15rem; height: 1.15rem; accent-color: #543c70; }
 
 .matching-panel { border: 1px solid var(--rule); padding: 1rem; background: #fff7eb; }
 .matching-controls { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: .45rem; }

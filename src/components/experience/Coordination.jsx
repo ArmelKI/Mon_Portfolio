@@ -16,7 +16,7 @@ export default function Coordination() {
   const suppressClick = useRef(false);
   const anchors = new Map(agents.flatMap(agent => [[agent.start, { id: agent.id, side: 'start' }], [agent.end, { id: agent.id, side: 'end' }]]));
   const plan = useMemo(() => coordinate(reversed ? [...agents].reverse() : agents, blocked), [agents, blocked, reversed]);
-  const positions = new Map(positionsAt(plan, time).map(agent => [agent.cell, agent.id]));
+  const positions = positionsAt(plan, time);
 
   useEffect(() => {
     if (!playing) return;
@@ -73,30 +73,35 @@ export default function Coordination() {
           }}>
           {Array.from({ length: field.rows * field.columns }, (_, cell) => {
             const anchor = anchors.get(cell);
-            const agent = positions.get(cell);
             const position = [Math.floor(cell / field.columns) + 1, cell % field.columns + 1].join(', ');
             if (anchor) {
               const isGoal = anchor.side === 'end';
               const label = isGoal ? (fr ? 'Arrivée' : 'Arrival') : (fr ? 'Départ' : 'Start');
               return <button key={cell} type="button" className="coordination-cell is-anchor" data-coordination-cell={cell}
-                data-agent={agent ?? anchor.id} data-goal={isGoal} aria-pressed={selected === cell} aria-label={`${label} ${glyph[anchor.id]} · ${position}`}
+                data-agent={anchor.id} data-goal={isGoal} aria-pressed={selected === cell} aria-label={`${label} ${glyph[anchor.id]} · ${position}`}
                 onPointerDown={event => {
                   if (event.isPrimary && event.button === 0) event.currentTarget.setPointerCapture(event.pointerId);
                 }} onPointerUp={event => releaseAnchor(event, cell)}
                 onClick={() => select(selected === cell ? null : cell)}>
-                {agent ? glyph[agent] : isGoal ? '◎' : glyph[anchor.id]}
+                {isGoal ? '◎' : glyph[anchor.id]}
               </button>;
             }
             return <button key={cell} className="coordination-cell" type="button" data-coordination-cell={cell}
-              aria-label={`${fr ? 'Case' : 'Cell'} ${position}`} aria-pressed={blocked.includes(cell)} data-agent={agent} onClick={() => {
+              aria-label={`${fr ? 'Case' : 'Cell'} ${position}`} aria-pressed={blocked.includes(cell)} onClick={() => {
               if (selected !== null) {
                 moveAnchor(selected, cell);
                 return;
               }
               setBlocked(current => current.includes(cell) ? current.filter(item => item !== cell) : [...current, cell]);
               restart();
-            }}>{agent ? glyph[agent] : ''}</button>;
+            }} />;
           })}
+          <div className="coordination-pieces" aria-hidden="true">
+            {positions.map(({ id, cell }) => <span key={id} className="coordination-piece" data-piece={id}
+              style={{ left: (cell % field.columns + .5) / field.columns * 100 + '%', top: (Math.floor(cell / field.columns) + .5) / field.rows * 100 + '%' }}>
+              {glyph[id]}
+            </span>)}
+          </div>
         </div>
         <div className="coordination-controls">
           <button type="button" className="cross-button cross-button--primary" disabled={Boolean(plan.failed)} onClick={() => { if (time >= plan.duration) setTime(0); setPlaying(!(playing && time < plan.duration)); }}>

@@ -1,19 +1,13 @@
 import { useMemo, useState } from 'react';
 import { ArrowUpRight, FileText, Search, ShieldCheck } from 'lucide-react';
 import { certifications } from '../../data/certifications';
+import { credentialShelves, matchesCredentialShelf } from '../../data/credential-shelves';
 import { credentialOverrides, selectedCredentialIds } from '../../data/portfolio';
 import { getText } from '../../data/projects';
 import { useLanguage } from '../../context/LanguageContext';
 import SectionHeading from '../ui/SectionHeading';
 
-const categories = ['all', 'data-ai', 'cyber-cloud', 'dev', 'management'];
-const matchesCategory = (item, category) => {
-  if (category === 'all') return true;
-  if (category === 'data-ai') return ['data', 'ai'].includes(item.category);
-  if (category === 'cyber-cloud') return ['cyber', 'cloud'].includes(item.category);
-  if (category === 'dev') return ['dev', 'mobile'].includes(item.category);
-  return ['management', 'finance'].includes(item.category);
-};
+const categories = ['all', ...credentialShelves.map(shelf => shelf.id)];
 
 export default function SelectedCredentials({ showAll = false, shelf, onShelfChange }) {
   const { language, t } = useLanguage();
@@ -23,7 +17,7 @@ export default function SelectedCredentials({ showAll = false, shelf, onShelfCha
   const category = shelf ?? localCategory;
   const changeCategory = onShelfChange ?? setCategory;
   const selected = selectedCredentialIds.map((id) => certifications.find((item) => item.id === id)).filter(Boolean);
-  const filtered = useMemo(() => certifications.filter((item) => matchesCategory(item, category) && `${item.title} ${item.provider} ${item.skills.join(' ')}`.toLowerCase().includes(query.toLowerCase())), [category, query]);
+  const filtered = useMemo(() => certifications.filter((item) => matchesCredentialShelf(item, category) && `${item.title} ${item.provider} ${item.skills.join(' ')}`.toLowerCase().includes(query.trim().toLowerCase())), [category, query]);
   const labels = language === 'fr'
     ? { all: 'Toutes', 'data-ai': 'Data & IA', 'cyber-cloud': 'Cyber & cloud', dev: 'Développement', management: 'Gestion', library: `Explorer les ${certifications.length} certifications`, close: 'Replier la bibliothèque', search: 'Rechercher une certification', count: 'résultats' }
     : { all: 'All', 'data-ai': 'Data & AI', 'cyber-cloud': 'Cyber & cloud', dev: 'Development', management: 'Management', library: `Explore all ${certifications.length} credentials`, close: 'Close the library', search: 'Search credentials', count: 'results' };

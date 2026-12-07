@@ -3,15 +3,11 @@ import { ArrowUpRight, FlaskConical, Github, Globe2, Home, Layers3, LibraryBig, 
 import { useLanguage } from './context/LanguageContext';
 import { directNav, getPage } from './data/traversees';
 import { profile } from './data/profile';
-import { BoboDiorama, CinematicWorld } from './components/experience/ArmelWorld';
 import PortfolioHome from './components/experience/PortfolioHome';
-import BoboLayers from './components/experience/BoboLayers';
-import BoboArrival from './components/experience/BoboArrival';
 import LibraryRoom from './components/experience/LibraryRoom';
-import WorldHome from './components/experience/WorldHome';
 import { CasePage, ContactPage, JourneyPage, LabPage, MissingPage, ProjectsPage } from './components/experience/Pages';
 
-const headerIcons = [Home, Globe2, Layers3, Route, FlaskConical, LibraryBig];
+const headerIcons = [Home, Layers3, Route, FlaskConical, LibraryBig];
 
 function PortalHeader() {
   const { language, setLanguage } = useLanguage();
@@ -55,26 +51,20 @@ export default function App() {
   useEffect(() => {
     if (current.redirect) history.replaceState(null, '', current.redirect);
     const id = location.hash.slice(1);
-    if (!id || kind === 'world' || kind === 'terrain') return;
+    if (!id) return;
     const frame = requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView());
     return () => cancelAnimationFrame(frame);
   }, [kind]);
 
   useEffect(() => {
     const labels = language === 'fr'
-      ? { home: 'Accueil', world: 'Armel’s World', bobo: 'Bobo-Dioulasso', terrain: 'Carte', projects: 'Showroom', journey: 'Parcours', library: 'Bibliothèque', lab: 'Armel’s Lab', contact: 'Contact', missing: 'Un détour' }
-      : { home: 'Home', world: 'Armel’s World', bobo: 'Bobo-Dioulasso', terrain: 'Map', projects: 'Showroom', journey: 'Journey', library: 'Library', lab: 'Armel’s Lab', contact: 'Contact', missing: 'A detour' };
+      ? { home: 'Accueil', projects: 'Projets', journey: 'Parcours', library: 'Bibliothèque', lab: 'Armel’s Lab', contact: 'Contact', missing: 'Un détour' }
+      : { home: 'Home', projects: 'Projects', journey: 'Journey', library: 'Library', lab: 'Armel’s Lab', contact: 'Contact', missing: 'A detour' };
     const label = kind === 'project' ? (typeof project.title === 'string' ? project.title : project.title[language]).split(' — ')[0] : labels[kind];
     document.title = `${label} — Armel KI`;
   }, [kind, language, project]);
 
   let content = <PortfolioHome />;
-  if (kind === 'world') content = <CinematicWorld />;
-  if (kind === 'bobo') {
-    const view = new URLSearchParams(location.search).get('vue');
-    content = view === 'visite' ? <BoboArrival /> : view === '3d' ? <BoboDiorama /> : <BoboLayers />;
-  }
-  if (kind === 'terrain') content = <WorldHome />;
   if (kind === 'projects') content = <ProjectsPage />;
   if (kind === 'project') content = <CasePage project={project} />;
   if (kind === 'journey') content = <JourneyPage />;
@@ -83,7 +73,7 @@ export default function App() {
   if (kind === 'contact') content = <ContactPage />;
   if (kind === 'missing') content = <MissingPage />;
   return (
-    <div className={`crossing-site ${kind === 'terrain' ? 'crossing-site--world' : ''} universe-site`} data-view={kind}>
+    <div className="crossing-site universe-site" data-view={kind}>
       <a className="skip-link" href="#contenu">{t.skip}</a>
       <PortalHeader />
       {content}

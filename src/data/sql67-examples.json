@@ -1,0 +1,17 @@
+{
+  "sample": "nom,ville,places\nPython,Bobo,18\nWeb,Nancy,12\nRobotique,Bobo,24\nAlgorithmique,Chiba,16\nWeb,Bobo,20",
+  "examples": {
+    "classement": {
+      "query": "SELECT nom, places FROM ateliers ORDER BY places DESC LIMIT 3;",
+      "output": "nom,places\nRobotique,24\nWeb,20\nPython,18"
+    },
+    "villes": {
+      "query": "SELECT DISTINCT ville FROM ateliers ORDER BY ville;",
+      "output": "ville\nBobo\nChiba\nNancy"
+    },
+    "page": {
+      "query": "SELECT nom, places FROM ateliers ORDER BY places DESC LIMIT 2 OFFSET 2;",
+      "output": "nom,places\nPython,18\nAlgorithmique,16"
+    }
+  }
+}
