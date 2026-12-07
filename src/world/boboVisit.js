@@ -4,7 +4,7 @@ import { gsap } from 'gsap';
 export const marketSpawn = [.12, .85, 6.56];
 const objects = [
   { id: 'carnet', x: .55, z: 1.77, reach: 1.23 },
-  { id: 'comptoir', x: -.85, z: 2.67, reach: .79 },
+  { id: 'comptoir', x: -1.04, z: 2.52, reach: 1.22 },
 ];
 
 export const marketColliders = [
@@ -14,7 +14,7 @@ export const marketColliders = [
 ];
 
 export function marketZone({ x, z }) {
-  return Math.abs(x) < 1.61 && z > 1.74 && z < 4.11 ? 'marche' : 'allee';
+  return Math.abs(x) < 1.82 && z > 1.74 && z < 4.11 ? 'marche' : 'allee';
 }
 
 export function marketObject(position) {
@@ -22,6 +22,7 @@ export function marketObject(position) {
   let closest = null;
   let nearest = Infinity;
   for (const { id, x, z, reach } of objects) {
+    if (id === 'comptoir' && position.x > -.18) continue;
     const distance = Math.hypot(position.x - x, position.z - z);
     if (distance < reach && distance < nearest) {
       closest = id;
