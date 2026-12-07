@@ -14,7 +14,7 @@ const sites = journal.map((item, index) => ({
   tint: ['#ffcc7c', '#9cbdff', '#c4a4ff', '#e3b1fa'][index],
 }));
 const featured = podiums.map(slug => orderedProjects.find(item => item.slug === slug));
-const projectImages = Object.fromEntries(featured.map(item => [item.slug, item.media.src]));
+const projectImages = Object.fromEntries(featured.map(item => [item.slug, (item.cover ?? item.media).src]));
 const rooms = {
   lab: workstations,
   bobo: [
@@ -224,10 +224,13 @@ function RecentProjects() {
   const recent = ['school-reporting', 'faso-pratique', 'axinafa-ai', 'ankata'].map(slug => orderedProjects.find(item => item.slug === slug));
   return <section className="universe-recent" aria-labelledby="recent-title">
     <div><h2 id="recent-title">{fr ? 'Projets récents' : 'Recent projects'}</h2><p>{fr ? 'Des logiciels métier, des services de proximité et des prototypes d’IA.' : 'Business software, local services and AI prototypes.'}</p></div>
-    <div className="recent-cards">{recent.map(item => <a key={item.slug} href={projectHref(item.slug)} aria-label={projectName(item, language)}>
-      <img src={item.media.src} alt={getText(item.media.alt, language)} width={item.media.width} height={item.media.height} loading="lazy" decoding="async" />
+    <div className="recent-cards">{recent.map(item => {
+      const media = item.cover ?? item.media;
+      return <a key={item.slug} href={projectHref(item.slug)} aria-label={projectName(item, language)}>
+      <img src={media.src} alt={getText(media.alt, language)} width={media.width} height={media.height} loading="lazy" decoding="async" />
       <span>{projectName(item, language)} <ArrowUpRight size={14} aria-hidden="true" /></span>
-    </a>)}</div>
+    </a>;
+    })}</div>
     <a className="scene-icon-link" href="/projets/" aria-label={fr ? 'Tous les projets' : 'All projects'}><ArrowRight aria-hidden="true" /></a>
   </section>;
 }

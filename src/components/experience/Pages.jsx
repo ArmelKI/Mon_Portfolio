@@ -29,9 +29,10 @@ function PageIntro({ label, title, description, children }) {
   );
 }
 
-function ProjectThumbnail({ project, language }) {
-  return project.media ? (
-    <img src={project.media.src} alt={getText(project.media.alt, language)} width={project.media.width} height={project.media.height} loading="lazy" decoding="async" />
+function ProjectThumbnail({ project, language, card = false }) {
+  const media = (card && project.cover) || project.media;
+  return media ? (
+    <img src={media.src} alt={getText(media.alt, language)} width={media.width} height={media.height} loading="lazy" decoding="async" />
   ) : (
     <span className="project-empty-cover" aria-hidden="true">{projectName(project, language)}</span>
   );
@@ -83,7 +84,7 @@ export function ProjectsPage() {
                 {cards.map(project => (
                   <article key={project.slug} className="dossier-card" data-project={project.slug}>
                     <a href={projectHref(project.slug)}>
-                      <figure className="dossier-cover"><ProjectThumbnail project={project} language={language} /></figure>
+                      <figure className="dossier-cover"><ProjectThumbnail project={project} language={language} card /></figure>
                       <div className="dossier-card-body">
                         <p>{getText(project.status, language)}</p>
                         <h3>{projectName(project, language)} <ArrowUpRight aria-hidden="true" /></h3>
