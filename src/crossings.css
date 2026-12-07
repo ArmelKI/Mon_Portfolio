@@ -109,10 +109,9 @@
 .case-screen { margin-top: 3.65rem; }
 .case-screen video { background: #211719; margin-top: .9rem; width: min(100%, 850px); border: 1px solid var(--rule); }
 .dossier-tools { display: flex; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; gap: .55rem; border-block: 1px solid var(--rule); padding-block: .58rem; }
-.dossier-filters { display: flex; flex-wrap: wrap; gap: .2rem; }
-.dossier-filters button { min-height: 2.75rem; padding: .36rem .61rem; background: transparent; border: 1px solid transparent; font-size: .82rem; font-weight: 610; border-radius: .18rem; }
-.dossier-filters button[aria-pressed=true] { background: var(--ink-cross); color: var(--body-cross); }
-.dossier-filters button:hover { border-color: var(--rule); }
+.dossier-category { display: flex; min-width: 0; }
+.dossier-category select { width: 100%; max-width: 19rem; min-height: 2.75rem; background: #fff7ed; color: var(--ink-cross); padding: .3rem .6rem; border: 1px solid var(--rule); font: 650 .85rem/1.35 system-ui, sans-serif; }
+.case-file > .project-stage + .case-captures { margin-top: clamp(.85rem, 3vw, 2rem); }
 .dossier-search { min-height: 2.72rem; display: flex; align-items: center; gap: .35rem; border: 1px solid var(--rule); background: #fff7ed; padding-inline: .5rem; }
 .dossier-search svg { width: .9rem; height: .9rem; color: var(--guide); }
 .dossier-search input { min-width: 0; flex: 1; width: 11rem; border: 0; background: transparent; font: 500 .82rem/1.4 system-ui, sans-serif; }
@@ -294,3 +293,14 @@
 .matching-panel dl { margin: 0; }
 .matching-panel dl div { display: flex; justify-content: space-between; border-top: 1px solid var(--rule); padding-top: .2rem; min-height: 1.65rem; font-size: .83rem; }
 @media(max-width:385px) { .matching-controls { grid-template-columns: 1fr; } }
+
+@media (max-width: 650px) {
+  .dossier-tools { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .45rem .7rem; }
+  .dossier-tools .dossier-search { grid-column: 1 / -1; }
+  .dossier-category select { max-width: none; }
+}
+
+@media (max-width: 650px) {
+  .case-captures-track img { height: clamp(12.5rem, 58vw, 20rem); }
+  .case-captures-track figcaption { min-height: 2.85rem; }
+}

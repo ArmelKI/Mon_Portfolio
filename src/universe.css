@@ -317,3 +317,8 @@
   .bobo-depth, .bobo-depth picture, .bobo-village, .bobo-lantern-light { transition: none; }
   .bobo-dust span { animation: none; opacity: .5; }
 }
+
+@media (max-width: 550px) {
+  .universe-header .cross-nav { justify-content: space-between; gap: 0; }
+  .universe-header .cross-nav a { padding-inline: clamp(.19rem, .8vw, .33rem); font-size: clamp(.65rem, 2.78vw, .73rem); }
+}

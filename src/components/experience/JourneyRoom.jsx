@@ -24,13 +24,18 @@ function getMapFrame(index, progress, overview, reducedMotion) {
   return blendFrames(frames.world, frames[destination], limit((progress - .62) / .32));
 }
 
-function leg(from, to, frame) {
+function leg(from, to, frame, progress = 1) {
   const [x1, y1] = mapPoint(from, frame);
   const [x2, y2] = mapPoint(to, frame);
-  if (from.region === to.region) return `M${x1} ${y1}L${x2} ${y2}`;
-  const peak = Math.min(66, Math.max(from.lat, to.lat) + 13);
+  const local = from.region === to.region;
+  const peak = local ? (from.lat + to.lat) / 2 : Math.min(66, Math.max(from.lat, to.lat) + 13);
   const [middleX, middleY] = mapPoint({ lon: (from.lon + to.lon) / 2, lat: peak }, frame);
-  return `M${x1} ${y1}Q${middleX} ${middleY} ${x2} ${y2}`;
+  const rest = 1 - progress;
+  return {
+    path: `M${x1} ${y1}Q${middleX} ${middleY} ${x2} ${y2}`,
+    x: rest * rest * x1 + 2 * rest * progress * middleX + progress * progress * x2,
+    y: rest * rest * y1 + 2 * rest * progress * middleY + progress * progress * y2,
+  };
 }
 
 function useStoryScroll(list) {
@@ -40,7 +45,7 @@ function useStoryScroll(list) {
     const panels = Array.from(list.current.children);
     function measure() {
       frame = 0;
-      const line = window.innerHeight * .74;
+      const line = window.innerHeight * (window.innerWidth <= 720 ? .52 : .66);
       let index = 0;
       let position = panels[0].getBoundingClientRect();
       for (let i = 1; i < panels.length; i++) {
@@ -70,7 +75,7 @@ function Atlas({ index, progress, overview, reducedMotion, countries }) {
   const frame = getMapFrame(index, progress, overview, reducedMotion);
   const previous = stops[index - 1];
   const travel = overview || reducedMotion ? 1 : limit((progress - .14) / .57);
-  const route = previous && leg(previous.location, current.location, frame);
+  const route = previous && leg(previous.location, current.location, frame, travel);
   const highlight = views[current.location.region].countries;
   const viewScale = frame.xScale;
   const gridStep = viewScale < 8 ? 20 : viewScale < 30 ? 5 : 1;
@@ -91,23 +96,31 @@ function Atlas({ index, progress, overview, reducedMotion, countries }) {
   const visiblePlaces = Object.entries(places).filter(([id, place]) => isWide
     ? id === current.at || ['chiba', 'bobo', 'nancy'].includes(id)
     : place.region === current.location.region || place.region === previous?.location.region);
-  return <svg className="journey-atlas-map" viewBox={`0 0 ${mapWidth} ${mapHeight}`} aria-hidden="true">
+  const labelPositions = [];
+  const pins = visiblePlaces.sort(([first], [second]) => Number(second === current.at) - Number(first === current.at));
+  return <svg className="journey-atlas-map" viewBox={`0 0 ${mapWidth} ${mapHeight}`} preserveAspectRatio={overview ? 'xMidYMid meet' : 'xMidYMid slice'} aria-hidden="true">
     <rect width={mapWidth} height={mapHeight} className="atlas-sea" />
     <g className="atlas-grid">{grid}</g>
     <g transform={`translate(${frame.x} ${frame.y}) scale(${frame.xScale} ${frame.yScale})`}>
       {countries.map(country => <path key={country.id} d={country.d} className={highlight.includes(country.id) ? 'atlas-land atlas-land-current' : 'atlas-land'} vectorEffect="non-scaling-stroke" />)}
     </g>
-    {overview && stops.slice(1).map((stop, step) => <path key={stop.id} d={leg(stops[step].location, stop.location, frame)} className="atlas-travel atlas-travel-history" />)}
-    {route && <path pathLength={1} strokeDasharray={1} strokeDashoffset={1 - travel} d={route} className="atlas-travel" />}
-    {visiblePlaces.map(([id, place]) => {
+    {overview && stops.slice(1).map((stop, step) => <path key={stop.id} d={leg(stops[step].location, stop.location, frame).path} className="atlas-travel atlas-travel-history" />)}
+    {route && <path pathLength={1} strokeDasharray={1} strokeDashoffset={1 - travel} d={route.path} className="atlas-travel" />}
+    {route && travel > 0 && travel < 1 && <circle className="atlas-traveller" cx={route.x} cy={route.y} r={5} />}
+    {pins.map(([id, place]) => {
       const [x, y] = mapPoint(place, frame);
       const active = id === current.at;
       if (x < 10 || x > mapWidth - 10 || y < 15 || y > mapHeight - 15) return null;
-      const dx = x > mapWidth - 140 ? -10 : x < 115 ? 10 : place.dx;
+      const labelWidth = place.name.length * 12;
+      const dx = x > mapWidth - labelWidth - 15 ? -12 : x < labelWidth + 15 ? 12 : place.dx;
+      const left = dx < 0 ? x + dx - labelWidth : x + dx;
+      const top = y + place.dy - 21;
+      const showLabel = active || !labelPositions.some(other => left < other.right + 8 && left + labelWidth + 8 > other.left && top < other.bottom + 5 && top + 25 > other.top);
+      if (showLabel) labelPositions.push({ left, right: left + labelWidth, top, bottom: top + 24 });
       return <g className={active ? 'atlas-pin atlas-pin-current' : 'atlas-pin'} key={id} transform={`translate(${x} ${y})`}>
         {active && <circle r={10} className="atlas-pin-halo" />}
         <circle r={active ? 4.5 : 3.2} />
-        <text x={dx} y={place.dy} textAnchor={dx < 0 ? 'end' : 'start'}>{place.name}</text>
+        {showLabel && <text x={dx} y={place.dy} textAnchor={dx < 0 ? 'end' : 'start'}>{place.name}</text>}
       </g>;
     })}
   </svg>;
@@ -116,7 +129,7 @@ function Atlas({ index, progress, overview, reducedMotion, countries }) {
 function StopPhoto({ photo }) {
   const { name, width, height, author, license, source } = photos[photo];
   return <figure className="journey-photo">
-    <img src={`/assets/images/journey/${photo}.webp`} alt={name} width={width} height={height} decoding="async" />
+    <img src={`/assets/images/journey/${photo}.webp`} alt={name} width={width} height={height} loading="lazy" decoding="async" />
     <figcaption>{name} <span>· <a href={source}>{author}</a> · <a href={`https://creativecommons.org/licenses/by-sa/${license}/`}>CC BY-SA {license}</a></span></figcaption>
   </figure>;
 }
@@ -167,7 +180,7 @@ export default function JourneyRoom({ onRead }) {
       </figure>
     </header>
     <div id="voyage" className="journey-sequence">
-      <aside className="journey-atlas" data-stop={active.id} aria-label={fr ? 'Carte du parcours' : 'Journey map'}>
+      <aside className="journey-atlas" data-stop={active.id} data-overview={overview} aria-label={fr ? 'Carte du parcours' : 'Journey map'}>
         <div className="journey-atlas-heading">
           <div><p>{fr ? 'Sur la carte' : 'On the map'}</p><strong>{active.location.name}</strong></div>
           <button type="button" aria-pressed={overview} onClick={() => setOverview(value => !value)}><Globe2 size={17} aria-hidden="true" />{fr ? 'Vue d’ensemble' : 'Overview'}</button>
@@ -191,7 +204,10 @@ export default function JourneyRoom({ onRead }) {
           </header>
           {stop.photo && <StopPhoto photo={stop.photo} />}
           <p>{stop.summary[language]}</p>
-          <a className="journey-stop-more" href={`#${stop.id}`} onClick={() => onRead(stop.id)}>{fr ? 'Lire cette étape' : 'Read this milestone'} <ArrowUpRight size={16} aria-hidden="true" /></a>
+          <div className="journey-stop-links">
+            <a className="journey-stop-more" href={`#${stop.id}`} onClick={() => onRead(stop.id)}>{fr ? 'Lire cette étape' : 'Read this milestone'} <ArrowUpRight size={16} aria-hidden="true" /></a>
+            {stop.id === 'imo-2023' && <a className="journey-stop-more" href="https://cmathburkina.org/nouvelles.html">{fr ? 'Photo de la délégation · CMath' : 'Delegation photo · CMath'} <ArrowUpRight size={16} aria-hidden="true" /></a>}
+          </div>
         </li>)}
       </ol>
     </div>

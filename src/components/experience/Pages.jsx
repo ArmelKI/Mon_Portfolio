@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { flushSync } from 'react-dom';
-import { Activity, ArrowDownRight, ArrowLeft, ArrowUpRight, CirclePlay, FileText, Github, GitFork, Mail, Network, Search } from 'lucide-react';
+import { Activity, ArrowDownRight, ArrowLeft, ArrowUpRight, BrainCircuit, CirclePlay, FileText, Github, GitFork, Mail, Network, Search, Server, Terminal } from 'lucide-react';
 import { editorial, journal, orderedProjects, projectHref, projectName, themes } from '../../data/traversees';
 import { chapterHref, journeyChapters, journeyFilters, journeyProfile, journeyTimeline } from '../../data/chapters';
 import { getText } from '../../data/projects';
@@ -17,7 +17,11 @@ import JourneyRoom from './JourneyRoom';
 import CaseGallery from './CaseGallery';
 import GradientLab from './GradientLab';
 import ConnectionsLab from './ConnectionsLab';
+import NeuralLab from './NeuralLab';
+import QuorumLab from './QuorumLab';
 import ProjectReel from './ProjectReel';
+import ProjectStage from './ProjectStage';
+import { hasProjectStage } from '../../data/project-compositions';
 import SqlCompilerProof from './SqlCompilerProof';
 import './motion-rooms.css';
 
@@ -66,11 +70,15 @@ export function ProjectsPage() {
       <ProjectReel language={language} />
       <div id="dossiers" className="terrain-shell dossier-index">
         <div className="dossier-tools">
-          <div className="dossier-filters" role="group" aria-label={fr ? 'Filtrer les projets' : 'Filter projects'}>
-            <button type="button" aria-pressed={chapter === 'all'} onClick={() => setChapter('all')}>{fr ? 'Tous' : 'All'}</button>
-            {Object.entries(groups).map(([id, group]) => <button key={id} type="button" aria-pressed={chapter === id} onClick={() => setChapter(id)}>{group.title[language]}</button>)}
-          </div>
           <label className="dossier-search"><Search aria-hidden="true" /><span className="sr-only">{fr ? 'Rechercher un projet' : 'Search projects'}</span><input type="search" value={search} placeholder={fr ? 'Nom, sujet ou technologie' : 'Name, topic or technology'} onChange={event => setSearch(event.target.value)} /></label>
+          <label className="dossier-category">
+            <span className="sr-only">{fr ? 'Catégorie de projets' : 'Project category'}</span>
+            <select value={chapter} onChange={event => setChapter(event.target.value)}>
+              <option value="all">{fr ? 'Toutes les catégories' : 'All categories'}</option>
+              <optgroup label={fr ? 'Sélection' : 'Collection'}>{Object.entries(editorial).map(([id, group]) => <option key={id} value={id}>{group.title[language]}</option>)}</optgroup>
+              <optgroup label={fr ? 'Domaines' : 'Subjects'}>{Object.entries(themes).map(([id, group]) => <option key={id} value={id}>{group.title[language]}</option>)}</optgroup>
+            </select>
+          </label>
           <label className="dossier-demo-filter"><input type="checkbox" checked={withDemo} onChange={event => setWithDemo(event.target.checked)} />{fr ? 'Avec une démo' : 'With a demo'}</label>
         </div>
         <p className="dossier-count" aria-live="polite">{matches.length} {fr ? 'projets' : 'projects'}</p>
@@ -125,6 +133,7 @@ export function CasePage({ project }) {
   const fr = language === 'fr';
   const notes = [[t.projects.problem, project.problem], [t.projects.built, project.built], [t.projects.challenge, project.challenge], [t.projects.result, project.result], [t.projects.state, project.limitations]].filter(([, value]) => value);
   const images = [project.media, ...(project.gallery ?? [])].filter(Boolean);
+  const stage = hasProjectStage(project);
   return (
     <main id="contenu" className="crossing-content case-page">
       <div className="case-top terrain-shell"><a className="cross-link" href="/projets/"><ArrowLeft aria-hidden="true" />{fr ? 'Tous les projets' : 'All projects'}</a></div>
@@ -133,9 +142,10 @@ export function CasePage({ project }) {
         <CaseActions project={project} language={language} copy={t.projects} />
       </PageIntro>
       <div className="terrain-shell case-file">
+        {stage && <ProjectStage project={project} language={language} />}
         {images.length > 1
           ? <CaseGallery key={project.slug} images={images} label={projectName(project, language)} language={language} />
-          : project.media && <figure className={`case-image case-image--${project.slug}`}><ProjectThumbnail project={project} language={language} />{project.media.caption && <figcaption>{getText(project.media.caption, language)}</figcaption>}</figure>}
+          : !stage && project.media && <figure className={`case-image case-image--${project.slug}`}><ProjectThumbnail project={project} language={language} />{project.media.caption && <figcaption>{getText(project.media.caption, language)}</figcaption>}</figure>}
         {project.slug === 'sql67' && <SqlCompilerProof />}
         <div className="case-file-body">
           {notes.length > 0 && <section aria-label={fr ? 'Étude de cas' : 'Case study'}>
@@ -258,15 +268,21 @@ export function LabPage() {
           <p>{fr ? 'Change les paramètres et regarde comment les algorithmes réagissent.' : 'Change the settings and see how the algorithms respond.'}</p>
         </div>
         <nav className="lab-stations" aria-label={fr ? 'Expériences du laboratoire' : 'Lab experiments'}>
+          <a href="#reseau"><BrainCircuit aria-hidden="true" /><span>{fr ? 'Entraîner un réseau' : 'Train a network'}</span><ArrowDownRight aria-hidden="true" /></a>
+          <a href="#agents"><Network aria-hidden="true" /><span>{fr ? 'Coordonner trois agents' : 'Coordinate three agents'}</span><ArrowDownRight aria-hidden="true" /></a>
+          <a href="#quorum"><Server aria-hidden="true" /><span>{fr ? 'Couper un nœud' : 'Take a node offline'}</span><ArrowDownRight aria-hidden="true" /></a>
           <a href="#gradient"><Activity aria-hidden="true" /><span>{fr ? 'Trouver un minimum' : 'Find a minimum'}</span><ArrowDownRight aria-hidden="true" /></a>
           <a href="#connexions"><Network aria-hidden="true" /><span>{fr ? 'Relier dix stations' : 'Connect ten stations'}</span><ArrowDownRight aria-hidden="true" /></a>
-          <a href="#agents"><Network aria-hidden="true" /><span>{fr ? 'Coordonner trois agents' : 'Coordinate three agents'}</span><ArrowDownRight aria-hidden="true" /></a>
+          <a href="#execution"><Terminal aria-hidden="true" /><span>{fr ? 'Inspecter la compilation' : 'Inspect compilation'}</span><ArrowDownRight aria-hidden="true" /></a>
           <a href="#rapprochement"><GitFork aria-hidden="true" /><span>{fr ? 'Comparer des scores' : 'Compare scores'}</span><ArrowDownRight aria-hidden="true" /></a>
         </nav>
       </section>
+      <NeuralLab />
+      <Coordination />
+      <QuorumLab />
       <GradientLab />
       <ConnectionsLab />
-      <Coordination />
+      <div className="terrain-shell"><SqlCompilerProof /></div>
       <MatchingLab />
       <section id="enigme" className="terrain-shell lab-puzzle" aria-labelledby="math-title">
         <p className="display-kicker">{fr ? 'Mathématiques' : 'Mathematics'}</p>

@@ -9,14 +9,13 @@ import './library-orbit.css';
 function CredentialOrbit({ shelf, language }) {
   const fr = language === 'fr';
   const items = certifications.filter(item => matchesCredentialShelf(item, shelf.id));
-  const [index, setIndex] = useState(0);
+  const [index, setIndex] = useState(() => Math.max(0, items.findIndex(item => item.featured)));
   const [running, setRunning] = useState(() => !matchMedia('(prefers-reduced-motion: reduce)').matches);
   const [inView, setInView] = useState(false);
   const [hasFocus, setHasFocus] = useState(false);
   const [hovered, setHovered] = useState(false);
   const frame = useRef(null);
   const active = items[index];
-  const providers = [...new Set(items.map(item => item.provider))].slice(0, 4);
   const spinning = running && inView;
   const autoAdvance = spinning && !hasFocus && !hovered;
 
@@ -44,44 +43,23 @@ function CredentialOrbit({ shelf, language }) {
 
   return <section className="credential-orbit" ref={frame} data-spin={spinning} style={{ '--shelf-color': shelf.color }}
     aria-label={shelf.label[language]}>
-    <div className="orbital-graphic" aria-hidden="true">
-      <svg viewBox="0 0 640 580" fill="none">
-        <circle cx="320" cy="290" r="248" className="orbit-guide" />
-        <circle cx="320" cy="290" r="175" className="orbit-guide" />
-        <path d="M320 28v524M58 290h524" className="orbit-cross" />
-        <g className="orbit-outer">
-          <circle cx="320" cy="290" r="224" pathLength="100" />
-          <circle cx="320" cy="66" r="7" className="orbit-light" />
-          <circle cx="320" cy="514" r="4" className="orbit-light" />
-          {providers.map((provider, position) => {
-            const angle = position * 2 * Math.PI / providers.length - .86;
-            const label = provider.split(' (')[0].replace('Université numérique Cheikh Hamidou KANE', 'UN-CHK');
-            return <g className="orbit-provider" key={provider} transform={`translate(${320 + Math.cos(angle) * 224} ${290 + Math.sin(angle) * 224})`}>
-              <text textAnchor="middle" dominantBaseline="middle">{label}</text>
-            </g>;
-          })}
-        </g>
-        <g className="orbit-inner">
-          <circle cx="320" cy="290" r="193" pathLength="100" />
-          {items.map((item, position) => {
-            const angle = position * 2 * Math.PI / items.length - Math.PI / 2;
-            return <circle key={item.id} cx={320 + Math.cos(angle) * 193} cy={290 + Math.sin(angle) * 193}
-              r={position === index ? 6.5 : 3.2} className={position === index ? 'orbit-light' : 'orbit-node'} />;
-          })}
-        </g>
-      </svg>
-    </div>
     <div className="orbit-card">
       <div className="orbit-card-content" key={active.id} aria-live={autoAdvance ? 'off' : 'polite'}
         onFocus={() => setHasFocus(true)} onBlur={event => {
           if (!event.currentTarget.contains(event.relatedTarget)) setHasFocus(false);
         }} onMouseEnter={() => setHovered(true)} onMouseLeave={() => setHovered(false)}>
-        <p><BookOpen size={16} aria-hidden="true" />{active.provider}</p>
-        <h2>{active.title}</h2>
-        <p className="orbit-skills">{active.skills.join(' · ')}</p>
-        <div className="orbit-actions">
-          <a href={active.pdf} target="_blank" rel="noreferrer"><FileText size={17} aria-hidden="true" />{fr ? 'Attestation PDF' : 'Certificate PDF'}</a>
-          {active.verifyUrl && <a href={active.verifyUrl} target="_blank" rel="noreferrer"><ShieldCheck size={17} aria-hidden="true" />{fr ? 'Vérifier' : 'Verify'}</a>}
+        <a className="credential-preview" href={active.pdf} target="_blank" rel="noreferrer"
+          aria-label={fr ? `Ouvrir l’attestation de ${active.title}` : `Open the certificate for ${active.title}`}>
+          <img src={`/assets/images/credentials/${active.id}.webp`} alt="" decoding="async" />
+        </a>
+        <div className="credential-bookplate">
+          <p><BookOpen size={16} aria-hidden="true" />{active.provider}<span className="credential-date">{active.date}</span></p>
+          <h2>{active.title}</h2>
+          <p className="orbit-skills">{active.skills.join(' · ')}</p>
+          <div className="orbit-actions">
+            <a href={active.pdf} target="_blank" rel="noreferrer"><FileText size={17} aria-hidden="true" />{fr ? 'Attestation PDF' : 'Certificate PDF'}</a>
+            {active.verifyUrl && <a href={active.verifyUrl} target="_blank" rel="noreferrer"><ShieldCheck size={17} aria-hidden="true" />{fr ? 'Vérifier' : 'Verify'}</a>}
+          </div>
         </div>
       </div>
       <div className="orbit-controls" role="group" aria-label={fr ? 'Commandes du rayon' : 'Shelf controls'}>
@@ -111,12 +89,12 @@ export default function LibraryRoom() {
         <div className="observatory-shelves" role="group" aria-label={fr ? 'Rayons de la bibliothèque' : 'Library shelves'}>
           {credentialShelves.map(item => <button key={item.id} type="button" aria-pressed={orbitShelf === item.id}
             style={{ '--shelf-color': item.color }} onClick={() => { setOrbitShelf(item.id); setCatalogShelf(item.id); }}>
-            <span>{item.label[language]}</span><span>{certifications.filter(credential => matchesCredentialShelf(credential, item.id)).length}</span>
+            <span><BookOpen size={16} aria-hidden="true" />{item.label[language]}</span><span>{certifications.filter(credential => matchesCredentialShelf(credential, item.id)).length}</span>
           </button>)}
         </div>
         <div className="observatory-links">
           <a href="#certifications" onClick={() => setCatalogShelf('all')}>{fr ? 'Toutes les attestations' : 'All credentials'}<ArrowDown size={16} aria-hidden="true" /></a>
-          {chosen.related && <a href={chosen.related}>{fr ? 'Voir les applications' : 'See related work'}<ArrowUpRight size={16} aria-hidden="true" /></a>}
+          {chosen.related && <a href={chosen.related}>{fr ? 'Voir ces compétences en pratique' : 'See these skills in practice'}<ArrowUpRight size={16} aria-hidden="true" /></a>}
         </div>
       </header>
       <CredentialOrbit key={chosen.id} shelf={chosen} language={language} />

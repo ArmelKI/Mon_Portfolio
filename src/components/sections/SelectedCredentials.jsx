@@ -8,16 +8,25 @@ import { useLanguage } from '../../context/LanguageContext';
 import SectionHeading from '../ui/SectionHeading';
 
 const categories = ['all', ...credentialShelves.map(shelf => shelf.id)];
+const credentialYear = (item) => item.date.match(/\b\d{4}\b/)?.[0];
+const availableYears = [...new Set(certifications.map(credentialYear).filter(Boolean))].sort().reverse();
 
 export default function SelectedCredentials({ showAll = false, shelf, onShelfChange }) {
   const { language, t } = useLanguage();
   const [libraryOpen, setLibraryOpen] = useState(false);
   const [query, setQuery] = useState('');
+  const [year, setYear] = useState('all');
   const [localCategory, setCategory] = useState('all');
   const category = shelf ?? localCategory;
   const changeCategory = onShelfChange ?? setCategory;
   const selected = selectedCredentialIds.map((id) => certifications.find((item) => item.id === id)).filter(Boolean);
-  const filtered = useMemo(() => certifications.filter((item) => matchesCredentialShelf(item, category) && `${item.title} ${item.provider} ${item.skills.join(' ')}`.toLowerCase().includes(query.trim().toLowerCase())), [category, query]);
+  const filtered = useMemo(() => {
+    const text = query.trim().toLowerCase();
+    const matches = certifications.filter(item => matchesCredentialShelf(item, category)
+      && (year === 'all' || credentialYear(item) === year)
+      && `${item.title} ${item.provider} ${item.skills.join(' ')}`.toLowerCase().includes(text));
+    return showAll ? matches.sort((first, second) => Date.parse(second.date) - Date.parse(first.date)) : matches;
+  }, [category, query, showAll, year]);
   const labels = language === 'fr'
     ? { all: 'Toutes', 'data-ai': 'Data & IA', 'cyber-cloud': 'Cyber & cloud', dev: 'Développement', management: 'Gestion', library: `Explorer les ${certifications.length} certifications`, close: 'Replier la bibliothèque', search: 'Rechercher une certification', count: 'résultats' }
     : { all: 'All', 'data-ai': 'Data & AI', 'cyber-cloud': 'Cyber & cloud', dev: 'Development', management: 'Management', library: `Explore all ${certifications.length} credentials`, close: 'Close the library', search: 'Search credentials', count: 'results' };
@@ -37,6 +46,11 @@ export default function SelectedCredentials({ showAll = false, shelf, onShelfCha
       </button>}
       {(showAll || libraryOpen) && (
         <div id="credential-library" className="credential-library">
+          {showAll && <div className="library-year-index" role="group" aria-label={language === 'fr' ? 'Année de formation' : 'Training year'}>
+            <h2>{language === 'fr' ? 'Chronologie' : 'Timeline'}</h2>
+            <button type="button" aria-pressed={year === 'all'} onClick={() => setYear('all')}>{language === 'fr' ? 'Toutes les années' : 'All years'}</button>
+            {availableYears.map(item => <button key={item} type="button" aria-pressed={year === item} onClick={() => setYear(item)}>{item}</button>)}
+          </div>}
           <div className="library-tools">
             <label><Search aria-hidden="true" /><span className="sr-only">{labels.search}</span><input type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder={labels.search} /></label>
             <div className="filter-row" role="group" aria-label={language === 'fr' ? 'Filtrer les certifications' : 'Filter credentials'}>{categories.map((item) => <button type="button" key={item} aria-pressed={category === item} onClick={() => changeCategory(item)}>{labels[item]}</button>)}</div>

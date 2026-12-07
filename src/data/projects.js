@@ -80,6 +80,9 @@ export const projects = [
     limitations: l('Le lien ouvre la version de recette. Les parcours authentifiés se découvrent en démonstration guidée.', 'The link opens the staging version. Authenticated workflows are available in a guided demo.'),
     stack: ['Next.js', 'TypeScript', 'Prisma', 'PostgreSQL', 'Auth.js', 'Mistral'], architecture: ['Next.js App Router', 'Prisma + PostgreSQL', l('Auth.js multi-rôles', 'Multi-role Auth.js'), l('Services IA encadrés', 'Constrained AI services')],
     media: { src: '/assets/images/projects/axiane-academy-catalog.webp', width: 1440, height: 1000, alt: l('Catalogue réel d’AXIANE Academy avec filtres et parcours de formation.', 'Real AXIANE Academy catalog with filters and learning paths.'), caption: l('Capture du catalogue d’AXIANE Academy.', 'AXIANE Academy catalog capture.') },
+    gallery: [
+      { src: '/assets/images/projects/axiane-academy-python.webp', width: 1440, height: 1000, alt: l('Fiche de la formation Python avec le programme, les exercices et les modalités d’inscription.', 'Python course page with the programme, exercises and enrolment details.'), caption: l('Fiche publique d’une formation, capturée sur l’environnement de recette.', 'Public course page captured in the staging environment.') },
+    ],
   },
   {
     slug: 'axinafa-ai', order: 6, tier: 'primary', status: l('Projet de concours fonctionnel', 'Functional competition project'), category: 'AI/Data Product',

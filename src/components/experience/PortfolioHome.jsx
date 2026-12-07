@@ -1,6 +1,5 @@
 import { ArrowDown, ArrowRight, ArrowUpRight } from 'lucide-react';
 import { useLanguage } from '../../context/LanguageContext';
-import { photos } from '../../data/journey-atlas';
 import { journeyProfile } from '../../data/chapters';
 import { collected, projectHref, projectName } from '../../data/traversees';
 import { getText } from '../../data/projects';
@@ -8,6 +7,7 @@ import './portfolio-home.css';
 
 const axinafa = collected.find(project => project.slug === 'axinafa-ai');
 const projects = ['faso-pratique', 'axiane-academy', 'school-reporting'].map(slug => collected.find(project => project.slug === slug));
+const stops = [['Toussiana', 'toussiana'], ['Bobo-Dioulasso', 'lycee-scientifique'], ['Chiba', 'imo-2023'], ['Nancy', 'telecom-nancy']];
 
 export default function PortfolioHome() {
   const { language } = useLanguage();
@@ -23,20 +23,13 @@ export default function PortfolioHome() {
           <a href="#projet-a-la-une">{fr ? 'Voir ce que je construis' : 'See what I build'}<ArrowDown size={17} aria-hidden="true" /></a>
         </div>
       </div>
-      <div className="cover-art">
-        <span className="cover-ink" aria-hidden="true" />
-        <figure className="cover-city">
-          <img src="/assets/images/journey/bobo.webp" alt={fr ? 'La mosquée de Dioulasso-bâ à Bobo-Dioulasso' : 'The Dioulasso-bâ mosque in Bobo-Dioulasso'} width="1080" height="810" decoding="async" />
-          <figcaption>Bobo-Dioulasso <a href={photos.bobo.source} aria-label={fr ? 'Crédit de la photo de Bobo-Dioulasso' : 'Bobo-Dioulasso photo credit'}>{photos.bobo.author} · CC BY-SA 4.0</a></figcaption>
-        </figure>
-        <figure className="cover-person">
-          <img src="/assets/images/armel-portrait.webp" alt="Armel Stéphane Novak KI" width="1200" height="1200" decoding="async" fetchPriority="high" />
-        </figure>
-        <svg className="cover-stroke" aria-hidden="true" viewBox="0 0 640 520" preserveAspectRatio="none">
-          <path pathLength="1" d="M43 508C192 456 47 376 215 322S540 247 565 151 533 53 599 15" />
-        </svg>
-      </div>
+      <figure className="cover-person">
+        <img src="/assets/images/armel-portrait.webp" alt="Armel Stéphane Novak KI" width="1200" height="1200" decoding="async" fetchPriority="high" />
+      </figure>
     </section>
+    <nav className="cover-route" aria-label={fr ? 'Étapes du parcours' : 'Journey stops'}>
+      <ul>{stops.map(([place, id]) => <li key={id}><a href={`/parcours/#escale-${id}`}>{place}<ArrowUpRight size={14} aria-hidden="true" /></a></li>)}</ul>
+    </nav>
     <section className="cover-project" id="projet-a-la-une" aria-labelledby="cover-project-title">
       <div className="cover-project-copy">
         <p className="cover-kicker">{getText(axinafa.status, language)}</p>

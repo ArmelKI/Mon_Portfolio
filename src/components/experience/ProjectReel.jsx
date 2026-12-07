@@ -2,8 +2,9 @@ import { useEffect, useRef, useState } from 'react';
 import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, Pause, Play } from 'lucide-react';
 import { orderedProjects, projectHref, projectName } from '../../data/traversees';
 import { getText } from '../../data/projects';
+import ProjectStage from './ProjectStage';
 
-const reel = ['axinafa-ai', 'faso-pratique', 'glow-soft', 'axiane-academy', 'civilisation']
+const reel = ['axinafa-ai', 'ankata', 'axiane-cabinets', 'axiane-academy', 'civilisation']
   .map(slug => orderedProjects.find(item => item.slug === slug));
 
 export default function ProjectReel({ language }) {
@@ -14,7 +15,6 @@ export default function ProjectReel({ language }) {
   const [pausedByInteraction, setPausedByInteraction] = useState(false);
   const section = useRef(null);
   const project = reel[index];
-  const image = project.media;
   const name = projectName(project, language);
   const playing = running && inView && !pausedByInteraction;
 
@@ -58,7 +58,7 @@ export default function ProjectReel({ language }) {
         if (!event.currentTarget.contains(document.activeElement)) setPausedByInteraction(false);
       }}>
         <a href={projectHref(project.slug)}>
-          <img src={image.src} alt={getText(image.alt, language)} width={image.width} height={image.height} decoding="async" />
+          <ProjectStage project={project} language={language} compact />
           <span>{name}<ArrowUpRight size={19} aria-hidden="true" /></span>
         </a>
         <p>{getText(project.summary ?? project.description, language)}</p>

@@ -8,6 +8,8 @@ const missing = [];
 for (const item of certifications) {
   if (!item.pdf?.startsWith('/')) continue;
   try { await access(resolve('public', item.pdf.slice(1))); } catch { missing.push(item.pdf); }
+  const preview = `/assets/images/credentials/${item.id}.webp`;
+  try { await access(resolve('public', preview.slice(1))); } catch { missing.push(preview); }
 }
 for (const project of [...projects, ...notableProjects, ...explorations]) {
   for (const asset of [project.cover?.src, project.media?.src, project.video?.src, project.demoUrl, ...(project.gallery ?? []).map(item => item.src)]) {
