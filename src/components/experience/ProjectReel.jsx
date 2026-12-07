@@ -3,7 +3,7 @@ import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, Pause, Play } from 'luc
 import { orderedProjects, projectHref, projectName } from '../../data/traversees';
 import { getText } from '../../data/projects';
 
-const reel = ['axinafa-ai', 'faso-pratique', 'glow-soft', 'axiane-academy', 'school-reporting']
+const reel = ['axinafa-ai', 'faso-pratique', 'glow-soft', 'axiane-academy', 'civilisation']
   .map(slug => orderedProjects.find(item => item.slug === slug));
 
 export default function ProjectReel({ language }) {

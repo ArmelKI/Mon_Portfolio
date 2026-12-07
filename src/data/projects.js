@@ -158,9 +158,16 @@ export const notableProjects = [
   },
   {
     slug: 'civilisation', title: l('Les Incivilisés', 'The Uncivilized'), status: l('Jeu académique collaboratif terminé', 'Completed collaborative academic game'),
+    demoUrl: 'https://armelki.github.io/Mon_Portfolio/incivilises/',
+    demoLabel: l('Jouer dans le navigateur', 'Play in your browser'),
     description: l('Jeu de stratégie au tour par tour en C, jouable en CLI et SDL2. Mon périmètre couvre l’IA, les barbares, le Makefile et des extensions.', 'A turn-based strategy game in C, playable in CLI and SDL2. My scope covers AI, barbarians, the Makefile and extensions.'),
-    highlights: l(['IA & pathfinding BFS', 'Moteur partagé CLI / SDL2', 'Tests unitaires'], ['AI & BFS pathfinding', 'Shared CLI / SDL2 engine', 'Unit tests']), stack: ['C11', 'SDL2', 'ncurses', 'Makefile'], url: 'https://github.com/ArmelKI/PPII-Civilisation',
-    media: { src: '/assets/images/projects/civilisation-assets.webp', width: 1136, height: 304, alt: l('Planche d’assets versionnée du jeu Les Incivilisés.', 'Versioned asset sheet from The Uncivilized game.'), caption: l('Assets du jeu versionnés dans le dépôt public.', 'Game assets versioned in the public repository.') },
+    highlights: l(['IA & pathfinding BFS', 'Moteur partagé CLI / SDL2', 'Démo WebAssembly'], ['AI & BFS pathfinding', 'Shared CLI / SDL2 engine', 'WebAssembly demo']), stack: ['C11', 'SDL2', 'ncurses', 'Makefile', 'WebAssembly'], url: 'https://github.com/ArmelKI/PPII-Civilisation',
+    limitations: l('La version web charge le moteur C/SDL2. Les sauvegardes restent dans l’onglet. Sur petit écran, on peut agrandir le plateau.', 'The browser runs the C/SDL2 engine. Save files stay in the current tab. The board can be enlarged on small screens.'),
+    media: { src: '/assets/images/projects/incivilises-plateau.webp', width: 1280, height: 901, alt: l('Une partie des Incivilisés au deuxième tour dans la démo WebAssembly.', 'The Uncivilized running in the browser on turn two.'), caption: l('Capture d’une partie démarrée dans le navigateur, au deuxième tour.', 'A browser game captured after advancing to the second turn.') },
+    gallery: [
+      { src: '/assets/images/projects/incivilises-tour-390.webp', width: 390, height: 844, alt: l('La version web sur téléphone avec les commandes tactiles.', 'The web version on a phone with touch controls.') },
+      { src: '/assets/images/projects/civilisation-assets.webp', width: 1136, height: 304, alt: l('Planche de sprites utilisée dans le jeu.', 'The sprite sheet used in the game.') },
+    ],
   },
   {
     slug: 'glow-soft', title: 'Glow Soft Beauty', status: l('Boutique e-commerce bilingue — démo publique', 'Bilingual e-commerce store — public demo'),
@@ -239,10 +246,17 @@ export const explorations = [
     ],
   },
   {
-    slug: 'grill-go', title: 'Grill Go', status: l('Application de commande restauration', 'Restaurant ordering application'),
+    slug: 'grill-go', title: 'Grill Go', status: l('Commande restauration · Démo publique', 'Restaurant ordering · Public demo'),
+    demoUrl: 'https://armelki.github.io/Mon_Portfolio/grill-go/#/commander',
+    demoLabel: l('Essayer la commande', 'Try the order flow'),
     description: l('Un parcours de commande restauration avec menu, panier, livraison, QR menu, WhatsApp et espace d’administration.', 'A restaurant ordering flow with menu, cart, delivery, QR menu, WhatsApp and an administration area.'),
     highlights: l(['Menu & commande', 'Livraison', 'QR menu & WhatsApp'], ['Menu & ordering', 'Delivery', 'QR menu & WhatsApp']), stack: ['React', 'TypeScript', 'Tailwind', 'WhatsApp'], url: 'https://github.com/ArmelKI/grill-go',
+    limitations: l('La démo exécute le panier, le calcul du prix et le choix d’une zone. La confirmation reste dans le navigateur, sur un profil fictif.', 'The demo runs the cart, totals and delivery zone selection. Confirmation stays in the browser under a fictional customer profile.'),
     media: { src: '/assets/images/projects/grill-go-home.webp', width: 1440, height: 1000, alt: l('Accueil de Grill Go exécuté depuis le dépôt public.', 'Grill Go home screen run from the public repository.') },
+    gallery: [
+      { src: '/assets/images/projects/grill-go-commande-1440.webp', width: 1440, height: 950, alt: l('Récapitulatif d’une commande fictive, frais de livraison compris.', 'A fictional order summary including delivery fees.') },
+      { src: '/assets/images/projects/grill-go-commande-390.webp', width: 390, height: 844, alt: l('Confirmation de la commande de démonstration sur téléphone.', 'The fictional order confirmed on a phone.') },
+    ],
   },
   {
     slug: 'vetements-bf', title: 'Vêtements BF', status: l('Boutique éditoriale interactive', 'Interactive editorial storefront'),
