@@ -47,6 +47,8 @@ export const projects = [
   },
   {
     slug: 'axiane-cabinets', order: 4, tier: 'primary', privateDemo: true, status: l('Plateforme modulaire · En recette', 'Modular platform · Staging'), category: 'Logiciel métier',
+    demoUrl: '/demos/axiane-care-soins/',
+    demoLabel: l('Essayer la visite guidée', 'Try the French walkthrough'),
     video: {
       src: '/assets/videos/axiane-care-parcours-soins.mp4',
       summary: l('Parcours guidé de la version stable sur données fictives. On suit le rendez-vous, l’arrivée au guichet, la consultation, les examens, la caisse et la remise d’un document.', 'Guided walkthrough of the stable release with fictional data, from booking and check-in through consultation, lab work, checkout and document handover.'),
@@ -57,7 +59,7 @@ export const projects = [
     built: l('Sites d’établissement, agenda et file d’attente, dossiers de consultation, demandes d’examens, délivrance par lot, caisse et suivi patient.', 'Facility websites, scheduling and queues, consultation records, exam requests, batch-based dispensing, checkout and patient follow-up.'),
     challenge: l('Relier les étapes entre sites et métiers en cloisonnant les dossiers par organisation et en réglant les accès par rôle.', 'Connecting sites and teams through shared workflows while keeping records isolated by organisation and permissions scoped by role.'),
     result: l('La recette navigateur a déroulé les six étapes de la visite guidée sur ordinateur et mobile. Les captures montrent aussi les consoles praticien, laboratoire et pharmacie.', 'Browser testing covered all six steps of the guided visit on desktop and mobile. The screenshots also show the practitioner, lab and pharmacy consoles.'),
-    limitations: l('La vidéo rejoue la visite guidée sur données fictives. Les écrans professionnels proviennent de la recette du produit. Le pilote reste à valider.', 'The recording follows the guided visit with fictional data. The professional workspaces were captured in staging. Pilot validation is pending.'),
+    limitations: l('La visite guidée et sa vidéo utilisent des données fictives. La visite s’exécute dans le navigateur. Les écrans professionnels proviennent de la recette du produit. Le pilote reste à valider.', 'The French walkthrough and its recording use fictional data. The walkthrough runs in the browser. The professional workspaces were captured in staging. Pilot validation is pending.'),
     stack: ['Next.js', 'TypeScript', 'Django REST', 'PostgreSQL', 'TOTP'], architecture: [l('Next.js multi-tenant', 'Multi-tenant Next.js'), 'API Django REST', 'PostgreSQL', 'RBAC & TOTP'],
     media: { src: '/assets/images/projects/axiane-care-consultation.webp', width: 1200, height: 750, alt: l('Console praticien avec compte rendu et historique d’un patient fictif.', 'Practitioner workspace with a consultation report and history for a fictional patient.'), caption: l('Capture de la console praticien en recette. Données fictives.', 'Practitioner workspace captured in staging. Fictional data.') },
     gallery: [
@@ -244,7 +246,9 @@ export const validateProjects = (items = projects) => {
   items.forEach((project, index) => {
     if (project.order !== index + 1) errors.push(`Invalid order for ${project.slug}.`);
     if (!project.privateDemo && !project.repoUrl?.startsWith('https://')) errors.push(`Invalid repository URL for ${project.slug}.`);
-    if (project.demoUrl && !project.demoUrl.startsWith('https://')) errors.push(`Invalid demo URL for ${project.slug}.`);
+    if (project.demoUrl && !project.demoUrl.startsWith('https://') && !/^\/demos\/[a-z0-9-]+\/$/u.test(project.demoUrl)) {
+      errors.push(`Invalid demo URL for ${project.slug}.`);
+    }
   });
   return errors;
 };

@@ -13,6 +13,7 @@ export const publicNames = {
 };
 
 export const collected = [...projects, ...notableProjects, ...explorations];
+export const boboVisitHref = '/world/bobo/?vue=visite';
 export const projectHref = (slug) => '/projets/' + slug + '/';
 export const projectName = (project, language) => publicNames[project.slug] ?? getText(project.title, language).split(' — ')[0];
 export const orderedProjects = collectionOrder.map((slug) => collected.find((project) => project.slug === slug));
@@ -96,6 +97,7 @@ export function getPage(pathname, hash) {
   if (cleanPath === '/terrain') return { kind: 'terrain' };
   if (cleanPath === '/projets') return { kind: 'projects' };
   if (cleanPath === '/parcours') return { kind: 'journey' };
+  if (cleanPath === '/bibliotheque') return { kind: 'library' };
   if (cleanPath === '/laboratoire') return { kind: 'lab' };
   if (cleanPath.startsWith('/projets/')) {
     const project = collected.find(item => cleanPath === '/projets/' + item.slug);

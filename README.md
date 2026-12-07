@@ -1,6 +1,6 @@
-# Traversées — Armel KI
+# Armel’s World — Portfolio d’Armel KI
 
-Un paysage interactif met en relation quatre étapes du parcours d’Armel. L’index des projets, les fiches partageables et le laboratoire sont accessibles par des liens directs. Les scènes 3D sont chargées à la demande dans un module séparé de l’application et le paysage possède une version illustrée statique.
+Quatre îlots relient les lieux du parcours d’Armel. Les repères et les bornes du showroom ouvrent les récits, les projets et leurs preuves. Le portfolio est bilingue. L’index, le laboratoire, le parcours depuis 2016 et la bibliothèque d’attestations ont chacun une adresse directe.
 
 ## Développement
 
@@ -20,24 +20,16 @@ npm run preview
 - `scripts/prerender.mjs` produit le HTML et les métadonnées propres à chaque route publique.
 - La route `/maquettes/` est exploratoire et se teste avec Vite en développement.
 
-Le portfolio est hébergé sur Vercel. Les démonstrations indépendantes et jeux de données fictifs sont publiés à part dans GitHub Pages.
+Le portfolio est hébergé sur Vercel. Les démonstrations isolées vivent sur GitHub Pages et sous `/demos/`. La visite d’AXIANE Care reprend les interactions de la branche stable sur un scénario fictif exécuté dans le navigateur.
 
 - [Portfolio](https://armel-ki-portfolio.vercel.app/)
 - [Démonstrations isolées](https://armelki.github.io/Mon_Portfolio/)
 
-## Branche d’expérimentation Armel’s World
+## Scènes et ressources
 
-L’accueil et les salles utilisent Three.js avec des géométries exportées en GLB depuis Blender. Le déplacement à pied lance Rapier à la demande. Les commandes de caméra, les interactions et la lecture directe sont disponibles indépendamment de la branche de production du portfolio.
+L’accueil et les salles s’ouvrent sur des décors illustrés avec des repères interactifs. L’option 3D charge Three.js et les scènes Blender exportées en GLB. Rapier assure les déplacements et les collisions. Le marché se visite à la première personne, avec un guide et deux objets à découvrir. Les images adaptées au mobile et le mouvement réduit sont gérés séparément.
 
-```bash
-npm ci
-npm run dev
-npm test
-npm run lint
-npm run build
-```
-
-La scène de travail consacrée à Bobo-Dioulasso se trouve sous `/world/bobo/`. Les ressources redistribuables et leur provenance sont répertoriées dans `public/assets/world/CREDITS.md`. Pour reconstruire les GLB, utiliser Blender 4.5 en mode terminal. Le téléchargement des ressources originales est séparé du build du site.
+La balade s’ouvre sous `/world/bobo/?vue=visite`. La provenance des ressources est répertoriée dans `public/assets/world/CREDITS.md`. Blender 4.5 permet de reconstruire les GLB. Le téléchargement des ressources originales est séparé du build du site.
 
 ```bash
 python3 scripts/world/fetch_bobo.py ./sources-bobo public/assets/world/bobo

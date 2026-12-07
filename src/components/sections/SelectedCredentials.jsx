@@ -15,11 +15,13 @@ const matchesCategory = (item, category) => {
   return ['management', 'finance'].includes(item.category);
 };
 
-export default function SelectedCredentials() {
+export default function SelectedCredentials({ showAll = false, shelf, onShelfChange }) {
   const { language, t } = useLanguage();
   const [libraryOpen, setLibraryOpen] = useState(false);
   const [query, setQuery] = useState('');
-  const [category, setCategory] = useState('all');
+  const [localCategory, setCategory] = useState('all');
+  const category = shelf ?? localCategory;
+  const changeCategory = onShelfChange ?? setCategory;
   const selected = selectedCredentialIds.map((id) => certifications.find((item) => item.id === id)).filter(Boolean);
   const filtered = useMemo(() => certifications.filter((item) => matchesCategory(item, category) && `${item.title} ${item.provider} ${item.skills.join(' ')}`.toLowerCase().includes(query.toLowerCase())), [category, query]);
   const labels = language === 'fr'
@@ -28,25 +30,26 @@ export default function SelectedCredentials() {
 
   return (
     <section id="certifications" className="section-shell credentials-section">
-      <SectionHeading eyebrow={t.credentials.eyebrow} title={t.credentials.title} intro={t.credentials.intro} />
-      <div className="selected-credentials">
+      {!showAll && <SectionHeading eyebrow={t.credentials.eyebrow} title={t.credentials.title} intro={t.credentials.intro} />}
+      {!showAll && <div className="selected-credentials">
         {selected.map((item) => {
           const override = credentialOverrides[item.id];
-          return <article key={item.id}><div><h3>{item.title}</h3><p>{item.provider} · {getText(override.date, language)}</p><small>{getText(override.note, language)}</small></div><div className="credential-actions"><a href={item.verifyUrl} target="_blank" rel="noreferrer"><ShieldCheck />{t.credentials.verify}</a><a href={item.pdf} target="_blank" rel="noreferrer"><FileText />PDF</a></div></article>;
+          return <article key={item.id}><div><h3>{item.title}</h3><p>{item.provider} · {getText(override.date, language)}</p><small>{getText(override.note, language)}</small></div><div className="credential-actions">{item.verifyUrl && <a href={item.verifyUrl} target="_blank" rel="noreferrer"><ShieldCheck />{t.credentials.verify}</a>}{item.pdf && <a href={item.pdf} target="_blank" rel="noreferrer"><FileText />PDF</a>}</div></article>;
         })}
-      </div>
-      <button className="library-toggle" type="button" onClick={() => setLibraryOpen((value) => !value)} aria-expanded={libraryOpen} aria-controls="credential-library">
+      </div>}
+      {!showAll && <a className="cross-link" href="/bibliotheque/">{language === 'fr' ? 'Entrer dans la bibliothèque' : 'Enter the library'}<ArrowUpRight aria-hidden="true" /></a>}
+      {!showAll && <button className="library-toggle" type="button" onClick={() => setLibraryOpen((value) => !value)} aria-expanded={libraryOpen} aria-controls="credential-library">
         {libraryOpen ? labels.close : labels.library}<span aria-hidden="true">{libraryOpen ? '−' : '+'}</span>
-      </button>
-      {libraryOpen && (
+      </button>}
+      {(showAll || libraryOpen) && (
         <div id="credential-library" className="credential-library">
           <div className="library-tools">
             <label><Search aria-hidden="true" /><span className="sr-only">{labels.search}</span><input type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder={labels.search} /></label>
-            <div className="filter-row" aria-label={language === 'fr' ? 'Filtrer les certifications' : 'Filter credentials'}>{categories.map((item) => <button type="button" key={item} aria-pressed={category === item} onClick={() => setCategory(item)}>{labels[item]}</button>)}</div>
+            <div className="filter-row" role="group" aria-label={language === 'fr' ? 'Filtrer les certifications' : 'Filter credentials'}>{categories.map((item) => <button type="button" key={item} aria-pressed={category === item} onClick={() => changeCategory(item)}>{labels[item]}</button>)}</div>
           </div>
-          <p className="result-count">{filtered.length} {labels.count}</p>
+          <p className="result-count" aria-live="polite">{filtered.length} {labels.count}</p>
           <div className="credential-table" role="list">
-            {filtered.map((item) => <article role="listitem" key={item.id}><div><span>{item.category}</span><h3>{item.title}</h3><p>{item.provider} · {item.date}</p></div><div className="credential-actions"><a href={item.verifyUrl} target="_blank" rel="noreferrer" aria-label={`${t.credentials.verify} — ${item.title}`}><ShieldCheck />{t.credentials.verify}<ArrowUpRight /></a><a href={item.pdf} target="_blank" rel="noreferrer" aria-label={`${t.credentials.pdf} — ${item.title}`}><FileText />PDF</a></div></article>)}
+            {filtered.map((item) => <article role="listitem" key={item.id}><div><h3>{item.title}</h3><p>{item.provider} · {item.date}</p>{showAll && <p className="credential-skills">{item.skills.join(' · ')}</p>}</div><div className="credential-actions">{item.verifyUrl && <a href={item.verifyUrl} target="_blank" rel="noreferrer" aria-label={`${t.credentials.verify} — ${item.title}`}><ShieldCheck />{t.credentials.verify}<ArrowUpRight /></a>}{item.pdf && <a href={item.pdf} target="_blank" rel="noreferrer" aria-label={`${t.credentials.pdf} — ${item.title}`}><FileText />PDF</a>}</div></article>)}
           </div>
         </div>
       )}

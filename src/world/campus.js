@@ -10,9 +10,10 @@ import { gsap } from 'gsap';
 import { workstationTexture } from './labScreens';
 import { cliffMist, fallingWater, halo, skyDome } from './atmosphere';
 import { boboBaobabs, boboMarkers, districtSites, podiums, workstations } from './campusData';
+import { createBoboVisit, marketColliders, marketSpawn } from './boboVisit';
 
 const store = new URL('/assets/world/', location.origin);
-const manifest = { world: [...districtSites.map(item => item.id), 'avatar'], bobo: ['bobo/dioulassoba', 'avatar'], lab: ['lab', 'avatar'], showroom: ['showroom', 'avatar'], contact: ['contact', 'avatar'] };
+const manifest = { world: districtSites.map(item => item.id), bobo: ['bobo/dioulassoba'], lab: ['lab'], showroom: ['showroom'], contact: ['contact'] };
 const movementCodes = new Map([
   ['KeyW', 'forward'], ['KeyZ', 'forward'], ['ArrowUp', 'forward'],
   ['KeyS', 'back'], ['ArrowDown', 'back'],
@@ -111,15 +112,19 @@ function hub(scene, colliders) {
 export async function createCampus(holder, area, options) {
   const { signal, onSelect, onReady, reducedMotion, projectImages = {} } = options;
   const isBobo = area === 'bobo';
+  const walkIn = isBobo && options.visit;
   const exterior = area === 'world' || isBobo;
-  const firstView = isBobo
+  const firstView = walkIn
+    ? { point: new Vector3(2.4, 4.65, 12.15), at: new Vector3(.1, 1.65, 2.7) }
+    : isBobo
     ? { point: new Vector3(11.9, 8.15, 21.3), at: new Vector3(-1.55, .50, -1.25) }
     : area === 'world'
     ? { point: new Vector3(-5.3, 35, 57), at: new Vector3(-5.3, -.04, 0) }
     : { point: new Vector3(-4.3, 5.6, 15.6), at: new Vector3(-1.6, 1.28, -.8) };
   const draco = new DRACOLoader().setDecoderPath('/assets/world/draco/').setWorkerLimit(mobile() ? 1 : 2);
   const loader = new GLTFLoader().setDRACOLoader(draco);
-  const assets = manifest[area].map(async name => [name, (await loader.loadAsync(new URL(name + '.glb', store).href)).scene]);
+  const names = walkIn ? [...manifest[area], 'bobo/marche'] : manifest[area];
+  const assets = names.map(async name => [name, (await loader.loadAsync(new URL(name + '.glb', store).href)).scene]);
   let files;
   try {
     files = await Promise.all(assets);
@@ -132,10 +137,15 @@ export async function createCampus(holder, area, options) {
   }
 
   const renderer = new WebGLRenderer({ antialias: !mobile(), alpha: false, powerPreference: 'high-performance' });
+  const gl = renderer.getContext();
+  const rendererInfo = gl.getExtension('WEBGL_debug_renderer_info');
+  const rendererName = rendererInfo ? gl.getParameter(rendererInfo.UNMASKED_RENDERER_WEBGL) : '';
+  const software = /swiftshader|llvmpipe|software renderer/i.test(rendererName);
+  const constrained = mobile() || software;
   renderer.outputColorSpace = SRGBColorSpace;
   renderer.toneMapping = ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.23;
-  renderer.shadowMap.enabled = !mobile();
+  renderer.shadowMap.enabled = !constrained;
   renderer.shadowMap.type = PCFShadowMap;
   renderer.shadowMap.autoUpdate = false;
   renderer.shadowMap.needsUpdate = true;
@@ -145,7 +155,7 @@ export async function createCampus(holder, area, options) {
   camera.position.copy(firstView.point);
   const sun = new DirectionalLight('#ffd0a0', 3.5);
   sun.position.set(-15, 20, 18);
-  sun.castShadow = !mobile();
+  sun.castShadow = !constrained;
   sun.shadow.mapSize.set(1024, 1024);
   sun.shadow.camera.left = -34;
   sun.shadow.camera.right = 34;
@@ -181,17 +191,14 @@ export async function createCampus(holder, area, options) {
   orbit.update();
 
   const colliders = [];
-  const spawn = [0, .85, area === 'world' ? 2.9 : isBobo ? 5.85 : 6.7];
+  const spawn = walkIn ? marketSpawn : [0, .85, area === 'world' ? 2.9 : isBobo ? 5.85 : 6.7];
   let walk = null;
   let playerAt = { x: spawn[0], y: spawn[1], z: spawn[2] };
   const models = new Map(files);
-  let avatar = models.get('avatar');
-  let visitor = null;
-  avatar.visible = false;
-  scene.add(avatar);
   const points = new Map();
   const picks = [];
   const beacons = [];
+  let visit = null;
   let globe;
   if (area === 'world') {
     globe = hub(scene, colliders);
@@ -233,7 +240,13 @@ export async function createCampus(holder, area, options) {
     for (const { x, z, trunk } of boboBaobabs) {
       colliders.push({ type: 'cylinder', x, y: 1.15, z, width: trunk, height: 2.3 });
     }
-    for (const { id, x, z, tint } of boboMarkers) {
+    if (walkIn) {
+      const market = models.get('bobo/marche');
+      visit = createBoboVisit(market, reducedMotion, options.onVisitChange, onSelect, options.onGuide);
+      scene.add(market);
+      colliders.push(...marketColliders);
+    }
+    for (const { id, x, z, tint } of walkIn ? [] : boboMarkers) {
       const beacon = colorBeacon(tint);
       beacon.position.set(x, .06, z);
       beacon.userData.pick = id;
@@ -270,14 +283,14 @@ export async function createCampus(holder, area, options) {
     for (const [x,z] of lamps) {
       const light = new PointLight('#ffc07f', 18, 8, 2);
       light.position.set(x, 1.62, z);
-      scene.add(light);
+      if (!constrained) scene.add(light);
       const glow = halo('#ffb575', 1.3, .50);
       glow.position.copy(light.position);
       scene.add(glow);
     }
     const sculptingLoader = new GLTFLoader().setDRACOLoader(new DRACOLoader().setDecoderPath('/assets/world/draco/').setWorkerLimit(1));
     holder.dataset.art = 'loading';
-    import('./boboLook').then(({ finishBobo }) => finishBobo(scene, island, sky, sculptingLoader, renderer, signal))
+    import('./boboLook').then(({ finishBobo }) => finishBobo(scene, island, sky, sculptingLoader, renderer, signal, constrained))
       .then(finished => {
         if (signal.aborted) return;
         boboNeedsRender = true;
@@ -371,6 +384,8 @@ export async function createCampus(holder, area, options) {
   let frame = 0;
   let last = 0;
   let elapsed = 0;
+  const arrivalDuration = 1.65;
+  let arrival = walkIn && !reducedMotion ? 0 : arrivalDuration;
   let pressedAt = null;
   let targetId = null;
   let focusTween = null;
@@ -380,16 +395,14 @@ export async function createCampus(holder, area, options) {
   const heading = new Vector3();
   const look = new Vector3();
   const cameraGoal = new Vector3();
-  const cameraShoulder = new Vector3();
-  const cameraRay = new Vector3();
   const watch = new IntersectionObserver(([event]) => { visible = event.isIntersecting; });
   watch.observe(holder);
   function resize() {
     const width = Math.max(1, holder.clientWidth), height = Math.max(1, holder.clientHeight);
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, mobile() ? 1.35 : 1.65));
+    renderer.setPixelRatio(software ? .65 : Math.min(window.devicePixelRatio || 1, mobile() ? 1.15 : 1.55));
     renderer.setSize(width, height, false);
     camera.aspect = width / height;
-    camera.fov = area === 'world' && width < height ? 50 : 39;
+    camera.fov = walkIn ? 53 : area === 'world' && width < height ? 52 : 39;
     camera.updateProjectionMatrix();
     boboNeedsRender = true;
   }
@@ -420,39 +433,30 @@ export async function createCampus(holder, area, options) {
   async function setMode(next) {
     if (motion === next) return true;
     if (next === 'walk' && !walk) {
-      const character = isBobo ? import('./boboVisitor').then(({ loadBoboVisitor }) => loadBoboVisitor(reducedMotion)) : null;
-      const physics = import('./walkPhysics').then(({ makeWalkPhysics }) => makeWalkPhysics(colliders, spawn));
-      const [motionEngine, newVisitor] = await Promise.allSettled([physics, character]);
-      if (signal.aborted || motionEngine.status === 'rejected') {
-        motionEngine.value?.dispose();
-        if (newVisitor.value) {
-          newVisitor.value.dispose();
-          disposeTree(newVisitor.value.object);
-        }
-        if (signal.aborted) return false;
-        throw motionEngine.reason;
+      const { makeWalkPhysics } = await import('./walkPhysics');
+      if (signal.aborted) return false;
+      const physics = await makeWalkPhysics(colliders, spawn);
+      if (signal.aborted) {
+        physics.dispose();
+        return false;
       }
-      walk = motionEngine.value;
-      if (newVisitor.value) {
-        visitor = newVisitor.value;
-        scene.remove(avatar);
-        disposeTree(avatar);
-        avatar = visitor.object;
-        scene.add(avatar);
-      }
+      walk = physics;
     }
     motion = next;
     orbit.enabled = motion === 'orbit';
-    avatar.visible = !orbit.enabled;
     canvas.dataset.motion = next;
-    canvas.focus({ preventScroll: true });
+    if (!walkIn) canvas.focus({ preventScroll: true });
     if (next === 'walk' && targetId) focus(targetId);
     if (next === 'orbit') focus(targetId);
     return true;
   }
-  function direction(key, down) { touch = down ? key : touch === key ? null : touch; }
+  function direction(key, down) {
+    touch = down ? key : touch === key ? null : touch;
+    if (down) { arrival = arrivalDuration; boboNeedsRender = true; }
+  }
 
   function closest() {
+    if (visit) { boboNeedsRender = true; return visit.interact(playerAt); }
     const position = playerAt;
     let match = null;
     let distance = 3.4;
@@ -467,27 +471,35 @@ export async function createCampus(holder, area, options) {
     if (motion !== 'walk') return;
     if (event.code === 'KeyE' || event.code === 'Enter') { event.preventDefault(); if (!event.repeat) closest(); }
     const input = movementCodes.get(event.code);
-    if (input) { event.preventDefault(); keys.set(event.code, input); }
+    if (input) { event.preventDefault(); keys.set(event.code, input); arrival = arrivalDuration; boboNeedsRender = true; }
   }
   function keyup(event) { keys.delete(event.code); }
   const useSignal = { signal };
   canvas.addEventListener('keydown', keydown, useSignal);
   window.addEventListener('keyup', keyup, useSignal);
   canvas.addEventListener('blur', () => keys.clear(), useSignal);
-  canvas.addEventListener('pointerdown', event => { pressedAt = [event.clientX, event.clientY, false]; if (motion === 'walk') canvas.setPointerCapture(event.pointerId); }, useSignal);
+  canvas.addEventListener('pointerdown', event => {
+    pressedAt = { x: event.clientX, y: event.clientY, lastX: event.clientX, lastY: event.clientY, dragged: false };
+    if (motion === 'walk') canvas.setPointerCapture(event.pointerId);
+  }, useSignal);
   canvas.addEventListener('pointermove', event => {
     if (motion !== 'walk' || !pressedAt) return;
-    yaw -= event.movementX * .007;
-    pitch = Math.max(-.55, Math.min(.60, pitch + event.movementY * .006));
-    if (Math.hypot(event.clientX - pressedAt[0], event.clientY - pressedAt[1]) > 5) pressedAt[2] = true;
+    arrival = arrivalDuration;
+    boboNeedsRender = true;
+    yaw -= (event.clientX - pressedAt.lastX) * .007;
+    pitch = Math.max(-.55, Math.min(.60, pitch + (event.clientY - pressedAt.lastY) * .006));
+    pressedAt.lastX = event.clientX;
+    pressedAt.lastY = event.clientY;
+    if (Math.hypot(event.clientX - pressedAt.x, event.clientY - pressedAt.y) > 5) pressedAt.dragged = true;
   }, useSignal);
   canvas.addEventListener('pointercancel', () => { pressedAt = null; }, useSignal);
   canvas.addEventListener('pointerup', event => {
     const start = pressedAt;
     pressedAt = null;
-    if (!start || start[2] || Math.hypot(event.clientX - start[0], event.clientY - start[1]) > 5 || event.button > 0) return;
+    if (!start || start.dragged || Math.hypot(event.clientX - start.x, event.clientY - start.y) > 5 || event.button > 0) return;
     const bounds = canvas.getBoundingClientRect();
     ray.setFromCamera(new Vector2((event.clientX - bounds.left) / bounds.width * 2 - 1, 1 - (event.clientY - bounds.top) / bounds.height * 2), camera);
+    if (visit) { visit.pick(ray, playerAt); return; }
     let pick = ray.intersectObjects(picks)[0]?.object;
     while (pick && !pick.userData.pick) pick = pick.parent;
     if (pick?.userData.pick) onSelect(pick.userData.pick);
@@ -521,26 +533,23 @@ export async function createCampus(holder, area, options) {
     }, dt);
     if (moved.grounded) vertical = 0;
     const at = moved.position;
-    const actualPace = Math.hypot(at.x - playerAt.x, at.z - playerAt.z) / Math.max(dt, .001);
+    const advance = Math.hypot(at.x - playerAt.x, at.z - playerAt.z);
     playerAt = at;
     if (at.y < -6) go(spawn[0], spawn[2]);
-    const bob = !visitor && !reducedMotion && (drive || strafe) ? Math.sin(elapsed * 12) * .022 : 0;
-    avatar.position.set(at.x, at.y - .82 + bob, at.z);
-    avatar.rotation.y = yaw + Math.PI;
-    visitor?.update(dt, actualPace);
-    const chase = isBobo ? 3.65 : area === 'world' ? 5.7 : 4.45;
-    cameraGoal.set(at.x - heading.x * chase, at.y + (isBobo ? 1.94 : 2.72) + pitch * 2, at.z - heading.z * chase);
-    if (isBobo) {
-      cameraShoulder.set(at.x, at.y + .51, at.z);
-      cameraRay.subVectors(cameraGoal, cameraShoulder);
-      const range = cameraRay.length();
-      const clearance = walk.sightDistance(cameraShoulder, cameraRay.normalize(), range);
-      cameraGoal.copy(cameraShoulder).addScaledVector(cameraRay, clearance);
-      look.set(at.x + heading.x * 2.12, at.y + .10 - pitch * 2.7, at.z + heading.z * 2.12);
-      camera.position.lerp(cameraGoal, clearance < range || reducedMotion ? 1 : .31);
-    } else {
-      look.set(at.x + heading.x * 2.7, at.y + .25 - pitch * 2.9, at.z + heading.z * 2.7);
-      camera.position.lerp(cameraGoal, reducedMotion ? 1 : .31);
+    const bob = !reducedMotion && advance > .003 ? Math.sin(elapsed * 12) * .017 : 0;
+    cameraGoal.set(playerAt.x, playerAt.y + .74 + bob, playerAt.z);
+    camera.position.copy(cameraGoal);
+    look.copy(cameraGoal).addScaledVector(heading, 2.8);
+    look.y += pitch * 2.8;
+    if (visit) {
+      visit.update(playerAt, elapsed, dt);
+      if (arrival < arrivalDuration) {
+        arrival += dt;
+        const progress = Math.min(1, arrival / arrivalDuration);
+        const ease = progress * progress * (3 - 2 * progress);
+        camera.position.lerpVectors(firstView.point, cameraGoal, ease);
+        look.lerp(firstView.at, 1 - ease);
+      }
     }
     camera.lookAt(look);
     canvas.dataset.position = [at.x, at.y, at.z].map(value => value.toFixed(2)).join(',');
@@ -549,9 +558,10 @@ export async function createCampus(holder, area, options) {
   function draw(stamp) {
     frame = requestAnimationFrame(draw);
     if (!visible || document.hidden || (mobile() && stamp - last < 28)) { return; }
-    const dt = last ? Math.min((stamp - last) / 1000, .05) : .016;
+    const dt = last ? Math.min((stamp - last) / 1000, .12) : .016;
     last = stamp;
     elapsed += dt;
+    if (visit && reducedMotion && !boboNeedsRender && !keys.size && !touch) return;
     if (motion === 'walk') walking(dt);
     else {
       orbit.update();
@@ -576,6 +586,14 @@ export async function createCampus(holder, area, options) {
       }
     }
   }
+  if (walkIn) {
+    try {
+      if (!await setMode('walk')) { dispose(); return null; }
+    } catch (error) {
+      dispose();
+      throw error;
+    }
+  }
   frame = requestAnimationFrame(draw);
   onReady();
   return {
@@ -587,19 +605,22 @@ export async function createCampus(holder, area, options) {
       camera.position.copy(orbit.target).add(delta.setLength(length));
       orbit.update();
     },
-    dispose() {
-      cancelAnimationFrame(frame);
-      focusTween?.kill();
-      resizeObserver.disconnect();
-      watch.disconnect();
-      orbit.dispose();
-      walk?.dispose();
-      visitor?.dispose();
-      disposeTree(scene);
-      renderer.dispose();
-      canvas.remove();
-    },
+    focusWalk: () => canvas.focus({ preventScroll: true }),
+    dispose,
   };
+
+  function dispose() {
+    cancelAnimationFrame(frame);
+    focusTween?.kill();
+    resizeObserver.disconnect();
+    watch.disconnect();
+    orbit.dispose();
+    walk?.dispose();
+    visit?.dispose();
+    disposeTree(scene);
+    renderer.dispose();
+    canvas.remove();
+  }
 }
 
 function disposeTree(group) {

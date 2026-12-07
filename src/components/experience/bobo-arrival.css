@@ -1,0 +1,56 @@
+.bobo-arrival { --trail-gold: #ffd1a0; color: #fff3e5; background: #141322; }
+.bobo-trail { position: relative; }
+.bobo-trail-view { isolation: isolate; overflow: hidden; position: relative; height: clamp(29rem, calc(100svh - 7rem), 54rem); background: #291f32; }
+.bobo-trail-canvas, .bobo-trail-frame, .bobo-trail-poster { position: absolute; inset: 0; }
+.bobo-trail-canvas canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; outline-offset: -3px; }
+.bobo-trail-canvas canvas:active { cursor: grabbing; }
+.bobo-trail-poster { z-index: 1; pointer-events: none; opacity: 1; transition: opacity .48s ease-out; }
+.bobo-trail-poster img { width: 100%; height: 100%; object-fit: cover; object-position: 55% 52%; }
+.bobo-trail[data-ready=true] .bobo-trail-poster { opacity: 0; }
+.bobo-trail-frame { z-index: 2; pointer-events: none; background: linear-gradient(180deg,#100b1abc,transparent 23%,transparent 79%,#160f20a8); }
+.bobo-trail-title { z-index: 3; position: absolute; top: clamp(.85rem,2.1vw,1.9rem); left: clamp(.9rem,3.8vw,3.8rem); pointer-events: none; }
+.bobo-trail-title span { display: flex; align-items: center; gap: .32rem; font-size: .68rem; font-weight: 720; text-transform: uppercase; letter-spacing: .14em; color: var(--trail-gold); }
+.bobo-trail-title h1 { margin: .17rem 0 0; font: 400 clamp(1.9rem,4vw,4rem)/1 var(--display-cross); text-shadow: 0 .11rem .45rem #0d0814; }
+.bobo-trail-guide, .bobo-trail-action, .bobo-trail-wait, .bobo-trail-tip { position: absolute; z-index: 3; }
+.bobo-trail-guide, .bobo-trail-action { min-height: 2.75rem; display: inline-flex; gap: .5rem; align-items: center; padding: .35rem .7rem; border: 1px solid #ffc89781; background: #251a2bea; color: #ffe6c4; border-radius: .55rem; font: 690 .82rem/1.1 system-ui,sans-serif; cursor: pointer; }
+.bobo-trail-guide { right: clamp(.75rem,2.5vw,2rem); top: clamp(.9rem,2.1vw,1.9rem); }
+.bobo-trail-guide[aria-pressed=true], .bobo-trail-guide:hover, .bobo-trail-action:hover { border-color: #fff0cc; background: #4a2d37; }
+.bobo-trail-action { left: 50%; bottom: 6rem; transform: translateX(-50%); white-space: nowrap; border-color: var(--trail-gold); box-shadow: 0 0 1.1rem #ffbc8538; }
+.bobo-trail-action kbd { padding: .22rem .34rem; background: #ffddbc22; border-radius: .2rem; font-size: .68rem; }
+.bobo-trail-tip { top: clamp(4.05rem,6.6vw,5.25rem); right: clamp(.75rem,2.5vw,2rem); width: min(230px, calc(100% - 1.5rem)); padding: .75rem; color: #f9ecdf; font-size: .82rem; line-height: 1.52; background: #25182df6; border: 1px solid #ffcc9f7a; border-radius: .55rem; }
+.bobo-trail-wait { left: clamp(.9rem,3.8vw,3.8rem); bottom: 1.45rem; max-width: 22rem; padding: .7rem .75rem; background: #1c1425ef; border-radius: .5rem; font-size: .85rem; }
+.bobo-trail-wait :is(a,button) { min-height: 2.75rem; display: flex; align-items: center; color: var(--trail-gold); }
+.bobo-trail-controls { position: absolute; z-index: 3; bottom: 1.15rem; display: flex; justify-content: space-between; gap: .65rem; align-items: center; pointer-events: none; left: clamp(.9rem,3.8vw,3.8rem); right: clamp(.9rem,3.8vw,3.8rem); }
+.bobo-trail:not([data-ready=true]) .bobo-trail-controls { visibility: hidden; }
+.bobo-trail-location { display: flex; align-items: center; gap: .42rem; min-height: 2.75rem; padding: .3rem .6rem; color: #fff0de; border: 1px solid #ffcb9c66; border-radius: .6rem; background: #1e1728f2; font-size: .82rem; font-weight: 690; }
+.bobo-trail-location svg, .bobo-trail-count { color: var(--trail-gold); }
+.bobo-trail-keyboard { justify-self: center; padding: .42rem .65rem; background: #1e1728e8; border-radius: .4rem; font-size: .78rem; }
+.bobo-trail-settings, .bobo-trail-directions { display: flex; gap: .28rem; pointer-events: auto; }
+.bobo-trail-directions { display: none; }
+.bobo-trail-controls button { display: inline-flex; justify-content: center; align-items: center; gap: .3rem; min-width: 2.75rem; min-height: 2.75rem; padding: .25rem .4rem; border: 1px solid #ffcc9f73; border-radius: .55rem; background: #191523f2; color: #fff0df; cursor: pointer; touch-action: none; }
+.bobo-trail-controls button:active, .bobo-trail-controls button[aria-pressed=true] { border-color: #ffdeae; background: #4c3445; }
+.bobo-trail-controls button:disabled { opacity: .46; cursor: default; }
+.bobo-trail-direct { display: flex; flex-wrap: wrap; gap: .18rem 1rem; padding: .35rem clamp(.8rem,3.8vw,3.8rem); background: #1c1829; border-block: 1px solid #f3bc8d33; }
+.bobo-trail-direct a { display: inline-flex; align-items: center; gap: .35rem; min-height: 2.75rem; color: #fff1e0; font-size: .82rem; }
+.bobo-arrival :focus-visible { outline: 2px solid #ffe6bc; }
+.bobo-trail-reading { margin: auto; width: min(29rem, calc(100% - 2rem)); max-height: calc(100svh - 2rem); padding: 1.45rem; border: 1px solid #fbd19d; border-radius: .65rem; background: #f9ead4; color: #2e2328; box-shadow: 0 .8rem 2.8rem #1b101db7; }
+.bobo-trail-reading::backdrop { background: #150f1ab0; }
+.bobo-trail-reading h2 { margin: .25rem 1.9rem .65rem 0; font: 400 clamp(2.2rem,4vw,3rem)/.97 var(--display-cross); }
+.bobo-trail-reading p { line-height: 1.58; }
+.bobo-trail-reading .bobo-trail-reading-label { color: #7e452d; font-size: .76rem; font-weight: 740; text-transform: uppercase; letter-spacing: .08em; }
+.bobo-trail-reading a { margin-top: .65rem; min-height: 2.75rem; display: inline-flex; align-items: center; gap: .42rem; color: #763921; font-size: .84rem; font-weight: 700; }
+.bobo-trail-close { position: absolute; right: .3rem; top: .3rem; width: 2.75rem; height: 2.75rem; border: none; border-radius: .45rem; background: none; color: #452b27; font-size: 1.7rem; cursor: pointer; }
+.bobo-trail-close:hover { background: #f0d7b8; }
+.bobo-trail-reading :focus-visible { outline: 2px solid #803c20; }
+@media (max-width: 700px), (pointer: coarse) {
+  .bobo-trail-view { height: clamp(24rem, 61svh, 42rem); }
+  .bobo-trail-action { bottom: .7rem; }
+  .bobo-trail-action kbd { display: none; }
+  .bobo-trail-controls { position: static; padding: .55rem .65rem; flex-wrap: wrap; gap: .4rem; background: #181524; }
+  .bobo-trail-keyboard { display: none; }
+  .bobo-trail-controls .bobo-trail-location { min-height: 2.25rem; }
+  .bobo-trail-directions { display: flex; order: 2; flex: 1 1 100%; justify-content: space-between; }
+  .bobo-trail-directions button:not(.bobo-trail-interact) { flex: 1 1 0; }
+  .bobo-trail-directions .bobo-trail-interact { flex: 1.3 1 0; font-size: .74rem; }
+}
+@media (prefers-reduced-motion: reduce) { .bobo-trail-poster { transition: none; } }

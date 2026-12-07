@@ -1,9 +1,9 @@
 {
-  "name": "Armel KI — L’atelier des décisions",
+  "name": "Armel’s World — Armel KI",
   "short_name": "Armel KI",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#f7f3eb",
-  "theme_color": "#513477",
+  "background_color": "#101528",
+  "theme_color": "#101323",
   "icons": [{ "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" }]
 }

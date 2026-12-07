@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { ArrowDownRight, ArrowLeft, ArrowRight, ArrowUpRight, Box, BookOpen, Compass, MapPin, Moon, Plus, Store, Sun, Volume2, VolumeX } from 'lucide-react';
 import { useLanguage } from '../../context/LanguageContext';
 import { chapterHref } from '../../data/chapters';
+import { boboVisitHref } from '../../data/traversees';
 import { playNote } from '../../world/terrainAudio';
 
 const scenes = [
@@ -131,7 +132,7 @@ export default function BoboLayers() {
         <h1 id="bobo-title">Bobo-<em>Dioulasso</em></h1>
         <p>{fr ? 'Mes racines, les études scientifiques et mes premiers projets à Bobo.' : 'My roots, science studies and first projects in Bobo.'}</p>
         <div className="universe-buttons">
-          <a className="scene-button scene-button--warm" href="/world/bobo/?vue=3d"><Box size={17} aria-hidden="true" />{fr ? 'Explorer en 3D' : 'Explore in 3D'}<ArrowRight size={16} aria-hidden="true" /></a>
+          <a className="scene-button scene-button--warm" href={boboVisitHref}><Box size={17} aria-hidden="true" />{fr ? 'Entrer au marché' : 'Enter the market'}<ArrowRight size={16} aria-hidden="true" /></a>
           <a className="scene-button scene-button--outline" href="/parcours/#bobo">{fr ? 'Lire mon histoire' : 'Read my story'} <ArrowDownRight size={16} aria-hidden="true" /></a>
         </div>
       </div>

@@ -9,6 +9,8 @@ export const districtSites = [
     solids: [[-4.45, -2.36, 3.2, 3.3, 3.1], [-1, -2.7, 3, 3.8, 3.64], [2.12, -2.26, 2.6, 3.8, 3.1], [4.96, -2.82, 2.9, 3.5, 4], [1.3, 2.96, 5.4, 1.03, 1.4]] },
 ];
 
+export const scenicPlates = { world: 'archipel', lab: 'laboratoire', showroom: 'showroom', contact: 'contact' };
+
 export const podiums = ['axiane-cabinets', 'fasopport', 'ankata', 'faso-pratique', 'civilisation'];
 export const boboMarkers = [
   { id: 'bobo', x: .9, z: 3.1, tint: '#ffc580' },

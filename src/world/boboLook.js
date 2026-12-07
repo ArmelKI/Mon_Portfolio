@@ -58,7 +58,7 @@ function scatterGrass(scene, root, smallScreen) {
   }
 }
 
-export async function finishBobo(scene, island, sky, loader, renderer, signal) {
+export async function finishBobo(scene, island, sky, loader, renderer, signal, constrained) {
   const textures = new TextureLoader();
   const maxAnisotropy = Math.min(6, renderer.capabilities.getMaxAnisotropy());
   const jobs = Object.fromEntries(['clay','rock','sand','wood'].map(name => [name,
@@ -73,7 +73,7 @@ export async function finishBobo(scene, island, sky, loader, renderer, signal) {
   const texturesReady = Promise.all(Object.entries(jobs).map(async ([name, promise]) => [name, await promise]));
   const vegetationReady = Promise.allSettled(foliage.map(async plant => [plant, (await loader.loadAsync(path + plant.source)).scene]));
   const grassReady = loader.loadAsync(path + 'herbes.glb').then(gltf => gltf.scene);
-  const environmentReady = new HDRLoader().loadAsync(path + 'safari-sunset.hdr');
+  const environmentReady = constrained ? Promise.resolve(null) : new HDRLoader().loadAsync(path + 'safari-sunset.hdr');
   const panoramaReady = textures.loadAsync('/assets/images/universe/bobo/horizon.webp');
   const settled = await Promise.allSettled([texturesReady, vegetationReady, environmentReady, panoramaReady, grassReady]);
   const [tileSets, vegetation, hdr, panorama, grass] = settled.map(result => result.status === 'fulfilled' ? result.value : null);
@@ -115,7 +115,7 @@ export async function finishBobo(scene, island, sky, loader, renderer, signal) {
       scene.add(clone);
     }
   }
-  if (grass) scatterGrass(scene, grass, matchMedia('(max-width: 700px)').matches);
+  if (grass) scatterGrass(scene, grass, constrained);
   if (hdr) {
     const pmrem = new PMREMGenerator(renderer);
     const lighting = pmrem.fromEquirectangular(hdr);
@@ -133,7 +133,7 @@ export async function finishBobo(scene, island, sky, loader, renderer, signal) {
     signal.addEventListener('abort', () => panorama.dispose(), { once:true });
   }
   renderer.shadowMap.needsUpdate = true;
-  return Boolean(tileSets && plantSets.length === foliage.length && grass && hdr && panorama);
+  return Boolean(tileSets && plantSets.length === foliage.length && grass && (constrained || hdr) && panorama);
 }
 
 function releasePlant(root) {

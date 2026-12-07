@@ -59,7 +59,7 @@ export default function JourneyRoom({ onRead }) {
       </article>
       <div className="journey-room-desk">
         <a className="journey-room-notebook" href="#recits"><BookOpen size={16} aria-hidden="true" />{fr ? 'Ouvrir le carnet' : 'Open the notebook'}<ArrowRight size={14} aria-hidden="true" /></a>
-        <a className="journey-room-library" href="#certifications"><LibraryBig size={16} aria-hidden="true" />{fr ? 'Bibliothèque' : 'Library'}<ArrowRight size={14} aria-hidden="true" /></a>
+        <a className="journey-room-library" href="/bibliotheque/"><LibraryBig size={16} aria-hidden="true" />{fr ? 'Bibliothèque' : 'Library'}<ArrowRight size={14} aria-hidden="true" /></a>
       </div>
     </section>
   );

@@ -1,12 +1,13 @@
 import { useEffect, useRef, useState } from 'react';
-import { ArrowDown, ArrowDownRight, ArrowLeft, ArrowRight, ArrowUp, ArrowUpRight, Compass, Footprints, Gamepad2, Globe2, Layers3, LocateFixed, MapPin, Minus, Moon, Plus, Sun, Volume2, VolumeX } from 'lucide-react';
-import { journal, orderedProjects, projectHref, projectName } from '../../data/traversees';
+import { ArrowDown, ArrowDownRight, ArrowLeft, ArrowRight, ArrowUp, ArrowUpRight, Compass, Footprints, Gamepad2, Globe2, Layers3, LibraryBig, LocateFixed, MapPin, Minus, Moon, Plus, Sun, Volume2, VolumeX } from 'lucide-react';
+import { boboVisitHref, journal, orderedProjects, projectHref, projectName } from '../../data/traversees';
 import { chapterHref, journeyChapters, journeyProfile } from '../../data/chapters';
 import { profile } from '../../data/profile';
 import { getText } from '../../data/projects';
-import { boboMarkers, podiums, workstations } from '../../world/campusData';
+import { boboMarkers, podiums, scenicPlates, workstations } from '../../world/campusData';
 import { useLanguage } from '../../context/LanguageContext';
 import { playNote } from '../../world/terrainAudio';
+import ScenicPlate from './ScenicPlate';
 
 const sites = journal.map((item, index) => ({
   ...item, label: { fr: item.title, en: item.title },
@@ -44,11 +45,12 @@ export function CampusStage({ area = 'world', home = false, children }) {
   const { language } = useLanguage();
   const fr = language === 'fr';
   const entries = rooms[area] ?? sites;
+  const illustrated = Boolean(scenicPlates[area]);
   const [picked, setPicked] = useState(() => entries.some(item => item.id === localHash()) ? localHash() : null);
   const [seen, setSeen] = useState(() => new Set(area === 'world' ? [...previouslyDiscovered(), ...(picked ? [picked] : [])] : []));
   const [status, setStatus] = useState('idle');
   const [classic, setClassic] = useState(false);
-  const [requested, request] = useState(() => !navigator.connection?.saveData);
+  const [requested, request] = useState(() => !illustrated && !navigator.connection?.saveData);
   const [mode, setMode] = useState('orbit');
   const [preparingWalk, setPreparingWalk] = useState(false);
   const [walkError, setWalkError] = useState(false);
@@ -144,11 +146,17 @@ export function CampusStage({ area = 'world', home = false, children }) {
     } catch { setSound(false); }
   }
   function toggleClassic() {
-    if (classic) { initialSelection.current = picked; request(true); }
-    setStatus(classic ? 'loading' : 'idle');
+    setStatus('idle');
     setMode('orbit');
     setDay(false);
+    request(classic && !illustrated);
     setClassic(!classic);
+  }
+  function showIllustration() {
+    setMode('orbit');
+    setDay(false);
+    setStatus('idle');
+    request(false);
   }
   function reset() {
     setPicked(null);
@@ -160,7 +168,9 @@ export function CampusStage({ area = 'world', home = false, children }) {
       area === 'contact' ? (fr ? 'Pavillon de contact' : 'Contact pavilion') : (fr ? 'Projets exposés' : 'Projects on display');
 
   return <>
-    <section className={`campus-stage campus-stage--${area}${home ? ' campus-stage--home' : ''}`} data-rendering={status} data-classic={classic} data-motion={mode} aria-label={label}>
+    <section className={`campus-stage campus-stage--${area}${home ? ' campus-stage--home' : ''}`} data-rendering={status} data-classic={classic}
+      data-illustrated={illustrated && !classic && status !== 'ready'} data-motion={mode} aria-label={label}>
+      {illustrated && !classic && status !== 'ready' && <ScenicPlate area={area} home={home} entries={entries} language={language} picked={picked} onPick={discover} images={projectImages} />}
       <div className="campus-window" ref={scene} />
       <div className="campus-grading" aria-hidden="true" />
       {children}
@@ -169,7 +179,7 @@ export function CampusStage({ area = 'world', home = false, children }) {
         style={{ '--pin-accent': item.tint }} onClick={() => discover(item.id)} aria-pressed={picked === item.id} data-visible="false">
         <MapPin size={14} aria-hidden="true" />{item.label[language]}{item.flag && <span aria-hidden="true">{item.flag}</span>}</button>)}</div>}
       {!classic && status !== 'ready' && <div className="campus-status glass-scene" role="status">
-        {status === 'idle' ? <button type="button" onClick={() => request(true)}>{fr ? 'Activer la scène 3D' : 'Enable the 3D scene'}</button> :
+          {status === 'idle' ? <button type="button" onClick={() => { initialSelection.current = picked; request(true); }}><Footprints size={15} aria-hidden="true" />{fr ? 'Explorer en 3D' : 'Explore in 3D'}</button> :
           status === 'loading' ? <><span className="campus-loading" />{fr ? 'Chargement des décors 3D…' : 'Loading the 3D environments…'}</> :
             <>{fr ? 'Accède aux étapes avec les liens sous la scène.' : 'Use the links below the scene to explore.'}</>}
       </div>}
@@ -194,6 +204,7 @@ export function CampusStage({ area = 'world', home = false, children }) {
           </>}
           <button type="button" aria-label={fr ? 'Lumière du jour' : 'Daylight'} aria-pressed={day} onClick={toggleLighting}>{day ? <Sun size={18} aria-hidden="true" /> : <Moon size={18} aria-hidden="true" />}</button>
           <button type="button" aria-label={fr ? 'Son' : 'Sound'} aria-pressed={sound} onClick={toggleSound}>{sound ? <Volume2 size={18} aria-hidden="true" /> : <VolumeX size={18} aria-hidden="true" />}</button>
+          {illustrated && <button type="button" aria-label={fr ? 'Revenir à la vue illustrée' : 'Return to the illustrated view'} onClick={showIllustration}><ArrowLeft size={17} aria-hidden="true" /></button>}
         </div>
       </div>}
       {selection && !home && <article className="campus-info glass-scene" aria-live="polite">
@@ -201,7 +212,7 @@ export function CampusStage({ area = 'world', home = false, children }) {
         <button type="button" className="campus-info-close" onClick={reset} aria-label={fr ? 'Fermer le dossier' : 'Close entry'}>×</button>
         <h2>{selection.label[language]}</h2>
         {selection.description && <p>{selection.description[language]}</p>}
-        {area === 'world' && selection.id === 'bobo' && <a className="campus-entry-action" href="/world/bobo/">{fr ? 'Entrer à Bobo-Dioulasso' : 'Enter Bobo-Dioulasso'}<ArrowRight size={17} aria-hidden="true" /></a>}
+        {area === 'world' && selection.id === 'bobo' && <a className="campus-entry-action" href={boboVisitHref}>{fr ? 'Entrer à Bobo-Dioulasso' : 'Enter Bobo-Dioulasso'}<ArrowRight size={17} aria-hidden="true" /></a>}
         {placeChapter && <a className="campus-entry-action" href={chapterHref(placeChapter.id)}>{placeChapter.title[language]}<ArrowUpRight size={16} aria-hidden="true" /></a>}
         {rootsStop && <a className="campus-entry-action" href={chapterHref('toussiana')}>{fr ? 'Ouvrir le carnet de Toussiana' : 'Open the Toussiana notebook'}<ArrowUpRight size={16} aria-hidden="true" /></a>}
         <a href={selection.target ?? selection.proof.href}>{selection.proof?.label[language] ?? (fr ? 'Ouvrir' : 'Open')}<ArrowUpRight size={16} aria-hidden="true" /></a>
@@ -209,8 +220,8 @@ export function CampusStage({ area = 'world', home = false, children }) {
       {area === 'world' && !home && <div className="campus-progress glass-scene"><span style={{ '--progress': seen.size * 25 + '%' }} aria-hidden="true">{seen.size}/4</span><strong>{fr ? 'Explore les quatre îlots' : 'Explore all four islands'}</strong></div>}
     </section>
     <div className="campus-direct">
-      <nav aria-label={label}>{entries.map(item => home ?
-        <a href={'/world/#' + item.id} key={item.id}><MapPin size={15} aria-hidden="true" />{item.label[language]}</a>
+      <nav aria-label={label}>{entries.map(item => home || illustrated && area !== 'world' ?
+        <a href={home ? '/world/#' + item.id : item.target} key={item.id}>{home && <MapPin size={15} aria-hidden="true" />}{item.label[language]}</a>
         : <button type="button" key={item.id} aria-pressed={picked === item.id} onClick={() => discover(item.id)}>{item.label[language]}</button>)}</nav>
       <button className="campus-classic" type="button" onClick={toggleClassic} aria-pressed={classic}>{classic ? (fr ? 'Vue immersive' : 'Immersive view') : (fr ? 'Vue classique' : 'Classic view')}</button>
       {area === 'world' && !home && seen.size === sites.length && <a href="/laboratoire/#agents"><Compass size={17} aria-hidden="true" />{fr ? 'Signal reçu' : 'Signal received'}</a>}
@@ -241,11 +252,11 @@ export function CinematicHome() {
   return <main className="universe-home" id="contenu">
     <CampusStage home>
       <div className="campus-intro campus-intro--home">
-        <p className="universe-badge"><span />{fr ? 'Portfolio 3D interactif' : 'Interactive 3D portfolio'}</p>
+        <p className="scene-kicker">{fr ? 'Ingénierie · IA · logiciel' : 'Engineering · AI · software'}</p>
         <h1>{fr ? 'Bonjour, je suis' : 'Hi, I’m'} <em>Armel KI</em></h1>
         <p>{journeyProfile.role[language]}</p>
         <div className="universe-buttons">
-          <a className="scene-button scene-button--warm" href="/world/">{fr ? 'Explorer mon univers' : 'Explore my world'} <ArrowRight size={16} aria-hidden="true" /></a>
+          <a className="scene-button scene-button--warm" href={boboVisitHref}>{fr ? 'Entrer à Bobo' : 'Enter Bobo'} <ArrowRight size={16} aria-hidden="true" /></a>
           <a className="scene-button scene-button--outline" href="/projets/#dossiers"><Layers3 size={15} aria-hidden="true" />{fr ? 'Voir les projets' : 'See my projects'}</a>
         </div>
       </div>
@@ -263,11 +274,12 @@ export function CinematicWorld() {
         <p className="scene-kicker">{fr ? 'Explorer mon univers' : 'Explore my universe'}</p>
         <h1>Armel’s <em>World</em></h1>
         <p>{fr ? 'Quatre îlots pour découvrir mes origines, mon parcours et les systèmes que je construis.' : 'Four islands to discover my roots, my journey and the systems I build.'}</p>
-        <a className="scene-button scene-button--violet" href="/parcours/"><Gamepad2 size={17} aria-hidden="true" />{fr ? 'Lire les histoires des îlots' : 'Read the island stories'}<ArrowUpRight size={16} aria-hidden="true" /></a>
+        <a className="scene-button scene-button--violet" href={boboVisitHref}><Gamepad2 size={17} aria-hidden="true" />{fr ? 'Commencer à Bobo' : 'Start in Bobo'}<ArrowRight size={16} aria-hidden="true" /></a>
       </div>
       <div className="campus-related glass-scene">
         <a href="/laboratoire/"><Globe2 size={17} aria-hidden="true" />Armel’s Lab<ArrowDownRight size={15} aria-hidden="true" /></a>
         <a href="/projets/"><Layers3 size={17} aria-hidden="true" />Showroom<ArrowDownRight size={15} aria-hidden="true" /></a>
+        <a href="/bibliotheque/"><LibraryBig size={17} aria-hidden="true" />{fr ? 'Bibliothèque' : 'Library'}<ArrowDownRight size={15} aria-hidden="true" /></a>
       </div>
     </CampusStage>
   </main>;

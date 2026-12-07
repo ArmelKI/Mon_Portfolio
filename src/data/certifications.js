@@ -376,8 +376,7 @@ export const certifications = [
         category: "management",
         skills: ["Project Management", "WBS", "Risk Management"],
         description: "Comprehensive training in project management methodologies and tools.",
-        pdf: "/assets/documents/Attestation de réussite MOOC GdP.pdf",
-        verifyUrl: "https://moocgdp.gestiondeprojet.pm/certificates/6488cc4d6e8f41f98e7271538010b88c"
+        pdf: "/assets/documents/Attestation de réussite MOOC GdP.pdf"
     },
     {
         id: 32,
@@ -387,8 +386,7 @@ export const certifications = [
         category: "management",
         skills: ["Agile", "Scrum", "Sprints"],
         description: "Specialization in Agile methodologies and Scrum framework implementation.",
-        pdf: "/assets/documents/Attestation de réussite MOOC GdP GPAS.pdf",
-        verifyUrl: "https://moocgdp.gestiondeprojet.pm/certificates/fc1ba84c87f94aaaa2ea2710abd44e76"
+        pdf: "/assets/documents/Attestation de réussite MOOC GdP GPAS.pdf"
     },
     {
         id: 33,
@@ -398,8 +396,7 @@ export const certifications = [
         category: "management",
         skills: ["Product Strategy", "Lean Startup", "Prototyping"],
         description: "Visual methods for planning and steering projects.",
-        pdf: "/assets/documents/Attestation de réussite MOOC GdP MVP.pdf",
-        verifyUrl: "https://moocgdp.gestiondeprojet.pm/certificates/7aebbef48cda40f69302bb0c03848cf5"
+        pdf: "/assets/documents/Attestation de réussite MOOC GdP MVP.pdf"
     },
     {
         id: 34,
@@ -409,8 +406,7 @@ export const certifications = [
         category: "management",
         skills: ["Entrepreneurship", "Business Model", "Strategy"],
         description: "Advanced concepts for launching and scaling a business venture.",
-        pdf: "/assets/documents/Attestation de réussite MOOC GdP PAE.pdf",
-        verifyUrl: "https://moocgdp.gestiondeprojet.pm/certificates/eb4b908b20264137a1a6a884af976392"
+        pdf: "/assets/documents/Attestation de réussite MOOC GdP PAE.pdf"
     },
     {
         id: 35,
@@ -420,7 +416,6 @@ export const certifications = [
         category: "management",
         skills: ["Innovation", "TRIZ", "Problem Solving"],
         description: "Structured approach to innovation and solving complex technical contradictions.",
-        pdf: "/assets/documents/Attestation de réussite MOOC GdP TRIZ.pdf",
-        verifyUrl: "https://moocgdp.gestiondeprojet.pm/certificates/120ec0cb497f4934afc3e3e8cf9e5924"
+        pdf: "/assets/documents/Attestation de réussite MOOC GdP TRIZ.pdf"
     }
 ];

@@ -5,7 +5,7 @@ import { labObjects } from '../src/data/atelier.js';
 import { chapterHref, journeyChapters, journeyProfile, journeyTimeline } from '../src/data/chapters.js';
 import { certifications } from '../src/data/certifications.js';
 import { selectedCredentialIds } from '../src/data/portfolio.js';
-import { directNav, journal, orderedProjects, projectHref, projectName } from '../src/data/traversees.js';
+import { boboVisitHref, directNav, journal, orderedProjects, projectHref, projectName } from '../src/data/traversees.js';
 
 const dist = new URL('../dist/', import.meta.url);
 const html = await readFile(new URL('index.html', dist), 'utf8');
@@ -30,12 +30,12 @@ const milestones = journeyTimeline.map(step => `<li id="${step.id}"><h3>${escape
   <details><summary>Lire cette étape</summary><p>${escapeHtml(step.detail.fr)}</p>${(step.links ?? []).map(link => href(link.href, link.label.fr)).join(' · ')}</details>
   ${href(chapterHref(step.chapter), journeyChapters.find(chapter => chapter.id === step.chapter).title.fr)}</li>`).join('');
 const credentialLinks = certifications.filter(item => selectedCredentialIds.includes(item.id))
-  .map(item => `<li>${href(item.verifyUrl, item.title)} · ${href(item.pdf, 'PDF')}</li>`).join('');
+  .map(item => `<li>${item.verifyUrl ? href(item.verifyUrl, item.title) : escapeHtml(item.title)} · ${href(item.pdf, 'PDF')}</li>`).join('');
 
 const islandLinks = `<ul>${journal.map(chapter => `<li>${href('/parcours/#' + chapter.id, chapter.title + ' · ' + chapter.chapter.fr)}</li>`).join('')}</ul>`;
 add('/', 'Armel KI', journeyProfile.short.fr, `
-  <p>${href('/world/', 'Explorer mon univers')} · ${href('/projets/', 'Voir les projets')}</p>${islandLinks}`);
-add('/world/', 'Armel’s World', 'Quatre îlots pour découvrir mes origines, mon parcours et les systèmes que je construis.', islandLinks + href('/world/bobo/', 'Entrer à Bobo-Dioulasso'));
+  <p>${href(boboVisitHref, 'Entrer à Bobo')} · ${href('/world/', 'Explorer mon univers')} · ${href('/projets/', 'Voir les projets')}</p>${islandLinks}`);
+add('/world/', 'Armel’s World', 'Quatre îlots pour découvrir mes origines, mon parcours et les systèmes que je construis.', islandLinks + href('/world/bobo/', 'Entrer à Bobo-Dioulasso') + ' · ' + href('/bibliotheque/', 'Visiter la bibliothèque'));
 add('/world/bobo/', 'Bobo-Dioulasso', journal[0].description.fr, `<p>${href(chapterHref('toussiana'), 'Toussiana · 2016')} · ${href(chapterHref('hounde-prevention'), 'Houndé · 2019')} · ${href('/parcours/#bobo', 'Lire mon histoire')} · ${href('/projets/faso-pratique/', 'Découvrir Faso Pratique')}</p>`);
 add('/contact/', 'Contact', 'Contacter Armel Stéphane Novak KI pour parler d’un projet.', `<p>${href('mailto:' + profile.email,'M’écrire')} · ${href(profile.socials.linkedin,'LinkedIn')} · ${href(profile.socials.github,'GitHub')}</p>`);
 add('/terrain/', 'Carte', 'Carte des lieux qui m’ont formé.', islandLinks);
@@ -70,7 +70,10 @@ for (const project of orderedProjects) {
 add('/parcours/', 'Parcours', 'De l’internat de Toussiana en 2016 aux olympiades de Chiba, puis à l’ingénierie, à l’IA et à l’entrepreneuriat.',
   storyIndex + stories + `<section id="chronologie"><h2>Les étapes du parcours</h2><ol>${milestones}</ol></section>
   <article id="portrait"><h2>${escapeHtml(journeyProfile.motto.fr)}</h2><p>${escapeHtml(journeyProfile.long.fr)}</p></article>
-  <section id="chapitres"><h2>Les quatre lieux</h2>${chapterList}</section><section id="certifications"><h2>Certifications</h2><ul>${credentialLinks}</ul></section><section id="contact"><h2>Contact</h2>${href('mailto:' + profile.email, 'M’écrire')}</section>`);
+  <section id="chapitres"><h2>Les quatre lieux</h2>${chapterList}</section><section id="certifications"><h2>Certifications</h2><ul>${credentialLinks}</ul>${href('/bibliotheque/', 'Entrer dans la bibliothèque')}</section><section id="contact"><h2>Contact</h2>${href('mailto:' + profile.email, 'M’écrire')}</section>`);
+
+add('/bibliotheque/', 'Ma bibliothèque', `${certifications.length} certifications avec attestations et liens de vérification.`,
+  `<section id="certifications"><h2>Catalogue des certifications</h2><ul>${certifications.map(item => `<li><strong>${escapeHtml(item.title)}</strong> · ${escapeHtml(item.provider)} · ${href(item.pdf, 'Attestation PDF')} ${href(item.verifyUrl, 'Vérifier')}</li>`).join('')}</ul></section>`);
 
 add('/laboratoire/', 'Armel’s Lab', 'Des expériences pour comprendre comment les systèmes se comportent.', `
   <h2>Coordination d’agents</h2><p>Une expérimentation de planification de trajets sans collision.</p>

@@ -5,6 +5,8 @@ import { directNav, getPage } from './data/traversees';
 import { profile } from './data/profile';
 import { BoboDiorama, CinematicHome, CinematicWorld } from './components/experience/ArmelWorld';
 import BoboLayers from './components/experience/BoboLayers';
+import BoboArrival from './components/experience/BoboArrival';
+import LibraryRoom from './components/experience/LibraryRoom';
 import WorldHome from './components/experience/WorldHome';
 import { CasePage, ContactPage, JourneyPage, LabPage, MissingPage, ProjectsPage } from './components/experience/Pages';
 
@@ -59,19 +61,23 @@ export default function App() {
 
   useEffect(() => {
     const labels = language === 'fr'
-      ? { home: 'Accueil', world: 'Armel’s World', bobo: 'Bobo-Dioulasso', terrain: 'Carte', projects: 'Showroom', journey: 'Parcours', lab: 'Armel’s Lab', contact: 'Contact', missing: 'Un détour' }
-      : { home: 'Home', world: 'Armel’s World', bobo: 'Bobo-Dioulasso', terrain: 'Map', projects: 'Showroom', journey: 'Journey', lab: 'Armel’s Lab', contact: 'Contact', missing: 'A detour' };
+      ? { home: 'Accueil', world: 'Armel’s World', bobo: 'Bobo-Dioulasso', terrain: 'Carte', projects: 'Showroom', journey: 'Parcours', library: 'Bibliothèque', lab: 'Armel’s Lab', contact: 'Contact', missing: 'Un détour' }
+      : { home: 'Home', world: 'Armel’s World', bobo: 'Bobo-Dioulasso', terrain: 'Map', projects: 'Showroom', journey: 'Journey', library: 'Library', lab: 'Armel’s Lab', contact: 'Contact', missing: 'A detour' };
     const label = kind === 'project' ? (typeof project.title === 'string' ? project.title : project.title[language]).split(' — ')[0] : labels[kind];
     document.title = `${label} — Armel KI`;
   }, [kind, language, project]);
 
   let content = <CinematicHome />;
   if (kind === 'world') content = <CinematicWorld />;
-  if (kind === 'bobo') content = new URLSearchParams(location.search).get('vue') === '3d' ? <BoboDiorama /> : <BoboLayers />;
+  if (kind === 'bobo') {
+    const view = new URLSearchParams(location.search).get('vue');
+    content = view === 'visite' ? <BoboArrival /> : view === '3d' ? <BoboDiorama /> : <BoboLayers />;
+  }
   if (kind === 'terrain') content = <WorldHome />;
   if (kind === 'projects') content = <ProjectsPage />;
   if (kind === 'project') content = <CasePage project={project} />;
   if (kind === 'journey') content = <JourneyPage />;
+  if (kind === 'library') content = <LibraryRoom />;
   if (kind === 'lab') content = <LabPage />;
   if (kind === 'contact') content = <ContactPage />;
   if (kind === 'missing') content = <MissingPage />;
