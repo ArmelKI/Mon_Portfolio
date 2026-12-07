@@ -286,13 +286,13 @@
 
 .matching-panel { border: 1px solid var(--rule); padding: 1rem; background: #fff7eb; }
 .matching-controls { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: .45rem; }
-.matching-controls label { display: grid; gap: .2rem; color: var(--guide); font: 610 .75rem/1.45 var(--mono-cross); }
+.matching-controls label { display: grid; grid-template-columns: minmax(0, 1fr); min-width: 0; gap: .2rem; color: var(--guide); font: 610 .75rem/1.45 var(--mono-cross); }
 .matching-controls select { min-width: 0; width: 100%; min-height: 2.75rem; background: #fbf0df; border: 1px solid var(--rule); padding: .3rem; }
 .matching-total { margin: .75rem 0 .45rem; color: var(--rust); font: 620 .84rem/1.4 var(--mono-cross); }
 .matching-total strong { font: 400 2.5rem/1 var(--display-cross); padding-left: .5rem; }
 .matching-panel dl { margin: 0; }
 .matching-panel dl div { display: flex; justify-content: space-between; border-top: 1px solid var(--rule); padding-top: .2rem; min-height: 1.65rem; font-size: .83rem; }
-@media(max-width:385px) { .matching-controls { grid-template-columns: 1fr; } }
+@media(max-width:520px) { .matching-controls { grid-template-columns: minmax(0, 1fr); } }
 
 @media (max-width: 650px) {
   .dossier-tools { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .45rem .7rem; }
