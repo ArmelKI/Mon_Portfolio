@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="data:,">
+  <title>Les Incivilisés · Démo WebAssembly</title>
+  <link rel="stylesheet" href="./jeu.css">
+  <script defer src="./jeu.js"></script>
+</head>
+<body>
+  <main>
+    <a class="back" href="https://armel-ki-portfolio.vercel.app/projets/civilisation/">← Fiche du projet</a>
+    <header>
+      <h1>Les <em>Incivilisés</em></h1>
+      <p>Un jeu de stratégie au tour par tour. Tu commences avec une ville et une unité. Explore la carte et fais avancer la partie.</p>
+    </header>
+    <div class="gamebar">
+      <button id="load" type="button">Lancer le jeu</button>
+      <p id="status" role="status">Le moteur C se charge à la demande.</p>
+    </div>
+    <section id="play-area" hidden aria-label="Partie et commandes">
+      <nav class="pad" aria-label="Commandes de jeu">
+        <button type="button" data-action="0">Entrée</button>
+        <button type="button" data-action="1" aria-label="Haut">↑</button>
+        <button type="button" data-action="2" aria-label="Bas">↓</button>
+        <button type="button" data-action="3" aria-label="Gauche">←</button>
+        <button type="button" data-action="4" aria-label="Droite">→</button>
+        <button type="button" data-action="5">Fonder</button>
+        <button type="button" data-action="6">Tour suivant</button>
+        <button type="button" data-action="7">Recherche</button>
+        <button type="button" data-action="9">Ville</button>
+        <button type="button" data-action="8">Retour</button>
+      </nav>
+      <nav class="pad" id="units" aria-label="Déplacements de l’unité" hidden>
+        <button type="button" data-action="10">Unité ↑</button><button type="button" data-action="11">Unité ↓</button>
+        <button type="button" data-action="12">Unité ←</button><button type="button" data-action="13">Unité →</button>
+        <button type="button" data-action="14">Centrer la caméra</button>
+      </nav>
+      <nav class="pad" id="choices" aria-label="Choix du menu" hidden></nav>
+      <button id="zoom" type="button" aria-pressed="false" aria-controls="board">Agrandir le plateau</button>
+      <div id="board" class="board-viewport">
+        <canvas id="canvas" width="1280" height="900" tabindex="0" aria-label="Plateau du jeu Les Incivilisés"></canvas>
+      </div>
+      <details>
+        <summary>Commandes et sauvegarde</summary>
+        <p>Entrée lance une partie. Clique ou appuie sur une unité pour la sélectionner. Z, Q, S et D déplacent l’unité sélectionnée, les flèches déplacent la caméra. F fonde une ville avec un colon, N passe au tour suivant et T ouvre la recherche. Les touches des menus d’origine restent accessibles au clavier.</p>
+        <p>Les sauvegardes de la démo durent le temps de l’onglet. Sur téléphone, le mode paysage agrandit le plateau.</p>
+      </details>
+    </section>
+    <footer>Projet d’équipe à Télécom Nancy. <a href="https://github.com/ArmelKI/PPII-Civilisation">Dépôt du jeu</a> · <a href="https://merchant-shade.itch.io/16x16-mini-world-sprites">Sprites CC0 de Mini World</a> · <a href="./DejaVu-LICENSE.txt">Licence DejaVu</a></footer>
+  </main>
+</body>
+</html>

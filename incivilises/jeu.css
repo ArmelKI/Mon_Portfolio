@@ -1,0 +1,26 @@
+:root { color-scheme: dark; font-family: system-ui,sans-serif; color: #f7e9ca; background: #141a29; }
+* { box-sizing: border-box; }
+body { margin: 0; }
+main { width: min(94%, 84rem); margin: 1.3rem auto 2.5rem; }
+a { color: #ffd297; text-underline-offset: .2em; }
+.back { font-size: .9rem; }
+h1 { margin: .55rem 0; font: 400 clamp(2.4rem,7vw,5.25rem)/.95 Georgia,serif; }
+h1 em { color: #ffc386; }
+header p { max-width: 62ch; color: #e2def3; }
+button { min-height: 2.75rem; padding: .38rem .72rem; color: #f9e9cc; background: #272e47; border: 1px solid #aa9a95; font: 660 .9rem system-ui; cursor: pointer; }
+button:hover, #load { color: #191925; background: #ffc386; }
+button:disabled { opacity: .7; cursor: wait; }
+:focus-visible { outline: 2px solid #ffce8f; outline-offset: 3px; }
+.gamebar { display: flex; align-items: center; flex-wrap: wrap; gap: .45rem .95rem; margin: 1rem 0 .45rem; }
+#status { font-size: .88rem; margin: 0; }
+.pad { display: flex; flex-wrap: wrap; gap: .32rem; margin-bottom: .5rem; }
+canvas { display: block; width: min(100%, 80rem); height: auto; aspect-ratio: 1280 / 900; background: #050709; touch-action: none; }
+details, footer { margin-top: .9rem; font-size: .88rem; color: #d3ccdd; }
+summary { cursor: pointer; }
+@media (max-width: 560px) { .pad button { min-width: 2.75rem; padding-inline: .5rem; } }
+
+[hidden] { display: none !important; }
+#zoom { margin-bottom: .45rem; }
+.board-viewport { overflow-x: auto; overscroll-behavior-x: contain; }
+.board-viewport[data-zoom=true] canvas { width: max(100%, 56rem); touch-action: pan-x pan-y; }
+@media (min-width: 62rem) { #zoom { display: none; } }
