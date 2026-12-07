@@ -22,6 +22,7 @@ import QuorumLab from './QuorumLab';
 import ProjectReel from './ProjectReel';
 import ProjectStage from './ProjectStage';
 import { hasProjectStage } from '../../data/project-compositions';
+import AxinafaTrial from './AxinafaTrial';
 import SqlCompilerProof from './SqlCompilerProof';
 import './motion-rooms.css';
 
@@ -117,6 +118,7 @@ function CaseActions({ project, language, copy }) {
   const visit = encodeURIComponent((fr ? 'Démonstration — ' : 'Walkthrough — ') + projectName(project, language));
   return (
     <div className="case-actions">
+      {project.slug === 'axinafa-ai' && <a className="cross-button cross-button--primary" href="#operation">{fr ? 'Analyser une opération' : 'Analyse an operation'}<ArrowDownRight aria-hidden="true" /></a>}
       {project.slug === 'fasopport' && <a className="cross-button cross-button--primary" href="/laboratoire/#rapprochement">{fr ? 'Comparer des profils fictifs' : 'Compare sample profiles'} <ArrowUpRight aria-hidden="true" /></a>}
       {project.demoUrl && <a className="cross-button cross-button--primary" href={project.demoUrl} target={project.demoUrl.startsWith('/laboratoire/') ? undefined : '_blank'} rel="noreferrer">{getText(project.demoLabel, language) || copy.demo}<ArrowUpRight aria-hidden="true" /></a>}
       {project.recordedProof === 'sql67' && <a className="cross-button cross-button--primary" href="#execution">{fr ? 'Comparer les exécutions' : 'Compare runs'}<ArrowDownRight aria-hidden="true" /></a>}
@@ -143,6 +145,7 @@ export function CasePage({ project }) {
       </PageIntro>
       <div className="terrain-shell case-file">
         {stage && <ProjectStage project={project} language={language} />}
+        {project.slug === 'axinafa-ai' && <AxinafaTrial />}
         {images.length > 1
           ? <CaseGallery key={project.slug} images={images} label={projectName(project, language)} language={language} />
           : !stage && project.media && <figure className={`case-image case-image--${project.slug}`}><ProjectThumbnail project={project} language={language} />{project.media.caption && <figcaption>{getText(project.media.caption, language)}</figcaption>}</figure>}

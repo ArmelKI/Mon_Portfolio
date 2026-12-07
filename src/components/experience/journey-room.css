@@ -250,3 +250,15 @@
     @keyframes photo-arrival { from { clip-path: inset(0 10% 12% 0); } to { clip-path: inset(0); } }
   }
 }
+.journey-map-controls { display: flex; align-items: center; gap: .3rem; }
+.journey-map-controls .journey-map-toggle { display: none; }
+.journey-map-progress { display: flex; align-items: center; gap: .4rem; padding: 0 .85rem; background: #10182c; color: #efdbbd; }
+.journey-map-progress progress { display: block; width: 100%; height: .3rem; accent-color: var(--journey-orange); }
+.journey-map-progress span { flex: none; padding-block: .2rem; font-size: .68rem; font-variant-numeric: tabular-nums; }
+@media (max-width: 720px) {
+  .journey-map-controls .journey-map-toggle { display: inline-flex; }
+  .journey-map-controls button { padding-inline: .35rem; }
+  .journey-atlas[data-expanded=false] :is(#journey-map-panel, .journey-map-overview) { display: none; }
+  .journey-map-progress { padding-inline: .62rem; }
+}
+@media (max-width: 360px) { .journey-map-controls .journey-map-overview svg { display: none; } }

@@ -141,6 +141,7 @@ export default function JourneyRoom({ onRead }) {
   const stopIndex = useRef(null);
   const { index, progress } = useStoryScroll(list);
   const [overview, setOverview] = useState(false);
+  const [mapOpen, setMapOpen] = useState(true);
   const [countries, setCountries] = useState([]);
   const [reducedMotion, setReducedMotion] = useState(() => matchMedia('(prefers-reduced-motion: reduce)').matches);
   const active = stops[index];
@@ -180,14 +181,23 @@ export default function JourneyRoom({ onRead }) {
       </figure>
     </header>
     <div id="voyage" className="journey-sequence">
-      <aside className="journey-atlas" data-stop={active.id} data-overview={overview} aria-label={fr ? 'Carte du parcours' : 'Journey map'}>
+      <aside className="journey-atlas" data-stop={active.id} data-overview={overview} data-expanded={mapOpen} aria-label={fr ? 'Carte du parcours' : 'Journey map'}>
         <div className="journey-atlas-heading">
           <div><p>{fr ? 'Sur la carte' : 'On the map'}</p><strong>{active.location.name}</strong></div>
-          <button type="button" aria-pressed={overview} onClick={() => setOverview(value => !value)}><Globe2 size={17} aria-hidden="true" />{fr ? 'Vue d’ensemble' : 'Overview'}</button>
+          <div className="journey-map-controls">
+            <button type="button" className="journey-map-overview" aria-pressed={overview} onClick={() => setOverview(value => !value)}><Globe2 size={17} aria-hidden="true" />{fr ? 'Vue d’ensemble' : 'Overview'}</button>
+            <button type="button" className="journey-map-toggle" aria-expanded={mapOpen} aria-controls="journey-map-panel" onClick={() => setMapOpen(value => !value)}>{mapOpen ? (fr ? 'Replier' : 'Collapse') : (fr ? 'Carte' : 'Map')}</button>
+          </div>
         </div>
-        <Atlas index={index} progress={progress} overview={overview} reducedMotion={reducedMotion} countries={countries} />
-        <div className="journey-atlas-footer">
-          <a href="https://www.naturalearthdata.com/">Natural Earth</a><a href="https://www.geonames.org/">GeoNames</a>
+        <div className="journey-map-progress">
+          <progress value={index + 1} max={stops.length} aria-label={fr ? 'Progression dans le parcours' : 'Journey progress'} />
+          <span aria-hidden="true">{index + 1} / {stops.length}</span>
+        </div>
+        <div id="journey-map-panel">
+          <Atlas index={index} progress={progress} overview={overview} reducedMotion={reducedMotion} countries={countries} />
+          <div className="journey-atlas-footer">
+            <a href="https://www.naturalearthdata.com/">Natural Earth</a><a href="https://www.geonames.org/">GeoNames</a>
+          </div>
         </div>
         <details className="journey-atlas-index" ref={stopIndex}>
           <summary>{fr ? 'Aller à une étape' : 'Jump to a stop'}</summary>
