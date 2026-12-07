@@ -145,14 +145,17 @@ export const notableProjects = [
     },
   },
   {
-    slug: 'tns-prospector', title: l('Prospection TNS', 'TNS Prospector'), status: l('Projet académique terminé', 'Completed academic project'),
+    slug: 'tns-prospector', title: l('Prospection TNS', 'TNS Prospector'), status: l('Projet académique · Démo publique', 'Academic project · Public demo'),
+    demoUrl: 'https://armel-tns-prospector-demo.onrender.com/demo',
+    demoLabel: l('Essayer le Kanban', 'Try the Kanban board'),
     description: l('Une application d’équipe pour gérer clients, projets, intervenants, interactions, jalons, export CSV et carte des prospects.', 'A team application managing clients, projects, contributors, interactions, milestones, CSV export and a prospect map.'),
-    result: l('La branche de recette passe 51 tests sous SQLite. Dans le navigateur, la création d’un jalon daté et ses changements de statut ont été vérifiés sur ordinateur et mobile simulé.', 'The test branch passes 51 tests using SQLite. The browser walkthrough verified creating a dated milestone and changing its status on desktop and a simulated mobile device.'),
+    result: l('La branche de recette passe 51 tests sous SQLite. Sur la démo publique, un navigateur a créé et déplacé un jalon daté. Un deuxième navigateur a modifié un autre jalon sur mobile et a retrouvé le scénario initial après réinitialisation.', 'The test branch passes 51 tests using SQLite. In the public demo, one browser created and moved a dated milestone. A second browser changed a different milestone on mobile and restored the original scenario by resetting.'),
+    limitations: l('La démo ouvre le tableau de bord, les dossiers fictifs et le Kanban. Les changements de jalons restent dans la session et expirent après 30 minutes d’inactivité ou au redémarrage du service.', 'The demo opens the dashboard, fictional records and the Kanban board. Milestone changes stay in the session and expire after 30 minutes of inactivity or a service restart.'),
     highlights: l(['Gestion commerciale', 'Kanban & jalons', 'Changement de statut au clavier ou au toucher'], ['Business management', 'Kanban & milestones', 'Keyboard and touch status updates']), stack: ['Flask', 'PostgreSQL', 'Docker Compose', 'SQLAlchemy'], url: 'https://github.com/ArmelKI/PPII-TNS-Prospector/tree/codex/kanban-jalons',
-    media: { src: '/assets/images/projects/tns-prospector-kanban.webp', width: 1440, height: 900, alt: l('Vue Kanban du Portail des ateliers dans Prospection TNS, avec trois colonnes de suivi.', 'The workshop portal Kanban board in TNS Prospector, with three status columns.'), caption: l('Capture de l’application exécutée en local avec des entreprises et des projets fictifs.', 'Screenshot of the application running locally with fictional companies and projects.') },
+    media: { src: '/assets/images/projects/tns-prospector-kanban.webp', width: 1440, height: 900, alt: l('Vue Kanban du Portail des ateliers dans Prospection TNS, avec trois colonnes de suivi.', 'The workshop portal Kanban board in TNS Prospector, with three status columns.'), caption: l('Capture de la démo en ligne, après le déplacement d’un jalon dans la colonne Actuel.', 'Screenshot of the public demo after a milestone is moved to In progress.') },
     gallery: [
       { src: '/assets/images/projects/tns-prospector-tableau.webp', width: 1440, height: 900, alt: l('Tableau de bord avec échéances et derniers contacts fictifs.', 'Dashboard showing upcoming milestones and recent fictional contacts.') },
-      { src: '/assets/images/projects/tns-prospector-mobile.webp', width: 780, height: 1688, alt: l('Le tableau Kanban sur mobile après le passage d’un jalon au statut Terminé.', 'Mobile Kanban board after a milestone is moved to Done.') },
+      { src: '/assets/images/projects/tns-prospector-mobile.webp', width: 390, height: 1750, alt: l('Le tableau Kanban sur mobile après le passage d’un jalon au statut Terminé.', 'Mobile Kanban board after a milestone is moved to Done.') },
     ],
     video: { src: '/assets/videos/tns-prospector-kanban.mp4', summary: l('Du tableau de bord au Kanban, création d’un jalon daté puis passage à la colonne Actuel. La page est ensuite rechargée pour vérifier l’enregistrement.', 'From the dashboard to the Kanban board, a dated milestone is created and moved to In progress. The page then reloads to verify that the change was saved.') },
   },
@@ -223,8 +226,15 @@ export const explorations = [
   {
     slug: 'quick-menu-africa', title: 'Quick Menu Africa', status: l('Interface SaaS pour restaurateurs', 'SaaS interface for restaurant owners'),
     description: l('Une suite d’interface pour restaurateurs : menu QR, commandes, caisse, stock, clients, promotions et analytics.', 'An interface suite for restaurant owners: QR menu, orders, POS, inventory, customers, promotions and analytics.'),
+    result: l('Dans l’interface de caisse, un plat et une boisson donnent un ticket fictif de 5 000 FCFA. La vente reste dans l’historique du navigateur après rechargement.', 'In the POS interface, an item and a drink produce a fictional CFA 5,000 receipt. The sale remains in the browser history after reloading.'),
+    limitations: l('La vidéo montre le mode de démonstration local. Le choix du mode de paiement enregistre une vente fictive dans le navigateur.', 'The video shows the local demonstration mode. Choosing a payment method records a fictional sale in the browser.'),
     highlights: l(['Menu QR & commande', 'Caisse & stock', 'Couche API typée'], ['QR menu & ordering', 'POS & inventory', 'Typed API layer']), stack: ['React', 'TypeScript', 'Vite', 'React Query', 'Recharts'], url: 'https://github.com/ArmelKI/quick-menu-africa',
     media: { src: '/assets/images/projects/quick-menu-dashboard.webp', width: 1440, height: 900, alt: l('Tableau de bord Quick Menu Africa avec données de démonstration.', 'Quick Menu Africa dashboard with demonstration data.') },
+    gallery: [
+      { src: '/assets/images/projects/quick-menu-caisse.webp', width: 1440, height: 900, alt: l('Caisse Quick Menu avec une vente fictive de poulet braisé et de bissap.', 'The Quick Menu point of sale with a fictional order for grilled chicken and bissap.') },
+      { src: '/assets/images/projects/quick-menu-ticket.webp', width: 1440, height: 900, alt: l('Ticket fictif de 5 000 FCFA généré après la confirmation.', 'Fictional CFA 5,000 receipt generated after confirmation.') },
+    ],
+    video: { src: '/assets/videos/quick-menu-caisse.mp4', summary: l('Deux articles sont ajoutés au ticket. La confirmation fictive en espèces affiche le reçu et met à jour le total des ventes.', 'Two items are added to the ticket. Confirming a fictional cash sale displays the receipt and updates sales totals.') },
   },
   {
     slug: 'sweet-site-studio', title: 'Sweet Site Studio', status: l('Expérience commerce interactive', 'Interactive commerce experience'),
