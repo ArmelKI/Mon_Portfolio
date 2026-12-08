@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { boardShape, collectionOrder, initialBarriers, labObjects, projectFamilies, rateTender, scenarioTenders, shortestPath } from '../src/data/atelier.js';
+import { boardShape, collectionOrder, initialBarriers, labObjects, projectFamilies, rateTender, scenarioTenders, shortestPath, tracePath } from '../src/data/atelier.js';
 import { explorations, notableProjects, projects } from '../src/data/projects.js';
 
 test('each project appears once in the collection and in one filter', () => {
@@ -22,6 +22,18 @@ test('the board finds a shortest route, avoids barriers and handles a sealed ent
     return Math.abs(Math.floor(tile / columns) - Math.floor(previous / columns)) + Math.abs(tile % columns - previous % columns) === 1;
   }));
   assert.deepEqual(shortestPath([0, 7, 12]), []);
+});
+
+test('A* and BFS find equally short paths and record their own explored cells', () => {
+  for (const walls of [[], initialBarriers, [0, 7, 12], [1, 4, 8, 11, 13]]) {
+    const bfs = tracePath(walls);
+    const astar = tracePath(walls, boardShape, 'astar');
+    assert.equal(astar.path.length, bfs.path.length);
+    assert.ok(astar.path.every(cell => astar.visited.includes(cell)));
+    assert.ok(astar.visited.every(cell => !walls.includes(cell)));
+    assert.equal(astar.visited.length, new Set(astar.visited).size);
+  }
+  assert.ok(tracePath([], boardShape, 'astar').visited.length < tracePath([]).visited.length);
 });
 
 test('tender matches expose the activity and city independently', () => {

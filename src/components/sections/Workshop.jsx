@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { ArrowDownRight, ArrowRight, Flag, MoveRight, RotateCcw, UserRound } from 'lucide-react';
-import { boardShape, initialBarriers, labObjects, rateTender, scenarioTenders, shortestPath } from '../../data/atelier';
+import { boardShape, initialBarriers, labObjects, rateTender, scenarioTenders, tracePath } from '../../data/atelier';
 import { useLanguage } from '../../context/LanguageContext';
 import { projectHref } from '../../data/traversees';
 
@@ -63,31 +63,96 @@ function Notice({ fr }) {
 
 function Board({ fr }) {
   const [barriers, setBarriers] = useState(initialBarriers);
-  const [route, setRoute] = useState(null);
+  const [results, setResults] = useState(null);
+  const [algorithm, setAlgorithm] = useState('bfs');
+  const [step, setStep] = useState(0);
+  const current = results?.[algorithm];
+  const done = current && step >= current.visited.length;
+  const explored = current?.visited.slice(0, step) ?? [];
+  const route = done ? current.path : [];
   const { rows, columns, start, finish } = boardShape;
+  const methods = [
+    { id: 'bfs', name: fr ? 'En largeur (BFS)' : 'Breadth-first (BFS)' },
+    { id: 'astar', name: 'A*' },
+  ];
+
+  function startTrace(result) {
+    setStep(matchMedia('(prefers-reduced-motion: reduce)').matches ? result.visited.length : 0);
+  }
+
+  useEffect(() => {
+    if (!current || done) return;
+    const preference = matchMedia('(prefers-reduced-motion: reduce)');
+    const timer = setInterval(() => setStep(value => value + 1), 75);
+    function finishWithoutMotion(event) {
+      if (event.matches) setStep(current.visited.length);
+    }
+    preference.addEventListener('change', finishWithoutMotion);
+    return () => {
+      clearInterval(timer);
+      preference.removeEventListener('change', finishWithoutMotion);
+    };
+  }, [current, done]);
+
   const toggle = (cell) => {
     setBarriers((items) => items.includes(cell) ? items.filter((item) => item !== cell) : [...items, cell]);
-    setRoute(null);
+    setResults(null);
   };
+
+  function compare() {
+    const next = Object.fromEntries(methods.map(({ id }) => [id, tracePath(barriers, boardShape, id)]));
+    setResults(next);
+    startTrace(next[algorithm]);
+  }
+
+  function choose(id) {
+    if (algorithm === id) return;
+    setAlgorithm(id);
+    if (results) startTrace(results[id]);
+  }
+
   return (
     <div className="experiment-form board-form">
       <p className="board-hint">{fr ? 'Clique sur une case pour ajouter ou retirer un obstacle.' : 'Select a tile to add or remove an obstacle.'}</p>
-      <div className="play-board" role="group" aria-label={fr ? 'Plateau de quatre rangées sur six' : 'Four-by-six game board'} style={{ '--columns': columns }}>
-        {Array.from({ length: rows * columns }, (_, cell) => {
-          const position = `${Math.floor(cell / columns) + 1}, ${cell % columns + 1}`;
-          if (cell === start || cell === finish) {
-            return <span className="board-marker" key={cell} role="img" aria-label={cell === start ? (fr ? 'Départ' : 'Start') : (fr ? 'Arrivée' : 'Finish')}>{cell === start ? <UserRound /> : <Flag />}</span>;
-          }
-          return <button key={cell} type="button" className={route?.includes(cell) ? 'is-path' : undefined} aria-label={`${fr ? 'Case' : 'Tile'} ${position}`} aria-pressed={barriers.includes(cell)} onClick={() => toggle(cell)}>{route?.includes(cell) && <span aria-hidden="true">·</span>}</button>;
-        })}
+      <div className="board-methods" role="group" aria-label={fr ? 'Algorithme affiché' : 'Displayed algorithm'}>
+        {methods.map(({ id, name }) => <button key={id} type="button" aria-pressed={algorithm === id} onClick={() => choose(id)}>{name}</button>)}
       </div>
-      <p className="board-status" aria-live="polite">{route && (route.length
-        ? (fr ? `Chemin trouvé en ${route.length - 1} déplacements.` : `Path found in ${route.length - 1} moves.`)
-        : (fr ? 'La cible est inaccessible avec ces obstacles.' : 'The target is unreachable with these obstacles.'))}</p>
+      <div className="board-trace-layout">
+        <div className="play-board" role="group" aria-label={fr ? 'Plateau de quatre rangées sur six' : 'Four-by-six game board'} style={{ '--columns': columns }}>
+          {Array.from({ length: rows * columns }, (_, cell) => {
+            const position = `${Math.floor(cell / columns) + 1}, ${cell % columns + 1}`;
+            if (cell === start || cell === finish) {
+              return <span className="board-marker" key={cell} role="img" aria-label={cell === start ? (fr ? 'Départ' : 'Start') : (fr ? 'Arrivée' : 'Finish')}>{cell === start ? <UserRound /> : <Flag />}</span>;
+            }
+            const pathTile = route.includes(cell);
+            const exploredTile = explored.includes(cell);
+            const label = `${fr ? 'Case' : 'Tile'} ${position}`;
+            const traceLabel = pathTile ? (fr ? ', sur le chemin' : ', on the path') : exploredTile ? (fr ? ', explorée' : ', explored') : '';
+            return <button key={cell} type="button" className={pathTile ? 'is-path' : exploredTile ? 'is-explored' : undefined} aria-label={label + traceLabel} aria-pressed={barriers.includes(cell)} onClick={() => toggle(cell)}>
+              {(pathTile || exploredTile) && <span aria-hidden="true">{pathTile ? '●' : '·'}</span>}
+            </button>;
+          })}
+        </div>
+        <div className="board-readout">
+          <ul className="board-key">
+            <li><span aria-hidden="true">▧</span>Obstacle</li>
+            <li><span aria-hidden="true">·</span>{fr ? 'Explorée' : 'Explored'}</li>
+            <li><span aria-hidden="true">●</span>{fr ? 'Chemin' : 'Path'}</li>
+          </ul>
+          <p className="board-status" role="status">{current && (done ? (route.length
+            ? (fr ? `Chemin trouvé en ${route.length - 1} déplacements.` : `Path found in ${route.length - 1} moves.`)
+            : (fr ? 'La cible est inaccessible avec ces obstacles.' : 'The target is unreachable with these obstacles.'))
+            : (fr ? 'Exploration en cours.' : 'Exploring.'))}</p>
+          {done && <dl className="board-comparison" aria-label={fr ? 'Cases explorées' : 'Tiles explored'}>
+            {methods.map(({ id, name }) => <div key={id}><dt>{name}</dt><dd>{results[id].visited.length} {fr ? 'cases explorées' : 'tiles explored'}</dd></div>)}
+          </dl>}
+        </div>
+      </div>
       <div className="board-actions">
-        <button className="button button--primary" type="button" onClick={() => setRoute(shortestPath(barriers))}>{fr ? 'Calculer le chemin' : 'Find the path'} <MoveRight aria-hidden="true" /></button>
-        <button className="text-link" type="button" onClick={() => { setBarriers(initialBarriers); setRoute(null); }}><RotateCcw aria-hidden="true" />{fr ? 'Réinitialiser' : 'Reset'}</button>
+        <button className="button button--primary" type="button" onClick={compare}>{fr ? 'Calculer le chemin' : 'Find the path'} <MoveRight aria-hidden="true" /></button>
+        <button className="text-link" type="button" onClick={() => { setBarriers(initialBarriers); setResults(null); }}><RotateCcw aria-hidden="true" />{fr ? 'Réinitialiser' : 'Reset'}</button>
       </div>
+      <p className="board-hint">{fr ? 'Le jeu utilise BFS, qui explore par distance depuis le départ. Le Lab ajoute A* pour comparer une recherche qui estime aussi la distance restante.' : 'The game uses BFS, which explores by distance from the start. This Lab adds A* to compare a search that also estimates the remaining distance.'}</p>
     </div>
   );
 }
@@ -125,7 +190,10 @@ export default function Workshop() {
         <div className="workbench">
           <div className="object-shelf" role="group" aria-label={fr ? 'Objets de l’atelier' : 'Workshop objects'}>
             {labObjects.map((item) => (
-              <button key={item.id} type="button" aria-pressed={object.id === item.id} aria-controls="workshop-experiment" className={`lab-object lab-object--${item.id}`} onClick={() => setObject(item)}>
+              <button key={item.id} type="button" aria-pressed={object.id === item.id} aria-controls="workshop-experiment" className={`lab-object lab-object--${item.id}`} onClick={() => {
+                if (window.location.hash.startsWith('#atelier-')) window.history.replaceState(null, '', `#atelier-${item.slug}`);
+                setObject(item);
+              }}>
                 <ObjectIcon type={item.id} /><span><strong>{item.name}</strong><small>{item.object[language]}</small></span><ArrowDownRight className="object-arrow" aria-hidden="true" />
               </button>
             ))}

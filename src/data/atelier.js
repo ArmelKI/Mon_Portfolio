@@ -30,17 +30,39 @@ export function rateTender(tender, criteria) {
 export const boardShape = { rows: 4, columns: 6, start: 6, finish: 17 };
 export const initialBarriers = [2, 8, 10, 14, 16];
 
-export function shortestPath(blocked, { rows, columns, start, finish } = boardShape) {
-  const available = new Set(blocked);
-  if (available.has(start) || available.has(finish)) return [];
+export function tracePath(blocked, { rows, columns, start, finish } = boardShape, algorithm = 'bfs') {
+  const walls = new Set(blocked);
+  const visited = [];
+  if (walls.has(start) || walls.has(finish)) return { path: [], visited };
+  const estimate = (cell) => Math.abs(Math.floor(cell / columns) - Math.floor(finish / columns)) + Math.abs(cell % columns - finish % columns);
+  const distance = new Map([[start, 0]]);
+  const visitedCells = new Set();
   const previous = new Map([[start, null]]);
-  const queue = [start];
-  for (let cursor = 0; cursor < queue.length; cursor += 1) {
-    const cell = queue[cursor];
+  const frontier = [start];
+  const prioritise = algorithm === 'astar';
+  for (let cursor = 0; cursor < frontier.length; cursor += 1) {
+    if (prioritise) {
+      let first = cursor;
+      for (let candidate = cursor + 1; candidate < frontier.length; candidate += 1) {
+        const cell = frontier[candidate];
+        const leading = frontier[first];
+        const remaining = estimate(cell);
+        const leadingRemaining = estimate(leading);
+        const cost = distance.get(cell) + remaining;
+        const leadingCost = distance.get(leading) + leadingRemaining;
+        if (cost < leadingCost || (cost === leadingCost && remaining < leadingRemaining)) first = candidate;
+      }
+      [frontier[cursor], frontier[first]] = [frontier[first], frontier[cursor]];
+    }
+
+    const cell = frontier[cursor];
+    if (visitedCells.has(cell)) continue;
+    visited.push(cell);
+    visitedCells.add(cell);
     if (cell === finish) {
       const path = [];
       for (let step = cell; step !== null; step = previous.get(step)) path.push(step);
-      return path.reverse();
+      return { path: path.reverse(), visited };
     }
     const row = Math.floor(cell / columns);
     const column = cell % columns;
@@ -51,10 +73,17 @@ export function shortestPath(blocked, { rows, columns, start, finish } = boardSh
       column > 0 ? cell - 1 : null,
     ];
     for (const neighbor of adjacent) {
-      if (neighbor === null || available.has(neighbor) || previous.has(neighbor)) continue;
+      if (neighbor === null || walls.has(neighbor) || visitedCells.has(neighbor)) continue;
+      const nextCost = distance.get(cell) + 1;
+      if (nextCost >= (distance.get(neighbor) ?? Infinity)) continue;
       previous.set(neighbor, cell);
-      queue.push(neighbor);
+      distance.set(neighbor, nextCost);
+      frontier.push(neighbor);
     }
   }
-  return [];
+  return { path: [], visited };
+}
+
+export function shortestPath(blocked, shape) {
+  return tracePath(blocked, shape).path;
 }

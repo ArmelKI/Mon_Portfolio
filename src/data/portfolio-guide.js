@@ -12,6 +12,7 @@ const stopsById = Object.fromEntries(atlasStops.map(stop => [stop.id, stop]));
 const localExperiences = {
   'axinafa-ai': link('/projets/axinafa-ai/#operation', word('Analyser une opération sur le site', 'Analyse an operation on this site')),
   fasopport: link('/laboratoire/#rapprochement', word('Comparer des profils et des avis fictifs', 'Compare fictional profiles and tenders')),
+  civilisation: link('/laboratoire/#atelier-civilisation', word('Comparer deux recherches de chemin', 'Compare two pathfinding searches')),
   sql67: link('/projets/sql67/#execution', word('Comparer les exécutions enregistrées', 'Compare the recorded runs')),
 };
 
@@ -71,6 +72,7 @@ const labs = [
   { id: 'agents', label: word('Coordonner trois agents', 'Coordinate three agents'), aliases: ['agents', 'orchestration', 'multi agents', 'multi agent', 'coordination'] },
   { id: 'quorum', label: word('Couper un nœud du réseau', 'Take a node offline'), aliases: ['quorum', 'distribue', 'distribues', 'distributed', 'noeud', 'node', 'panne de serveur'] },
   { id: 'connexions', label: word('Relier les stations', 'Connect the stations'), aliases: ['stations', 'kruskal', 'arbre couvrant', 'spanning tree'] },
+  { id: 'atelier-civilisation', label: word('Comparer BFS et A*', 'Compare BFS and A*'), aliases: ['bfs', 'a star', 'pathfinding', 'labyrinthe', 'maze', 'recherche de chemin'] },
   { id: 'execution', label: word('Explorer les sorties du compilateur', 'Explore compiler output'), aliases: ['compilation', 'compilateur', 'compiler'] },
   { id: 'enigme', label: word('Résoudre une intégrale', 'Solve an integral'), aliases: ['enigme', 'puzzle', 'integrale', 'integral'] },
 ];
@@ -83,7 +85,7 @@ export const guideTopics = [
 ];
 
 function normalize(value) {
-  return value.toLowerCase().normalize('NFD').replace(/\p{Diacritic}/gu, '').replaceAll('œ', 'oe').replace(/[^a-z0-9]+/g, ' ').trim();
+  return value.toLowerCase().normalize('NFD').replace(/\p{Diacritic}/gu, '').replaceAll('œ', 'oe').replaceAll('a*', 'a star').replace(/[^a-z0-9]+/g, ' ').trim();
 }
 
 const includes = (query, term) => ` ${query} `.includes(` ${normalize(term)} `);

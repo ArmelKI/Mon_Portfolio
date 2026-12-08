@@ -120,6 +120,7 @@ function CaseActions({ project, language, copy, showDemo = true, showVideo = tru
   return (
     <div className="case-actions">
       {project.slug === 'fasopport' && <a className="cross-button cross-button--primary" href="/laboratoire/#rapprochement">{fr ? 'Comparer des profils fictifs' : 'Compare sample profiles'} <ArrowUpRight aria-hidden="true" /></a>}
+      {project.slug === 'civilisation' && <a className="cross-link" href="/laboratoire/#atelier-civilisation">{fr ? 'Comparer deux recherches de chemin' : 'Compare two pathfinding searches'} <ArrowUpRight aria-hidden="true" /></a>}
       {showDemo && project.demoUrl && <a className="cross-button cross-button--primary" href={project.demoUrl} target={project.demoUrl.startsWith('/laboratoire/') ? undefined : '_blank'} rel="noreferrer">{getText(project.demoLabel, language) || copy.demo}<ArrowUpRight aria-hidden="true" /></a>}
       {project.recordedProof === 'sql67' && <a className="cross-button cross-button--primary" href="#execution">{fr ? 'Comparer les exécutions' : 'Compare runs'}<ArrowDownRight aria-hidden="true" /></a>}
       {showVideo && project.video && <a className="cross-button cross-button--paper" href="#video"><CirclePlay aria-hidden="true" />{fr ? 'Voir le parcours' : 'Watch the walkthrough'}</a>}
@@ -295,6 +296,7 @@ export function LabPage() {
           <a href="#connexions"><Network aria-hidden="true" /><span>{fr ? 'Relier dix stations' : 'Connect ten stations'}</span><ArrowDownRight aria-hidden="true" /></a>
           <a href="#execution"><Terminal aria-hidden="true" /><span>{fr ? 'Inspecter la compilation' : 'Inspect compilation'}</span><ArrowDownRight aria-hidden="true" /></a>
           <a href="#rapprochement"><GitFork aria-hidden="true" /><span>{fr ? 'Comparer des scores' : 'Compare scores'}</span><ArrowDownRight aria-hidden="true" /></a>
+          <a href="#atelier-civilisation"><GitFork aria-hidden="true" /><span>{fr ? 'Comparer BFS et A*' : 'Compare BFS and A*'}</span><ArrowDownRight aria-hidden="true" /></a>
         </nav>
       </section>
       <NeuralLab />

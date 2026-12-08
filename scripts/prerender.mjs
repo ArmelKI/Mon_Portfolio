@@ -86,7 +86,7 @@ add('/bibliotheque/', 'Ma bibliothèque', `${certifications.length} certificatio
 add('/laboratoire/', 'Armel’s Lab', 'Des expériences pour comprendre comment les systèmes se comportent.', `
   <h2>Coordination d’agents</h2><p>Une expérimentation de planification de trajets sans collision.</p>
   <h2 id="connexions">Relier les stations</h2><p>Une visualisation de l’algorithme de Kruskal appliqué à dix points fictifs.</p>
-  <ul>${labObjects.map(item => `<li>${href(projectHref(item.slug), item.name + ' · ' + item.title.fr)}</li>`).join('')}</ul>
+  <ul>${labObjects.map(item => `<li id="atelier-${item.slug}">${href(projectHref(item.slug), item.name + ' · ' + item.title.fr)}</li>`).join('')}</ul>
   <noscript>Active JavaScript pour manipuler les expériences interactives.</noscript>`);
 
 if (!html.includes(root)) throw new Error('Vite build is missing the root mount point.');
