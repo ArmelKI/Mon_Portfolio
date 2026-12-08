@@ -1,0 +1,103 @@
+.compression-opening {
+  display: grid;
+  grid-template-columns: minmax(0, .7fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(1.05rem, 3vw, 3rem);
+  padding: clamp(1.1rem, 3.5vw, 2.6rem);
+  color: #f6f1dc;
+  background: #192e27;
+  border-top: 3px solid #8cc6a7;
+}
+.compression-copy { container-type: inline-size; }
+.compression-opening .compression-copy h1 {
+  margin-bottom: .85rem;
+  color: #d3f0d7;
+  font-size: clamp(1.7rem, 12.3cqi, 4.75rem);
+  line-height: .96;
+}
+.compression-copy > p:not(.case-opening-label) { max-width: 39ch; }
+.compression-quality { margin-block: 1rem .85rem; padding: 0; border: 0; }
+.compression-quality legend { margin-bottom: .32rem; font-size: .79rem; font-weight: 720; }
+.compression-quality > div { display: flex; gap: .35rem; }
+.compression-quality button {
+  min-width: 3rem;
+  min-height: 2.75rem;
+  border: 1px solid #6a9681;
+  background: #294239;
+  color: #f6f1dc;
+  font-variant-numeric: tabular-nums;
+}
+.compression-quality button[aria-pressed=true],
+.compression-toolbar button[aria-pressed=true] { border-color: #c6edb8; color: #1b3128; background: #c6edb8; }
+.compression-opening :focus-visible { outline: 2px solid #d5f7c7; outline-offset: 3px; }
+.compression-weight {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: .35rem;
+  margin: .55rem 0 0;
+  padding-block: .65rem;
+  border-block: 1px solid #608172;
+}
+.compression-weight dt { color: #c6ddce; font-size: .73rem; }
+.compression-weight dd { margin: .14rem 0 0; font-size: clamp(.85rem, 1.75vw, 1.15rem); font-variant-numeric: tabular-nums; }
+.compression-weight > :last-child dd { color: #dcf6ae; font-weight: 750; }
+.compression-jump, .compression-downloads a { display: inline-flex; gap: .4rem; align-items: center; min-height: 2.75rem; font-size: .82rem; text-decoration: underline; text-underline-offset: .25em; }
+.compression-evidence { min-width: 0; margin: 0; }
+.compression-evidence figure { margin: 0; }
+.compression-toolbar { display: flex; align-items: center; justify-content: space-between; gap: .3rem; padding-bottom: .4rem; font-size: clamp(.71rem, 2.2vw, .87rem); }
+.compression-toolbar button { display: flex; gap: .3rem; align-items: center; min-height: 2.75rem; padding-inline: .5rem; border: 1px solid #6a9681; color: #f6f1dc; }
+.compression-toolbar svg, .compression-downloads svg { flex: 0 0 auto; }
+.compression-view { position: relative; overflow: hidden; aspect-ratio: 16/9; border: 1px solid #799a89; background: #2e4440; }
+.compression-view:focus-within { outline: 2px solid #d5f7c7; outline-offset: 3px; }
+.compression-frame { position: absolute; inset: 0; overflow: hidden; }
+.compression-frame--original { clip-path: inset(0 calc(100% - var(--compression-divider)) 0 0); }
+.compression-frame img { display: block; width: 100%; height: auto; margin: 0; transform-origin: 60% 51%; }
+.compression-view[data-zoom=true] img { scale: 2.55; }
+.compression-divider {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: var(--compression-divider);
+  width: 2px;
+  background: #e2f6d5;
+  box-shadow: 0 0 6px #142720;
+}
+.compression-divider svg {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: 50%;
+  width: 2rem;
+  height: 2rem;
+  padding: .3rem;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: #e2f6d5;
+  color: #1b3128;
+}
+.compression-view input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; }
+.compression-view input:disabled { pointer-events: none; }
+.compression-evidence figcaption { margin-top: .58rem; color: #d0e0d4; font-size: .81rem; line-height: 1.45; }
+.compression-downloads { display: flex; flex-wrap: wrap; column-gap: .95rem; }
+@media (max-width: 790px) {
+  .compression-opening { grid-template-columns: minmax(0, 1fr); align-items: start; }
+  .compression-opening .compression-copy h1 { margin-bottom: .52rem; }
+  .compression-copy > p:not(.case-opening-label) { max-width: 48ch; font-size: .91rem; }
+  .compression-quality { margin-block: .75rem .52rem; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .compression-frame img { transition: scale .28s ease-out; }
+  .compression-quality button, .compression-toolbar button { transition: color .16s ease, background-color .16s ease; }
+}
+.compression-narrative {
+  display: grid;
+  grid-template-columns: minmax(0, .72fr) minmax(0, 1fr);
+  gap: clamp(.85rem, 3vw, 2.5rem);
+  margin-bottom: clamp(1rem, 3vw, 2rem);
+}
+.compression-narrative h2 { margin-bottom: .65rem; }
+@media (min-width: 791px) {
+  .compression-copy { align-self: start; padding-top: clamp(3rem, 7vw, 6rem); }
+  .compression-opening .compression-copy h1 { font-size: clamp(2.4rem, 16cqi, 4.75rem); }
+}
+@media (max-width: 700px) {
+  .compression-narrative { grid-template-columns: minmax(0, 1fr); }
+}

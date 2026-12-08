@@ -20,6 +20,7 @@ const localExperiences = {
   'rentwise-africa': link('/projets/rentwise-africa/#lecture-mensuelle', word('Comparer le résultat et la trésorerie', 'Compare profit and cash flow')),
   tondtenga: link('/projets/tondtenga/#reprise', word('Rejouer la reprise hors ligne', 'Replay offline recovery')),
   walipark: link('/projets/walipark/#enclos', word('Vérifier la capacité de l’enclos', 'Check the enclosure capacity')),
+  pycompressor: link('/projets/pycompressor/#comparateur', word('Comparer les JPEG avant et après', 'Compare the before and after JPEGs')),
   'tns-prospector': link('/projets/tns-prospector/#jalon', word('Déplacer un jalon sur le site', 'Move a milestone on this site')),
   fasopport: link('/projets/fasopport/#rapprochement', word('Comparer des profils et des avis fictifs', 'Compare fictional profiles and tenders')),
   'faso-pratique': link(repairGuideUrl, word('Ouvrir un guide à enregistrer hors ligne', 'Open a guide you can save offline')),
@@ -50,7 +51,7 @@ const projectAliases = {
   'delices-de-mira': ['delices de mira'],
   'sweet-site-studio': ['sweet site'],
   sql67: ['sql 67', 'compilateur sql', 'sql compiler'],
-  pycompressor: ['py compressor', 'compression de fichiers'],
+  pycompressor: ['py compressor', 'compression de fichiers', 'compression jpeg', 'file compression', 'jpeg compression'],
   'advent-of-code': ['aoc', 'kruskal', 'relier les stations'],
 };
 

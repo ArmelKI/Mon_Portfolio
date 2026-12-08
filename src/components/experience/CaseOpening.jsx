@@ -8,6 +8,7 @@ import ImexOpening from './ImexOpening';
 import RentwiseOpening from './RentwiseOpening';
 import TondtengaOpening from './TondtengaOpening';
 import WaliparkOpening from './WaliparkOpening';
+import PyCompressorOpening from './PyCompressorOpening';
 import AxinafaTrial from './AxinafaTrial';
 import { DirectoryOpening, GameOpening, OpportunityOpening } from './ProjectProofOpening';
 import './case-opening.css';
@@ -138,6 +139,7 @@ const openings = {
   'rentwise-africa': RentwiseOpening,
   tondtenga: TondtengaOpening,
   walipark: WaliparkOpening,
+  pycompressor: PyCompressorOpening,
   fasopport: OpportunityOpening,
   'faso-pratique': DirectoryOpening,
   civilisation: GameOpening,

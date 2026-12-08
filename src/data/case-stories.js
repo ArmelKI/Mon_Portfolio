@@ -94,6 +94,15 @@ export const caseStories = {
       [copy('Reprendre la saisie', 'Resume editing'), copy('L’écran Flutter rouvre le parcours avec les champs conservés. Le service peut renvoyer le signalement corrigé en gardant son identifiant local.', 'The Flutter screen reopens the form with its saved fields. The service can resend the corrected report with the same local ID.')],
     ],
   },
+  pycompressor: {
+    title: copy('Compresser un lot sans bloquer la fenêtre', 'Compress a batch while keeping the window responsive'),
+    contribution: copy('J’ai développé l’utilitaire et repris le traitement par lot. Les fichiers de sortie existent avant que l’interface affiche le résultat, et les fichiers en échec restent disponibles pour un nouvel essai.', 'I built the utility and revised the batch workflow. The output files exist before the interface reports a result, and failed files stay available for another attempt.'),
+    steps: [
+      [copy('Choisir les fichiers', 'Select files'), copy('Un même lot peut contenir des images et des PDF. Les noms de sortie sont réservés pour préserver les fichiers déjà présents.', 'A batch can contain both images and PDFs. Output names are reserved to protect existing files.')],
+      [copy('Traiter le lot', 'Process the batch'), copy('Le traitement tourne en arrière-plan. Une file transmet les résultats au fil de l’interface, qui peut continuer à afficher la progression.', 'Processing runs in the background. A queue delivers results to the UI thread, which can keep displaying progress.')],
+      [copy('Contrôler les sorties', 'Check the outputs'), copy('Le bilan affiche la taille mesurée des fichiers créés. Les captures montrent la recette native sur un JPEG et un PDF de synthèse.', 'The summary displays the measured sizes of the new files. The screenshots show the desktop test run on a synthetic JPEG and PDF.')],
+    ],
+  },
   fasopport: {
     title: copy('De l’avis publié au score', 'From a published tender to a score'),
     contribution: copy('J’ai travaillé sur le pipeline d’ingestion et sur les parcours entreprise et candidat. J’ai exposé le détail du rapprochement pour montrer d’où viennent les points.', 'I worked on the ingestion pipeline and the employer and candidate workflows. I exposed the matching breakdown so visitors can see where the points come from.'),

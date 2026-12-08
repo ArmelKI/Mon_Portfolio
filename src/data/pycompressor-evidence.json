@@ -1,0 +1,26 @@
+{
+  "assetPath": "/assets/images/projects/pycompressor/",
+  "width": 960,
+  "height": 540,
+  "original": {
+    "name": "original.jpg",
+    "bytes": 439231
+  },
+  "variants": [
+    {
+      "quality": 20,
+      "name": "quality-20.jpg",
+      "bytes": 28345
+    },
+    {
+      "quality": 50,
+      "name": "quality-50.jpg",
+      "bytes": 54958
+    },
+    {
+      "quality": 80,
+      "name": "quality-80.jpg",
+      "bytes": 104741
+    }
+  ]
+}

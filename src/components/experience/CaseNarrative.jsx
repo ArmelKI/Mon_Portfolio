@@ -263,6 +263,25 @@ function WaliparkNarrative({ story, project, language, gallery }) {
   );
 }
 
+function CompressionNarrative({ story, project, language, gallery, actions }) {
+  const fr = language === 'fr';
+  return <>
+    <section className="case-narrative compression-narrative" aria-labelledby="narrative-title">
+      <header>
+        <h2 id="narrative-title">{getText(story.title, language)}</h2>
+        <Contribution story={story} language={language} />
+      </header>
+      <div>
+        <StorySteps story={story} language={language} />
+        <p className="story-evidence-note">{getText(project.result, language)}</p>
+        <a className="cross-link" href="#captures">{fr ? 'Ouvrir les captures de la recette' : 'Open the test run screenshots'} <ArrowDown size={16} aria-hidden="true" /></a>
+      </div>
+    </section>
+    {gallery}
+    {actions}
+  </>;
+}
+
 const layouts = {
   ankata: TripNarrative,
   'tns-prospector': KanbanNarrative,
@@ -274,6 +293,7 @@ const layouts = {
   'rentwise-africa': RentwiseNarrative,
   tondtenga: TondtengaNarrative,
   walipark: WaliparkNarrative,
+  pycompressor: CompressionNarrative,
   fasopport: OpportunityNarrative,
   'faso-pratique': DirectoryNarrative,
   civilisation: GameNarrative,
