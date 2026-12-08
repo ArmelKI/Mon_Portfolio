@@ -20,18 +20,30 @@ export const views = {
 };
 
 export const atlasStops = [
-  { id: 'toussiana', at: 'toussiana', title: { fr: 'Mes années d’internat', en: 'My boarding-school years' }, photo: 'toussiana' },
-  { id: 'hounde-prevention', at: 'hounde', title: { fr: 'Auprès des familles', en: 'Working with families' } },
-  { id: 'lycee-scientifique', at: 'bobo', title: { fr: 'Au lycée scientifique', en: 'At the science high school' }, photo: 'bobo' },
+  { id: 'toussiana', at: 'toussiana', title: { fr: 'Mes années d’internat', en: 'My boarding-school years' }, photo: 'toussiana',
+    summary: { fr: 'En 2016, j’entre au collège à Toussiana. L’internat, le scoutisme et mes premiers mandats de délégué me font découvrir la vie en groupe.',
+      en: 'I start secondary school in Toussiana in 2016. Boarding school, scouting and my first years as a class representative teach me how to live and work with others.' } },
+  { id: 'hounde-prevention', at: 'hounde', title: { fr: 'Auprès des familles', en: 'Working with families' },
+    summary: { fr: 'Dès 2019, je participe à des campagnes saisonnières de prévention du paludisme. À Houndé, je vais à la rencontre des familles pour leur expliquer la campagne et répondre à leurs questions.',
+      en: 'I start taking part in seasonal malaria prevention campaigns in 2019. In Houndé, I meet families to explain the campaign and answer their questions.' } },
+  { id: 'lycee-scientifique', at: 'bobo', title: { fr: 'Au lycée scientifique', en: 'At the science high school' }, photo: 'bobo',
+    summary: { fr: 'Je partage mes années de lycée entre les maths, le bureau des élèves et les cages de l’équipe de foot. En terminale, les compétitions scientifiques prennent une place de plus en plus grande.',
+      en: 'In high school, I divide my time between maths, the student association and playing goalkeeper. By my final year, science competitions have become a bigger part of my life.' } },
   { id: 'imo-2023', at: 'chiba', title: { fr: 'Le Burkina Faso à l’IMO', en: 'Burkina Faso at the IMO' }, photo: 'chiba' },
   { id: 'cpge-mp', at: 'bobo', period: { fr: '2023–2025', en: '2023–2025' }, title: { fr: 'De retour à Bobo', en: 'Back in Bobo' },
     summary: {
       fr: 'En prépa, entre deux cours de maths, j’essaie d’entraîner mes premiers GAN. En juin 2025, je participe à l’organisation du forum 10 000 Codeurs pour faire découvrir les métiers du numérique.',
       en: 'In preparatory classes, between mathematics lessons, I try training my first GANs. In June 2025, I help organise the 10,000 Coders forum to introduce young people to careers in tech.',
     } },
-  { id: 'telecom-nancy', at: 'nancy', title: { fr: 'Devenir ingénieur', en: 'Becoming an engineer' } },
-  { id: 'wp-ai', at: 'ouaga', title: { fr: 'Le machine learning sur le terrain', en: 'Machine learning in the field' } },
-  { id: 'sopra-smart-ops', at: 'schiltigheim', title: { fr: 'L’IA en entreprise', en: 'AI in the workplace' } },
+  { id: 'telecom-nancy', at: 'nancy', title: { fr: 'Construire en équipe', en: 'Building with a team' }, project: 'civilisation',
+    summary: { fr: 'À Télécom Nancy, je travaille sur un jeu de stratégie en C avec mon équipe. Je m’occupe notamment du comportement des barbares et de leurs déplacements sur le plateau.',
+      en: 'At Télécom Nancy, my team builds a strategy game in C. My work includes the behaviour of the barbarians and how they move around the board.' } },
+  { id: 'wp-ai', at: 'ouaga', title: { fr: 'Le machine learning sur le terrain', en: 'Machine learning in the field' },
+    summary: { fr: 'À Ouagadougou, mon stage chez WP AI Consulting me confronte à des données géologiques. Je les explore, les prépare, puis analyse les résultats des modèles de prédiction.',
+      en: 'During my internship at WP AI Consulting in Ouagadougou, I explore and prepare geological data, then analyse the results of predictive models.' } },
+  { id: 'sopra-smart-ops', at: 'schiltigheim', title: { fr: 'Apprendre l’IA en entreprise', en: 'Learning applied AI at work' },
+    summary: { fr: 'En alternance chez Sopra Steria Next, je poursuis ma formation au sein de l’équipe AI & Smart Ops. La coordination entre agents est l’un des sujets que j’approfondis.',
+      en: 'I continue my engineering studies as an apprentice on the AI & Smart Ops team at Sopra Steria Next. Coordination between agents is one of the topics I am exploring.' } },
 ];
 
 export const photos = {
@@ -86,6 +98,16 @@ export const fieldNotes = {
     links: [
       { href: 'https://telecomnancy.univ-lorraine.fr/lecole/mediatheque/galerie-photos/',
         label: { fr: 'Voir le campus et la rentrée 2025', en: 'See the campus and the 2025 intake' } },
+    ],
+  },
+  'sopra-smart-ops': {
+    label: { fr: 'À essayer au Lab', en: 'Try it in the Lab' },
+    detail: {
+      fr: 'Donnez la même ressource à trois agents et changez leur règle de coordination. Cette simulation pédagogique utilise son propre scénario fictif.',
+      en: 'Give three agents a shared resource and change how they coordinate. This teaching simulation uses its own fictional scenario.',
+    },
+    links: [
+      { href: '/laboratoire/#agents', label: { fr: 'Faire coopérer les agents', en: 'Coordinate the agents' } },
     ],
   },
 };
