@@ -114,6 +114,24 @@ function AcademyNarrative({ story, project, language, gallery, actions }) {
   </>;
 }
 
+function ReportingNarrative({ story, project, language, gallery, video, actions }) {
+  const fr = language === 'fr';
+  return <>
+    <section className="case-narrative reporting-narrative" aria-labelledby="narrative-title">
+      <header>
+        <h2 id="narrative-title">{getText(story.title, language)}</h2>
+        <Contribution story={story} language={language} />
+      </header>
+      <StorySteps story={story} language={language} />
+      <p className="story-evidence-note">{getText(project.limitations, language)}</p>
+      <a className="cross-link" href="#video">{fr ? 'Voir la relecture et l’export dans Django' : 'Watch the review and export in Django'} <ArrowDown size={16} aria-hidden="true" /></a>
+    </section>
+    {video}
+    {gallery}
+    {actions}
+  </>;
+}
+
 function OpportunityNarrative({ story, project, language, gallery, actions }) {
   const fr = language === 'fr';
   return <>
@@ -176,6 +194,7 @@ const layouts = {
   'axinafa-ai': SalesNarrative,
   'axiane-cabinets': CareNarrative,
   'axiane-academy': AcademyNarrative,
+  'school-reporting': ReportingNarrative,
   fasopport: OpportunityNarrative,
   'faso-pratique': DirectoryNarrative,
   civilisation: GameNarrative,

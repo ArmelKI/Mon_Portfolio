@@ -136,14 +136,15 @@ export const notableProjects = [
   {
     slug: 'school-reporting', title: 'AXIANE School Reporting', privateDemo: true, status: l('Logiciel métier · Recette fictive', 'Business software · Fictional staging data'),
     description: l('Une application Django pour transmettre les rapports de rentrée et consolider les données agrégées à l’échelle provinciale.', 'A Django application for submitting school reports and consolidating aggregate data at provincial level.'),
-    result: l('La recette sur base isolée a validé 100 tests et le parcours de consultation, de relecture et d’export Excel sur des établissements fictifs.', 'Staging on an isolated database passed 100 tests and verified viewing, reviewing and exporting fictional school reports to Excel.'),
-    highlights: l(['Brouillon, soumission et revue', 'Consolidation des rapports validés', 'Export Excel'], ['Draft, submission and review', 'Consolidation of approved reports', 'Excel export']),
+    challenge: l('Le tableau et l’export partagent la règle de périmètre et de validation. Django verrouille le rapport pendant un changement de statut, puis journalise la décision.', 'The dashboard and workbook share the same scope and approval rule. Django locks the report while changing its status, then records the decision.'),
+    limitations: l('Les deux classeurs ont été générés sur une base isolée d’établissements fictifs. La vidéo montre la relecture et l’export dans Django.', 'Both workbooks were generated on an isolated database of fictional schools. The video shows report review and export in Django.'),
     stack: ['Django', 'Python', 'PostgreSQL', 'OpenPyXL'],
     architecture: ['Session Django', l('Rapports par établissement', 'School-level reports'), l('Validation provinciale', 'Provincial review'), l('Consolidation et export XLSX', 'Aggregation and XLSX export')],
     media: { src: '/assets/images/projects/school-reporting-province.webp', width: 1440, height: 960, alt: l('Tableau de pilotage provincial avec des établissements fictifs.', 'Provincial dashboard with fictional schools.'), caption: l('Vue de la recette locale. Établissements et chiffres fictifs.', 'Local staging view. Fictional schools and figures.') },
     gallery: [
       { src: '/assets/images/projects/school-reporting-mobile.webp', width: 429, height: 915, alt: l('Sommaire du rapport sur un téléphone.', 'School report overview on a phone.') },
       { src: '/assets/images/projects/school-reporting-tablet.webp', width: 820, height: 1180, alt: l('Sommaire du rapport sur une tablette.', 'School report overview on a tablet.') },
+      { src: '/assets/images/projects/school-reporting-correction.webp', width: 1440, height: 960, alt: l('Tableau de pilotage après la réouverture du rapport fictif, avec une correction en attente et aucun rapport validé.', 'Provincial dashboard after the fictional report was reopened, showing a correction pending and no approved reports.'), caption: l('Même province fictive après renvoi du rapport en correction.', 'The same fictional province after the report was sent back for correction.') },
     ],
     video: { src: '/assets/videos/school-reporting-province.mp4', summary: l('Vue provinciale, filtre de validation, ouverture en relecture et export de la synthèse Excel sur base fictive.', 'Provincial dashboard, approval filter, reviewing a report and exporting the fictional Excel summary.') },
     sampleExport: {

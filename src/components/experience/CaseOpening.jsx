@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { ArrowDown, ArrowRight, ArrowUpRight, BusFront, CalendarDays, Check, ClipboardList, RotateCcw } from 'lucide-react';
 import { getText } from '../../data/projects';
 import AcademyOpening from './AcademyOpening';
+import ReportingOpening from './ReportingOpening';
 import AxinafaTrial from './AxinafaTrial';
 import { DirectoryOpening, GameOpening, OpportunityOpening } from './ProjectProofOpening';
 import './case-opening.css';
@@ -123,6 +124,7 @@ const openings = {
   'axinafa-ai': SalesOpening,
   'axiane-cabinets': CareOpening,
   'axiane-academy': AcademyOpening,
+  'school-reporting': ReportingOpening,
   fasopport: OpportunityOpening,
   'faso-pratique': DirectoryOpening,
   civilisation: GameOpening,

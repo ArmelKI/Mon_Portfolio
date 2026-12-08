@@ -14,6 +14,7 @@ const credentialProviders = [...new Set(certifications.map(item => item.provider
 const localExperiences = {
   'axinafa-ai': link('/projets/axinafa-ai/#operation', word('Analyser une opération sur le site', 'Analyse an operation on this site')),
   'axiane-academy': link(academyComparisonUrl, word('Comparer deux formations publiques', 'Compare two public courses')),
+  'school-reporting': link('/projets/school-reporting/#consolidation', word('Comparer les deux états du rapport', 'Compare the two report states')),
   fasopport: link('/projets/fasopport/#rapprochement', word('Comparer des profils et des avis fictifs', 'Compare fictional profiles and tenders')),
   'faso-pratique': link(repairGuideUrl, word('Ouvrir un guide à enregistrer hors ligne', 'Open a guide you can save offline')),
   civilisation: link('/laboratoire/#atelier-civilisation', word('Comparer deux recherches de chemin', 'Compare two pathfinding searches')),
@@ -29,7 +30,7 @@ const projectAliases = {
   fasopport: ['fasopport', 'faso opport', 'fas opport'],
   civilisation: ['civilisation', 'incivilises', 'the uncivilized', 'le jeu de strategie', 'strategy game'],
   'glow-soft': ['glow soft', 'glowsoft'],
-  'school-reporting': ['school reporting'],
+  'school-reporting': ['school reporting', 'rapports de rentree', 'rapport de rentree', 'consolidation provinciale', 'provincial school reports'],
   'rentwise-africa': ['rentwise'],
   ankata: ['autocar', 'car au burkina', 'coach booking'],
   'imex-horizon': ['imex', 'im ex', 'import export'],
@@ -118,6 +119,7 @@ function projectAnswer(project, intent, language) {
   const overview = project.summary ?? project.description;
   const file = link(projectHref(project.slug), word(`Fiche ${projectName(project, 'fr')}`, `${projectName(project, 'en')} case study`));
   const trials = trialLinks(project);
+  const sampleExport = project.sampleExport && link(project.sampleExport.href, project.sampleExport.label);
   const repository = project.repoUrl ?? project.url;
   const code = repository && link(repository, word('Ouvrir le dépôt public', 'Open the public repository'));
   const technical = project.architecture?.length ? project.architecture : project.stack;
@@ -125,7 +127,7 @@ function projectAnswer(project, intent, language) {
   let links = [file, ...trials.slice(0, 2)];
   if (intent === 'try') {
     copy = project.limitations ?? (trials.length ? project.video?.summary ?? overview : word('La fiche décrit ce qui est présenté publiquement et les preuves disponibles.', 'The case study describes what is publicly available and the evidence you can inspect.'));
-    links = [...trials, file];
+    links = [...trials, ...(sampleExport ? [sampleExport] : []), file];
   }
   const story = caseStoryFor(project.slug);
   if (intent === 'contribution') {
@@ -143,6 +145,10 @@ function projectAnswer(project, intent, language) {
   if (intent === 'code') {
     copy = code ? project.built ?? overview : word('La fiche rassemble les preuves publiques disponibles, dont les captures ou démonstrations quand elles existent.', 'The case study gathers the available public evidence, including screenshots or demos where available.');
     links = [...(code ? [code] : []), file];
+  }
+  if (intent === 'export' && sampleExport) {
+    copy = project.limitations ?? overview;
+    links = [sampleExport, ...trials.slice(0, 1), file];
   }
   return { title, text: getText(copy, language), links, project: project.slug };
 }
@@ -190,7 +196,8 @@ export function answerGuide(question, language, { currentProject, previousProjec
   const intent = any(query, ['code', 'github', 'depot', 'repo', 'repository']) ? 'code'
     : any(query, ['role', 'contribution', 'contributions', 'contribue', 'part personnelle', 'worked on', 'developpe quoi', 'fait dessus', 'qu a fait armel', 'qu a t il fait', 'what did armel do', 'what did he do']) ? 'contribution'
       : any(query, ['architecture', 'technologie', 'technologies', 'stack', 'outil', 'technique', 'techniques', 'frontend', 'backend']) ? 'technical'
-        : any(query, ['demo', 'demos', 'demonstration', 'essayer', 'essayable', 'tester', 'jouer', 'test', 'try', 'play', 'video', 'walkthrough']) ? 'try' : 'overview';
+        : any(query, ['telecharger', 'download', 'export', 'xlsx', 'excel']) ? 'export'
+          : any(query, ['demo', 'demos', 'demonstration', 'essayer', 'essayable', 'tester', 'jouer', 'test', 'try', 'play', 'video', 'walkthrough']) ? 'try' : 'overview';
   if (matchedCredential.item && (askingCredentials || matchedCredential.length > matchedProject.length)) return credentialAnswer(matchedCredential.item, language);
   if (askingCredentials && !matchedProject.item) {
     const { item: provider } = bestMatch(query, credentialProviders, candidate => [candidate]);
@@ -216,7 +223,7 @@ export function answerGuide(question, language, { currentProject, previousProjec
   }
   const contextualProject = projectsById[previousProject ?? currentProject];
   const followup = query.startsWith('et ') || query.startsWith('and ') || any(query, ['ce projet', 'this project', 'dessus', 'son role', 'sa contribution']);
-  const shortPrompt = ['code', 'github', 'role', 'contribution', 'demo', 'architecture', 'technologies', 'stack', 'video'].includes(query);
+  const shortPrompt = ['code', 'github', 'role', 'contribution', 'demo', 'architecture', 'technologies', 'stack', 'video', 'export', 'xlsx', 'excel'].includes(query);
   if (contextualProject && intent !== 'overview' && (followup || shortPrompt)) return projectAnswer(contextualProject, intent, language);
   if (intent === 'try' || any(query, ['projets', 'projects', 'par ou commencer', 'where to start'])) return topicAnswer('demos', language);
   return {

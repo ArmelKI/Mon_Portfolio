@@ -3,6 +3,7 @@ import { resolve } from 'node:path';
 import { certifications } from '../src/data/certifications.js';
 import { explorations, projects, notableProjects } from '../src/data/projects.js';
 import { getPage } from '../src/data/traversees.js';
+import schoolReportingExports from '../src/data/school-reporting-exports.json' with { type: 'json' };
 
 const missing = [];
 for (const item of certifications) {
@@ -12,13 +13,14 @@ for (const item of certifications) {
   try { await access(resolve('public', preview.slice(1))); } catch { missing.push(preview); }
 }
 for (const project of [...projects, ...notableProjects, ...explorations]) {
-  for (const asset of [project.cover?.src, project.media?.src, project.video?.src, project.demoUrl, ...(project.gallery ?? []).map(item => item.src)]) {
+  for (const asset of [project.cover?.src, project.media?.src, project.video?.src, project.demoUrl, project.sampleExport?.href, ...(project.gallery ?? []).map(item => item.src)]) {
     if (!asset?.startsWith('/')) continue;
     const url = new URL(asset, 'https://portfolio.example');
     if (getPage(url.pathname, url.hash).kind !== 'missing') continue;
     try { await access(resolve('public', asset.slice(1))); } catch { missing.push(asset); }
   }
 }
+try { await access(resolve('public', schoolReportingExports.correction.file.slice(1))); } catch { missing.push(schoolReportingExports.correction.file); }
 const index = await readFile('index.html', 'utf8');
 for (const path of ['/favicon.svg', '/site.webmanifest', '/assets/images/og-armel-ki.png']) {
   if (!index.includes(path)) missing.push(`index reference: ${path}`);

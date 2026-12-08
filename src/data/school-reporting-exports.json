@@ -1,0 +1,18 @@
+{
+  "year": "2026-2027",
+  "validated": {
+    "validated": 1,
+    "pending": 1,
+    "girls": 369,
+    "boys": 405,
+    "classes": 36
+  },
+  "correction": {
+    "file": "/assets/preuves/synthese-provinciale-fictive-reouverture.xlsx",
+    "validated": 0,
+    "pending": 2,
+    "girls": 0,
+    "boys": 0,
+    "classes": 0
+  }
+}

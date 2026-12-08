@@ -49,6 +49,15 @@ export const caseStories = {
       [copy('Vérifier le travail demandé', 'Check the work involved'), copy('Dans le cours Python, le programme public détaille les modules et le travail à rendre. On peut les consulter sans compte.', 'The public Python course outline lists the modules and what students submit. Anyone can read it without an account.')],
     ],
   },
+  'school-reporting': {
+    title: copy('Des chiffres que la province peut expliquer', 'Figures the province can explain'),
+    contribution: copy('J’ai développé la consolidation par commune, le rapprochement des sous-totaux avec l’export provincial et le retour en correction d’un rapport validé.', 'I built aggregation by municipality, reconciliation of subtotals with the provincial export, and the workflow for reopening an approved report.'),
+    steps: [
+      [copy('Enregistrer par établissement', 'Record figures by school'), copy('L’établissement saisit ses effectifs et ses classes par niveau. La province suit les rapports attendus pour la campagne.', 'Each school enters its enrolment and class counts by grade. The province tracks which reports it expects for the campaign.')],
+      [copy('Faire relire puis valider', 'Review and approve'), copy('Le gestionnaire valide le rapport dans son périmètre. Une réouverture motivée est enregistrée dans l’historique et rend la saisie à l’établissement.', 'An authorised manager approves the report. Reopening it records a reason in the history and returns it to the school for editing.')],
+      [copy('Consolider et exporter', 'Aggregate and export'), copy('La synthèse et les sous-totaux par commune utilisent les rapports validés. Le classeur garde les autres rapports dans un onglet de suivi séparé.', 'The summary and municipal subtotals use approved reports. The workbook lists pending reports in a separate tracking sheet.')],
+    ],
+  },
   fasopport: {
     title: copy('De l’avis publié au score', 'From a published tender to a score'),
     contribution: copy('J’ai travaillé sur le pipeline d’ingestion et sur les parcours entreprise et candidat. J’ai exposé le détail du rapprochement pour montrer d’où viennent les points.', 'I worked on the ingestion pipeline and the employer and candidate workflows. I exposed the matching breakdown so visitors can see where the points come from.'),
