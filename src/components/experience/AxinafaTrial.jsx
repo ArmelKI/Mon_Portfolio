@@ -1,13 +1,8 @@
 import { useState } from 'react';
 import { ArrowRight } from 'lucide-react';
-import { classifyOperation } from '../../world/axinafa-classifier';
+import { classifyOperation, operationLabels } from '../../world/axinafa-classifier';
 import { useLanguage } from '../../context/LanguageContext';
 
-const captions = {
-  sale: ['Vente', 'Sale'], stock: ['Achat de stock', 'Stock purchase'], transport: ['Transport', 'Transport'],
-  debt: ['Dette client', 'Customer debt'], other: ['Autre', 'Other'], income: ['Entrée', 'Income'],
-  expense: ['Sortie', 'Expense'], potential: ['Entrée potentielle', 'Potential income'],
-};
 const examples = [
   { entry: 'Vente de jus', en: 'Juice sale', amount: 5000 },
   { entry: 'Achat de stock', en: 'Stock purchase', amount: 3500 },
@@ -57,7 +52,7 @@ export default function AxinafaTrial() {
         </div>
       </form>
       <div className="axinafa-result" role="status">{result && <>
-        <strong>{captions[result.id][offset]} · {captions[result.flow][offset]} · {formattedAmount.format(result.amount)} FCFA</strong>
+        <strong>{operationLabels[result.id][offset]} · {operationLabels[result.flow][offset]} · {formattedAmount.format(result.amount)} FCFA</strong>
         <p>{result.matched.length
           ? <>{fr ? 'Indices : ' : 'Keywords: '}<span lang="fr">{result.matched.join(', ')}</span></>
           : (fr ? 'Aucun mot-clé reconnu. Le moteur suggère une vente par défaut.' : 'No keyword matched. The default suggestion is a sale.')}</p>

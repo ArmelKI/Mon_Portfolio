@@ -5,6 +5,7 @@ import { useClientReady, useReducedMotion } from '../useBrowserState';
 import { journeyProfile } from '../data/chapters';
 import { collected, projectHref, projectName } from '../data/traversees';
 import { getText } from '../data/projects';
+import { classifyOperation, operationLabels } from '../world/axinafa-classifier';
 import '../components/experience/portfolio-home.css';
 
 const axinafa = collected.find(project => project.slug === 'axinafa-ai');
@@ -16,6 +17,29 @@ const preview = [
 ];
 
 const clampProgress = value => Math.max(0, Math.min(1, value));
+const initialOperation = 'Vente jus gingembre';
+
+function CoverOperation({ fr, ready }) {
+  const [entry, setEntry] = useState(initialOperation);
+  const [result, setResult] = useState(() => classifyOperation(initialOperation));
+  const offset = fr ? 0 : 1;
+  return <form className="cover-operation" onSubmit={event => {
+    event.preventDefault();
+    if (entry.trim()) setResult(classifyOperation(entry));
+  }}>
+    <label htmlFor="cover-operation-input">{fr ? 'Essaie une description fictive' : 'Try a sample description in French'}</label>
+    <div>
+      <input id="cover-operation-input" type="text" lang="fr" value={entry} maxLength={140} required
+        disabled={!ready} onChange={event => setEntry(event.target.value)} />
+      <button type="submit" disabled={!ready}>{fr ? 'Catégoriser' : 'Categorise'}<ArrowRight size={15} aria-hidden="true" /></button>
+    </div>
+    <output htmlFor="cover-operation-input" role="status" aria-atomic="true">
+      <strong>{operationLabels[result.id][offset]} · {operationLabels[result.flow][offset]}</strong>
+      {result.matched.length ? <span>{fr ? 'Indices' : 'Keywords'} <i lang="fr">{result.matched.join(', ')}</i></span>
+        : <span>{fr ? 'Catégorie par défaut, aucun indice trouvé.' : 'Default category, no keyword matched.'}</span>}
+    </output>
+  </form>;
+}
 
 export default function PortfolioHome() {
   const { language, siteHref } = useLanguage();
@@ -44,6 +68,7 @@ export default function PortfolioHome() {
       photo.style.setProperty('--portrait-exit', clampProgress(scroll / (height * .85)).toFixed(3));
       trace.style.setProperty('--route-travel', clampProgress(.36 + scroll / (height * .8)).toFixed(3));
       unfold.style.setProperty('--spread-open', progress.toFixed(3));
+      panel.style.setProperty('--cover-arrival', progress.toFixed(3));
     }
     function schedule() {
       if (!frame) frame = requestAnimationFrame(render);
@@ -58,6 +83,7 @@ export default function PortfolioHome() {
       photo.style.removeProperty('--portrait-exit');
       trace.style.removeProperty('--route-travel');
       unfold.style.removeProperty('--spread-open');
+      panel.style.removeProperty('--cover-arrival');
     };
   }, [reduced]);
 
@@ -84,8 +110,9 @@ export default function PortfolioHome() {
       <div className="cover-project-inner">
         <p className="cover-project-label"><strong>AxiNafa</strong><span>{fr ? 'Prototype de concours' : 'Competition prototype'}</span></p>
         <div className="cover-project-copy">
-          <h2 id="cover-project-title">{fr ? 'D’une vente de jus à un dossier de financement' : 'From a juice sale to a financing file'}</h2>
-          <p>{fr ? 'Awa vend du jus à Bobo-Dioulasso. Dans ce scénario fictif, AxiNafa l’aide à garder une trace de ses ventes et à préparer un dossier à partir de son activité.' : 'Awa sells juice in Bobo-Dioulasso. In this fictional scenario, AxiNafa helps her keep a record of sales and prepare a file using her business activity.'}</p>
+          <h2 id="cover-project-title">{fr ? 'D’une vente de jus à un dossier' : 'From juice sales to a funding application'}</h2>
+          <p>{fr ? 'Dans ce scénario fictif, Awa note ses ventes à Bobo-Dioulasso. AxiNafa l’aide à préparer son dossier de financement.' : 'In this fictional scenario, Awa records her sales in Bobo-Dioulasso. AxiNafa helps her prepare a funding application.'}</p>
+          <CoverOperation fr={fr} ready={ready} />
           <div className="cover-actions">
             <a className="cover-primary" href={siteHref(projectHref(axinafa.slug))}>{fr ? 'Découvrir AxiNafa' : 'Explore AxiNafa'}<ArrowRight size={18} aria-hidden="true" /></a>
             <a href={axinafa.demoUrl}>{fr ? 'Essayer la démo' : 'Try the demo'}<ArrowUpRight size={17} aria-hidden="true" /></a>
@@ -104,6 +131,7 @@ export default function PortfolioHome() {
           <div className="cover-proof-detail" id="cover-proof-detail">
             <p aria-live="polite">{getText(preview[selected].detail, language)}</p>
             <a href={axinafa.gallery[selected].src} target="_blank" rel="noreferrer">{fr ? 'Agrandir la capture' : 'Open the screenshot at full size'}<ArrowUpRight size={14} aria-hidden="true" /></a>
+            <noscript><a href={axinafa.gallery[1].src}>{fr ? 'Voir l’écran de pré-score' : 'See the preliminary score screen'}<ArrowUpRight size={14} aria-hidden="true" /></a></noscript>
           </div>
         </div>
       </div>

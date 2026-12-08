@@ -1,4 +1,10 @@
 // Règles du prototype public AxiNafa, lib/categorize.ts, adaptées à une saisie sans serveur.
+export const operationLabels = {
+  sale: ['Vente', 'Sale'], stock: ['Achat de stock', 'Stock purchase'], transport: ['Transport', 'Transport'],
+  debt: ['Dette client', 'Customer debt'], other: ['Autre', 'Other'], income: ['Entrée', 'Income'],
+  expense: ['Sortie', 'Expense'], potential: ['Entrée potentielle', 'Potential income'],
+};
+
 export const axinafaRules = [
   { id: 'sale', flow: 'income', keywords: 'vente|vendu|vendre|vendue|recette|client paye|encaisse|encaissement|jus|gain|entree|vend' },
   { id: 'stock', flow: 'expense', keywords: 'achat|achete|acheter|stock|marchandise|appro|approvisionnement|fournisseur|matiere|ingredient|sucre|fruit|bouteille|glace' },
