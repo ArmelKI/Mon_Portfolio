@@ -156,8 +156,8 @@
   .cover-person { width: min(100%, 27rem); margin-inline: auto; justify-self: center; aspect-ratio: 1.4; box-shadow: .45rem .45rem 0 #11152570; }
   .cover-route a { font-size: .73rem; overflow-wrap: anywhere; }
   .cover-route a svg { display: none; }
-  .cover-project-inner { grid-template-areas: 'intro' 'proof' 'practice'; grid-template-rows: auto; gap: 1.05rem; }
-  .cover-project-label { max-width: calc(var(--cover-bobo) * 2 - .7rem); justify-content: center; flex-wrap: wrap; gap: .12rem .38rem; text-align: center; white-space: normal; }
+  .cover-project-inner { grid-template-areas: 'label' 'intro' 'proof' 'practice'; grid-template-rows: auto; gap: .9rem; padding-top: 1rem; }
+  .cover-project-label { grid-area: label; position: static; translate: none; justify-self: start; max-width: 100%; flex-wrap: wrap; gap: .12rem .38rem; white-space: normal; overflow-wrap: anywhere; }
   .cover-project-copy { padding-top: 0; }
   .portfolio-cover :is(.cover-project h2, .cover-collection h2, .cover-actions a) { max-width: 100%; overflow-wrap: anywhere; }
   .cover-proof-controls { flex-wrap: wrap; }
