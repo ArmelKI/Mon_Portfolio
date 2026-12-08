@@ -319,7 +319,23 @@ function CompilerNarrative({ story, language }) {
   </section>;
 }
 
+function CatalogueNarrative({ story, project, language, gallery }) {
+  return <>
+    <section className="case-narrative catalogue-story" aria-labelledby="narrative-title">
+      <div>
+        <h2 id="narrative-title">{getText(story.title, language)}</h2>
+        <Contribution story={story} language={language} />
+        <p className="story-evidence-note">{getText(project.limitations, language)}</p>
+        <a className="cross-link" href={story.notebook}>{language === 'fr' ? 'Ouvrir le notebook' : 'Open the notebook'} <ArrowUpRight size={16} aria-hidden="true" /></a>
+      </div>
+      <StorySteps story={story} language={language} />
+    </section>
+    {gallery}
+  </>;
+}
+
 const layouts = {
+  'netflix-catalogue': CatalogueNarrative,
   sql67: CompilerNarrative,
   ankata: TripNarrative,
   'tns-prospector': KanbanNarrative,

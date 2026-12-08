@@ -4,6 +4,16 @@ export const repairGuideUrl = 'https://armelki.github.io/Mon_Portfolio/faso-prat
 export const academyComparisonUrl = 'https://recette.academy.axianeagency.com/formations/comparer?a=initiation-python&b=decouvrir-chatgpt-30-min#comparaison';
 
 export const caseStories = {
+  'netflix-catalogue': {
+    title: copy('Une règle change la lecture', 'One rule changes the reading'),
+    notebook: 'https://github.com/ArmelKI/Netflix_data_Analysis_V2/blob/codex/catalogue-reproductible/notebooks/netflix_analysis.ipynb',
+    contribution: copy('J’ai repris mon premier notebook d’exploration pour séparer le nettoyage, les comparaisons et les graphiques. Cette version rend explicite le poids d’un titre et exporte les résultats pour qu’ils soient reproductibles.', 'I revisited my first exploratory notebook to separate cleaning, comparisons and charts. This version makes the weight of each title explicit and exports reproducible results.'),
+    steps: [
+      [copy('Dater la source', 'Date the source'), copy('Le fichier contient 8 807 titres et s’arrête en septembre 2021. Les titres sans pays renseigné restent dans le bilan des données manquantes.', 'The file contains 8,807 titles and ends in September 2021. Titles with no country listed are tracked in the missing-data count.')],
+      [copy('Partager une attribution', 'Split a credit'), copy('Un titre avec deux pays pèse deux mentions ou un point partagé en deux. Le notebook calcule les parts avec des fractions exactes.', 'A title with two countries creates two mentions or splits one credit in half. The notebook calculates shares using exact fractions.')],
+      [copy('Comparer les classements', 'Compare the rankings'), copy('Avec le partage, le Japon passe devant la France pour l’ensemble du fichier. Changer de format permet de retrouver les écarts entre films et séries.', 'When each credit is split, Japan moves ahead of France across the full snapshot. Filtering by format exposes differences between films and TV shows.')],
+    ],
+  },
   sql67: {
     title: copy('Trier avant de découper', 'Sort before slicing'),
     contribution: copy('Dans le premier fragment du projet d’équipe, j’ai travaillé sur le tri, la pagination et la conversion des valeurs numériques. J’ai écrit des régressions autour des identifiants, de la comparaison des nombres et des limites du langage.', 'For the first fragment of the team project, I worked on sorting, pagination and numeric conversion. I wrote regression tests around identifiers, numeric comparison and language boundaries.'),

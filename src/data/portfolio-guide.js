@@ -28,6 +28,7 @@ const localExperiences = {
   'faso-pratique': link(repairGuideUrl, word('Ouvrir un guide à enregistrer hors ligne', 'Open a guide you can save offline')),
   civilisation: link('/laboratoire/#atelier-civilisation', word('Comparer deux recherches de chemin', 'Compare two pathfinding searches')),
   sql67: link('/projets/sql67/#execution', word('Comparer les exécutions enregistrées', 'Compare the recorded runs')),
+  'netflix-catalogue': link('/projets/netflix-catalogue/#comptage-pays', word('Comparer les deux comptages', 'Compare the two counting rules')),
 };
 
 const projectAliases = {
@@ -54,6 +55,7 @@ const projectAliases = {
   'delices-de-mira': ['delices de mira'],
   'sweet-site-studio': ['sweet site'],
   sql67: ['sql 67', 'compilateur sql', 'sql compiler'],
+  'netflix-catalogue': ['netflix', 'coproduction', 'coproductions', 'comptage pays', 'country rankings'],
   pycompressor: ['py compressor', 'compression de fichiers', 'compression jpeg', 'file compression', 'jpeg compression'],
   'advent-of-code': ['aoc', 'kruskal', 'relier les stations'],
 };
