@@ -4,6 +4,15 @@ export const repairGuideUrl = 'https://armelki.github.io/Mon_Portfolio/faso-prat
 export const academyComparisonUrl = 'https://recette.academy.axianeagency.com/formations/comparer?a=initiation-python&b=decouvrir-chatgpt-30-min#comparaison';
 
 export const caseStories = {
+  'glow-soft': {
+    title: copy('Deux langues, le même panier', 'Two languages, the same basket'),
+    contribution: copy('J’ai développé la boutique Next.js à partir des maquettes, du catalogue à la préparation de la commande WhatsApp. Le panier et la langue choisie sont conservés dans le navigateur.', 'I built the Next.js storefront from the design mockups, from browsing the catalogue to preparing a WhatsApp order. The basket and chosen language are stored in the browser.'),
+    steps: [
+      [copy('Retrouver le même produit', 'Find the same product'), copy('Le lien de la fiche contient la même référence dans les deux langues. Les textes bilingues et le format du montant changent dans l’interface.', 'The product detail link uses the same reference in both languages. The interface switches its copy and the way it formats amounts.')],
+      [copy('Conserver la quantité', 'Keep the quantity'), copy('Le panier conserve une référence et une quantité par ligne. Revenir en français ou recharger la page ne change pas les articles.', 'The basket saves a reference and a quantity per line. Returning to French or refreshing the page leaves the items in place.')],
+      [copy('Recalculer avant la commande', 'Recalculate before ordering'), copy('Sur la version publique testée, les frais passent de 1 500 FCFA à zéro dès 25 000 FCFA de sous-total. Le message WhatsApp reprend les lignes et les montants calculés.', 'On the tested public version, delivery drops from CFA 1,500 to zero once the subtotal reaches CFA 25,000. The WhatsApp draft uses the item lines and the calculated amounts.')],
+    ],
+  },
   'quick-menu-africa': {
     title: copy('Du comptoir à l’historique', 'From the counter to the sales history'),
     contribution: copy('Ce prototype a commencé avec Lovable. La version présentée isole sa caisse et permet de refaire le trajet complet, des articles au ticket rouvert.', 'This prototype started with Lovable. The version shown here isolates its point of sale and lets you replay the full flow, from adding items to reopening the receipt.'),

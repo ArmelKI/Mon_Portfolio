@@ -14,6 +14,7 @@ import TieksonOpening from './TieksonOpening';
 import SqlCompilerProof from './SqlCompilerProof';
 import CatalogueOpening from './CatalogueOpening';
 import QuickMenuOpening from './QuickMenuOpening';
+import GlowOpening from './GlowOpening';
 import AxinafaTrial from './AxinafaTrial';
 import { DirectoryOpening, GameOpening, OpportunityOpening } from './ProjectProofOpening';
 import './case-opening.css';
@@ -96,6 +97,7 @@ function CareOpening({ project, language }) {
 }
 
 const openings = {
+  'glow-soft': GlowOpening,
   'quick-menu-africa': QuickMenuOpening,
   'netflix-catalogue': CatalogueOpening,
   sql67: SqlCompilerProof,

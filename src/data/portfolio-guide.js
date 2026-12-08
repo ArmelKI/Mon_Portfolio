@@ -23,7 +23,7 @@ const projectAliases = {
   'axiane-academy': ['academy', 'axianeacademy'],
   fasopport: ['fasopport', 'faso opport', 'fas opport'],
   civilisation: ['civilisation', 'incivilises', 'the uncivilized', 'le jeu de strategie', 'strategy game'],
-  'glow-soft': ['glow soft', 'glowsoft'],
+  'glow-soft': ['glow soft', 'glowsoft', 'panier bilingue', 'bilingual basket', 'bilingual cart', 'radiance face oil'],
   'tieris-fashion': ['tieris', 'na koni', 'pagne', 'pagnes', 'faso danfani', 'textile catalogue', 'fabric catalogue'],
   'school-reporting': ['school reporting', 'rapports de rentree', 'rapport de rentree', 'consolidation provinciale', 'provincial school reports'],
   'rentwise-africa': ['rentwise', 'rapport rentwise', 'tresorerie locative', 'rental cash flow'],

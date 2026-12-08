@@ -243,8 +243,8 @@ html:has(.living-journal) { scroll-behavior: auto; }
 .terrain-signal { color: var(--rust); font: 660 .75rem/1.4 var(--mono-cross); }
 .case-captures { padding: clamp(.8rem, 2.8vw, 2rem); color: #fff1de; background: #17213a; min-width: 0; }
 .case-captures-tools { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .4rem 1rem; margin-bottom: .65rem; }
-.case-captures-tools h2 { font: 400 clamp(1.55rem, 3vw, 2.65rem)/1.02 var(--display-cross); }
-.case-captures-tools [role=group] { display: flex; align-items: center; gap: .3rem; }
+.case-captures-tools h2 { font: 400 clamp(1.55rem, 3vw, 2.65rem)/1.02 var(--display-cross); overflow-wrap: anywhere; }
+.case-captures-tools [role=group] { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem; }
 .case-captures-tools button { display: grid; place-items: center; min-width: 2.75rem; min-height: 2.75rem; border: 1px solid #8799b8; color: inherit; }
 .case-captures-tools button[aria-pressed=true], .case-captures-tools button:hover:not(:disabled) { color: #1c1821; background: #ffcb94; border-color: #ffcb94; }
 .case-captures-tools button:disabled { opacity: .46; cursor: default; }

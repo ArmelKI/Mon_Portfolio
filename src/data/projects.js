@@ -228,13 +228,23 @@ export const notableProjects = [
   {
     slug: 'glow-soft', title: 'Glow Soft Beauty', status: l('Boutique e-commerce bilingue — démo publique', 'Bilingual e-commerce store — public demo'),
     demoUrl: 'https://glow-soft.vercel.app/',
-    description: l('Une boutique de cosmétiques en français et en anglais, avec un catalogue, des fiches produit et un panier. La boutique utilise des données de démonstration.', 'A cosmetics storefront in French and English with a catalog, product pages and a cart. The store uses demonstration data.'),
-    highlights: l(['Catalogue bilingue', 'Fiches produit et panier', 'Parcours mobile'], ['Bilingual catalog', 'Product pages and cart', 'Mobile journey']), stack: ['Next.js', 'TypeScript', 'Tailwind CSS'],
+    demoLabel: l('Ouvrir la boutique', 'Open the storefront'),
+    description: l('Une boutique de cosmétiques où le panier reste en place quand on passe du français à l’anglais. Le prix, les frais et le total se recalculent avant la commande.', 'A cosmetics storefront that keeps your basket when you switch between French and English. Prices, delivery and the total are updated before you order.'),
+    challenge: l('Le dictionnaire de l’interface et le panier utilisent deux états distincts. Le panier retrouve le produit par sa référence de catalogue, indépendamment de la langue affichée.', 'The interface dictionary and the basket use separate state. The basket looks up products by catalogue reference independently of the displayed language.'),
+    architecture: [l('Fiche produit Next.js', 'Next.js product page'), l('Quantités et langue dans le navigateur', 'Browser-stored quantities and language'), l('Calcul du panier', 'Basket calculation'), l('Brouillon de commande WhatsApp', 'WhatsApp order draft')],
+    limitations: l('La fiche rejoue le panier sur un produit d’exemple. La vidéo s’arrête au récapitulatif, avant l’ouverture de WhatsApp.', 'This case study replays the basket with a sample product. The recording ends at the summary before WhatsApp opens.'),
+    stack: ['Next.js', 'TypeScript', 'Tailwind CSS'],
     media: { src: '/assets/images/projects/glow-soft-boutique.webp', width: 1440, height: 900, alt: l('Catalogue Glow Soft Beauty sur la boutique accessible en ligne.', 'Glow Soft Beauty catalogue on the live storefront.'), caption: l('Capture du catalogue en ligne sur ordinateur.', 'Screenshot of the online catalogue on desktop.') },
     gallery: [
-      { src: '/assets/images/projects/glow-soft-boutique-tablette.webp', width: 820, height: 1180, alt: l('Le catalogue sur tablette.', 'The catalogue on a tablet.') },
-      { src: '/assets/images/projects/glow-soft-panier-mobile.webp', width: 390, height: 844, alt: l('Le panier sur mobile avec un soin ajouté pendant la recette.', 'The mobile cart with a skincare product added during testing.') },
+      { src: '/assets/images/projects/glow/fiche-fr.webp', width: 1120, height: 830, alt: l('Fiche de Radiance Face Oil ouverte en français.', 'The Radiance Face Oil page open in French.'), caption: l('La fiche en français, avant l’ajout au panier.', 'The French product page before adding the item.') },
+      { src: '/assets/images/projects/glow/panier-fr.webp', width: 390, height: 844, alt: l('Panier en français avec un flacon et les frais de livraison.', 'The French basket with one bottle and a delivery fee.'), caption: l('Un flacon, frais de livraison inclus.', 'One bottle, including the delivery fee.') },
+      { src: '/assets/images/projects/glow/panier-en.webp', width: 390, height: 844, alt: l('Même panier en anglais avec quatre flacons et livraison offerte.', 'The same basket in English with four bottles and free delivery.'), caption: l('Quatre flacons, livraison offerte sur la démo.', 'Four bottles, free delivery on the demo.') },
     ],
+    video: {
+      src: '/assets/videos/glow-soft-panier.mp4', poster: '/assets/images/projects/glow/fiche-fr.webp',
+      captions: l('/assets/videos/glow-soft-panier-fr.vtt', '/assets/videos/glow-soft-panier-en.vtt'),
+      summary: l('Capture de la boutique en ligne. Un flacon est ajouté en français. Le panier passe en anglais, puis à quatre flacons. Le montant reste identique après rechargement et retour au français.', 'Recorded on the live shop. One bottle is added in French. The basket switches to English and then to four bottles. The amount stays the same after reloading and returning to French.'),
+    },
   },
   {
     slug: 'tieris-fashion', title: 'Tieris Fashion', status: l('Catalogue d’atelier · Aperçu interactif', 'Workshop catalogue · Interactive preview'),

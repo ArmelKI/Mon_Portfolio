@@ -5,6 +5,7 @@ const word = (fr, en) => ({ fr, en });
 const link = (href, label) => ({ href, label });
 
 export const localExperiences = {
+  'glow-soft': link('/projets/glow-soft/#panier', word('Essayer le panier bilingue', 'Try the bilingual basket')),
   'axinafa-ai': link('/projets/axinafa-ai/#operation', word('Analyser une opération sur le site', 'Analyse an operation on this site')),
   'axiane-academy': link(academyComparisonUrl, word('Comparer deux formations publiques', 'Compare two public courses')),
   'school-reporting': link('/projets/school-reporting/#consolidation', word('Comparer les deux états du rapport', 'Compare the two report states')),
