@@ -4,6 +4,15 @@ export const repairGuideUrl = 'https://armelki.github.io/Mon_Portfolio/faso-prat
 export const academyComparisonUrl = 'https://recette.academy.axianeagency.com/formations/comparer?a=initiation-python&b=decouvrir-chatgpt-30-min#comparaison';
 
 export const caseStories = {
+  mototigui: {
+    title: copy('Une vente, deux postes de travail', 'One sale, two workspaces'),
+    contribution: copy('J’ai intégré les écrans Flutter et le backend Spring Boot construits en équipe. J’ai relié l’identification, le catalogue, les ventes et les encaissements à l’API, puis vérifié leur persistance dans PostgreSQL.', 'I integrated the team’s Flutter screens and Spring Boot backend. I connected sign-in, the catalogue, sales and payments to the API, then verified that they persist in PostgreSQL.'),
+    steps: [
+      [copy('Réserver depuis le devis', 'Reserve from the quote'), copy('Le vendeur ouvre un devis. Le passage à la réservation met à jour la disponibilité de la moto dans le catalogue.', 'The seller opens a quote. Moving to Reservation changes the motorcycle’s availability in the catalogue.')],
+      [copy('Retrouver le reste en caisse', 'See the balance at the till'), copy('La caisse recharge le dossier depuis l’API. Les versements de 120 000 et 360 000 FCFA portent le solde de 480 000 FCFA à zéro. Le véhicule reste réservé à ce stade.', 'The till loads the record from the API. Payments of CFA 120,000 and CFA 360,000 clear the CFA 480,000 balance. The motorcycle remains reserved at this stage.')],
+      [copy('Passer à la livraison', 'Move to delivery'), copy('Le vendeur passe par les documents puis ouvre la livraison. Le stock passe à « Vendu ». La date, les clés et l’état des lieux se renseignent ensuite sur la fiche.', 'The seller goes through Documents and then opens Delivery. Stock moves to “Sold.” The date, keys and inspection are recorded separately on the sale.')],
+    ],
+  },
   'advent-of-code': {
     title: copy('Compter les paires, fusionner les groupes', 'Count pairs, merge groups'),
     contribution: copy('J’ai écrit les deux solutions Python du jour 8. Elles trient les distances au carré et utilisent Union-Find pour maintenir les circuits. La première s’arrête après un nombre de paires examinées. La seconde retrouve la liaison qui réunit les deux derniers circuits.', 'I wrote both Python solutions for day eight. They sort squared distances and use union-find to track circuits. The first stops after a fixed number of pairs have been checked. The second finds the connection that merges the last two circuits.'),

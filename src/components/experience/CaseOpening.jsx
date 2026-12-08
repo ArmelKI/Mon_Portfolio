@@ -18,6 +18,7 @@ import GlowOpening from './GlowOpening';
 import SalonOpening from './SalonOpening';
 import MiraOpening from './MiraOpening';
 import AdventOpening from './AdventOpening';
+import MototiguiOpening from './MototiguiOpening';
 import AxinafaTrial from './AxinafaTrial';
 import { DirectoryOpening, GameOpening, OpportunityOpening } from './ProjectProofOpening';
 import './case-opening.css';
@@ -100,6 +101,7 @@ function CareOpening({ project, language }) {
 }
 
 const openings = {
+  mototigui: MototiguiOpening,
   'advent-of-code': AdventOpening,
   'delices-de-mira': MiraOpening,
   'salon-shine': SalonOpening,

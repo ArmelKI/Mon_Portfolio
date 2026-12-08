@@ -1,11 +1,11 @@
 export const collectionOrder = [
   'axiane-cabinets', 'le-tiekson', 'axinafa-ai', 'faso-pratique', 'axiane-academy', 'fasopport',
-  'civilisation', 'glow-soft', 'tieris-fashion', 'school-reporting', 'rentwise-africa', 'ankata', 'tondtenga', 'imex-horizon', 'tns-prospector',
+  'civilisation', 'glow-soft', 'tieris-fashion', 'school-reporting', 'rentwise-africa', 'ankata', 'mototigui', 'tondtenga', 'imex-horizon', 'tns-prospector',
   'quick-menu-africa', 'salon-shine', 'grill-go', 'vetements-bf', 'delices-de-mira', 'sweet-site-studio', 'sql67', 'walipark', 'pycompressor', 'advent-of-code', 'netflix-catalogue',
 ];
 
 export const projectFamilies = {
-  products: ['axiane-cabinets', 'axiane-academy', 'ankata', 'tondtenga', 'imex-horizon', 'school-reporting', 'rentwise-africa', 'tns-prospector', 'quick-menu-africa'],
+  products: ['axiane-cabinets', 'axiane-academy', 'ankata', 'mototigui', 'tondtenga', 'imex-horizon', 'school-reporting', 'rentwise-africa', 'tns-prospector', 'quick-menu-africa'],
   local: ['le-tiekson', 'faso-pratique', 'glow-soft', 'tieris-fashion', 'salon-shine', 'grill-go', 'vetements-bf', 'delices-de-mira', 'sweet-site-studio'],
   data: ['axinafa-ai', 'fasopport', 'netflix-catalogue'],
   tools: ['civilisation', 'sql67', 'walipark', 'pycompressor', 'advent-of-code'],

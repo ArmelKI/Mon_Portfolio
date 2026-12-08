@@ -433,7 +433,26 @@ function AdventNarrative({ story, project, language, gallery, video }) {
   </>;
 }
 
+function MotoNarrative({ story, project, language, gallery, video, actions }) {
+  const fr = language === 'fr';
+  return <>
+    <section className="case-narrative moto-narrative" aria-labelledby="narrative-title">
+      <header>
+        <h2 id="narrative-title">{getText(story.title, language)}</h2>
+        <Contribution story={story} language={language} />
+        <p className="story-evidence-note">{getText(project.limitations, language)}</p>
+        <a className="cross-link" href="#architecture">{fr ? 'Suivre les données jusqu’à PostgreSQL' : 'Follow the data through to PostgreSQL'} <ArrowDown size={16} aria-hidden="true" /></a>
+      </header>
+      <StorySteps story={story} language={language} />
+    </section>
+    {video}
+    {gallery}
+    {actions}
+  </>;
+}
+
 const layouts = {
+  mototigui: MotoNarrative,
   'advent-of-code': AdventNarrative,
   'delices-de-mira': MiraNarrative,
   'salon-shine': SalonNarrative,

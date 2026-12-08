@@ -30,6 +30,7 @@ const projectAliases = {
   tondtenga: ['tondtenga', 'file hors ligne', 'signalement citoyen', 'offline queue', 'civic reporting'],
   walipark: ['walipark', 'walypark', 'wali park', 'enclos', 'enclosure', 'admissions du parc', 'park admissions', 'conception objet', 'object oriented design'],
   ankata: ['autocar', 'car au burkina', 'reservation de bus', 'reservation d autocar', 'coach booking', 'bus booking', 'coach seat'],
+  mototigui: ['moto tigui', 'caisse de vehicule', 'acompte moto', 'devis moto', 'motorcycle deposit', 'vehicle sales workflow'],
   'imex-horizon': ['imex', 'im ex', 'import export', 'panier mixte', 'mixed basket'],
   'tns-prospector': ['tns', 'prospector', 'kanban', 'prospection tns', 'tns prospector'],
   'quick-menu-africa': ['quick menu', 'quickmenu', 'ticket de caisse', 'caisse de restaurant', 'point of sale'],

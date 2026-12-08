@@ -168,6 +168,28 @@ export const notableProjects = [
     cover: { src: '/assets/images/projects/sql67-execution.webp', width: 1282, height: 454, alt: l('Comparaison d’une requête paginée et de sa sortie enregistrée par le compilateur SQL67.', 'A paginated query and its recorded SQL67 compiler output.') },
   },
   {
+    slug: 'mototigui', title: 'MotoTigui', recordedProof: 'mototigui',
+    status: l('Projet d’équipe · Vente de véhicules', 'Team project · Vehicle sales'),
+    description: l('Un dossier suit le véhicule du devis à la livraison. Le vendeur réserve la moto et la caisse retrouve les encaissements dans le même dossier.', 'One record follows a vehicle from quote to delivery. The seller reserves the motorcycle and the cashier sees its payments in the same record.'),
+    limitations: l('Le rejeu et les captures viennent d’une exécution locale sur des données fictives. Le film montre l’interface Flutter Web en français avec des sous-titres français et anglais.', 'The replay and screenshots come from a local run with fictional data. The video shows the French Flutter Web interface with French and English captions.'),
+    challenge: l('L’API conserve la vente, ses encaissements et l’état du véhicule dans PostgreSQL. Le reste à payer est calculé à partir du total net et des versements enregistrés.', 'The API persists the sale, its payments and the vehicle’s stock status in PostgreSQL. The balance comes from the net price and the recorded payments.'),
+    architecture: [l('Écrans vendeur et caisse sous Flutter', 'Seller and till screens in Flutter'), l('API de vente Spring Boot', 'Spring Boot sales API'), l('Vente, versements et stock dans PostgreSQL', 'Sale, payments and stock in PostgreSQL')],
+    stack: ['Flutter', 'Dart', 'Spring Boot', 'PostgreSQL'],
+    url: 'https://github.com/IDOEFRAIM/mototigui/tree/2c3108ff1f186e9dcb6fa919568b0ba59f95fe6d',
+    media: { src: '/assets/images/projects/mototigui/reservation.webp', width: 430, height: 900, alt: l('Le dossier réservé, ouvert en caisse, affiche 480 000 FCFA à payer.', 'The reserved sale at the till shows a balance of CFA 480,000.'), caption: l('Caisse ouverte sur le dossier réservé. Aucun encaissement enregistré à ce stade.', 'The till opens the reserved sale. No payments have been recorded at this stage.') },
+    gallery: [
+      { src: '/assets/images/projects/mototigui/acompte.webp', width: 430, height: 900, alt: l('La caisse affiche l’encaissement de 120 000 FCFA et le solde de 360 000 FCFA.', 'The till shows a CFA 120,000 payment and a CFA 360,000 balance.'), caption: l('Le premier encaissement figure dans l’historique de la vente.', 'The first payment appears in the sale history.') },
+      { src: '/assets/images/projects/mototigui/solde.webp', width: 430, height: 900, alt: l('La caisse confirme le règlement de 480 000 FCFA.', 'The till confirms payment of CFA 480,000.'), caption: l('Le montant à payer est soldé dans l’espace caisse.', 'The balance has been paid in the cashier workspace.') },
+      { src: '/assets/images/projects/mototigui/livraison.webp', width: 430, height: 900, alt: l('Dans l’espace vendeur, le dossier affiche la vente finalisée et la checklist de remise du véhicule.', 'In the seller workspace, the sale has been finalised and the handover checklist is visible.'), caption: l('Le passage à la livraison finalise la vente. La checklist de remise reste à compléter.', 'Moving to Delivery finalises the sale. The handover checklist still needs to be completed.') },
+    ],
+    video: {
+      src: '/assets/videos/mototigui-caisse.mp4',
+      poster: '/assets/images/projects/mototigui/acompte.webp',
+      captions: l('/assets/videos/mototigui-caisse-fr.vtt', '/assets/videos/mototigui-caisse-en.vtt'),
+      summary: l('Le caissier choisit un quart du prix, valide l’acompte et encaisse ensuite le solde. Enregistrement de la recette Flutter Web.', 'The cashier chooses one quarter of the price, records the deposit and then collects the remaining balance. Recorded in Flutter Web staging.'),
+    },
+  },
+  {
     slug: 'advent-of-code', title: 'Advent of Code',
     status: l('Exercice Python · Jour 8 de 2025', 'Python exercise · 2025 day eight'),
     description: l('Un problème de circuits où une paire peut être examinée sans relier de nouveaux points. La fiche montre la boucle et le Lab permet de déplacer les stations.', 'A circuit puzzle where checking a pair can leave the network unchanged. The case study shows a cycle and the Lab lets you move the stations.'),
