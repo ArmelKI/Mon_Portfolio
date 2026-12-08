@@ -56,7 +56,7 @@ export default function CaseGallery({ images, label, language }) {
     </header>
     <ol className="case-captures-track" ref={track} tabIndex={0} aria-label={screenshots}
       onScroll={updateIndex} onKeyDown={moveWithKeyboard} onPointerDown={() => setPlaying(false)} onFocus={() => setPlaying(false)}>
-      {images.map((image, index) => <li key={image.src} aria-hidden={active !== index}>
+      {images.map((image, index) => <li key={image.src}>
         <figure>
           <img src={image.src} alt={getText(image.alt, language)} width={image.width} height={image.height} loading={index === 0 ? 'eager' : 'lazy'} decoding="async" />
           <figcaption>{getText(image.caption ?? image.alt, language)}</figcaption>

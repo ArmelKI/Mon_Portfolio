@@ -1,5 +1,3 @@
-import { getText } from './projects.js';
-
 const copy = (fr, en) => ({ fr, en });
 
 export const repairGuideUrl = 'https://armelki.github.io/Mon_Portfolio/faso-pratique/guides/5d279d71-9c2d-5bf3-98bb-b19d6a855da6/';
@@ -81,11 +79,3 @@ export const caseStories = {
 };
 
 export const caseStoryFor = slug => Object.hasOwn(caseStories, slug) ? caseStories[slug] : undefined;
-
-export function caseStoryText(story, language) {
-  return [
-    getText(story.contribution, language),
-    ...(story.steps ?? []).map(([title, detail]) => `${getText(title, language)}. ${getText(detail, language)}`),
-    ...(story.factors ?? []).map(({ weight, label, detail }) => `${getText(label, language)} · ${weight} %. ${getText(detail, language)}`),
-  ];
-}

@@ -25,5 +25,12 @@ export default function SqlCompilerProof() {
       <div><h3>{fr ? 'Sortie du programme C' : 'C program output'}</h3><pre><code>{current.output}</code></pre></div>
     </div>
     <details><summary>{fr ? 'Lire les données d’exemple' : 'Read the sample data'}</summary><pre><code>{runs.sample}</code></pre></details>
+    <noscript>
+      {Object.keys(labels).filter(id => id !== picked).map(id => <details key={id}>
+        <summary>{labels[id][language]}</summary>
+        <pre><code>{runs.examples[id].query}</code></pre>
+        <pre><code>{runs.examples[id].output}</code></pre>
+      </details>)}
+    </noscript>
   </section>;
 }

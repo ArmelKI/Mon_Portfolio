@@ -2,6 +2,7 @@ import { ArrowDown, ArrowUpRight, FileSearch, FolderDown, Gamepad2, Play, WifiOf
 import { repairGuideUrl } from '../../data/case-stories';
 import { getText } from '../../data/projects';
 import { MatchingEvidence } from './MatchingLab';
+import matchingProof from '../../data/fasopport-sample.json';
 import './project-proof-opening.css';
 
 export function OpportunityOpening({ language }) {
@@ -17,6 +18,9 @@ export function OpportunityOpening({ language }) {
       <h2>{fr ? 'L’avis correspond-il au profil ?' : 'Does the tender match the profile?'}</h2>
       <MatchingEvidence chart />
       <p>{fr ? 'Six résultats calculés à l’avance par le moteur PHP. Change l’avis ou le profil pour comparer.' : 'Six results computed in advance by the PHP engine. Change the tender or profile to compare.'}</p>
+      <noscript><p>{fr
+        ? `Sur l’avis réseau, le profil maintenance obtient ${matchingProof.maintenance.network.score} points et celui de formation ${matchingProof.training.network.score}.`
+        : `For the network tender, the maintenance profile scores ${matchingProof.maintenance.network.score}, and the training profile scores ${matchingProof.training.network.score}.`}</p></noscript>
     </div>
   </section>;
 }

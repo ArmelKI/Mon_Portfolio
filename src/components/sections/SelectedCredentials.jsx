@@ -1,17 +1,18 @@
 import { useMemo, useState } from 'react';
 import { ArrowUpRight, FileText, Search, ShieldCheck } from 'lucide-react';
 import { certifications } from '../../data/certifications';
-import { formatCredentialDate } from '../../data/credential-date';
+import { credentialTimestamp, formatCredentialDate } from '../../data/credential-date';
 import { credentialShelves, matchesCredentialShelf } from '../../data/credential-shelves';
 import { credentialOverrides, selectedCredentialIds } from '../../data/portfolio';
 import { getText } from '../../data/projects';
 import { useLanguage } from '../../context/LanguageContext';
+import { useLocationSearch } from '../../useBrowserState';
 import SectionHeading from '../ui/SectionHeading';
 
 const categories = ['all', ...credentialShelves.map(shelf => shelf.id)];
 const credentialYear = (item) => item.date.match(/\b\d{4}\b/)?.[0];
 const availableYears = [...new Set(certifications.map(credentialYear).filter(Boolean))].sort().reverse();
-const availableProviders = [...new Set(certifications.map(item => item.provider))].sort((a, b) => a.localeCompare(b));
+const availableProviders = [...new Set(certifications.map(item => item.provider))].sort((a, b) => a.localeCompare(b, 'fr-FR'));
 const normaliseQuery = (text) => text.trim().toLowerCase().normalize('NFD').replace(/\p{Diacritic}/gu, '');
 
 export default function SelectedCredentials({ showAll = false, shelf, onShelfChange, onPreview }) {
@@ -20,10 +21,10 @@ export default function SelectedCredentials({ showAll = false, shelf, onShelfCha
   const [libraryOpen, setLibraryOpen] = useState(false);
   const [query, setQuery] = useState('');
   const [year, setYear] = useState('all');
-  const [provider, setProvider] = useState(() => {
-    const requested = showAll ? new URLSearchParams(location.search).get('organisme') : null;
-    return availableProviders.includes(requested) ? requested : 'all';
-  });
+  const search = useLocationSearch();
+  const requested = showAll ? new URLSearchParams(search).get('organisme') : null;
+  const [selectedProvider, setProvider] = useState(null);
+  const provider = selectedProvider ?? (availableProviders.includes(requested) ? requested : 'all');
   const [localCategory, setCategory] = useState('all');
   const category = shelf ?? localCategory;
   const changeCategory = onShelfChange ?? setCategory;
@@ -34,7 +35,7 @@ export default function SelectedCredentials({ showAll = false, shelf, onShelfCha
       && (year === 'all' || credentialYear(item) === year)
       && (provider === 'all' || item.provider === provider)
       && normaliseQuery(`${item.title} ${item.provider} ${item.skills.join(' ')}`).includes(text));
-    return showAll ? matches.sort((first, second) => Date.parse(second.date) - Date.parse(first.date)) : matches;
+    return showAll ? matches.sort((first, second) => credentialTimestamp(second.date) - credentialTimestamp(first.date)) : matches;
   }, [category, provider, query, showAll, year]);
   const labels = language === 'fr'
     ? { all: 'Toutes', 'data-ai': 'Data & IA', 'cyber-cloud': 'Cyber & cloud', dev: 'Développement', management: 'Gestion', library: `Explorer les ${certifications.length} certifications`, close: 'Replier la bibliothèque', search: 'Rechercher une certification', count: 'résultats' }

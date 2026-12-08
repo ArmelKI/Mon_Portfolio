@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { ArrowDownRight, ArrowRight, Flag, MoveRight, RotateCcw, UserRound } from 'lucide-react';
 import { boardShape, initialBarriers, labObjects, rateTender, scenarioTenders, tracePath } from '../../data/atelier';
 import { useLanguage } from '../../context/LanguageContext';
+import { useLocationHash } from '../../useBrowserState';
 import { projectHref } from '../../data/traversees';
 
 function Ledger({ fr }) {
@@ -158,8 +159,6 @@ function Board({ fr }) {
 }
 
 const interactions = { ledger: Ledger, notice: Notice, board: Board };
-const linkedObject = () => labObjects.find(({ slug }) => window.location.hash === `#atelier-${slug}`);
-
 function ObjectIcon({ type }) {
   return <span className={`object-illustration object-illustration--${type}`} aria-hidden="true"><i /><i /><i /></span>;
 }
@@ -167,18 +166,13 @@ function ObjectIcon({ type }) {
 export default function Workshop() {
   const { language } = useLanguage();
   const fr = language === 'fr';
-  const [object, setObject] = useState(() => linkedObject() ?? labObjects[0]);
+  const hash = useLocationHash();
+  const linkedObject = labObjects.find(({ slug }) => hash === `#atelier-${slug}`);
+  const [selection, setSelection] = useState(null);
+  const object = (selection?.hash === hash ? selection.item : null) ?? linkedObject ?? labObjects[0];
   useEffect(() => {
-    function openLinkedObject() {
-      const selected = linkedObject();
-      if (!selected) return;
-      setObject(selected);
-      document.getElementById('atelier')?.scrollIntoView();
-    }
-    if (linkedObject()) document.getElementById('atelier')?.scrollIntoView();
-    window.addEventListener('hashchange', openLinkedObject);
-    return () => window.removeEventListener('hashchange', openLinkedObject);
-  }, []);
+    if (linkedObject) document.getElementById('atelier')?.scrollIntoView();
+  }, [linkedObject]);
   const Interaction = interactions[object.id];
   return (
     <section id="atelier" className="workshop" aria-labelledby="workshop-title">
@@ -190,9 +184,9 @@ export default function Workshop() {
         <div className="workbench">
           <div className="object-shelf" role="group" aria-label={fr ? 'Objets de l’atelier' : 'Workshop objects'}>
             {labObjects.map((item) => (
-              <button key={item.id} type="button" aria-pressed={object.id === item.id} aria-controls="workshop-experiment" className={`lab-object lab-object--${item.id}`} onClick={() => {
+              <button key={item.id} id={`atelier-${item.slug}`} type="button" aria-pressed={object.id === item.id} aria-controls="workshop-experiment" className={`lab-object lab-object--${item.id}`} onClick={() => {
                 if (window.location.hash.startsWith('#atelier-')) window.history.replaceState(null, '', `#atelier-${item.slug}`);
-                setObject(item);
+                setSelection({ item, hash: window.location.hash });
               }}>
                 <ObjectIcon type={item.id} /><span><strong>{item.name}</strong><small>{item.object[language]}</small></span><ArrowDownRight className="object-arrow" aria-hidden="true" />
               </button>

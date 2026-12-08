@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { ArrowUpRight, FlaskConical, Github, Globe2, Home, Layers3, LibraryBig, Linkedin, Mail, Route } from 'lucide-react';
+import { FlaskConical, Github, Globe2, Home, Layers3, LibraryBig, Linkedin, Mail, Route } from 'lucide-react';
 import { useLanguage } from './context/LanguageContext';
 import { directNav } from './data/traversees';
 import { profile } from './data/profile';
@@ -7,9 +7,10 @@ import GuideLaunch from './components/experience/GuideLaunch';
 
 const headerIcons = [Home, Layers3, Route, FlaskConical, LibraryBig];
 
-function PortalHeader({ project }) {
+function PortalHeader({ pathname, project }) {
   const { language, setLanguage } = useLanguage();
   const fr = language === 'fr';
+  const route = pathname.replace(/\/+$/, '') + '/';
   return (
     <header className="cross-header universe-header">
       <div className="cross-header-inner">
@@ -17,10 +18,10 @@ function PortalHeader({ project }) {
         <nav className="cross-nav" aria-label={fr ? 'Navigation principale' : 'Main navigation'}>
           {directNav.map((item, index) => {
             const Icon = headerIcons[index];
-            const active = item.href === '/' ? location.pathname === '/' : location.pathname.startsWith(item.href);
+            const active = item.href === '/' ? route === '/' : route.startsWith(item.href);
             return <a href={item.href} key={item.href} aria-current={active ? 'page' : undefined}><Icon aria-hidden="true" />{item.label[language]}</a>;
           })}
-          <a href="/contact/" aria-current={location.pathname === '/contact/' ? 'page' : undefined}><Mail aria-hidden="true" />Contact</a>
+          <a href="/contact/" aria-current={route === '/contact/' ? 'page' : undefined}><Mail aria-hidden="true" />Contact</a>
         </nav>
         <div className="portal-tools">
           <GuideLaunch project={project?.slug} />
@@ -44,16 +45,17 @@ function PortalFooter() {
   </footer>;
 }
 
-export default function App({ current, Page }) {
+export default function App({ current, Page, pathname, restoreFragment = false }) {
   const { language, t } = useLanguage();
   const { kind, project } = current;
   useEffect(() => {
     if (current.redirect) history.replaceState(null, '', current.redirect);
+    if (!restoreFragment) return;
     const id = location.hash.slice(1);
     if (!id) return;
     const frame = requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView());
     return () => cancelAnimationFrame(frame);
-  }, [current]);
+  }, [current, restoreFragment]);
 
   useEffect(() => {
     const labels = language === 'fr'
@@ -66,7 +68,7 @@ export default function App({ current, Page }) {
   return (
     <div className="crossing-site universe-site" data-view={kind}>
       <a className="skip-link" href="#contenu">{t.skip}</a>
-      <PortalHeader project={project} />
+      <PortalHeader pathname={pathname} project={project} />
       <Page project={project} />
       <PortalFooter />
     </div>

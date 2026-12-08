@@ -1,8 +1,10 @@
 import { memo, useEffect, useRef, useState } from 'react';
 import { ArrowDown, ArrowDownRight, ArrowRight, ArrowUpRight, BusFront, Globe2, MapPin, Plane } from 'lucide-react';
 import { useLanguage } from '../../context/LanguageContext';
+import { useReducedMotion } from '../../useBrowserState';
 import { journeyTimeline } from '../../data/chapters';
 import { atlasStops, mapHeight, mapPoint, mapWidth, photos, places, projection, views } from '../../data/journey-atlas';
+import departureGeography from '../../data/journey-departure-geography.json';
 import './journey-room.css';
 
 const stops = atlasStops.map(stop => ({ ...journeyTimeline.find(step => step.id === stop.id), ...stop, location: places[stop.at] }));
@@ -164,8 +166,9 @@ export default function JourneyRoom({ onRead }) {
   const { index, progress } = useStoryScroll(list);
   const [overview, setOverview] = useState(false);
   const [mapOpen, setMapOpen] = useState(true);
-  const [countries, setCountries] = useState([]);
-  const [reducedMotion, setReducedMotion] = useState(() => matchMedia('(prefers-reduced-motion: reduce)').matches);
+  // Show the departure area while the complete Natural Earth atlas loads.
+  const [countries, setCountries] = useState(departureGeography);
+  const reducedMotion = useReducedMotion();
   const active = stops[index];
   const departure = stops[index - 1]?.location.name;
   useEffect(() => {
@@ -175,13 +178,6 @@ export default function JourneyRoom({ onRead }) {
     }).catch(() => { /* The stops and simplified route remain visible. */ });
     return () => { active = false; };
   }, []);
-  useEffect(() => {
-    const motionSetting = matchMedia('(prefers-reduced-motion: reduce)');
-    const update = event => setReducedMotion(event.matches);
-    motionSetting.addEventListener('change', update);
-    return () => motionSetting.removeEventListener('change', update);
-  }, []);
-
   function jumpToStop(id) {
     stopIndex.current.open = false;
     document.getElementById(`escale-${id}`)?.focus({ preventScroll: true });

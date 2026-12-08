@@ -5,6 +5,7 @@ import { certifications } from '../data/certifications';
 import { formatCredentialDate } from '../data/credential-date';
 import { credentialShelves, matchesCredentialShelf } from '../data/credential-shelves';
 import { useLanguage } from '../context/LanguageContext';
+import { useLocationSearch, useReducedMotion } from '../useBrowserState';
 import CredentialReader from '../components/experience/CredentialReader';
 import '../components/experience/library-orbit.css';
 
@@ -12,7 +13,9 @@ function CredentialOrbit({ shelf, language, onPreview, readerOpen }) {
   const fr = language === 'fr';
   const items = certifications.filter(item => matchesCredentialShelf(item, shelf.id));
   const [index, setIndex] = useState(() => Math.max(0, items.findIndex(item => item.featured)));
-  const [running, setRunning] = useState(() => !matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const reducedMotion = useReducedMotion();
+  const [playSetting, setRunning] = useState(null);
+  const running = playSetting ?? !reducedMotion;
   const [inView, setInView] = useState(false);
   const [hasFocus, setHasFocus] = useState(false);
   const [hovered, setHovered] = useState(false);
@@ -24,10 +27,7 @@ function CredentialOrbit({ shelf, language, onPreview, readerOpen }) {
   useEffect(() => {
     const observer = new IntersectionObserver(([entry]) => setInView(entry.isIntersecting), { threshold: .22 });
     observer.observe(frame.current);
-    const setting = matchMedia('(prefers-reduced-motion: reduce)');
-    function onMotionChange(event) { setRunning(!event.matches); }
-    setting.addEventListener('change', onMotionChange);
-    return () => { observer.disconnect(); setting.removeEventListener('change', onMotionChange); };
+    return () => observer.disconnect();
   }, []);
 
   useEffect(() => {
@@ -68,7 +68,7 @@ function CredentialOrbit({ shelf, language, onPreview, readerOpen }) {
         <button type="button" onClick={() => step(-1)} aria-label={fr ? 'Attestation précédente' : 'Previous credential'}><ArrowLeft size={17} aria-hidden="true" /></button>
         <span>{index + 1} / {items.length}</span>
         <button type="button" onClick={() => step(1)} aria-label={fr ? 'Attestation suivante' : 'Next credential'}><ArrowRight size={17} aria-hidden="true" /></button>
-        <button type="button" onClick={() => setRunning(value => !value)} aria-pressed={running}
+        <button type="button" onClick={() => setRunning(!running)} aria-pressed={running}
           aria-label={fr ? 'Défilement automatique' : 'Automatic slideshow'}>{running ? <Pause size={17} aria-hidden="true" /> : <Play size={17} aria-hidden="true" />}</button>
       </div>
     </div>
@@ -80,10 +80,9 @@ export default function LibraryRoom() {
   const fr = language === 'fr';
   const [orbitShelf, setOrbitShelf] = useState(credentialShelves[0].id);
   const [catalogShelf, setCatalogShelf] = useState('all');
-  const [credential, setCredential] = useState(() => {
-    const id = new URLSearchParams(location.search).get('attestation');
-    return certifications.find(item => String(item.id) === id) ?? null;
-  });
+  const id = new URLSearchParams(useLocationSearch()).get('attestation');
+  const [selection, setCredential] = useState(undefined);
+  const credential = selection === undefined ? certifications.find(item => String(item.id) === id) ?? null : selection;
   const chosen = credentialShelves.find(item => item.id === orbitShelf);
 
   function closeReader() {

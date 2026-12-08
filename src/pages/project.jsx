@@ -5,6 +5,7 @@ import { profile } from '../data/profile';
 import { hasProjectStage } from '../data/project-compositions';
 import { caseStoryFor } from '../data/case-stories';
 import { useLanguage } from '../context/LanguageContext';
+import { useLocationHash } from '../useBrowserState';
 import CaseGallery from '../components/experience/CaseGallery';
 import CaseNarrative from '../components/experience/CaseNarrative';
 import CaseOpening from '../components/experience/CaseOpening';
@@ -39,13 +40,14 @@ function CaseSystem({ project, language }) {
 
 export default function CasePage({ project }) {
   const { language, t } = useLanguage();
+  const hash = useLocationHash();
   const fr = language === 'fr';
   const notes = [[t.projects.problem, project.problem], [t.projects.built, project.built], [t.projects.challenge, project.challenge], [t.projects.result, project.result], [t.projects.state, project.limitations]].filter(([, value]) => value);
   const images = [project.media, ...(project.gallery ?? [])].filter(Boolean);
   const hasOpening = Boolean(caseStoryFor(project.slug));
   const stage = !hasOpening && hasProjectStage(project);
   const actions = <CaseActions project={project} language={language} copy={t.projects}
-    showDemo={!hasOpening || project.slug === 'axinafa-ai'} showVideo={!hasOpening} />;
+    showDemo={!hasOpening || ['axinafa-ai', 'axiane-academy'].includes(project.slug)} showVideo={!hasOpening} />;
   const gallery = images.length > 1
     ? <CaseGallery key={project.slug} images={images} label={projectName(project, language)} language={language} />
     : !stage && project.media && <figure className={`case-image case-image--${project.slug}`}><ProjectThumbnail project={project} language={language} />{project.media.caption && <figcaption>{getText(project.media.caption, language)}</figcaption>}</figure>;
@@ -64,7 +66,7 @@ export default function CasePage({ project }) {
       <div className="terrain-shell case-file">
         {hasOpening ? <>
           <CaseNarrative project={project} language={language} actions={actions} gallery={gallery} video={video} />
-          <details className="case-story-technical" id="architecture" open={location.hash === '#architecture' || undefined}>
+          <details className="case-story-technical" id="architecture" open={hash === '#architecture' || undefined}>
             <summary>{fr ? 'Consulter les détails techniques' : 'Read the technical details'}</summary>
             {system}
             {project.challenge && <p className="story-evidence-note">{getText(project.challenge, language)}</p>}

@@ -3,6 +3,7 @@ import { ArrowUpRight, Search } from 'lucide-react';
 import { editorial, orderedProjects, projectHref, projectName, themes } from '../data/traversees';
 import { getText } from '../data/projects';
 import { useLanguage } from '../context/LanguageContext';
+import { useLocationSearch } from '../useBrowserState';
 import ProjectReel from '../components/experience/ProjectReel';
 import ProjectThumbnail from '../components/experience/ProjectThumbnail';
 import '../components/experience/motion-rooms.css';
@@ -12,12 +13,13 @@ const normalize = (value) => value.toLocaleLowerCase().normalize('NFD').replace(
 export default function ProjectsPage() {
   const { language } = useLanguage();
   const fr = language === 'fr';
-  const [chapter, setChapter] = useState(() => {
-    const filter = new URLSearchParams(location.search).get('filtre');
-    return filter && (Object.hasOwn(editorial, filter) || Object.hasOwn(themes, filter)) ? filter : 'all';
-  });
+  const params = new URLSearchParams(useLocationSearch());
+  const filter = params.get('filtre');
+  const [selectedChapter, setChapter] = useState(null);
+  const chapter = selectedChapter ?? (Object.hasOwn(editorial, filter) || Object.hasOwn(themes, filter) ? filter : 'all');
   const [search, setSearch] = useState('');
-  const [withDemo, setWithDemo] = useState(() => new URLSearchParams(location.search).get('demo') === '1');
+  const [selectedDemo, setWithDemo] = useState(null);
+  const withDemo = selectedDemo ?? (params.get('demo') === '1');
   const groups = { ...editorial, ...themes };
   const cleanSearch = normalize(search.trim());
   const matches = orderedProjects.filter(project => (chapter === 'all' || groups[chapter].slugs.includes(project.slug))

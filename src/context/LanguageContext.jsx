@@ -1,23 +1,46 @@
-import { createContext, useContext, useEffect, useMemo, useState } from 'react';
+import { createContext, useCallback, useContext, useEffect, useMemo, useState, useSyncExternalStore } from 'react';
 import { siteCopy } from '../data/profile';
 
 const LanguageContext = createContext(null);
+const defaultLanguage = () => 'fr';
+const subscribeToLanguage = (update) => {
+  window.addEventListener('languagechange', update);
+  window.addEventListener('storage', update);
+  return () => {
+    window.removeEventListener('languagechange', update);
+    window.removeEventListener('storage', update);
+  };
+};
 
 const getInitialLanguage = () => {
-  const stored = window.localStorage.getItem('portfolio_lang');
-  if (stored === 'fr' || stored === 'en') return stored;
+  try {
+    const stored = window.localStorage.getItem('portfolio_lang');
+    if (stored === 'fr' || stored === 'en') return stored;
+  } catch {
+    // The browser language is usable even when storage is disabled.
+  }
   return window.navigator.language?.toLowerCase().startsWith('fr') ? 'fr' : 'en';
 };
 
 export function LanguageProvider({ children }) {
-  const [language, setLanguage] = useState(getInitialLanguage);
+  const preference = useSyncExternalStore(subscribeToLanguage, getInitialLanguage, defaultLanguage);
+  const [selected, setSelected] = useState(null);
+  const language = selected ?? preference;
 
   useEffect(() => {
-    window.localStorage.setItem('portfolio_lang', language);
     document.documentElement.lang = language;
   }, [language]);
 
-  const value = useMemo(() => ({ language, setLanguage, t: siteCopy[language] }), [language]);
+  const setLanguage = useCallback((value) => {
+    setSelected(value);
+    try {
+      window.localStorage.setItem('portfolio_lang', value);
+    } catch {
+      // The preference still applies to this page.
+    }
+  }, []);
+
+  const value = useMemo(() => ({ language, setLanguage, t: siteCopy[language] }), [language, setLanguage]);
   return <LanguageContext.Provider value={value}>{children}</LanguageContext.Provider>;
 }
 

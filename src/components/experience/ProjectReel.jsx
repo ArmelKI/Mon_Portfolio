@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, Pause, Play } from 'lucide-react';
 import { orderedProjects, projectHref, projectName } from '../../data/traversees';
 import { getText } from '../../data/projects';
+import { useReducedMotion } from '../../useBrowserState';
 import ProjectStage from './ProjectStage';
 
 const reel = ['axinafa-ai', 'ankata', 'axiane-cabinets', 'axiane-academy', 'civilisation']
@@ -10,7 +11,9 @@ const reel = ['axinafa-ai', 'ankata', 'axiane-cabinets', 'axiane-academy', 'civi
 export default function ProjectReel({ language }) {
   const fr = language === 'fr';
   const [index, setIndex] = useState(0);
-  const [running, setRunning] = useState(() => !matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const reducedMotion = useReducedMotion();
+  const [playSetting, setRunning] = useState(null);
+  const running = playSetting ?? !reducedMotion;
   const [inView, setInView] = useState(false);
   const [pausedByInteraction, setPausedByInteraction] = useState(false);
   const section = useRef(null);
@@ -21,10 +24,7 @@ export default function ProjectReel({ language }) {
   useEffect(() => {
     const observer = new IntersectionObserver(([entry]) => setInView(entry.isIntersecting), { threshold: .22 });
     observer.observe(section.current);
-    const setting = matchMedia('(prefers-reduced-motion: reduce)');
-    const onMotionChange = event => setRunning(!event.matches);
-    setting.addEventListener('change', onMotionChange);
-    return () => { observer.disconnect(); setting.removeEventListener('change', onMotionChange); };
+    return () => observer.disconnect();
   }, []);
 
   useEffect(() => {
@@ -67,7 +67,7 @@ export default function ProjectReel({ language }) {
         <button type="button" onClick={() => select(index - 1)} aria-label={fr ? 'Projet précédent' : 'Previous project'}><ArrowLeft size={17} aria-hidden="true" /></button>
         <span aria-live={playing ? 'off' : 'polite'}>{index + 1} / {reel.length}</span>
         <button type="button" onClick={() => select(index + 1)} aria-label={fr ? 'Projet suivant' : 'Next project'}><ArrowRight size={17} aria-hidden="true" /></button>
-        <button type="button" onClick={() => setRunning(value => !value)} aria-pressed={running}
+        <button type="button" onClick={() => setRunning(!running)} aria-pressed={running}
           aria-label={fr ? 'Défilement automatique' : 'Automatic slideshow'}>{running ? <Pause size={17} aria-hidden="true" /> : <Play size={17} aria-hidden="true" />}</button>
       </div>
     </div>
