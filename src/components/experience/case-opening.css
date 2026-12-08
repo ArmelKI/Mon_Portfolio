@@ -39,6 +39,7 @@
 .kanban-status { display: flex; align-items: center; gap: .3rem; }
 .kanban-desk .case-opening-action { justify-self: start; color: #fff1e0; background: #4a3363; }
 .kanban-desk .case-opening-action:hover { background: #69477f; }
+.kanban-links { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .85rem; }
 .sales-opening { color: #f4efd6; background: #243328; padding: clamp(1.05rem,4vw,3.6rem); }
 .sales-opening h1 { color: #dce8b6; }
 .sales-heading p:last-of-type { max-width: 66ch; }

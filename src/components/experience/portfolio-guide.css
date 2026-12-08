@@ -49,8 +49,8 @@
 .guide-answer-links { display: grid; margin: .32rem 0 0; padding: 0; list-style: none; }
 .guide-answer-links a { display: flex; width: fit-content; min-height: 2.75rem; align-items: center; gap: .35rem; text-decoration: underline; text-underline-offset: .2rem; font-weight: 685; font-size: .82rem; }
 @media (max-width: 550px) {
-  .guide-launch { justify-content: center; padding: .45rem; }
-  .guide-launch span { display: none; }
+  .guide-launch { justify-content: center; gap: .28rem; padding: .36rem .48rem; font-size: .72rem; }
+  .guide-launch svg { width: .98rem; height: .98rem; flex: none; }
   .portfolio-guide { inset: auto .4rem max(.4rem, env(safe-area-inset-bottom)) .4rem; width: auto; }
 }
 @media (prefers-reduced-motion: no-preference) {

@@ -15,9 +15,11 @@
 .universe-brand strong { font: 670 .88rem/1.1 system-ui,sans-serif; }
 .universe-brand small { display: block; color: var(--ice); font-size: .62rem; font-weight: 450; margin-top: .18rem; }
 .universe-header .cross-nav { gap: .18rem; }
-.universe-header .cross-nav a { color: var(--ice); padding: .36rem .62rem; gap: .37rem; border: 1px solid transparent; border-radius: 99px; white-space: nowrap; font-size: .79rem; }
+.universe-header .cross-nav a { position: relative; isolation: isolate; color: var(--ice); padding: .36rem .62rem; gap: .37rem; border: 1px solid transparent; border-radius: 99px; white-space: nowrap; font-size: .79rem; }
 .universe-header .cross-nav a:hover { color: #fff; background: #f2e9ff10; text-decoration: none; }
-.universe-header .cross-nav a[aria-current] { color: #fff; text-decoration: none; background: linear-gradient(170deg,#362560,#4a268d); border-color: #a785f981; box-shadow: inset 0 0 .75rem #a07aff4a; }
+.universe-header .cross-nav a[aria-current] { color: #fff; text-decoration: none; }
+.universe-header .cross-nav a[aria-current]::before { content: ''; position: absolute; inset: -1px; z-index: -1; border: 1px solid #a785f981; border-radius: inherit; background: linear-gradient(170deg,#362560,#4a268d); box-shadow: inset 0 0 .75rem #a07aff4a; }
+.cross-nav-short { display: none; }
 .universe-header .cross-language { display: flex; align-items: center; gap: .3rem; padding: 0 .6rem; color: #fff; border-color: var(--line); }
 .universe-header :focus-visible { outline-color: var(--violet); }
 .universe-site[data-view=home], .universe-site[data-view=world] { --ink-cross: #f0eeff; --guide: #c0c6e0; --rust: #c8a9ff; --rule: #a191ca4d; --body-cross: #101323; }
@@ -147,7 +149,7 @@
 @media (max-width: 920px) {
   .scenic-plate--lab .scenic-pin { display: none; }
   .universe-header .cross-header-inner { grid-template-columns: 1fr auto; gap: .1rem .7rem; padding-block: .35rem; }
-  .universe-header .cross-nav { grid-row: 2; grid-column: 1/-1; justify-content: flex-start; overflow: auto; padding: .2rem 0; }
+  .universe-header .cross-nav { grid-row: 2; grid-column: 1/-1; justify-content: space-between; flex-wrap: wrap; padding: .2rem 0; }
   .universe-header .cross-language { justify-self: end; }
 }
 @media (min-width: 701px) and (max-width: 1120px) {
@@ -319,12 +321,42 @@
 }
 
 @media (max-width: 550px) {
-  .universe-header .cross-nav { justify-content: space-between; gap: 0; }
-  .universe-header .cross-nav a { padding-inline: clamp(.19rem, .8vw, .33rem); font-size: clamp(.65rem, 2.78vw, .73rem); }
+  .universe-header .cross-header-inner { display: flex; flex-wrap: wrap; column-gap: .4rem; }
+  .universe-header .universe-brand { flex: 1 1 8rem; min-width: 0; white-space: normal; overflow-wrap: anywhere; }
+  .universe-header .portal-tools { margin-inline-start: auto; }
+  .universe-header .cross-nav {
+    flex: 1 0 100%;
+    order: 1;
+    align-items: stretch;
+    gap: .18rem 0;
+    border-top: 1px solid #b9a2ff30;
+    padding-block: .28rem 0;
+  }
+  .universe-header .cross-nav a {
+    flex: 1 0 auto;
+    flex-direction: column;
+    justify-content: center;
+    min-width: max(44px, 2.75rem);
+    max-width: 100%;
+    min-height: max(44px, 3rem);
+    padding: .31rem .23rem;
+    gap: .23rem;
+    border-radius: .62rem;
+    font-size: .69rem;
+    line-height: 1.15;
+    text-align: center;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .universe-header .cross-nav a svg { display: block; width: 1rem; height: 1rem; }
+  .universe-header .cross-nav a:focus-visible { outline-offset: -2px; }
+  .cross-nav-full { display: none; }
+  .cross-nav-short { display: inline; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
   @view-transition { navigation: auto; }
+  .universe-header .cross-nav a[aria-current]::before { view-transition-name: portfolio-current-section; }
   ::view-transition-old(root) { animation: .17s ease-out both page-out; }
   ::view-transition-new(root) { animation: .34s cubic-bezier(.2,.65,.25,1) both page-in; }
   @keyframes page-out { to { opacity: 0; } }

@@ -121,14 +121,17 @@
   .portfolio-cover { --cover-wrap: 5.5vw; }
   .cover-opening, .cover-project-inner { grid-template-columns: minmax(0, 1fr); }
   .cover-opening { padding-top: 1.7rem; gap: .75rem; }
-  .cover-copy h1 { font-size: clamp(4.6rem, 17vw, 7rem); margin-block: .4rem .8rem; }
+  .cover-copy h1 { font-size: clamp(4.6rem, 17vw, 7rem); margin-block: .4rem .8rem; white-space: normal; overflow-wrap: anywhere; }
   .cover-lede { font-size: .98rem; }
   .cover-actions { gap: .25rem 1rem; margin-top: 1rem; }
   .cover-person { width: min(100%, 27rem); margin-inline: auto; justify-self: center; aspect-ratio: 1.4; box-shadow: .45rem .45rem 0 #11152570; }
-  .cover-route a { font-size: .73rem; }
+  .cover-route a { font-size: .73rem; overflow-wrap: anywhere; }
   .cover-route a svg { display: none; }
   .cover-project-inner { gap: 1.05rem; }
+  .cover-project-label { max-width: calc(var(--cover-bobo) * 2 - .7rem); justify-content: center; flex-wrap: wrap; gap: .12rem .38rem; text-align: center; white-space: normal; }
   .cover-project-copy { padding-top: 0; }
+  .portfolio-cover :is(.cover-project h2, .cover-collection h2, .cover-actions a) { max-width: 100%; overflow-wrap: anywhere; }
+  .cover-proof-controls { flex-wrap: wrap; }
   .cover-screens { width: min(100%, 25rem); margin-inline: auto; padding: 1.2rem .55rem .65rem; }
   .cover-project-grid { grid-template-columns: minmax(0,1fr); gap: 1.3rem; }
 }

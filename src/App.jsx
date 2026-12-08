@@ -6,7 +6,7 @@ import { profile } from './data/profile';
 import GuideLaunch from './components/experience/GuideLaunch';
 import { useClientReady } from './useBrowserState';
 
-const headerIcons = [Home, Layers3, Route, FlaskConical, LibraryBig];
+const headerIcons = [Home, Layers3, Route, FlaskConical, LibraryBig, Mail];
 
 function PortalHeader({ pathname, project }) {
   const { language, setLanguage } = useLanguage();
@@ -20,10 +20,14 @@ function PortalHeader({ pathname, project }) {
         <nav className="cross-nav" aria-label={fr ? 'Navigation principale' : 'Main navigation'}>
           {directNav.map((item, index) => {
             const Icon = headerIcons[index];
-            const active = item.href === '/' ? route === '/' : route.startsWith(item.href);
-            return <a href={item.href} key={item.href} aria-current={active ? 'page' : undefined}><Icon aria-hidden="true" />{item.label[language]}</a>;
+            const active = route === item.href ? 'page' : item.href !== '/' && route.startsWith(item.href) ? 'location' : undefined;
+            const label = item.label[language];
+            return <a href={item.href} key={item.href} aria-current={active} aria-label={item.shortLabel ? label : undefined}>
+              <Icon aria-hidden="true" />
+              <span className={item.shortLabel ? 'cross-nav-full' : undefined}>{label}</span>
+              {item.shortLabel && <span className="cross-nav-short" aria-hidden="true">{item.shortLabel[language]}</span>}
+            </a>;
           })}
-          <a href="/contact/" aria-current={route === '/contact/' ? 'page' : undefined}><Mail aria-hidden="true" />Contact</a>
         </nav>
         <div className="portal-tools">
           <GuideLaunch project={project?.slug} />
