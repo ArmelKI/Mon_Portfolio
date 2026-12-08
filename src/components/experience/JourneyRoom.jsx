@@ -5,6 +5,7 @@ import { useClientReady, useReducedMotion } from '../../useBrowserState';
 import { journeyTimeline } from '../../data/chapters';
 import { atlasStops, fieldNotes, mapHeight, mapPoint, mapWidth, photos, places, projection, views } from '../../data/journey-atlas';
 import departureGeography from '../../data/journey-departure-geography.json';
+import ChibaNotebook from './ChibaNotebook';
 import './journey-room.css';
 
 const stops = atlasStops.map(stop => ({ ...journeyTimeline.find(step => step.id === stop.id), ...stop, location: places[stop.at] }));
@@ -198,11 +199,12 @@ function Atlas({ index, progress, overview, reducedMotion, countries, compact })
   </svg>;
 }
 
-function StopPhoto({ photo }) {
-  const { name, width, height, author, license, source } = photos[photo];
-  return <figure className="journey-photo">
-    <img src={`/assets/images/journey/${photo}.webp`} alt={name} width={width} height={height} loading="lazy" decoding="async" />
-    <figcaption>{name} <span>· <a href={source}>{author}</a> · <a href={`https://creativecommons.org/licenses/by-sa/${license}/`}>CC BY-SA {license}</a></span></figcaption>
+function StopPhoto({ photo, language }) {
+  const { name, title, preserveFrame, width, height, author, license, source } = photos[photo];
+  const caption = title?.[language] ?? name;
+  return <figure className="journey-photo" data-full-frame={preserveFrame}>
+    <img src={`/assets/images/journey/${photo}.webp`} alt={caption} width={width} height={height} loading="lazy" decoding="async" />
+    <figcaption>{caption} <span>· <a href={source}>{author}</a> · <a href={`https://creativecommons.org/licenses/by-sa/${license}/`}>CC BY-SA {license}</a></span></figcaption>
   </figure>;
 }
 
@@ -308,7 +310,10 @@ export default function JourneyRoom({ onRead }) {
                 {departure ? <><span>{departure}</span><ArrowRight size={14} aria-hidden="true" /><strong>{active.location.name}</strong></>
                   : <span>{fr ? 'Burkina Faso · Départ du récit' : 'Burkina Faso · The journey begins'}</span>}
               </p>
-              <div className="journey-map-credits"><a href="https://www.naturalearthdata.com/">Natural Earth</a><a href="https://www.geonames.org/">GeoNames</a></div>
+              <div className="journey-map-credits">
+                <a href="https://www.naturalearthdata.com/">Natural Earth</a><a href="https://www.geonames.org/">GeoNames</a>
+                <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>
+              </div>
             </div>
             <button type="button" className="journey-map-overview" aria-pressed={overview} disabled={!ready} onClick={() => setOverview(value => !value)}><Globe2 size={16} aria-hidden="true" />{fr ? 'Vue d’ensemble' : 'Overview'}</button>
           </div>
@@ -320,9 +325,10 @@ export default function JourneyRoom({ onRead }) {
             <p className="journey-stop-location"><MapPin size={16} aria-hidden="true" />{stop.location.name} <span>{stop.period[language]}</span></p>
             <h2>{stop.title[language]}</h2>
           </header>
-          {stop.photo && <StopPhoto photo={stop.photo} />}
           <p>{stop.summary[language]}</p>
+          {stop.photo && <StopPhoto photo={stop.photo} language={language} />}
           {fieldNotes[stop.id] && <FieldNote note={fieldNotes[stop.id]} language={language} />}
+          {stop.id === 'imo-2023' && <ChibaNotebook language={language} />}
           <div className="journey-stop-links">
             <a className="journey-stop-more" href={`#${stop.id}`} onClick={() => onRead(stop.id)}>{fr ? 'Lire cette étape' : 'Read this milestone'} <ArrowUpRight size={16} aria-hidden="true" /></a>
           </div>

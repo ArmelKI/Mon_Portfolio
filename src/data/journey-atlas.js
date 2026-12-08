@@ -1,13 +1,14 @@
 import { imoDelegationPhoto, imoRecord } from './journey-evidence.js';
 
-// Populated-place coordinates from GeoNames. The lines show the order of the stories.
+// GeoNames city centres, with venues from OpenStreetMap ways 374815914 and 230416428.
+// The lines show the order of the stories.
 export const places = {
   toussiana: { name: 'Toussiana', lat: 10.83333, lon: -4.61667, region: 'bf', dx: -10, dy: 17 },
   bobo: { name: 'Bobo-Dioulasso', lat: 11.18064, lon: -4.29489, region: 'bf', dx: 7, dy: -9 },
   hounde: { name: 'Houndé', lat: 11.5, lon: -3.51667, region: 'bf', dx: 7, dy: -9 },
   ouaga: { name: 'Ouagadougou', lat: 12.36566, lon: -1.53388, region: 'bf', dx: -8, dy: -9 },
-  chiba: { name: 'Chiba', lat: 35.6, lon: 140.11667, region: 'jp', dx: -8, dy: 17 },
-  nancy: { name: 'Nancy', lat: 48.68439, lon: 6.18496, region: 'fr', dx: -8, dy: -9 },
+  chiba: { name: 'Chiba', lat: 35.64704, lon: 140.03423, region: 'jp', dx: -8, dy: 17 },
+  nancy: { name: 'Villers-lès-Nancy', lat: 48.66882, lon: 6.15542, region: 'fr', dx: -8, dy: -9 },
   schiltigheim: { name: 'Schiltigheim', lat: 48.60749, lon: 7.74931, region: 'fr', dx: 8, dy: 17 },
 };
 
@@ -19,7 +20,7 @@ export const views = {
 };
 
 export const atlasStops = [
-  { id: 'toussiana', at: 'toussiana', title: { fr: 'Mes années d’internat', en: 'My boarding-school years' } },
+  { id: 'toussiana', at: 'toussiana', title: { fr: 'Mes années d’internat', en: 'My boarding-school years' }, photo: 'toussiana' },
   { id: 'hounde-prevention', at: 'hounde', title: { fr: 'Auprès des familles', en: 'Working with families' } },
   { id: 'lycee-scientifique', at: 'bobo', title: { fr: 'Au lycée scientifique', en: 'At the science high school' }, photo: 'bobo' },
   { id: 'imo-2023', at: 'chiba', title: { fr: 'Le Burkina Faso à l’IMO', en: 'Burkina Faso at the IMO' }, photo: 'chiba' },
@@ -34,6 +35,12 @@ export const atlasStops = [
 ];
 
 export const photos = {
+  toussiana: {
+    width: 1000, height: 748, preserveFrame: true,
+    title: { fr: 'Un taxi-brousse à Toussiana, 2011', en: 'A bush taxi in Toussiana, 2011' },
+    author: 'Le Cacheux Bruno', license: '4.0',
+    source: 'https://commons.wikimedia.org/wiki/File:P1130001_Taxi_brousse_%C3%A0_Toussiana.jpg',
+  },
   bobo: { width: 1080, height: 810, name: 'Mosquée de Dioulasso-bâ, 2022', author: 'EKokou', license: '4.0',
     source: 'https://commons.wikimedia.org/wiki/File:Mosqu%C3%A9e_de_Dioulasso-b%C3%A2.jpg' },
   chiba: { width: 800, height: 450, name: 'Makuhari Messe, Chiba, 2011', author: '三人日', license: '3.0',
@@ -41,6 +48,17 @@ export const photos = {
 };
 
 export const fieldNotes = {
+  toussiana: {
+    label: { fr: '2016 · L’entrée au collège', en: '2016 · Starting secondary school' },
+    detail: {
+      fr: 'Au Collège moderne privé de Toussiana, l’internat rythme mes semaines. Je deviens délégué de promotion et je découvre le scoutisme et le secourisme.',
+      en: 'Boarding school sets the rhythm of my weeks at Collège moderne privé de Toussiana. I become a class representative and take up scouting and first aid.',
+    },
+    links: [
+      { href: 'https://www.educationcatholiquebf.org/index.php/component/k2/item/126-college-moderne-prive-de-toussiana',
+        label: { fr: 'Fiche du collège', en: 'School directory entry' } },
+    ],
+  },
   'imo-2023': {
     label: { fr: '8–9 juillet 2023 · Les épreuves', en: '8–9 July 2023 · The contest' },
     detail: {
@@ -57,6 +75,17 @@ export const fieldNotes = {
     },
     links: [
       { href: 'https://10000codeurs.com/evenements/bobo-dioulasso', label: { fr: 'Programme du forum', en: 'Forum programme' } },
+    ],
+  },
+  'telecom-nancy': {
+    label: { fr: '2025 · Un nouveau campus', en: '2025 · A new campus' },
+    detail: {
+      fr: 'L’école se trouve sur le campus des Aiguillettes, à Villers-lès-Nancy. Sa galerie donne à voir les salles, le parvis et les associations étudiantes.',
+      en: 'The school is on the Aiguillettes campus in Villers-lès-Nancy. Its gallery shows the classrooms, the forecourt and the student societies.',
+    },
+    links: [
+      { href: 'https://telecomnancy.univ-lorraine.fr/lecole/mediatheque/galerie-photos/',
+        label: { fr: 'Voir le campus et la rentrée 2025', en: 'See the campus and the 2025 intake' } },
     ],
   },
 };

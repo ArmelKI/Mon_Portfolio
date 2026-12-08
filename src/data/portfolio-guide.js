@@ -247,9 +247,10 @@ function milestoneAnswer(step, language, intent = 'overview') {
   const location = stop && link(`/parcours/#escale-${step.id}`, word(`Voir ${places[stop.at].name} sur la carte`, `See ${places[stop.at].name} on the map`));
   const evidence = fieldNotes[step.id]?.links ?? [];
   const sources = [...evidence, ...(step.links?.slice(0, 1) ?? [])];
+  const exercise = step.id === 'imo-2023' && link('/parcours/#carnet-chiba', word('Essayer le problème de Chiba', 'Try the Chiba problem'));
   const links = intent === 'map' ? [location, source, ...sources]
     : intent === 'evidence' ? [...sources, location, source]
-      : [source, location, ...sources];
+      : [source, location, exercise, ...sources];
   return { title, text: `${date}. ${getText(step.detail ?? step.summary, language)}`,
     links: uniqueLinks(links), subject: { kind: 'milestone', id: step.id },
     followUps: [stop && intent !== 'map' && word('Sur la carte', 'On the map'), sources.length > 0 && intent !== 'evidence' && word('Sources', 'Sources')].filter(Boolean) };
@@ -264,7 +265,7 @@ function honoursAnswer(language) {
       link('/parcours/#mathematiques', word('Lire le récit des olympiades', 'Read about the Olympiads')),
       link('/bibliotheque/#archives-parcours', word('Ouvrir les archives du parcours', 'Open the journey archives')),
       imo.links[0],
-      link('/parcours/#escale-imo-2023', word('Rejoindre Chiba sur la carte', 'Find Chiba on the map')),
+      link('/parcours/#carnet-chiba', word('Essayer le problème de Chiba', 'Try the Chiba problem')),
     ],
   };
 }
