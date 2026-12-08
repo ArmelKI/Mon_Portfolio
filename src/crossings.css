@@ -273,9 +273,10 @@
 .case-captures-counter { min-width: 3.2rem; text-align: center; font-size: .82rem; font-variant-numeric: tabular-nums; }
 .case-captures-track {
   position: relative; display: flex; margin: 0; padding: 0; list-style: none;
-  overflow: auto hidden; overscroll-behavior-x: contain; scroll-snap-type: x mandatory;
+  overflow: auto hidden; overscroll-behavior-x: contain;
   scrollbar-color: #a4b3ce #101728;
 }
+.case-captures-track[data-interactive] { scroll-snap-type: x mandatory; }
 .case-captures-track li { flex: 0 0 100%; min-width: 0; scroll-snap-align: start; }
 .case-captures-track img { width: 100%; height: clamp(17rem, 55vh, 36rem); display: block; object-fit: contain; background: #101728; }
 .case-captures-track figcaption { min-height: 3.4rem; display: flex; align-items: center; padding: .5rem .3rem; color: #e0e5f0; font-size: .84rem; }

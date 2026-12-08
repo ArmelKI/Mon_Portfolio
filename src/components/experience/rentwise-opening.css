@@ -1,0 +1,56 @@
+.rentwise-opening { --rent-ink: #172044; --rent-paper: #faf4e5; --rent-edge: #8c9bbb; color: var(--rent-paper); background: var(--rent-ink); border: 1px solid var(--rent-edge); }
+.rentwise-heading { display: grid; grid-template-columns: minmax(0,1.5fr) minmax(0,.8fr); gap: 1rem 2rem; align-items: end; padding: clamp(1.05rem,3.8vw,3.5rem); }
+.rentwise-heading .case-opening-label { color: #b7c8f2; }
+.rentwise-heading h1 { font-size: clamp(2.85rem,7.3vw,7.4rem); line-height: .91; margin-block: .32rem 0; text-wrap: balance; }
+.rentwise-heading > div:last-child > p { max-width: 39ch; color: #ecedf6; }
+.rentwise-link { display: inline-flex; gap: .42rem; align-items: center; min-height: 2.75rem; text-decoration: underline; text-underline-offset: .27em; font-weight: 720; font-size: .85rem; }
+.rentwise-link svg { flex: 0 0 auto; }
+.rentwise-opening :focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.rentwise-spread { display: grid; grid-template-columns: minmax(0,1.6fr) minmax(14rem,1fr); scroll-margin-top: 5rem; border-top: 1px solid var(--rent-edge); }
+.rentwise-chart, .rentwise-receipt { min-width: 0; padding: clamp(.85rem,2.7vw,2.6rem); }
+.rentwise-chart { --bar-height: clamp(8.5rem,24vw,17rem); background: #e2e8fa; color: var(--rent-ink); }
+.rentwise-spread h2 { font: 400 clamp(1.75rem,4vw,3.2rem)/1 var(--display-cross); }
+.rentwise-legend { display: flex; flex-wrap: wrap; column-gap: .85rem; row-gap: .25rem; margin-block: .55rem 1rem; font-size: .78rem; }
+.rentwise-legend li { display: flex; align-items: center; gap: .3rem; }
+.rentwise-legend li span { width: .75rem; height: .75rem; border: 1px solid #263d75; }
+.rentwise-plot { display: grid; grid-template-columns: auto minmax(0,1fr); gap: .4rem; margin-top: .3rem; }
+.rentwise-axis { height: var(--bar-height); display: grid; grid-template-rows: 1fr 1fr 0; font-size: clamp(.62rem,1.3vw,.76rem); font-weight: 650; line-height: 1; text-align: end; }
+.rentwise-axis span { transform: translateY(-.5em); }
+.rentwise-months { display: grid; grid-template-columns: repeat(6,minmax(0,1fr)); isolation: isolate; position: relative; }
+.rentwise-months::before { content: ''; pointer-events: none; position: absolute; z-index: -1; inset: 0 0 auto; height: calc(var(--bar-height) + 1px); border-block: 1px solid #8795b7; background: linear-gradient(transparent calc(50% - .5px), #8795b7 calc(50% - .5px) calc(50% + .5px), transparent calc(50% + .5px)); }
+.rentwise-month { min-width: 0; display: grid; grid-template-rows: var(--bar-height) minmax(2.75rem,auto); text-align: center; }
+.rentwise-bars { display: flex; align-items: flex-end; justify-content: center; gap: max(2px,6%); }
+.rentwise-bar { display: block; width: 29%; max-width: 2.2rem; transform-origin: bottom; }
+.rentwise-bar--result { background: #314a88; }
+.rentwise-bar--cash { background: repeating-linear-gradient(138deg,#354d88 0 1px,#b6c4e9 1px 5px); }
+.rentwise-month-text { align-content: center; padding-inline: .04rem; font-size: clamp(.62rem,1.45vw,.83rem); font-weight: 680; }
+.rentwise-month[aria-pressed=true] { background: #ccd7f5; }
+.rentwise-month[aria-pressed=true] .rentwise-month-text { color: #f9f4e9; background: #263d75; }
+.rentwise-month:enabled:hover .rentwise-month-text { text-decoration: underline; text-underline-offset: .22em; }
+.rentwise-source { margin-top: .5rem; font-size: .76rem; }
+.rentwise-receipt { background: var(--rent-paper); color: var(--rent-ink); border-inline-start: 1px solid var(--rent-edge); }
+.rentwise-receipt h2 { text-transform: capitalize; }
+.rentwise-formulas { margin-top: .45rem; }
+.rentwise-formulas > div { display: grid; align-items: baseline; gap: .3rem .6rem; padding-block: .54rem; border-top: 1px solid #aeb8d0; }
+.rentwise-formulas dt { font-weight: 730; font-size: .89rem; }
+.rentwise-formulas dd { display: grid; grid-template-columns: auto 1fr; gap: .05rem .7rem; margin: 0; align-items: baseline; }
+.rentwise-formulas dd strong { font: 400 clamp(1.7rem,3.5vw,2.9rem)/.98 var(--display-cross); grid-row: span 2; }
+.rentwise-formulas dd span { font-size: .77rem; }
+.rentwise-gap { display: flex; flex-wrap: wrap; gap: .2rem .7rem; align-items: baseline; justify-content: space-between; padding-block: .45rem; border-block: 1px solid #aeb8d0; font-size: .84rem; }
+.rentwise-gap strong { font-size: 1.21rem; font-variant-numeric: tabular-nums; }
+.rentwise-receipt > .rentwise-link { margin-top: .2rem; }
+.rentwise-narrative { display: grid; grid-template-columns: minmax(0,.8fr) minmax(0,1.2fr); gap: clamp(1rem,4vw,3rem); }
+.rentwise-narrative .story-steps { border-top: 1px solid #aeb8d0; }
+.rentwise-narrative .story-steps li { display: flex; align-items: start; gap: .65rem; padding-block: .62rem; border-bottom: 1px solid #aeb8d0; }
+@media (min-width: 870px) { .rentwise-months .rentwise-month { min-width: 2.75rem; } }
+@media (max-width: 760px) {
+  .rentwise-heading, .rentwise-spread, .rentwise-narrative { grid-template-columns: minmax(0,1fr); }
+  .rentwise-heading { gap: .65rem; }
+  .rentwise-heading h1 { font-size: clamp(2.2rem,7.5vw,4.2rem); text-wrap: balance; }
+  .rentwise-receipt { border-inline-start: 0; border-top: 1px solid var(--rent-edge); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .rentwise-bar { animation: rentwise-rise .55s cubic-bezier(.16,.7,.25,1) both; }
+  .rentwise-month:nth-child(2n) .rentwise-bar { animation-delay: .08s; }
+  @keyframes rentwise-rise { from { transform: scaleY(.1); } }
+}

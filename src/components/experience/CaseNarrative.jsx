@@ -155,6 +155,26 @@ function ReportingNarrative({ story, project, language, gallery, video, actions 
   </>;
 }
 
+function RentwiseNarrative({ story, project, language, gallery, video, actions }) {
+  const fr = language === 'fr';
+  return <>
+    <section className="case-narrative rentwise-narrative" aria-labelledby="narrative-title">
+      <header>
+        <h2 id="narrative-title">{getText(story.title, language)}</h2>
+        <Contribution story={story} language={language} />
+      </header>
+      <div>
+        <StorySteps story={story} language={language} />
+        <p className="story-evidence-note">{getText(project.limitations, language)}</p>
+        <a className="cross-link" href="#captures">{fr ? 'Voir les deux graphiques dans Rentwise' : 'See both charts in Rentwise'} <ArrowDown size={16} aria-hidden="true" /></a>
+      </div>
+    </section>
+    {gallery}
+    {video}
+    {actions}
+  </>;
+}
+
 function OpportunityNarrative({ story, project, language, gallery, actions }) {
   const fr = language === 'fr';
   return <>
@@ -219,6 +239,7 @@ const layouts = {
   'axiane-academy': AcademyNarrative,
   'school-reporting': ReportingNarrative,
   'imex-horizon': ImexNarrative,
+  'rentwise-africa': RentwiseNarrative,
   fasopport: OpportunityNarrative,
   'faso-pratique': DirectoryNarrative,
   civilisation: GameNarrative,

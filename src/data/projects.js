@@ -225,14 +225,19 @@ export const notableProjects = [
   },
   {
     slug: 'rentwise-africa', title: 'Rentwise Africa', privateDemo: true, status: l('Gestion locative · Bac à sable', 'Property management · Sandbox'),
-    demoUrl: 'https://armelki.github.io/Mon_Portfolio/rentwise/',
-    demoLabel: l('Explorer le bac à sable', 'Explore the sandbox'),
-    limitations: l('Le bac à sable ouvre le tableau de bord, les propriétés et le rapport financier avec des données d’exemple. Les chiffres restent fictifs.', 'The sandbox provides the dashboard, property details and financial report using example data. All figures are fictional.'),
+    demoUrl: 'https://armelki.github.io/Mon_Portfolio/rentwise/#/rapports-demo',
+    demoLabel: l('Ouvrir les rapports dans Rentwise', 'Open the Rentwise reports'),
+    summary: l('Une démo de gestion locative qui permet de comparer le résultat et la trésorerie d’un portefeuille fictif, mois par mois.', 'A property management sandbox for comparing profit and cash flow month by month using a fictional portfolio.'),
+    limitations: l('Le bac à sable donne accès au tableau de bord, aux propriétés et aux rapports en lecture. Les chiffres sont fictifs et l’essai démarre sans compte personnel.', 'The sandbox lets you browse the dashboard, properties and reports. All figures are fictional and the trial starts without a personal account.'),
     architecture: [l('Données d’exemple dans le navigateur', 'In-browser sample data'), l('Vues React et filtres', 'React views and filters'), l('Rapports Recharts', 'Recharts reports')],
     description: l('Une interface SaaS configurable pour suivre biens, unités, locataires, loyers, contrats, maintenance et rapports.', 'A configurable SaaS interface for tracking properties, units, tenants, rent, contracts, maintenance and reports.'),
     highlights: l(['Dashboard métier', 'Configuration white-label', 'Données locales de démonstration'], ['Business dashboard', 'White-label configuration', 'Local demonstration data']), stack: ['React', 'TypeScript', 'Vite', 'Tailwind CSS', 'Recharts'],
     media: { src: '/assets/images/projects/rentwise-dashboard.webp', width: 1440, height: 857, alt: l('Tableau de bord Rentwise Africa avec données locales de démonstration.', 'Rentwise Africa dashboard with local demonstration data.'), caption: l('Capture de la démo locale — données fictives.', 'Local demo capture — fictional data.') },
-    video: { src: '/assets/videos/rentwise-parcours.mp4', summary: l('Le compte de démonstration ouvre le tableau de bord, les propriétés et le rapport financier avec des chiffres fictifs.', 'The demo account opens the dashboard, properties and financial report with fictional figures.') },
+    gallery: [
+      { src: '/assets/images/projects/rentwise-resultat.webp', width: 739, height: 398, alt: l('Graphique des revenus et dépenses de Rentwise, avec le résultat de mars dans l’infobulle.', 'Rentwise revenue and expenses chart with March profit in the tooltip.'), caption: l('Dans l’onglet Pertes & Profits, mars affiche 11 900 € de résultat fictif.', 'The Profit & Loss tab shows €11,900 in fictional profit for March.') },
+      { src: '/assets/images/projects/rentwise-tresorerie-mobile.webp', width: 358, height: 448, alt: l('Graphique de trésorerie sur mobile, avec 15 400 € d’entrées et 8 200 € de sorties en mars.', 'Mobile cash flow chart showing €15,400 in inflows and €8,200 in outflows in March.'), caption: l('Sur mobile, l’infobulle de mars indique les entrées et les sorties et permet de retrouver le flux net.', 'On mobile, the March tooltip lists inflows and outflows so visitors can work out net cash flow.') },
+    ],
+    video: { src: '/assets/videos/rentwise-parcours.mp4', summary: l('Le parcours filmé passe par le tableau de bord, les propriétés puis le rapport financier avec les données fictives.', 'The recording visits the dashboard, properties and financial report with fictional figures.') },
   },
 ];
 

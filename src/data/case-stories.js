@@ -67,6 +67,15 @@ export const caseStories = {
       [copy('Reporter la sélection', 'Carry the selection over'), copy('Le formulaire reprend le type de demande, le nom du produit et la quantité. L’équipe chargée du sourcing retrouve les lignes à chiffrer.', 'The form carries over the request type, product name and quantity. The sourcing team can see which items to price.')],
     ],
   },
+  'rentwise-africa': {
+    title: copy('Rendre les rapports consultables', 'Make the reports easy to explore'),
+    contribution: copy('J’ai préparé le bac à sable public avec un portefeuille fictif, une entrée directe vers les rapports et un tableau mensuel lisible au clavier et sur écran tactile.', 'I prepared the public sandbox with a fictional portfolio, a direct entry to the reports, and a monthly table that works with a keyboard or touch screen.'),
+    steps: [
+      [copy('Entrer dans un portefeuille fictif', 'Open a fictional portfolio'), copy('Un clic ouvre une session d’essai dans le navigateur. Le tableau de bord, les propriétés et le rapport sont en consultation.', 'One click opens a demo session in the browser. The dashboard, properties and report are available to browse.')],
+      [copy('Comparer les deux rapports', 'Compare both reports'), copy('L’onglet Pertes & Profits présente le résultat. L’onglet Flux de Trésorerie suit les entrées et les sorties. Le tableau affiche les deux valeurs mensuelles sur une même ligne.', 'The Profit & Loss tab shows profit. The Cash Flow tab tracks money in and out. The table puts both monthly figures in the same row.')],
+      [copy('Retrouver les montants de départ', 'Trace the figures back'), copy('L’ouverture reprend les séries de la démo et détaille les deux soustractions. Le résultat et le flux net mesurent deux choses différentes. Les chiffres d’exemple n’expliquent pas l’origine de leur écart.', 'The opening uses the demo series and shows both calculations. Profit and net cash flow measure different things. The sample figures do not explain what caused the gap.')],
+    ],
+  },
   fasopport: {
     title: copy('De l’avis publié au score', 'From a published tender to a score'),
     contribution: copy('J’ai travaillé sur le pipeline d’ingestion et sur les parcours entreprise et candidat. J’ai exposé le détail du rapprochement pour montrer d’où viennent les points.', 'I worked on the ingestion pipeline and the employer and candidate workflows. I exposed the matching breakdown so visitors can see where the points come from.'),

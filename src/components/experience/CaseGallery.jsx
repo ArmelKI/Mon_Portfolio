@@ -1,9 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
 import { ArrowLeft, ArrowRight, ArrowUpRight, Pause, Play } from 'lucide-react';
 import { getText } from '../../data/projects';
+import { useClientReady } from '../../useBrowserState';
 
 export default function CaseGallery({ images, label, language }) {
   const fr = language === 'fr';
+  const ready = useClientReady();
   const track = useRef(null);
   const [active, setActive] = useState(0);
   const [playing, setPlaying] = useState(false);
@@ -46,15 +48,15 @@ export default function CaseGallery({ images, label, language }) {
     <header className="case-captures-tools">
       <h2>{screenshots}</h2>
       <div role="group" aria-label={fr ? 'Commandes des captures' : 'Screenshot controls'}>
-        <button type="button" aria-label={fr ? 'Capture précédente' : 'Previous screenshot'} disabled={active === 0} onClick={() => move(-1)}><ArrowLeft size={17} aria-hidden="true" /></button>
+        <button type="button" aria-label={fr ? 'Capture précédente' : 'Previous screenshot'} disabled={!ready || active === 0} onClick={() => move(-1)}><ArrowLeft size={17} aria-hidden="true" /></button>
         <span className="case-captures-counter" aria-live={playing ? 'off' : 'polite'}>{active + 1} / {images.length}</span>
-        <button type="button" aria-label={fr ? 'Capture suivante' : 'Next screenshot'} disabled={active === images.length - 1} onClick={() => move(1)}><ArrowRight size={17} aria-hidden="true" /></button>
-        <button type="button" aria-label={fr ? 'Défilement automatique' : 'Automatic slideshow'} aria-pressed={playing} onClick={() => setPlaying(value => !value)}>
+        <button type="button" aria-label={fr ? 'Capture suivante' : 'Next screenshot'} disabled={!ready || active === images.length - 1} onClick={() => move(1)}><ArrowRight size={17} aria-hidden="true" /></button>
+        <button type="button" aria-label={fr ? 'Défilement automatique' : 'Automatic slideshow'} aria-pressed={playing} disabled={!ready} onClick={() => setPlaying(value => !value)}>
           {playing ? <Pause size={17} aria-hidden="true" /> : <Play size={17} aria-hidden="true" />}
         </button>
       </div>
     </header>
-    <ol className="case-captures-track" ref={track} tabIndex={0} aria-label={screenshots}
+    <ol className="case-captures-track" data-interactive={ready || undefined} ref={track} tabIndex={0} aria-label={screenshots}
       onScroll={updateIndex} onKeyDown={moveWithKeyboard} onPointerDown={() => setPlaying(false)} onFocus={() => setPlaying(false)}>
       {images.map((image, index) => <li key={image.src}>
         <figure>

@@ -4,6 +4,7 @@ import { getText } from '../../data/projects';
 import AcademyOpening from './AcademyOpening';
 import ReportingOpening from './ReportingOpening';
 import ImexOpening from './ImexOpening';
+import RentwiseOpening from './RentwiseOpening';
 import AxinafaTrial from './AxinafaTrial';
 import { DirectoryOpening, GameOpening, OpportunityOpening } from './ProjectProofOpening';
 import './case-opening.css';
@@ -127,6 +128,7 @@ const openings = {
   'axiane-academy': AcademyOpening,
   'school-reporting': ReportingOpening,
   'imex-horizon': ImexOpening,
+  'rentwise-africa': RentwiseOpening,
   fasopport: OpportunityOpening,
   'faso-pratique': DirectoryOpening,
   civilisation: GameOpening,

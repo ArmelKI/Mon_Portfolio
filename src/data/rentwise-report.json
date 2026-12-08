@@ -1,0 +1,8 @@
+[
+  {"month": 10, "revenue": 18500, "expenses": 6200, "cashIn": 16200, "cashOut": 6200},
+  {"month": 11, "revenue": 19200, "expenses": 5800, "cashIn": 17800, "cashOut": 5800},
+  {"month": 12, "revenue": 19200, "expenses": 7100, "cashIn": 18900, "cashOut": 7100},
+  {"month": 1, "revenue": 20100, "expenses": 6500, "cashIn": 19500, "cashOut": 6500},
+  {"month": 2, "revenue": 20100, "expenses": 6800, "cashIn": 19200, "cashOut": 6800},
+  {"month": 3, "revenue": 20100, "expenses": 8200, "cashIn": 15400, "cashOut": 8200}
+]
