@@ -21,7 +21,7 @@
 }
 
 * { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; background: var(--paper); scroll-behavior: smooth; scroll-padding-top: 5.6rem; }
+html { background: var(--paper); scroll-behavior: smooth; scroll-padding-top: 5.6rem; }
 body { margin: 0; color: var(--ink); background: var(--paper); line-height: 1.6; }
 img, video { display: block; max-width: 100%; }
 a { color: inherit; }
