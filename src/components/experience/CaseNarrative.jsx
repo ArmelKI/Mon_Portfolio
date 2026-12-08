@@ -309,7 +309,18 @@ function TieksonNarrative({ story, language, gallery, video }) {
   </>;
 }
 
+function CompilerNarrative({ story, language }) {
+  return <section className="case-narrative sql-story" aria-labelledby="narrative-title">
+    <header>
+      <h2 id="narrative-title">{getText(story.title, language)}</h2>
+      <Contribution story={story} language={language} />
+    </header>
+    <StorySteps story={story} language={language} />
+  </section>;
+}
+
 const layouts = {
+  sql67: CompilerNarrative,
   ankata: TripNarrative,
   'tns-prospector': KanbanNarrative,
   'axinafa-ai': SalesNarrative,

@@ -11,6 +11,7 @@ import WaliparkOpening from './WaliparkOpening';
 import PyCompressorOpening from './PyCompressorOpening';
 import TierisOpening from './TierisOpening';
 import TieksonOpening from './TieksonOpening';
+import SqlCompilerProof from './SqlCompilerProof';
 import AxinafaTrial from './AxinafaTrial';
 import { DirectoryOpening, GameOpening, OpportunityOpening } from './ProjectProofOpening';
 import './case-opening.css';
@@ -131,6 +132,7 @@ function CareOpening({ project, language }) {
 }
 
 const openings = {
+  sql67: SqlCompilerProof,
   ankata: TripOpening,
   'tns-prospector': KanbanOpening,
   'axinafa-ai': SalesOpening,

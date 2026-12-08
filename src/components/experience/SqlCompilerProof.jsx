@@ -1,36 +1,111 @@
 import { useState } from 'react';
-import { Terminal } from 'lucide-react';
-import { useLanguage } from '../../context/LanguageContext';
+import { ArrowDown, ArrowRight, Binary, CircleAlert } from 'lucide-react';
+import { useClientReady } from '../../useBrowserState';
 import runs from '../../data/sql67-examples.json';
+import './sql-opening.css';
 
-const labels = {
-  classement: { fr: 'Trier et limiter', en: 'Sort and limit' },
-  villes: { fr: 'Dédupliquer', en: 'Remove duplicates' },
-  page: { fr: 'Paginer', en: 'Paginate' },
+const cases = {
+  page: {
+    fr: 'Page suivante', en: 'Next page',
+    steps: [{ fr: 'Trier', en: 'Sort' }, { fr: 'Sauter deux lignes', en: 'Skip two rows' }, { fr: 'Garder deux lignes', en: 'Keep two rows' }],
+  },
+  classement: {
+    fr: 'Top 3', en: 'Top 3',
+    steps: [{ fr: 'Lire', en: 'Read' }, { fr: 'Trier', en: 'Sort' }, { fr: 'Garder trois lignes', en: 'Keep three rows' }],
+  },
+  villes: {
+    fr: 'Villes uniques', en: 'Unique cities',
+    steps: [{ fr: 'Lire', en: 'Read' }, { fr: 'Dédoublonner', en: 'Deduplicate' }, { fr: 'Trier', en: 'Sort' }],
+  },
+  erreur: { fr: 'Limite hors plage', en: 'Out-of-range limit', steps: [{ fr: 'Refus', en: 'Rejected' }] },
 };
+const maxPlaces = Math.max(...runs.sample.split('\n').slice(1).map(row => Number(row.split(',')[2])));
 
-export default function SqlCompilerProof() {
-  const { language } = useLanguage();
+function OutputTable({ output, language }) {
   const fr = language === 'fr';
-  const [picked, setPicked] = useState('classement');
-  const current = runs.examples[picked];
-  return <section className="sql-proof" id="execution" aria-labelledby="sql-proof-title">
-    <h2 id="sql-proof-title"><Terminal aria-hidden="true" />{fr ? 'Trois exécutions du compilateur' : 'Three compiler runs'}</h2>
-    <p>{fr ? 'Pour chaque exemple, le compilateur a produit du C. Le programme C a ensuite été compilé et exécuté sur le même CSV fictif. Voici ses sorties.' : 'For each example, the compiler emitted C. That program was compiled and run against the same fictional CSV. These are its recorded outputs.'}</p>
-    <div role="group" className="reel-tabs" aria-label={fr ? 'Choisir une requête' : 'Choose a query'}>
-      {Object.keys(labels).map(id => <button key={id} type="button" aria-pressed={id === picked} onClick={() => setPicked(id)}>{labels[id][language]}</button>)}
-    </div>
-    <div className="sql-proof-columns" aria-live="polite">
-      <div><h3>{fr ? 'Requête SQL' : 'SQL query'}</h3><pre><code>{current.query}</code></pre></div>
-      <div><h3>{fr ? 'Sortie du programme C' : 'C program output'}</h3><pre><code>{current.output}</code></pre></div>
-    </div>
-    <details><summary>{fr ? 'Lire les données d’exemple' : 'Read the sample data'}</summary><pre><code>{runs.sample}</code></pre></details>
-    <noscript>
-      {Object.keys(labels).filter(id => id !== picked).map(id => <details key={id}>
-        <summary>{labels[id][language]}</summary>
-        <pre><code>{runs.examples[id].query}</code></pre>
-        <pre><code>{runs.examples[id].output}</code></pre>
-      </details>)}
-    </noscript>
+  const [header, ...body] = output.split('\n').map(line => line.split(','));
+  const seats = header.indexOf('places');
+  return <table className="sql-result-table">
+    <caption className="sr-only">{fr ? 'Sortie enregistrée du programme C' : 'Recorded C program output'}</caption>
+    <thead><tr>{header.map(column => <th key={column} scope="col">{column}</th>)}</tr></thead>
+    <tbody>{body.map((row, index) => <tr key={index}>
+      {row.map((cell, column) => <td key={header[column]}>
+        {column === seats && <span className="sql-count-bar" aria-hidden="true" style={{ width: `${100 * Number(cell) / maxPlaces}%` }} />}
+        <span>{cell}</span>
+      </td>)}
+    </tr>)}</tbody>
+  </table>;
+}
+
+export default function SqlCompilerProof({ language }) {
+  const fr = language === 'fr';
+  const ready = useClientReady();
+  const [picked, setPicked] = useState('page');
+  const [step, setStep] = useState(null);
+  const example = runs.examples[picked];
+  const finalStep = cases[picked].steps.length - 1;
+  const shown = step ?? finalStep;
+  const current = shown === finalStep ? example : example.steps[shown];
+  const stateLabel = current.exit
+    ? (fr ? `Code de sortie ${current.exit}` : `Exit code ${current.exit}`)
+    : (fr ? 'Sortie CSV' : 'CSV output');
+
+  function choose(id) {
+    setPicked(id);
+    setStep(null);
+  }
+
+  return <section className="case-opening sql-opening" aria-labelledby="sql-opening-title">
+    <header className="sql-title">
+      <div>
+        <p className="case-opening-label"><Binary size={18} aria-hidden="true" />{fr ? 'Compilateur SQL67 · Projet d’équipe' : 'SQL67 compiler · Team project'}</p>
+        <h1 id="sql-opening-title">{fr ? 'Du SQL au binaire.' : 'From SQL to binary.'}</h1>
+      </div>
+      <p>{fr ? 'Cinq ateliers fictifs. Deux lignes par page. Suis leur passage du CSV à la sortie du programme C.' : 'Five fictional workshops. Two rows per page. Follow them from the CSV file to the C program’s output.'}</p>
+    </header>
+    <section className="sql-proof" id="execution" aria-labelledby="sql-proof-title">
+      <div className="sql-proof-head">
+        <h2 id="sql-proof-title">{fr ? 'Rejouer les exécutions' : 'Replay the runs'}</h2>
+        <ol className="sql-build" aria-label={fr ? 'Chaîne de compilation' : 'Compilation pipeline'}>
+          <li>SQL <ArrowRight size={14} aria-hidden="true" /></li>
+          <li>SQL67 <ArrowRight size={14} aria-hidden="true" /></li>
+          <li>C99 <ArrowRight size={14} aria-hidden="true" /></li>
+          <li>{fr ? 'Binaire GCC' : 'GCC binary'}</li>
+        </ol>
+      </div>
+      <div role="group" className="sql-cases" aria-label={fr ? 'Choisir une requête' : 'Choose a query'}>
+        {Object.keys(cases).map(id => <button key={id} type="button" disabled={!ready} aria-pressed={id === picked} onClick={() => choose(id)}>{cases[id][language]}</button>)}
+      </div>
+      {finalStep > 0 && <div role="group" className="sql-steps" aria-label={fr ? 'Suivre les lignes' : 'Follow the rows'}>
+        {cases[picked].steps.map((label, index) => <button key={label.en} type="button" disabled={!ready} aria-pressed={index === shown} onClick={() => setStep(index)}>
+          <span aria-hidden="true">{index + 1}</span> {label[language]}
+        </button>)}
+      </div>}
+      <div className="sql-workbench" key={`${picked}-${shown}`}>
+        <section>
+          <h3>{shown === finalStep ? (fr ? 'Requête SQL' : 'SQL query') : (fr ? 'Requête intermédiaire' : 'Intermediate query')}</h3>
+          <pre><code>{current.query}</code></pre>
+        </section>
+        <section className="sql-output">
+          <h3>{stateLabel}</h3>
+          {current.exit ? <p className="sql-error"><CircleAlert size={19} aria-hidden="true" /><code>{current.stderr}</code></p>
+            : <OutputTable output={current.output} language={language} />}
+          {current.exit !== 0 && <p>{fr ? 'Le binaire affiche ce diagnostic sur stderr et ne produit aucun CSV.' : 'The binary writes this diagnostic to stderr and emits no CSV.'}</p>}
+        </section>
+      </div>
+      <p role="status" className="sr-only">{cases[picked][language]} · {cases[picked].steps[shown][language]} · {stateLabel}</p>
+      <p className="sql-proof-note">{fr
+        ? 'Chaque vue rejoue la sortie d’un binaire compilé pour la requête affichée. Les étapes intermédiaires sont des requêtes séparées sur le même CSV fictif.'
+        : 'Each view replays the output of a binary compiled for the query shown. Intermediate steps are separate queries run on the same fictional CSV.'}</p>
+      <details className="sql-sample"><summary>{fr ? 'Lire le CSV de départ' : 'Read the source CSV'}</summary><pre><code>{runs.sample}</code></pre></details>
+      <noscript>
+        {Object.keys(cases).filter(id => id !== picked).map(id => <details className="sql-sample" key={id}>
+          <summary>{cases[id][language]}</summary>
+          <pre><code>{runs.examples[id].query}</code></pre>
+          <pre><code>{runs.examples[id].output || runs.examples[id].stderr}</code></pre>
+        </details>)}
+      </noscript>
+    </section>
+    <a className="cross-link sql-role-link" href="#narrative-title">{fr ? 'Voir ma contribution' : 'See my contribution'} <ArrowDown size={16} aria-hidden="true" /></a>
   </section>;
 }

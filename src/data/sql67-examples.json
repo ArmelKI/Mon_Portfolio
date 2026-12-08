@@ -3,15 +3,70 @@
   "examples": {
     "classement": {
       "query": "SELECT nom, places FROM ateliers ORDER BY places DESC LIMIT 3;",
-      "output": "nom,places\nRobotique,24\nWeb,20\nPython,18"
+      "output": "nom,places\nRobotique,24\nWeb,20\nPython,18",
+      "stderr": "",
+      "exit": 0,
+      "steps": [
+        {
+          "query": "SELECT nom, places FROM ateliers;",
+          "output": "nom,places\nPython,18\nWeb,12\nRobotique,24\nAlgorithmique,16\nWeb,20",
+          "stderr": "",
+          "exit": 0
+        },
+        {
+          "query": "SELECT nom, places FROM ateliers ORDER BY places DESC;",
+          "output": "nom,places\nRobotique,24\nWeb,20\nPython,18\nAlgorithmique,16\nWeb,12",
+          "stderr": "",
+          "exit": 0
+        }
+      ]
     },
     "villes": {
       "query": "SELECT DISTINCT ville FROM ateliers ORDER BY ville;",
-      "output": "ville\nBobo\nChiba\nNancy"
+      "output": "ville\nBobo\nChiba\nNancy",
+      "stderr": "",
+      "exit": 0,
+      "steps": [
+        {
+          "query": "SELECT ville FROM ateliers;",
+          "output": "ville\nBobo\nNancy\nBobo\nChiba\nBobo",
+          "stderr": "",
+          "exit": 0
+        },
+        {
+          "query": "SELECT DISTINCT ville FROM ateliers;",
+          "output": "ville\nBobo\nNancy\nChiba",
+          "stderr": "",
+          "exit": 0
+        }
+      ]
     },
     "page": {
       "query": "SELECT nom, places FROM ateliers ORDER BY places DESC LIMIT 2 OFFSET 2;",
-      "output": "nom,places\nPython,18\nAlgorithmique,16"
+      "output": "nom,places\nPython,18\nAlgorithmique,16",
+      "stderr": "",
+      "exit": 0,
+      "steps": [
+        {
+          "query": "SELECT nom, places FROM ateliers ORDER BY places DESC;",
+          "output": "nom,places\nRobotique,24\nWeb,20\nPython,18\nAlgorithmique,16\nWeb,12",
+          "stderr": "",
+          "exit": 0
+        },
+        {
+          "query": "SELECT nom, places FROM ateliers ORDER BY places DESC LIMIT 5 OFFSET 2;",
+          "output": "nom,places\nPython,18\nAlgorithmique,16\nWeb,12",
+          "stderr": "",
+          "exit": 0
+        }
+      ]
+    },
+    "erreur": {
+      "query": "SELECT nom, places FROM ateliers LIMIT 9223372036854775808;",
+      "output": "",
+      "stderr": "Error: LIMIT/OFFSET out of range",
+      "exit": 10,
+      "steps": []
     }
   }
 }

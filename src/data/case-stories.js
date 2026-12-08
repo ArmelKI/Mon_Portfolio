@@ -4,6 +4,15 @@ export const repairGuideUrl = 'https://armelki.github.io/Mon_Portfolio/faso-prat
 export const academyComparisonUrl = 'https://recette.academy.axianeagency.com/formations/comparer?a=initiation-python&b=decouvrir-chatgpt-30-min#comparaison';
 
 export const caseStories = {
+  sql67: {
+    title: copy('Trier avant de découper', 'Sort before slicing'),
+    contribution: copy('Dans le premier fragment du projet d’équipe, j’ai travaillé sur le tri, la pagination et la conversion des valeurs numériques. J’ai écrit des régressions autour des identifiants, de la comparaison des nombres et des limites du langage.', 'For the first fragment of the team project, I worked on sorting, pagination and numeric conversion. I wrote regression tests around identifiers, numeric comparison and language boundaries.'),
+    steps: [
+      [copy('Analyser SQL', 'Parse SQL'), copy('Le parseur Python identifie la table, les colonnes, l’ordre et la fenêtre demandée.', 'The Python parser identifies the table, columns, ordering and requested window.')],
+      [copy('Générer du C', 'Generate C'), copy('Le générateur décrit les colonnes, la clé de tri et les bornes. GCC produit le binaire qui lit le fichier CSV.', 'The generator describes the columns, sort key and bounds. GCC produces the binary that reads the CSV file.')],
+      [copy('Appliquer la fenêtre', 'Apply the window'), copy('Le programme trie avant de sauter et de retenir les lignes. Une limite hors plage change la sortie en diagnostic avec un code de retour.', 'The program sorts before skipping and keeping rows. An out-of-range limit produces a diagnostic and an exit code.')],
+    ],
+  },
   walipark: {
     title: copy('Qui a le droit de créer un animal ?', 'Who gets to create an animal?'),
     contribution: copy('Dans le projet d’équipe, j’ai ajouté les contrôles à la construction d’Animal et confié la création à Enclos. J’ai écrit les tests et documenté la décision d’architecture.', 'On the team project, I added validation to Animal and made Enclos responsible for creating animals. I wrote tests and documented the design decision.'),

@@ -13,7 +13,6 @@ import CaseOpening from '../components/experience/CaseOpening';
 import PageIntro from '../components/experience/PageIntro';
 import ProjectStage from '../components/experience/ProjectStage';
 import ProjectThumbnail from '../components/experience/ProjectThumbnail';
-import SqlCompilerProof from '../components/experience/SqlCompilerProof';
 
 function CaseActions({ project, language, copy, showDemo = true, showVideo = true }) {
   const fr = language === 'fr';
@@ -22,7 +21,6 @@ function CaseActions({ project, language, copy, showDemo = true, showVideo = tru
   return (
     <div className="case-actions">
       {showDemo && project.demoUrl && <a className="cross-button cross-button--primary" href={localizeHref(project.demoUrl, language)} target={project.demoUrl.startsWith('/laboratoire/') ? undefined : '_blank'} rel="noreferrer">{getText(project.demoLabel, language) || copy.demo}<ArrowUpRight aria-hidden="true" /></a>}
-      {project.recordedProof === 'sql67' && <a className="cross-button cross-button--primary" href="#execution">{fr ? 'Comparer les exécutions' : 'Compare runs'}<ArrowDownRight aria-hidden="true" /></a>}
       {showVideo && project.video && <a className="cross-button cross-button--paper" href="#video"><CirclePlay aria-hidden="true" />{fr ? 'Voir le parcours' : 'Watch the walkthrough'}</a>}
       {project.sampleExport && <a className="cross-button cross-button--paper" href={project.sampleExport.href} download><FileText aria-hidden="true" />{getText(project.sampleExport.label, language)}</a>}
       {code && <a className="cross-button cross-button--paper" href={code} target="_blank" rel="noreferrer"><Github aria-hidden="true" />{copy.code}</a>}
@@ -75,7 +73,6 @@ export default function CasePage({ project }) {
         </> : <>
           {stage && <ProjectStage project={project} language={language} />}
           {gallery}
-          {project.slug === 'sql67' && <SqlCompilerProof />}
           <div className="case-file-body">
             {notes.length > 0 && <section aria-label={fr ? 'Étude de cas' : 'Case study'}>
               {notes.map(([heading, content]) => <div className="case-section" key={heading}><h2>{heading}</h2><p>{getText(content, language)}</p></div>)}

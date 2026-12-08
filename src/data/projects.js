@@ -148,7 +148,7 @@ export const notableProjects = [
     status: l('Projet académique en équipe', 'Academic team project'),
     description: l('Un compilateur qui transforme des requêtes SQL en programmes C autonomes, exécutés ensuite sur des fichiers CSV.', 'A compiler that turns SQL queries into standalone C programs that run on CSV files.'),
     built: l('J’ai travaillé sur le tri, la pagination, les conversions numériques et la couverture des cas limites du premier fragment.', 'I worked on sorting, pagination, numeric conversions and edge-case coverage for the first language fragment.'),
-    result: l('Trois requêtes ont été compilées et exécutées sur un jeu de données fictif. La fiche montre les sorties produites par les binaires C.', 'Three queries were compiled and executed against a fictional dataset. This case study shows the outputs produced by the C binaries.'),
+    result: l('Quatre requêtes et six étapes intermédiaires ont été compilées et rejouées sur un CSV fictif. Le visiteur peut retrouver les résultats et le diagnostic du programme C.', 'Four queries and six intermediate steps were compiled and replayed on a fictional CSV. Visitors can inspect the C program’s results and diagnostic.'),
     stack: ['Python', 'C99', 'Make', 'CSV'],
     architecture: [l('Analyse de la requête', 'Query parsing'), l('Génération de C', 'C generation'), l('Compilation native', 'Native compilation'), l('Lecture CSV et résultats', 'CSV input and results')],
     cover: { src: '/assets/images/projects/sql67-execution.webp', width: 1282, height: 454, alt: l('Comparaison d’une requête paginée et de sa sortie enregistrée par le compilateur SQL67.', 'A paginated query and its recorded SQL67 compiler output.') },

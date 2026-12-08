@@ -79,15 +79,6 @@
   .station-link { stroke-dasharray: 1; animation: station-join .46s ease-out both; }
   @keyframes station-join { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 }
-.sql-proof { padding: clamp(1rem, 3vw, 2rem); margin-block: 1.4rem; color: #feeeda; background: #192237; scroll-margin-top: 1rem; }
-.sql-proof h2 { display: flex; align-items: center; gap: .55rem; margin-bottom: .45rem; font: 400 clamp(1.9rem,4vw,3.8rem)/.95 var(--display-cross); }
-.sql-proof p { max-width: 62ch; color: #e2def0; }
-.sql-proof-columns { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .75rem; margin-block: 1rem; }
-.sql-proof h3 { margin-bottom: .28rem; font-size: .86rem; font-weight: 720; }
-.sql-proof pre { margin: 0; padding: .85rem; min-height: 7rem; color: #a7efdf; background: #0e162a; white-space: pre-wrap; overflow-wrap: anywhere; }
-.sql-proof summary { cursor: pointer; min-height: 2.75rem; padding-block: .5rem; }
-.sql-proof :focus-visible { outline: 2px solid #ffc386; outline-offset: 3px; }
-@media (max-width: 595px) { .sql-proof-columns { grid-template-columns: minmax(0,1fr); } }
 .lab-opening { background: radial-gradient(ellipse at 74% 40%, #21413c, #172b34 56%, #141b2a); }
 .lab-opening::before { background: linear-gradient(90deg, transparent 98%, #9acfb826 99%) 0 0/2.5rem 2.5rem, linear-gradient(0deg, transparent 98%, #9acfb826 99%) 0 0/2.5rem 2.5rem; }
 .lab-opening .lab-stations { grid-template-columns: repeat(2, minmax(0, 1fr)); }
