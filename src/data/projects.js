@@ -119,6 +119,20 @@ export const projects = [
 
 export const notableProjects = [
   {
+    slug: 'tondtenga', title: 'Tondtenga', privateDemo: true,
+    status: l('Application citoyenne Flutter · Recette isolée', 'Flutter civic reporting app · Isolated test run'),
+    description: l('Un parcours mobile pour signaler un incident de service public et reprendre l’envoi à la suite d’une coupure de réseau.', 'A mobile workflow for reporting public service issues and resuming submission after a network interruption.'),
+    challenge: l('Conserver la saisie et son identifiant dans Hive, distinguer les échecs réseau des refus de validation et enregistrer la référence renvoyée par le serveur.', 'Keep the report and its ID in Hive, distinguish network failures from validation rejections, and record the server’s acknowledgement reference.'),
+    limitations: l('Les captures montrent les écrans Flutter rendus en recette. Le service de synchronisation a été testé avec un serveur HTTP local et des signalements fictifs.', 'The screenshots show Flutter screens rendered in a test harness. The sync service was tested against a local HTTP server with fictional reports.'),
+    stack: ['Flutter', 'Dart', 'Hive', 'Dio'],
+    architecture: [l('Saisie Flutter', 'Flutter form'), l('File Hive persistante', 'Persistent Hive queue'), l('Service de reprise et validation', 'Retry and validation service'), l('API de signalement', 'Reporting API')],
+    media: { src: '/assets/images/projects/tondtenga-file.webp', width: 780, height: 1688, alt: l('Écran Flutter avec un signalement en attente et un signalement à corriger.', 'Flutter screen with a pending report and another that needs correction.'), caption: l('Deux signalements fictifs restent visibles dans la file.', 'Two fictional reports remain visible in the queue.') },
+    gallery: [
+      { src: '/assets/images/projects/tondtenga-correction.webp', width: 780, height: 1688, alt: l('Écran Flutter qui reprend la catégorie Voirie et routes déjà sélectionnée.', 'Flutter form reopened with the roadworks category already selected.'), caption: l('La correction rouvre le formulaire avec la sélection conservée.', 'The correction reopens the form with the saved selection.') },
+      { src: '/assets/images/projects/tondtenga-file-vide.webp', width: 780, height: 1688, alt: l('File d’attente Flutter vide après l’envoi des signalements fictifs.', 'Empty Flutter queue after sending the fictional reports.'), caption: l('La file se vide après les réponses positives de recette.', 'The queue empties after the test transport acknowledges both reports.') },
+    ],
+  },
+  {
     slug: 'sql67', title: l('Compilateur SQL67', 'SQL67 compiler'), recordedProof: 'sql67',
     status: l('Projet académique en équipe', 'Academic team project'),
     description: l('Un compilateur qui transforme des requêtes SQL en programmes C autonomes, exécutés ensuite sur des fichiers CSV.', 'A compiler that turns SQL queries into standalone C programs that run on CSV files.'),

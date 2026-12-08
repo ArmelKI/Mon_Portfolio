@@ -76,6 +76,15 @@ export const caseStories = {
       [copy('Retrouver les montants de départ', 'Trace the figures back'), copy('L’ouverture reprend les séries de la démo et détaille les deux soustractions. Le résultat et le flux net mesurent deux choses différentes. Les chiffres d’exemple n’expliquent pas l’origine de leur écart.', 'The opening uses the demo series and shows both calculations. Profit and net cash flow measure different things. The sample figures do not explain what caused the gap.')],
     ],
   },
+  tondtenga: {
+    title: copy('Conserver la saisie jusqu’à sa prise en charge', 'Keep the report until it can be handled'),
+    contribution: copy('J’ai travaillé sur le parcours mobile de signalement et la file hors ligne. Cette recette vérifie aussi la séparation entre reprise automatique et correction manuelle.', 'I worked on the mobile reporting flow and the offline queue. This test run also verifies the separation between automatic retry and manual correction.'),
+    steps: [
+      [copy('Conserver sur le téléphone', 'Keep it on the phone'), copy('Après un échec réseau, le signalement reste dans la file Hive. La recette ferme et rouvre le stockage avant de relancer le service.', 'After a network failure, the report stays in the Hive queue. The test closes and reopens storage before running the service again.')],
+      [copy('Relancer le bon envoi', 'Retry the right report'), copy('La file garde les incidents réseau pour un prochain passage. Un refus de validation reste visible et sort des réessais automatiques.', 'The queue keeps network failures for a later retry. A validation rejection remains visible and is skipped during automatic retries.')],
+      [copy('Reprendre la saisie', 'Resume editing'), copy('L’écran Flutter rouvre le parcours avec les champs conservés. Le service peut renvoyer le signalement corrigé en gardant son identifiant local.', 'The Flutter screen reopens the form with its saved fields. The service can resend the corrected report with the same local ID.')],
+    ],
+  },
   fasopport: {
     title: copy('De l’avis publié au score', 'From a published tender to a score'),
     contribution: copy('J’ai travaillé sur le pipeline d’ingestion et sur les parcours entreprise et candidat. J’ai exposé le détail du rapprochement pour montrer d’où viennent les points.', 'I worked on the ingestion pipeline and the employer and candidate workflows. I exposed the matching breakdown so visitors can see where the points come from.'),

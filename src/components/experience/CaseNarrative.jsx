@@ -175,6 +175,23 @@ function RentwiseNarrative({ story, project, language, gallery, video, actions }
   </>;
 }
 
+function TondtengaNarrative({ story, project, language, gallery, actions }) {
+  const fr = language === 'fr';
+  return <>
+    {gallery}
+    <section className="case-narrative tondtenga-narrative" aria-labelledby="narrative-title">
+      <header>
+        <h2 id="narrative-title">{getText(story.title, language)}</h2>
+        <Contribution story={story} language={language} />
+        <p className="story-evidence-note">{getText(project.limitations, language)}</p>
+      </header>
+      <StorySteps story={story} language={language} />
+      <a className="cross-link" href="#reprise">{fr ? 'Rejouer les deux envois' : 'Replay both submissions'}</a>
+    </section>
+    {actions}
+  </>;
+}
+
 function OpportunityNarrative({ story, project, language, gallery, actions }) {
   const fr = language === 'fr';
   return <>
@@ -240,6 +257,7 @@ const layouts = {
   'school-reporting': ReportingNarrative,
   'imex-horizon': ImexNarrative,
   'rentwise-africa': RentwiseNarrative,
+  tondtenga: TondtengaNarrative,
   fasopport: OpportunityNarrative,
   'faso-pratique': DirectoryNarrative,
   civilisation: GameNarrative,
