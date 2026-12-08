@@ -1,3 +1,4 @@
+import { localizeHref } from '../../data/language-routes';
 import { ArrowDown, ArrowUpRight, FileSearch, FolderDown, Gamepad2, Play, WifiOff } from 'lucide-react';
 import { repairGuideUrl } from '../../data/case-stories';
 import { getText } from '../../data/projects';
@@ -57,7 +58,7 @@ export function GameOpening({ project, language }) {
     <figure className="game-screen">
       <img src={screen.src} alt={getText(screen.alt, language)} width={screen.width} height={screen.height} decoding="async" />
       <figcaption>
-        <a className="case-opening-action" href={project.demoUrl} target="_blank" rel="noreferrer"><Play size={18} aria-hidden="true" />{getText(project.demoLabel, language)}<ArrowUpRight size={17} aria-hidden="true" /></a>
+        <a className="case-opening-action" href={localizeHref(project.demoUrl, language)} target="_blank" rel="noreferrer"><Play size={18} aria-hidden="true" />{getText(project.demoLabel, language)}<ArrowUpRight size={17} aria-hidden="true" /></a>
         <span>{getText(screen.caption, language)}</span>
       </figcaption>
     </figure>

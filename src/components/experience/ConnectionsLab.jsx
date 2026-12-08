@@ -6,7 +6,7 @@ import { spanningSteps, stations } from '../../world/connections';
 const links = spanningSteps(stations);
 
 export default function ConnectionsLab() {
-  const { language } = useLanguage();
+  const { language, siteHref } = useLanguage();
   const fr = language === 'fr';
   const [step, setStep] = useState(0);
   const [running, setRunning] = useState(false);
@@ -31,7 +31,7 @@ export default function ConnectionsLab() {
         <button type="button" className="cross-button cross-button--paper" disabled={complete} onClick={() => { setRunning(false); setStep(value => value + 1); }}><ArrowRight aria-hidden="true" />{fr ? 'Une liaison' : 'One connection'}</button>
         <button type="button" className="cross-link" onClick={() => { setRunning(false); setStep(0); }}><RotateCcw aria-hidden="true" />{fr ? 'Réinitialiser' : 'Reset'}</button>
       </div>
-      <a className="cross-link" href="/projets/advent-of-code/">{fr ? 'Voir le projet' : 'See the project'}<ArrowUpRight size={16} aria-hidden="true" /></a>
+      <a className="cross-link" href={siteHref('/projets/advent-of-code/')}>{fr ? 'Voir le projet' : 'See the project'}<ArrowUpRight size={16} aria-hidden="true" /></a>
     </div>
     <div className="gradient-display">
       <div className="gradient-metrics"><span>{fr ? 'Liaisons' : 'Connections'} {step}/{links.length}</span><span>{fr ? 'Longueur totale' : 'Total length'} <strong>{Math.round(length)}</strong></span></div>

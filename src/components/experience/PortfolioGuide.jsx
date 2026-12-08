@@ -11,7 +11,7 @@ const starters = [
 ];
 
 export default function PortfolioGuide({ project, dialog }) {
-  const { language } = useLanguage();
+  const { language, siteHref } = useLanguage();
   const fr = language === 'fr';
   const questionField = useRef(null);
   const resultTitle = useRef(null);
@@ -45,7 +45,7 @@ export default function PortfolioGuide({ project, dialog }) {
   function resultLinks(result) {
     return <ul className="guide-answer-links">
       {result.links.map(item => <li key={item.href}>
-        <a href={item.href} onClick={closeForLink}>{item.label[language]}<ArrowUpRight size={16} aria-hidden="true" /></a>
+        <a href={siteHref(item.href)} onClick={closeForLink}>{item.label[language]}<ArrowUpRight size={16} aria-hidden="true" /></a>
       </li>)}
     </ul>;
   }

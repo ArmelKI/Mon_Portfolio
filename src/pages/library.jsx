@@ -76,7 +76,7 @@ function CredentialOrbit({ shelf, language, onPreview, readerOpen }) {
 }
 
 export default function LibraryRoom() {
-  const { language } = useLanguage();
+  const { language, siteHref } = useLanguage();
   const fr = language === 'fr';
   const [orbitShelf, setOrbitShelf] = useState(credentialShelves[0].id);
   const [catalogShelf, setCatalogShelf] = useState('all');
@@ -90,6 +90,7 @@ export default function LibraryRoom() {
     if (url.searchParams.has('attestation')) {
       url.searchParams.delete('attestation');
       history.replaceState(history.state, '', url);
+      window.dispatchEvent(new PopStateEvent('popstate', { state: history.state }));
     }
     setCredential(null);
   }
@@ -108,7 +109,7 @@ export default function LibraryRoom() {
         </div>
         <div className="observatory-links">
           <a href="#certifications" onClick={() => setCatalogShelf('all')}>{fr ? 'Toutes les attestations' : 'All credentials'}<ArrowDown size={16} aria-hidden="true" /></a>
-          {chosen.related && <a href={chosen.related}>{fr ? 'Voir ces compétences en pratique' : 'See these skills in practice'}<ArrowUpRight size={16} aria-hidden="true" /></a>}
+          {chosen.related && <a href={siteHref(chosen.related)}>{fr ? 'Voir ces compétences en pratique' : 'See these skills in practice'}<ArrowUpRight size={16} aria-hidden="true" /></a>}
         </div>
       </header>
       <CredentialOrbit key={chosen.id} shelf={chosen} language={language} onPreview={setCredential} readerOpen={Boolean(credential)} />

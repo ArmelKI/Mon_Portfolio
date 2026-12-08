@@ -1,3 +1,4 @@
+import { localizeHref } from '../../data/language-routes';
 import { ArrowDown, ArrowRight, ArrowUpRight } from 'lucide-react';
 import { caseStoryFor } from '../../data/case-stories';
 import { getText } from '../../data/projects';
@@ -202,7 +203,7 @@ function OpportunityNarrative({ story, project, language, gallery, actions }) {
       </header>
       <StorySteps story={story} language={language} />
       <p className="story-evidence-note">{fr ? 'L’essai couvre le rapprochement. L’ingestion et la gestion des comptes restent dans la version de développement.' : 'The exercise covers matching. Ingestion and account management remain in the development version.'}</p>
-      <a className="cross-link" href="/laboratoire/#rapprochement">{fr ? 'Retrouver l’expérience dans le Lab' : 'Find this experiment in the Lab'} <ArrowUpRight size={17} aria-hidden="true" /></a>
+      <a className="cross-link" href={localizeHref('/laboratoire/#rapprochement', language)}>{fr ? 'Retrouver l’expérience dans le Lab' : 'Find this experiment in the Lab'} <ArrowUpRight size={17} aria-hidden="true" /></a>
     </section>
     {gallery}
     <p className="story-evidence-note">{getText(project.limitations, language)}</p>
@@ -238,7 +239,7 @@ function GameNarrative({ story, project, language, gallery, actions }) {
         <StorySteps story={story} language={language} />
         <div>
           <Contribution story={story} language={language} />
-          <a className="cross-link" href="/laboratoire/#atelier-civilisation">{fr ? 'Comparer deux recherches de chemin' : 'Compare two pathfinding searches'} <ArrowUpRight size={17} aria-hidden="true" /></a>
+          <a className="cross-link" href={localizeHref('/laboratoire/#atelier-civilisation', language)}>{fr ? 'Comparer deux recherches de chemin' : 'Compare two pathfinding searches'} <ArrowUpRight size={17} aria-hidden="true" /></a>
           <p className="story-evidence-note">{getText(project.limitations, language)}</p>
         </div>
       </div>

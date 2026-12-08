@@ -11,7 +11,7 @@ import Contact from '../components/sections/Contact';
 import JourneyRoom from '../components/experience/JourneyRoom';
 
 export default function JourneyPage() {
-  const { language } = useLanguage();
+  const { language, siteHref } = useLanguage();
   const fr = language === 'fr';
   const [filter, setFilter] = useState('all');
   const milestones = filter === 'all' ? journeyTimeline : journeyTimeline.filter(step => step.tags.includes(filter));
@@ -29,7 +29,7 @@ export default function JourneyPage() {
         <div className="journey-stories-index">
           <h2 id="journey-stories-title">{fr ? 'Les chapitres' : 'The chapters'}</h2>
           <nav aria-labelledby="journey-stories-title">
-            {journeyChapters.map(chapter => <a href={chapterHref(chapter.id)} key={chapter.id}>
+            {journeyChapters.map(chapter => <a href={siteHref(chapterHref(chapter.id))} key={chapter.id}>
               <span><strong>{chapter.title[language]}</strong><small>{chapter.summary[language]}</small></span>
               <ArrowDownRight size={16} aria-hidden="true" />
             </a>)}
@@ -44,7 +44,7 @@ export default function JourneyPage() {
             <h3>{chapter.title[language]}</h3>
             <p>{chapter.story[language]}</p>
             <div className="journey-story-links">
-              {chapter.links.map(link => <a className="cross-link" href={link.href} key={link.href}>{link.label[language]} <ArrowUpRight size={14} aria-hidden="true" /></a>)}
+              {chapter.links.map(link => <a className="cross-link" href={siteHref(link.href)} key={link.href}>{link.label[language]} <ArrowUpRight size={14} aria-hidden="true" /></a>)}
             </div>
           </article>)}
         </div>
@@ -64,9 +64,9 @@ export default function JourneyPage() {
               <details className="journey-step-detail">
                 <summary>{fr ? 'Lire cette étape' : 'Read this milestone'}</summary>
                 <p>{step.detail[language]}</p>
-                {step.links?.map(link => <a className="cross-link" key={link.href} href={link.href}>{link.label[language]} <ArrowUpRight size={14} aria-hidden="true" /></a>)}
+                {step.links?.map(link => <a className="cross-link" key={link.href} href={siteHref(link.href)}>{link.label[language]} <ArrowUpRight size={14} aria-hidden="true" /></a>)}
               </details>
-              <a className="cross-link" href={chapterHref(step.chapter)}>
+              <a className="cross-link" href={siteHref(chapterHref(step.chapter))}>
                 {journeyChapters.find(chapter => chapter.id === step.chapter).title[language]}<ArrowUpRight size={14} aria-hidden="true" />
               </a>
             </div>
@@ -85,7 +85,7 @@ export default function JourneyPage() {
             <p className="display-kicker">{entry.title} · {entry.region[language]}</p>
             <h2>{entry.chapter[language]}</h2>
             <p>{entry.story[language]}</p>
-            <a className="cross-link" href={entry.proof.href}>{entry.proof.label[language]}<ArrowUpRight aria-hidden="true" /></a>
+            <a className="cross-link" href={siteHref(entry.proof.href)}>{entry.proof.label[language]}<ArrowUpRight aria-hidden="true" /></a>
           </article>)}
         </div>
       </div>

@@ -4,7 +4,7 @@ import { useLanguage } from '../context/LanguageContext';
 import './missing.css';
 
 export default function MissingPage() {
-  const { language } = useLanguage();
+  const { language, siteHref } = useLanguage();
   const fr = language === 'fr';
   const [answer, setAnswer] = useState(null);
   const solved = answer === 30;
@@ -16,8 +16,8 @@ export default function MissingPage() {
         <h1>{fr ? 'Un détour.' : 'A detour.'}</h1>
         <p>{fr ? 'Cette adresse ne mène à aucune page du portfolio.' : 'This address does not lead to a page in the portfolio.'}</p>
         <div className="detour-links">
-          <a className="cross-button cross-button--primary" href="/">{fr ? 'Revenir à l’accueil' : 'Back to the home page'} <ArrowRight size={17} aria-hidden="true" /></a>
-          <a className="cross-link" href="/projets/">{fr ? 'Voir les projets' : 'Browse the projects'} <ArrowUpRight size={16} aria-hidden="true" /></a>
+          <a className="cross-button cross-button--primary" href={siteHref('/')}>{fr ? 'Revenir à l’accueil' : 'Back to the home page'} <ArrowRight size={17} aria-hidden="true" /></a>
+          <a className="cross-link" href={siteHref('/projets/')}>{fr ? 'Voir les projets' : 'Browse the projects'} <ArrowUpRight size={16} aria-hidden="true" /></a>
         </div>
       </header>
       <section className="detour-puzzle" aria-labelledby="detour-puzzle-title">
@@ -36,7 +36,7 @@ export default function MissingPage() {
           {solved ? (fr ? 'Les écarts augmentent de deux à chaque arrêt. Après 4, 6 et 8, on ajoute 10.' : 'The gaps grow by two at each stop. After 4, 6 and 8, add 10.')
             : answer !== null && (fr ? 'Regarde la différence entre les nombres à chaque arrêt.' : 'Look at the difference between the numbers at each stop.')}
         </p>
-        {solved && <a className="cross-link" href="/laboratoire/#enigme">{fr ? 'Essayer l’énigme du Lab' : 'Try the Lab puzzle'} <ArrowUpRight size={16} aria-hidden="true" /></a>}
+        {solved && <a className="cross-link" href={siteHref('/laboratoire/#enigme')}>{fr ? 'Essayer l’énigme du Lab' : 'Try the Lab puzzle'} <ArrowUpRight size={16} aria-hidden="true" /></a>}
       </section>
     </div>
   </main>;

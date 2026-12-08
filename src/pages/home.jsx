@@ -18,7 +18,7 @@ const preview = [
 const clampProgress = value => Math.max(0, Math.min(1, value));
 
 export default function PortfolioHome() {
-  const { language } = useLanguage();
+  const { language, siteHref } = useLanguage();
   const ready = useClientReady();
   const reduced = useReducedMotion();
   const [selected, setSelected] = useState(0);
@@ -68,7 +68,7 @@ export default function PortfolioHome() {
         <h1 id="cover-title">Armel <em>KI</em></h1>
         <p className="cover-lede">{journeyProfile.short[language]}</p>
         <div className="cover-actions">
-          <a href="/parcours/#voyage" className="cover-primary">{fr ? 'Suivre mon parcours' : 'Follow my journey'}<ArrowUpRight size={19} aria-hidden="true" /></a>
+          <a href={siteHref('/parcours/#voyage')} className="cover-primary">{fr ? 'Suivre mon parcours' : 'Follow my journey'}<ArrowUpRight size={19} aria-hidden="true" /></a>
           <a href="#projet-a-la-une">{fr ? 'Voir ce que je construis' : 'See what I build'}<ArrowDown size={17} aria-hidden="true" /></a>
         </div>
       </div>
@@ -77,7 +77,7 @@ export default function PortfolioHome() {
       </figure>
     </section>
     <nav className="cover-route" ref={route} aria-label={fr ? 'Étapes du parcours' : 'Journey stops'}>
-      <ul>{stops.map(([place, id]) => <li key={id} className={id === 'lycee-scientifique' ? 'cover-stop--bobo' : undefined}><a href={`/parcours/#escale-${id}`}>{place}<ArrowUpRight size={13} aria-hidden="true" /></a></li>)}</ul>
+      <ul>{stops.map(([place, id]) => <li key={id} className={id === 'lycee-scientifique' ? 'cover-stop--bobo' : undefined}><a href={siteHref(`/parcours/#escale-${id}`)}>{place}<ArrowUpRight size={13} aria-hidden="true" /></a></li>)}</ul>
     </nav>
     <section className="cover-project" id="projet-a-la-une" ref={feature} aria-labelledby="cover-project-title">
       <div className="cover-thread" aria-hidden="true" />
@@ -87,7 +87,7 @@ export default function PortfolioHome() {
           <h2 id="cover-project-title">{fr ? 'D’une vente de jus à un dossier de financement' : 'From a juice sale to a financing file'}</h2>
           <p>{fr ? 'Awa vend du jus à Bobo-Dioulasso. Dans ce scénario fictif, AxiNafa l’aide à garder une trace de ses ventes et à préparer un dossier à partir de son activité.' : 'Awa sells juice in Bobo-Dioulasso. In this fictional scenario, AxiNafa helps her keep a record of sales and prepare a file using her business activity.'}</p>
           <div className="cover-actions">
-            <a className="cover-primary" href={projectHref(axinafa.slug)}>{fr ? 'Découvrir AxiNafa' : 'Explore AxiNafa'}<ArrowRight size={18} aria-hidden="true" /></a>
+            <a className="cover-primary" href={siteHref(projectHref(axinafa.slug))}>{fr ? 'Découvrir AxiNafa' : 'Explore AxiNafa'}<ArrowRight size={18} aria-hidden="true" /></a>
             <a href={axinafa.demoUrl}>{fr ? 'Essayer la démo' : 'Try the demo'}<ArrowUpRight size={17} aria-hidden="true" /></a>
           </div>
         </div>
@@ -111,12 +111,12 @@ export default function PortfolioHome() {
     <section className="cover-collection" aria-labelledby="cover-collection-title">
       <header>
         <h2 id="cover-collection-title">{fr ? 'Autres réalisations' : 'More work'}</h2>
-        <a href="/projets/#dossiers">{fr ? 'Tous les projets' : 'All projects'}<ArrowUpRight size={18} aria-hidden="true" /></a>
+        <a href={siteHref('/projets/#dossiers')}>{fr ? 'Tous les projets' : 'All projects'}<ArrowUpRight size={18} aria-hidden="true" /></a>
       </header>
       <div className="cover-project-grid">
         {projects.map(project => {
           const image = project.cover ?? project.media;
-          return <a key={project.slug} href={projectHref(project.slug)}>
+          return <a key={project.slug} href={siteHref(projectHref(project.slug))}>
             <img src={image.src} alt={getText(image.alt, language)} width={image.width} height={image.height} loading="lazy" decoding="async" />
             <strong>{projectName(project, language)}<ArrowUpRight size={17} aria-hidden="true" /></strong>
             <span>{getText(project.summary ?? project.description, language)}</span>

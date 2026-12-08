@@ -20,7 +20,7 @@
 .universe-header .cross-nav a[aria-current] { color: #fff; text-decoration: none; }
 .universe-header .cross-nav a[aria-current]::before { content: ''; position: absolute; inset: -1px; z-index: -1; border: 1px solid #a785f981; border-radius: inherit; background: linear-gradient(170deg,#362560,#4a268d); box-shadow: inset 0 0 .75rem #a07aff4a; }
 .cross-nav-short { display: none; }
-.universe-header .cross-language { display: flex; align-items: center; gap: .3rem; padding: 0 .6rem; color: #fff; border-color: var(--line); }
+.universe-header .cross-language { display: flex; align-items: center; justify-content: center; gap: .3rem; padding: 0 .6rem; color: #fff; border-color: var(--line); text-decoration: none; }
 .universe-header :focus-visible { outline-color: var(--violet); }
 .universe-site[data-view=home], .universe-site[data-view=world] { --ink-cross: #f0eeff; --guide: #c0c6e0; --rust: #c8a9ff; --rule: #a191ca4d; --body-cross: #101323; }
 .universe-world { color: var(--chrome); background: var(--night); }

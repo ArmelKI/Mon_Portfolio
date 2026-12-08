@@ -16,7 +16,7 @@ const availableProviders = [...new Set(certifications.map(item => item.provider)
 const normaliseQuery = (text) => text.trim().toLowerCase().normalize('NFD').replace(/\p{Diacritic}/gu, '');
 
 export default function SelectedCredentials({ showAll = false, shelf, onShelfChange, onPreview }) {
-  const { language, t } = useLanguage();
+  const { language, t, siteHref } = useLanguage();
   const fr = language === 'fr';
   const [libraryOpen, setLibraryOpen] = useState(false);
   const [query, setQuery] = useState('');
@@ -50,7 +50,7 @@ export default function SelectedCredentials({ showAll = false, shelf, onShelfCha
           return <article key={item.id}><div><h3>{item.title}</h3><p>{item.provider} · {getText(override.date, language)}</p><small>{getText(override.note, language)}</small></div><div className="credential-actions">{item.verifyUrl && <a href={item.verifyUrl} target="_blank" rel="noreferrer"><ShieldCheck />{t.credentials.verify}</a>}{item.pdf && <a href={item.pdf} target="_blank" rel="noreferrer"><FileText />PDF</a>}</div></article>;
         })}
       </div>}
-      {!showAll && <a className="cross-link" href="/bibliotheque/">{language === 'fr' ? 'Entrer dans la bibliothèque' : 'Enter the library'}<ArrowUpRight aria-hidden="true" /></a>}
+      {!showAll && <a className="cross-link" href={siteHref('/bibliotheque/')}>{language === 'fr' ? 'Entrer dans la bibliothèque' : 'Enter the library'}<ArrowUpRight aria-hidden="true" /></a>}
       {!showAll && <button className="library-toggle" type="button" onClick={() => setLibraryOpen((value) => !value)} aria-expanded={libraryOpen} aria-controls="credential-library">
         {libraryOpen ? labels.close : labels.library}<span aria-hidden="true">{libraryOpen ? '−' : '+'}</span>
       </button>}

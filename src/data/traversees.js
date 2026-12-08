@@ -1,5 +1,6 @@
 import { collectionOrder } from './atelier.js';
 import { explorations, getText, notableProjects, projects } from './projects.js';
+import { frenchPath, languageForPath, localizeHref } from './language-routes.js';
 
 const words = (fr, en) => ({ fr, en });
 
@@ -90,7 +91,22 @@ export const directNav = [
   { href: '/contact/', label: words('Contact', 'Contact') },
 ];
 
+const pageNames = {
+  home: words('Accueil', 'Home'), projects: words('Projets', 'Projects'), journey: words('Parcours', 'Journey'),
+  library: words('Bibliothèque', 'Library'), lab: words('Armel’s Lab', 'Armel’s Lab'), contact: words('Contact', 'Contact'),
+  missing: words('Un détour', 'A detour'),
+};
+
+export function pageTitle(page, language) {
+  return (page.kind === 'project' ? projectName(page.project, language) : pageNames[page.kind][language]) + ' — Armel KI';
+}
+
 export function getPage(pathname, hash) {
+  const page = getFrenchPage(frenchPath(pathname), hash);
+  return page.redirect ? { ...page, redirect: localizeHref(page.redirect, languageForPath(pathname)) } : page;
+}
+
+function getFrenchPage(pathname, hash) {
   const cleanPath = pathname.replace(/\/+$/, '') || '/';
   const places = { bobo: 'lycee-scientifique', chiba: 'imo-2023', nancy: 'telecom-nancy', schiltigheim: 'sopra-smart-ops' };
   const place = hash.slice(1);

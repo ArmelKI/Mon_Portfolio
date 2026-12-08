@@ -1,5 +1,6 @@
 import { ArrowDownRight, ArrowLeft, ArrowUpRight, CirclePlay, FileText, Github, Mail } from 'lucide-react';
 import { projectName } from '../data/traversees';
+import { localizeHref } from '../data/language-routes';
 import { getText } from '../data/projects';
 import { profile } from '../data/profile';
 import { hasProjectStage } from '../data/project-compositions';
@@ -20,7 +21,7 @@ function CaseActions({ project, language, copy, showDemo = true, showVideo = tru
   const visit = encodeURIComponent((fr ? 'Démonstration — ' : 'Walkthrough — ') + projectName(project, language));
   return (
     <div className="case-actions">
-      {showDemo && project.demoUrl && <a className="cross-button cross-button--primary" href={project.demoUrl} target={project.demoUrl.startsWith('/laboratoire/') ? undefined : '_blank'} rel="noreferrer">{getText(project.demoLabel, language) || copy.demo}<ArrowUpRight aria-hidden="true" /></a>}
+      {showDemo && project.demoUrl && <a className="cross-button cross-button--primary" href={localizeHref(project.demoUrl, language)} target={project.demoUrl.startsWith('/laboratoire/') ? undefined : '_blank'} rel="noreferrer">{getText(project.demoLabel, language) || copy.demo}<ArrowUpRight aria-hidden="true" /></a>}
       {project.recordedProof === 'sql67' && <a className="cross-button cross-button--primary" href="#execution">{fr ? 'Comparer les exécutions' : 'Compare runs'}<ArrowDownRight aria-hidden="true" /></a>}
       {showVideo && project.video && <a className="cross-button cross-button--paper" href="#video"><CirclePlay aria-hidden="true" />{fr ? 'Voir le parcours' : 'Watch the walkthrough'}</a>}
       {project.sampleExport && <a className="cross-button cross-button--paper" href={project.sampleExport.href} download><FileText aria-hidden="true" />{getText(project.sampleExport.label, language)}</a>}
@@ -39,7 +40,7 @@ function CaseSystem({ project, language, id }) {
 }
 
 export default function CasePage({ project }) {
-  const { language, t } = useLanguage();
+  const { language, t, siteHref } = useLanguage();
   const hash = useLocationHash();
   const fr = language === 'fr';
   const notes = [[t.projects.problem, project.problem], [t.projects.built, project.built], [t.projects.challenge, project.challenge], [t.projects.result, project.result], [t.projects.state, project.limitations]].filter(([, value]) => value);
@@ -59,7 +60,7 @@ export default function CasePage({ project }) {
   const system = <CaseSystem project={project} language={language} id={hasOpening ? undefined : 'architecture'} />;
   return (
     <main id="contenu" className="crossing-content case-page">
-      <div className="case-top terrain-shell"><a className="cross-link" href="/projets/"><ArrowLeft aria-hidden="true" />{fr ? 'Tous les projets' : 'All projects'}</a></div>
+      <div className="case-top terrain-shell"><a className="cross-link" href={siteHref('/projets/')}><ArrowLeft aria-hidden="true" />{fr ? 'Tous les projets' : 'All projects'}</a></div>
       {hasOpening ? <CaseOpening project={project} language={language} />
         : <PageIntro label={getText(project.status, language)} title={projectName(project, language)}
           description={getText(project.summary ?? project.description, language)}>{actions}</PageIntro>}

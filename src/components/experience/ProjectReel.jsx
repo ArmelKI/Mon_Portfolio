@@ -1,3 +1,4 @@
+import { localizeHref } from '../../data/language-routes';
 import { useEffect, useRef, useState } from 'react';
 import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, Pause, Play } from 'lucide-react';
 import { orderedProjects, projectHref, projectName } from '../../data/traversees';
@@ -57,7 +58,7 @@ export default function ProjectReel({ language }) {
       }} onMouseEnter={() => setPausedByInteraction(true)} onMouseLeave={event => {
         if (!event.currentTarget.contains(document.activeElement)) setPausedByInteraction(false);
       }}>
-        <a href={projectHref(project.slug)}>
+        <a href={localizeHref(projectHref(project.slug), language)}>
           <ProjectStage project={project} language={language} compact />
           <span>{name}<ArrowUpRight size={19} aria-hidden="true" /></span>
         </a>

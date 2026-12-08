@@ -4,7 +4,8 @@ import { getText } from '../src/data/projects.js';
 import { profile } from '../src/data/profile.js';
 import { journeyProfile } from '../src/data/chapters.js';
 import { certifications } from '../src/data/certifications.js';
-import { getPage, orderedProjects, projectHref, projectName } from '../src/data/traversees.js';
+import { getPage, orderedProjects, pageTitle, projectHref } from '../src/data/traversees.js';
+import { localizeHref } from '../src/data/language-routes.js';
 
 const dist = new URL('../dist/', import.meta.url);
 const html = await readFile(new URL('index.html', dist), 'utf8');
@@ -37,19 +38,26 @@ function preloadPage(kind) {
     .join('');
 }
 
+const copy = (fr, en) => ({ fr, en });
 const pages = [
-  ['/', 'Armel KI', journeyProfile.short.fr],
-  ['/contact/', 'Contact', 'Contacter Armel Stéphane Novak KI pour parler d’un projet.'],
-  ['/projets/', 'Projets', 'Logiciels métier, services de proximité et systèmes d’aide à la décision.'],
-  ...orderedProjects.map(project => [projectHref(project.slug), projectName(project, 'fr'), getText(project.summary ?? project.description, 'fr')]),
-  ['/parcours/', 'Parcours', 'De l’internat de Toussiana en 2016 aux olympiades de Chiba, puis à l’ingénierie logicielle et à l’IA.'],
-  ['/bibliotheque/', 'Ma bibliothèque', `${certifications.length} certifications avec attestations et liens de vérification.`],
-  ['/laboratoire/', 'Armel’s Lab', 'Des expériences pour comprendre comment les systèmes se comportent.'],
-  ['/world/', 'Parcours', 'De Toussiana à l’ingénierie.'],
-  ['/world/bobo/', 'Bobo-Dioulasso', 'Les années du lycée scientifique et des classes préparatoires.'],
-  ['/terrain/', 'Carte', 'Carte des lieux qui m’ont formé.'],
-  [notFoundPath, 'Un détour', 'Cette adresse ne mène à aucune page du portfolio.'],
+  ['/', journeyProfile.short],
+  ['/contact/', copy('Contacter Armel Stéphane Novak KI pour parler d’un projet.', 'Contact Armel Stéphane Novak KI to discuss a project.')],
+  ['/projets/', copy('Logiciels métier, services de proximité et systèmes d’aide à la décision.', 'Business software, local services and decision support systems.')],
+  ...orderedProjects.map(project => [projectHref(project.slug), project.summary ?? project.description]),
+  ['/parcours/', copy('De l’internat de Toussiana en 2016 aux olympiades de Chiba, puis à l’ingénierie logicielle et à l’IA.', 'From boarding school in Toussiana in 2016 to the Olympiad in Chiba, then software engineering and AI.')],
+  ['/bibliotheque/', copy(`${certifications.length} certifications avec attestations et liens de vérification.`, `${certifications.length} credentials with certificates and verification links.`)],
+  ['/laboratoire/', copy('Des expériences pour comprendre comment les systèmes se comportent.', 'Hands-on experiments in how algorithms and systems behave.')],
+  ['/world/', copy('De Toussiana à l’ingénierie.', 'From Toussiana to engineering.')],
+  ['/world/bobo/', copy('Les années du lycée scientifique et des classes préparatoires.', 'The years at the science lycée and in preparatory classes.')],
+  ['/terrain/', copy('Carte des lieux qui m’ont formé.', 'A map of the places that shaped me.')],
+  [notFoundPath, copy('Cette adresse ne mène à aucune page du portfolio.', 'This address does not lead to a page in the portfolio.')],
 ];
+const languages = ['fr', 'en'];
+
+function alternatives(path, renderLink) {
+  return [...languages.map(language => renderLink(language, site + localizeHref(path, language))),
+    renderLink('x-default', site + path)].join('');
+}
 
 if (!html.includes(root)) throw new Error('Vite build is missing the root mount point.');
 const vite = await createServer({
@@ -58,32 +66,44 @@ const vite = await createServer({
 });
 try {
   const { renderPage } = await vite.ssrLoadModule('/scripts/render-page.jsx');
-  for (const [path, title, lead] of pages) {
-    const current = getPage(path, '');
-    const markup = current.redirect
-      ? `<div id="root"><main id="contenu" class="terrain-shell"><h1>${escapeHtml(title)}</h1><p>${escapeHtml(lead)}</p><a class="cross-link" href="${escapeHtml(current.redirect)}">Suivre le parcours</a></main></div>`
-      : `<div id="root" data-prerendered="${current.kind}">${renderPage(path, current)}</div>`;
-    const absolute = site + path;
-    const isMissing = path === notFoundPath;
-    const output = new URL(isMissing ? './404.html' : `.${path}index.html`, dist);
-    await mkdir(new URL('.', output), { recursive: true });
-    const result = html
-      .replace('</head>', () => `${preloadPage(current.kind)}</head>`)
-      .replace(/<title>[^<]*<\/title>/u, () => `<title>${escapeHtml(title)} — Armel KI</title>`)
-      .replace(/<meta name="description" content="[^"]*"\s*\/>/u, () => `<meta name="description" content="${escapeHtml(lead)}" />`)
-      .replace(/<link rel="canonical" href="[^"]*"\s*\/>/u, () => isMissing
-        ? '<meta name="robots" content="noindex" />'
-        : `<link rel="canonical" href="${absolute}" />`)
-      .replace(/<meta property="og:url" content="[^"]*"\s*\/>/u, () => `<meta property="og:url" content="${absolute}" />`)
-      .replace(/<meta (property="og:title"|name="twitter:title") content="[^"]*"\s*\/>/gu, (_match, tag) => `<meta ${tag} content="${escapeHtml(title)} — Armel KI" />`)
-      .replace(/<meta (property="og:description"|name="twitter:description") content="[^"]*"\s*\/>/gu, (_match, tag) => `<meta ${tag} content="${escapeHtml(lead)}" />`)
-      .replace(root, () => markup);
-    await writeFile(output, result);
+  for (const [basePath, description] of pages) {
+    for (const language of languages) {
+      const path = localizeHref(basePath, language);
+      const current = getPage(path, '');
+      const title = pageTitle(current, language);
+      const lead = getText(description, language);
+      const absolute = site + path;
+      const isMissing = basePath === notFoundPath;
+      const aliases = !isMissing && !current.redirect
+        ? alternatives(basePath, (code, href) => `<link rel="alternate" hreflang="${code}" href="${href}" />`)
+        : '';
+      const cardAlt = language === 'fr' ? 'Portrait d’Armel KI et vue de Bobo-Dioulasso' : 'Portrait of Armel KI and a view of Bobo-Dioulasso';
+      const markup = current.redirect
+        ? `<div id="root"><main id="contenu" class="terrain-shell"><h1>${escapeHtml(title.split(' — ')[0])}</h1><p>${escapeHtml(lead)}</p><a class="cross-link" href="${escapeHtml(current.redirect)}">${language === 'fr' ? 'Suivre le parcours' : 'Follow the journey'}</a></main></div>`
+        : `<div id="root" data-prerendered="${current.kind}">${renderPage(path, current, language)}</div>`;
+      const output = new URL('.' + path + (isMissing ? '' : 'index.html'), dist);
+      await mkdir(new URL('.', output), { recursive: true });
+      const result = html
+        .replace('<html lang="fr">', `<html lang="${language}">`)
+        .replace('</head>', () => `${aliases}${preloadPage(current.kind)}</head>`)
+        .replace(/<title>[^<]*<\/title>/u, () => `<title>${escapeHtml(title)}</title>`)
+        .replace(/<meta name="description" content="[^"]*"\s*\/>/u, () => `<meta name="description" content="${escapeHtml(lead)}" />`)
+        .replace(/<link rel="canonical" href="[^"]*"\s*\/>/u, () => isMissing || current.redirect
+          ? '<meta name="robots" content="noindex" />'
+          : `<link rel="canonical" href="${absolute}" />`)
+        .replace(/<meta property="og:url" content="[^"]*"\s*\/>/u, () => `<meta property="og:url" content="${absolute}" />`)
+        .replace(/<meta property="og:locale" content="[^"]*"\s*\/>/u, () => `<meta property="og:locale" content="${language === 'fr' ? 'fr_FR' : 'en_GB'}" />`)
+        .replace(/<meta property="og:image:alt" content="[^"]*"\s*\/>/u, () => `<meta property="og:image:alt" content="${escapeHtml(cardAlt)}" />`)
+        .replace(/<meta (property="og:title"|name="twitter:title") content="[^"]*"\s*\/>/gu, (_match, tag) => `<meta ${tag} content="${escapeHtml(title)}" />`)
+        .replace(/<meta (property="og:description"|name="twitter:description") content="[^"]*"\s*\/>/gu, (_match, tag) => `<meta ${tag} content="${escapeHtml(lead)}" />`)
+        .replace(root, () => markup);
+      await writeFile(output, result);
+    }
   }
 } finally {
   await vite.close();
 }
 
-const indexedPages = pages.filter(([path]) => path !== notFoundPath);
-const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${indexedPages.map(([path]) => `  <url><loc>${site + path}</loc></url>`).join('\n')}\n</urlset>\n`;
+const indexedPages = pages.filter(([path]) => path !== notFoundPath && !getPage(path, '').redirect);
+const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${indexedPages.flatMap(([path]) => languages.map(language => `  <url><loc>${site + localizeHref(path, language)}</loc>${alternatives(path, (code, href) => `<xhtml:link rel="alternate" hreflang="${code}" href="${href}" />`)}</url>`)).join('\n')}\n</urlset>\n`;
 await writeFile(new URL('sitemap.xml', dist), sitemap);

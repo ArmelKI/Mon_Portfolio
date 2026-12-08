@@ -11,7 +11,7 @@ import '../components/experience/motion-rooms.css';
 const normalize = (value) => value.toLocaleLowerCase().normalize('NFD').replace(/\p{Diacritic}/gu, '');
 
 export default function ProjectsPage() {
-  const { language } = useLanguage();
+  const { language, siteHref } = useLanguage();
   const fr = language === 'fr';
   const params = new URLSearchParams(useLocationSearch());
   const filter = params.get('filtre');
@@ -55,7 +55,7 @@ export default function ProjectsPage() {
               <div className="dossier-grid">
                 {cards.map(project => (
                   <article key={project.slug} className="dossier-card" data-project={project.slug}>
-                    <a href={projectHref(project.slug)}>
+                    <a href={siteHref(projectHref(project.slug))}>
                       <figure className="dossier-cover"><ProjectThumbnail project={project} language={language} card /></figure>
                       <div className="dossier-card-body">
                         <p>{getText(project.status, language)}</p>
