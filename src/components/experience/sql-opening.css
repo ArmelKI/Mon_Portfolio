@@ -13,7 +13,7 @@
   align-items: end;
   margin-bottom: clamp(1.05rem, 3vw, 2.2rem);
 }
-.sql-title h1 { font-size: clamp(3.1rem, 8.5vw, 7.45rem); text-wrap: balance; }
+.sql-title .sql-title-heading { font: 400 clamp(3.1rem, 8.5vw, 7.45rem)/.87 var(--display-cross); margin: .35rem 0 .65rem; letter-spacing: -.032em; overflow-wrap: anywhere; text-wrap: balance; }
 .sql-title .case-opening-label { color: #82421e; }
 .sql-title > p { align-self: end; padding-inline-start: .85rem; border-inline-start: 2px solid #b97444; line-height: 1.48; }
 .sql-proof {
@@ -25,7 +25,7 @@
   scroll-margin-top: .75rem;
 }
 .sql-proof-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .55rem 1rem; }
-.sql-proof h2 { font: 400 clamp(1.55rem, 3vw, 2.8rem)/1.05 var(--display-cross); }
+.sql-proof-head :is(h2,h3) { font: 400 clamp(1.55rem, 3vw, 2.8rem)/1.05 var(--display-cross); }
 .sql-build { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem; padding: 0; margin: 0; list-style: none; }
 .sql-build li { display: flex; align-items: center; gap: .55rem; font: 650 .71rem/1.3 ui-monospace, monospace; color: var(--sql-mint); }
 .sql-build li svg { color: var(--sql-copper); }
@@ -58,7 +58,7 @@
   background: #11262d;
   border-block: 1px solid #5b807d;
 }
-.sql-workbench h3 { margin-bottom: .48rem; color: var(--sql-copper); font-size: .8rem; font-weight: 750; }
+.sql-workbench :is(h3,h4) { margin-bottom: .48rem; color: var(--sql-copper); font-size: .8rem; font-weight: 750; }
 .sql-workbench pre, .sql-sample pre {
   margin: 0;
   color: var(--sql-mint);
@@ -81,7 +81,7 @@
 .sql-story { display: grid; grid-template-columns: minmax(0,.88fr) minmax(0,1.12fr); gap: clamp(1.5rem, 5vw, 4.1rem); }
 @media (max-width: 720px) {
   .sql-title, .sql-story { grid-template-columns: minmax(0, 1fr); }
-  .sql-title h1 { margin-bottom: .2rem; }
+  .sql-title .sql-title-heading { margin-bottom: .2rem; }
 }
 @media (max-width: 560px) {
   .sql-workbench { grid-template-columns: minmax(0, 1fr); }

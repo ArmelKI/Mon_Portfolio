@@ -43,7 +43,7 @@ export default function LabPage() {
       <QuorumLab />
       <GradientLab />
       <ConnectionsLab />
-      <div className="terrain-shell"><SqlCompilerProof /></div>
+      <div className="terrain-shell"><SqlCompilerProof language={language} embedded /></div>
       <MatchingLab />
       <section id="enigme" className="terrain-shell lab-puzzle" aria-labelledby="math-title">
         <p className="display-kicker">{fr ? 'Mathématiques' : 'Mathematics'}</p>

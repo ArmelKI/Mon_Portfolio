@@ -37,8 +37,11 @@ function OutputTable({ output, language }) {
   </table>;
 }
 
-export default function SqlCompilerProof({ language }) {
+export default function SqlCompilerProof({ language, embedded = false }) {
   const fr = language === 'fr';
+  const Title = embedded ? 'h2' : 'h1';
+  const ProofTitle = embedded ? 'h3' : 'h2';
+  const PanelTitle = embedded ? 'h4' : 'h3';
   const ready = useClientReady();
   const [picked, setPicked] = useState('page');
   const [step, setStep] = useState(null);
@@ -59,13 +62,13 @@ export default function SqlCompilerProof({ language }) {
     <header className="sql-title">
       <div>
         <p className="case-opening-label"><Binary size={18} aria-hidden="true" />{fr ? 'Compilateur SQL67 · Projet d’équipe' : 'SQL67 compiler · Team project'}</p>
-        <h1 id="sql-opening-title">{fr ? 'Du SQL au binaire.' : 'From SQL to binary.'}</h1>
+        <Title className="sql-title-heading" id="sql-opening-title">{fr ? 'Du SQL au binaire.' : 'From SQL to binary.'}</Title>
       </div>
       <p>{fr ? 'Cinq ateliers fictifs. Deux lignes par page. Suis leur passage du CSV à la sortie du programme C.' : 'Five fictional workshops. Two rows per page. Follow them from the CSV file to the C program’s output.'}</p>
     </header>
     <section className="sql-proof" id="execution" aria-labelledby="sql-proof-title">
       <div className="sql-proof-head">
-        <h2 id="sql-proof-title">{fr ? 'Rejouer les exécutions' : 'Replay the runs'}</h2>
+        <ProofTitle id="sql-proof-title">{fr ? 'Rejouer les exécutions' : 'Replay the runs'}</ProofTitle>
         <ol className="sql-build" aria-label={fr ? 'Chaîne de compilation' : 'Compilation pipeline'}>
           <li>SQL <ArrowRight size={14} aria-hidden="true" /></li>
           <li>SQL67 <ArrowRight size={14} aria-hidden="true" /></li>
@@ -83,11 +86,11 @@ export default function SqlCompilerProof({ language }) {
       </div>}
       <div className="sql-workbench" key={`${picked}-${shown}`}>
         <section>
-          <h3>{shown === finalStep ? (fr ? 'Requête SQL' : 'SQL query') : (fr ? 'Requête intermédiaire' : 'Intermediate query')}</h3>
+          <PanelTitle>{shown === finalStep ? (fr ? 'Requête SQL' : 'SQL query') : (fr ? 'Requête intermédiaire' : 'Intermediate query')}</PanelTitle>
           <pre><code>{current.query}</code></pre>
         </section>
         <section className="sql-output">
-          <h3>{stateLabel}</h3>
+          <PanelTitle>{stateLabel}</PanelTitle>
           {current.exit ? <p className="sql-error"><CircleAlert size={19} aria-hidden="true" /><code>{current.stderr}</code></p>
             : <OutputTable output={current.output} language={language} />}
           {current.exit !== 0 && <p>{fr ? 'Le binaire affiche ce diagnostic sur stderr et ne produit aucun CSV.' : 'The binary writes this diagnostic to stderr and emits no CSV.'}</p>}
