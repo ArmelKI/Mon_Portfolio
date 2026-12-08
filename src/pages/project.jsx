@@ -54,7 +54,7 @@ export default function CasePage({ project }) {
   const video = project.video && <section className="case-screen" id="video" aria-labelledby="video-title">
     <h2 id="video-title">{fr ? 'Parcours filmé' : 'Recorded walkthrough'}</h2>
     <p>{getText(project.video.summary, language)}</p>
-    <video controls playsInline preload="none" poster={hasOpening ? project.media?.src : undefined} aria-labelledby="video-title"><source src={project.video.src} type="video/mp4" /><a href={project.video.src}>{fr ? 'Ouvrir la vidéo' : 'Open the video'}</a></video>
+    <video controls playsInline preload="none" poster={hasOpening ? project.media?.src : undefined} aria-labelledby="video-title"><source src={project.video.src} type={project.video.type ?? 'video/mp4'} /><a href={project.video.src}>{fr ? 'Ouvrir la vidéo' : 'Open the video'}</a></video>
   </section>;
   const system = <CaseSystem project={project} language={language} />;
   return (

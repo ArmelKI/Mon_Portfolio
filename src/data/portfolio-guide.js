@@ -15,6 +15,7 @@ const localExperiences = {
   'axinafa-ai': link('/projets/axinafa-ai/#operation', word('Analyser une opération sur le site', 'Analyse an operation on this site')),
   'axiane-academy': link(academyComparisonUrl, word('Comparer deux formations publiques', 'Compare two public courses')),
   'school-reporting': link('/projets/school-reporting/#consolidation', word('Comparer les deux états du rapport', 'Compare the two report states')),
+  'imex-horizon': link('/projets/imex-horizon/#panier-mixte', word('Essayer le panier et préparer un devis', 'Try the basket and prepare a quote request')),
   fasopport: link('/projets/fasopport/#rapprochement', word('Comparer des profils et des avis fictifs', 'Compare fictional profiles and tenders')),
   'faso-pratique': link(repairGuideUrl, word('Ouvrir un guide à enregistrer hors ligne', 'Open a guide you can save offline')),
   civilisation: link('/laboratoire/#atelier-civilisation', word('Comparer deux recherches de chemin', 'Compare two pathfinding searches')),
@@ -33,7 +34,7 @@ const projectAliases = {
   'school-reporting': ['school reporting', 'rapports de rentree', 'rapport de rentree', 'consolidation provinciale', 'provincial school reports'],
   'rentwise-africa': ['rentwise'],
   ankata: ['autocar', 'car au burkina', 'coach booking'],
-  'imex-horizon': ['imex', 'im ex', 'import export'],
+  'imex-horizon': ['imex', 'im ex', 'import export', 'panier mixte', 'mixed basket'],
   'tns-prospector': ['tns', 'prospector', 'kanban', 'prospection tns', 'tns prospector'],
   'quick-menu-africa': ['quick menu', 'quickmenu'],
   'salon-shine': ['salon shine'],
@@ -47,7 +48,6 @@ const projectAliases = {
 };
 
 const personalContributions = {
-  'imex-horizon': word('Armel a développé la recherche du catalogue, le panier achat et devis, et le transfert des articles sélectionnés vers le formulaire de sourcing.', 'Armel built catalogue search, the purchase and quote cart, and the handoff from selected items to the sourcing form.'),
   sql67: projectsById.sql67.built,
 };
 

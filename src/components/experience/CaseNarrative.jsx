@@ -114,6 +114,29 @@ function AcademyNarrative({ story, project, language, gallery, actions }) {
   </>;
 }
 
+function ImexNarrative({ story, project, language, gallery, video, actions }) {
+  const fr = language === 'fr';
+  return <>
+    <section className="case-narrative imex-narrative" aria-labelledby="narrative-title">
+      <header>
+        <h2 id="narrative-title">{getText(story.title, language)}</h2>
+        <Contribution story={story} language={language} />
+      </header>
+      <div>
+        <StorySteps story={story} language={language} />
+        <p className="story-evidence-note">{getText(project.limitations, language)}</p>
+        <div className="imex-evidence-links">
+          <a className="cross-link" href="#video">{fr ? 'Voir le parcours filmé' : 'Watch the walkthrough'} <ArrowDown size={16} aria-hidden="true" /></a>
+          <a className="cross-link" href="#captures">{fr ? 'Voir le panier et le formulaire dans IM-EX' : 'See the basket and form in IM-EX'} <ArrowDown size={16} aria-hidden="true" /></a>
+        </div>
+      </div>
+    </section>
+    {video}
+    {gallery}
+    {actions}
+  </>;
+}
+
 function ReportingNarrative({ story, project, language, gallery, video, actions }) {
   const fr = language === 'fr';
   return <>
@@ -195,6 +218,7 @@ const layouts = {
   'axiane-cabinets': CareNarrative,
   'axiane-academy': AcademyNarrative,
   'school-reporting': ReportingNarrative,
+  'imex-horizon': ImexNarrative,
   fasopport: OpportunityNarrative,
   'faso-pratique': DirectoryNarrative,
   civilisation: GameNarrative,

@@ -3,6 +3,7 @@ import { ArrowDown, ArrowRight, ArrowUpRight, BusFront, CalendarDays, Check, Cli
 import { getText } from '../../data/projects';
 import AcademyOpening from './AcademyOpening';
 import ReportingOpening from './ReportingOpening';
+import ImexOpening from './ImexOpening';
 import AxinafaTrial from './AxinafaTrial';
 import { DirectoryOpening, GameOpening, OpportunityOpening } from './ProjectProofOpening';
 import './case-opening.css';
@@ -125,6 +126,7 @@ const openings = {
   'axiane-cabinets': CareOpening,
   'axiane-academy': AcademyOpening,
   'school-reporting': ReportingOpening,
+  'imex-horizon': ImexOpening,
   fasopport: OpportunityOpening,
   'faso-pratique': DirectoryOpening,
   civilisation: GameOpening,

@@ -58,6 +58,15 @@ export const caseStories = {
       [copy('Consolider et exporter', 'Aggregate and export'), copy('La synthèse et les sous-totaux par commune utilisent les rapports validés. Le classeur garde les autres rapports dans un onglet de suivi séparé.', 'The summary and municipal subtotals use approved reports. The workbook lists pending reports in a separate tracking sheet.')],
     ],
   },
+  'imex-horizon': {
+    title: copy('Du catalogue au formulaire prérempli', 'From catalogue to prefilled form'),
+    contribution: copy('J’ai développé la recherche du catalogue, le panier mixte et le transfert des articles sur devis vers le formulaire de sourcing.', 'I built catalogue search, the mixed basket and the handoff from quoted items to the sourcing form.'),
+    steps: [
+      [copy('Trouver le produit', 'Find the product'), copy('La recherche mène à la fiche du produit. Le catalogue indique un prix ferme ou une estimation selon le mode de vente.', 'Search leads to the product page. The catalogue shows a fixed price or an estimate according to how the item is sold.')],
+      [copy('Séparer les montants', 'Separate the amounts'), copy('Le montant à régler regroupe les lignes à prix ferme. Les lignes sur devis ont leur propre estimation et le transport se calcule selon la destination.', 'The amount to pay includes the fixed-price lines. Items requiring a quote have their own estimate, and shipping is calculated for the destination.')],
+      [copy('Reporter la sélection', 'Carry the selection over'), copy('Le formulaire reprend le type de demande, le nom du produit et la quantité. L’équipe chargée du sourcing retrouve les lignes à chiffrer.', 'The form carries over the request type, product name and quantity. The sourcing team can see which items to price.')],
+    ],
+  },
   fasopport: {
     title: copy('De l’avis publié au score', 'From a published tender to a score'),
     contribution: copy('J’ai travaillé sur le pipeline d’ingestion et sur les parcours entreprise et candidat. J’ai exposé le détail du rapprochement pour montrer d’où viennent les points.', 'I worked on the ingestion pipeline and the employer and candidate workflows. I exposed the matching breakdown so visitors can see where the points come from.'),

@@ -1,0 +1,10 @@
+{
+  "direct": {
+    "price": 3500,
+    "quantities": [1, 2]
+  },
+  "quote": {
+    "price": 45000,
+    "quantities": [5, 10]
+  }
+}
