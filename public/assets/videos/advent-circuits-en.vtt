@@ -1,0 +1,14 @@
+WEBVTT
+
+00:00:00.200 --> 00:00:01.600
+Two cables already connect A, B and C.
+
+00:00:01.600 --> 00:00:03.550
+The algorithm checks A–B. No groups merge.
+
+00:00:03.550 --> 00:00:06.150
+The algorithm keeps checking pairs in order of increasing distance.
+
+00:00:06.200 --> 00:00:08.750
+B–D connects the last two groups.
+Their x-coordinates multiply to 41,400.

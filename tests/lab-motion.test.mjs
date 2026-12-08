@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { descent, targetLoss } from '../src/world/gradient.js';
-import { spanningSteps, stations } from '../src/world/connections.js';
+import { componentScore, connectionTrace, loopStations, spanningSteps, stations } from '../src/world/connections.js';
 import { queenConflicts, queenTrace } from '../src/world/queens.js';
 import { certifications } from '../src/data/certifications.js';
 import { credentialShelves, matchesCredentialShelf } from '../src/data/credential-shelves.js';
@@ -19,6 +19,19 @@ test('the connection animation picks shortest joins without closing cycles', () 
   const linkSteps = spanningSteps(stations);
   assert.equal(linkSteps.length, stations.length - 1);
   assert.deepEqual(new Set(linkSteps.flatMap(({ from, to }) => [from, to])), new Set(stations.keys()));
+});
+
+test('the trace counts a redundant pair and finds the last merger', () => {
+  const trace = connectionTrace(loopStations);
+  assert.deepEqual(trace[3].edge, { from: 0, to: 1, distance: 53 });
+  assert.equal(trace[3].joined, false);
+  assert.deepEqual(trace[3].groups, trace[2].groups);
+  assert.equal(trace[3].links, 2);
+  assert.equal(componentScore(trace[3].groups), 3);
+  assert.equal(componentScore(trace[6].groups), 9);
+  const last = trace.at(-1);
+  assert.equal(last.groups.length, 1);
+  assert.equal(loopStations[last.edge.from][0] * loopStations[last.edge.to][0], 41400);
 });
 
 test('the queens solver preserves chosen queens and distinguishes dead ends from conflicts', () => {

@@ -4,6 +4,20 @@ export const repairGuideUrl = 'https://armelki.github.io/Mon_Portfolio/faso-prat
 export const academyComparisonUrl = 'https://recette.academy.axianeagency.com/formations/comparer?a=initiation-python&b=decouvrir-chatgpt-30-min#comparaison';
 
 export const caseStories = {
+  'advent-of-code': {
+    title: copy('Compter les paires, fusionner les groupes', 'Count pairs, merge groups'),
+    contribution: copy('J’ai écrit les deux solutions Python du jour 8. Elles trient les distances au carré et utilisent Union-Find pour maintenir les circuits. La première s’arrête après un nombre de paires examinées. La seconde retrouve la liaison qui réunit les deux derniers circuits.', 'I wrote both Python solutions for day eight. They sort squared distances and use union-find to track circuits. The first stops after a fixed number of pairs have been checked. The second finds the connection that merges the last two circuits.'),
+    steps: [
+      [copy('Trier les paires', 'Sort the pairs'), copy('Le carré de la distance suffit à classer les paires du plus proche au plus éloigné.', 'Squared distances are enough to order pairs from nearest to farthest.')],
+      [copy('Reconnaître la boucle', 'Recognise a cycle'), copy('À la troisième paire, A et B ont déjà le même représentant. Le nombre de paires examinées augmente. Le nombre de groupes reste à quatre.', 'At the third pair, A and B already have the same representative. The number of pairs checked increases. The group count stays at four.')],
+      [copy('Identifier la dernière fusion', 'Find the last merge'), copy('B–D relie les deux derniers circuits de cet exemple. La deuxième solution multiplie leurs abscisses, 138 et 300.', 'B–D joins the last two circuits in this example. The second solution multiplies their x-coordinates, 138 and 300.')],
+    ],
+    results: [
+      { value: 3, label: copy('Produit des tailles après trois paires', 'Group-size product after three pairs') },
+      { value: 9, label: copy('Produit des tailles après six paires', 'Group-size product after six pairs') },
+      { value: 41400, label: copy('Produit des abscisses de la dernière liaison', 'X-coordinate product for the final connection') },
+    ],
+  },
   'delices-de-mira': {
     title: copy('Ce qui devient public', 'What becomes public'),
     contribution: copy('J’ai développé la modération des avis, leurs filtres et les réponses dans l’administration de la pâtisserie. Pour cette démo, j’ai isolé les mêmes écrans et corrigé le retrait d’une réponse sans supprimer l’avis.', 'I built review moderation, filters and replies in the bakery’s admin interface. For this demo I isolated the same screens and fixed the flow for removing a reply while keeping the review.'),

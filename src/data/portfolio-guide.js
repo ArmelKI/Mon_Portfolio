@@ -41,7 +41,7 @@ const projectAliases = {
   sql67: ['sql 67', 'compilateur sql', 'sql compiler'],
   'netflix-catalogue': ['netflix', 'coproduction', 'coproductions', 'comptage pays', 'country rankings'],
   pycompressor: ['py compressor', 'compression de fichiers', 'compression jpeg', 'file compression', 'jpeg compression'],
-  'advent-of-code': ['aoc', 'kruskal', 'relier les stations'],
+  'advent-of-code': ['aoc', 'kruskal', 'relier les stations', 'boucle a eviter', 'union find', 'advent of code'],
 };
 
 const milestones = {
@@ -66,7 +66,8 @@ const labs = [
   { id: 'agents', label: word('Coordonner trois agents', 'Coordinate three agents'), aliases: ['agents', 'orchestration', 'multi agents', 'multi agent', 'coordination', 'ordre de priorite', 'priority order'],
     detail: word('Change les priorités, déplace une arrivée ou ajoute un obstacle. Le curseur permet de voir quel agent attend à chaque pas.', 'Change priorities, move a destination or add a wall. Use the slider to see which agent waits at each step.') },
   { id: 'quorum', label: word('Couper un nœud du réseau', 'Take a node offline'), aliases: ['quorum', 'distribue', 'distribues', 'distributed', 'noeud', 'node', 'panne de serveur'] },
-  { id: 'connexions', label: word('Relier les stations', 'Connect the stations'), aliases: ['stations', 'kruskal', 'arbre couvrant', 'spanning tree'] },
+  { id: 'connexions', label: word('Relier les stations', 'Connect the stations'), aliases: ['stations', 'kruskal', 'arbre couvrant', 'spanning tree'],
+    detail: word('Examine les paires, repère celles qui ne fusionnent aucun groupe, puis déplace une station pour changer l’ordre.', 'Check the pairs, spot those that merge no groups, then move a station to change the order.') },
   { id: 'atelier-civilisation', label: word('Comparer BFS et A*', 'Compare BFS and A*'), aliases: ['bfs', 'a star', 'pathfinding', 'labyrinthe', 'maze', 'recherche de chemin'] },
   { id: 'execution', label: word('Explorer les sorties du compilateur', 'Explore compiler output'), aliases: ['compilation', 'compilateur', 'compiler'] },
   { id: 'dames', label: word('Placer les dames sur l’échiquier', 'Place the queens on the chessboard'), aliases: ['dames', 'dame', 'echiquier', 'queens', 'chessboard', 'backtracking', 'retour en arriere'] },

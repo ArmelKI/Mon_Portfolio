@@ -1,0 +1,14 @@
+WEBVTT
+
+00:00:00.200 --> 00:00:01.600
+Deux câbles relient déjà A, B et C.
+
+00:00:01.600 --> 00:00:03.550
+La paire A–B est examinée. Elle ne fusionne aucun groupe.
+
+00:00:03.550 --> 00:00:06.150
+L’algorithme poursuit l’examen des paires par distance croissante.
+
+00:00:06.200 --> 00:00:08.750
+B–D relie les deux derniers groupes.
+Le produit des abscisses est 41 400.

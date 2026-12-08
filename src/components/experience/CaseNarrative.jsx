@@ -404,7 +404,37 @@ function MiraNarrative({ story, project, language, gallery, video }) {
   </>;
 }
 
+function AdventNarrative({ story, project, language, gallery, video }) {
+  const fr = language === 'fr';
+  const format = new Intl.NumberFormat(fr ? 'fr-FR' : 'en-GB');
+  return <>
+    <section className="case-narrative advent-story" aria-labelledby="narrative-title">
+      <header>
+        <h2 id="narrative-title">{getText(story.title, language)}</h2>
+        <Contribution story={story} language={language} />
+        <p className="story-evidence-note">{getText(project.limitations, language)}</p>
+      </header>
+      <StorySteps story={story} language={language} />
+    </section>
+    <section className="advent-runs" aria-labelledby="advent-runs-title">
+      <h2 id="advent-runs-title">{fr ? 'Sorties sur les six stations' : 'Output for the six stations'}</h2>
+      <ul>
+        {story.results.map(({ value, label }) => <li key={label.en}><span>{getText(label, language)}</span><strong>{format.format(value)}</strong></li>)}
+      </ul>
+      <div className="advent-source-links">
+        <a className="cross-link" href="/assets/documents/advent-circuits-exemple.csv" download>{fr ? 'Télécharger les coordonnées fictives' : 'Download the fictional coordinates'}</a>
+        <a className="cross-link" href="https://adventofcode.com/2025/day/8" target="_blank" rel="noreferrer">
+          {fr ? 'Lire le problème d’origine' : 'Read the original puzzle'} <ArrowUpRight size={16} aria-hidden="true" />
+        </a>
+      </div>
+    </section>
+    {video}
+    {gallery}
+  </>;
+}
+
 const layouts = {
+  'advent-of-code': AdventNarrative,
   'delices-de-mira': MiraNarrative,
   'salon-shine': SalonNarrative,
   'glow-soft': GlowNarrative,

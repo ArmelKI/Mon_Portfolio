@@ -5,6 +5,7 @@ const word = (fr, en) => ({ fr, en });
 const link = (href, label) => ({ href, label });
 
 export const localExperiences = {
+  'advent-of-code': link('/projets/advent-of-code/#circuits', word('Observer une boucle', 'Inspect a cycle')),
   'delices-de-mira': link('/projets/delices-de-mira/#moderation', word('Suivre la publication d’un avis', 'Follow a review through publication')),
   'salon-shine': link('/projets/salon-shine/#creneaux', word('Comparer les créneaux', 'Compare booking times')),
   'glow-soft': link('/projets/glow-soft/#panier', word('Essayer le panier bilingue', 'Try the bilingual basket')),

@@ -1,8 +1,8 @@
 .neural-lab { display: grid; grid-template-columns: minmax(0,.82fr) minmax(0,1.18fr); align-items: center; gap: clamp(1.05rem,5vw,4.75rem); padding-block: clamp(2.4rem,5vw,5rem); }
 .neural-copy h2 { margin: .25rem 0 .65rem; font: 400 clamp(2.85rem, 6vw, 6rem)/.87 var(--display-cross); letter-spacing: -.035em; text-wrap: balance; }
 .neural-copy p:not(.display-kicker) { max-width: 42ch; line-height: 1.55; color: var(--guide); }
-.neural-model { display: grid; width: min(100%, 20rem); gap: .3rem; margin-top: 1.05rem; font-size: .85rem; font-weight: 720; }
-.neural-model select { min-height: 2.75rem; border: 1px solid var(--rule); padding: .35rem .5rem; background: #fff7ed; color: var(--ink-cross); }
+.neural-model { display: grid; grid-template-columns: minmax(0, 1fr); width: min(100%, 20rem); gap: .3rem; margin-top: 1.05rem; font-size: .85rem; font-weight: 720; }
+.neural-model select { min-width: 0; min-height: 2.75rem; border: 1px solid var(--rule); padding: .35rem .5rem; background: #fff7ed; color: var(--ink-cross); }
 .neural-explain { min-height: 2.8rem; margin-top: .55rem; font-size: .86rem; }
 .neural-display { min-width: 0; padding: clamp(.85rem, 2.2vw, 1.45rem); background: #17192c; color: #f9ecdc; border: 1px solid #6b6199; box-shadow: .45rem .45rem 0 #cbbbd0; }
 .neural-metrics { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .55rem; border-bottom: 1px solid #726080; padding-bottom: .65rem; font-size: .82rem; font-variant-numeric: tabular-nums; }

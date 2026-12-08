@@ -44,9 +44,9 @@
 .gradient-lab { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(.95rem,5vw,4.7rem); align-items: center; padding-block: clamp(2.25rem,6vw,5rem); scroll-margin-top: 1rem; }
 .gradient-copy h2 { margin: 0 0 .55rem; font: 400 clamp(2.65rem,6vw,5.6rem)/.89 var(--display-cross); letter-spacing: -.04em; }
 .gradient-copy > p { max-width: 46ch; color: var(--guide); line-height: 1.55; }
-.gradient-rate { display: grid; gap: .35rem; margin-top: 1.15rem; font-size: .91rem; font-weight: 700; }
-.gradient-rate > span { display: flex; justify-content: space-between; gap: .55rem; }
-.gradient-rate input { width: 100%; accent-color: #5a3479; min-height: 2.5rem; }
+.gradient-rate { display: grid; grid-template-columns: minmax(0, 1fr); gap: .35rem; margin-top: 1.15rem; font-size: .91rem; font-weight: 700; }
+.gradient-rate > span { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .55rem; }
+.gradient-rate input { width: 100%; min-width: 0; accent-color: #5a3479; min-height: 2.5rem; }
 .gradient-buttons { display: flex; flex-wrap: wrap; gap: .45rem; margin-top: .6rem; }
 .gradient-display { min-width: 0; border: 1px solid #4f626c; color: #fff0dc; background: #14232b; box-shadow: .35rem .35rem 0 #c0c6b7; }
 .gradient-display svg { display: block; width: 100%; height: auto; }
@@ -73,13 +73,6 @@
   .reel-tabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: thin; padding-bottom: .35rem; }
   .reel-tabs button { flex: 0 0 auto; }
 }
-.station-graph circle { fill: #162831; stroke: #ffc386; stroke-width: 2; }
-.station-graph text { fill: #ffe2b7; font: 660 15px system-ui, sans-serif; paint-order: stroke; stroke: #14232b; stroke-width: 3; }
-.station-link { stroke: #94eedb; stroke-width: 3; }
-@media (prefers-reduced-motion: no-preference) {
-  .station-link { stroke-dasharray: 1; animation: station-join .46s ease-out both; }
-  @keyframes station-join { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
-}
 .lab-opening { background: radial-gradient(ellipse at 74% 40%, #21413c, #172b34 56%, #141b2a); }
 .lab-opening::before { background: linear-gradient(90deg, transparent 98%, #9acfb826 99%) 0 0/2.5rem 2.5rem, linear-gradient(0deg, transparent 98%, #9acfb826 99%) 0 0/2.5rem 2.5rem; }
 .lab-opening .lab-stations { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -87,7 +80,7 @@
 .lab-stations a svg { width: .98rem; }
 .lab-quorum { display: grid; align-items: center; grid-template-columns: minmax(0,.82fr) minmax(0,1.18fr); gap: clamp(1.05rem,5vw,4.75rem); padding-block: clamp(2.4rem,5vw,5rem); }
 .quorum-field { min-width: 0; padding: 1rem; background: #112b30; color: #e9f4e3; border: 1px solid #59948d; box-shadow: .45rem .45rem 0 #adcbba; }
-.quorum-source { width: fit-content; margin: 0 auto; padding: .5rem .75rem; display: flex; align-items: center; gap: .5rem; border: 1px solid #7bbdaf; background: #16363b; font-size: .85rem; }
+.quorum-source { width: fit-content; max-width: 100%; margin: 0 auto; padding: .5rem .75rem; display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; border: 1px solid #7bbdaf; background: #16363b; font-size: .85rem; overflow-wrap: anywhere; }
 .quorum-source svg, .quorum-source strong { color: #a3f1dc; }
 .quorum-nodes { position: relative; display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: .45rem; padding-top: 2rem; }
 .quorum-nodes::before { content: ''; position: absolute; top: .93rem; inset-inline: 16%; border-top: 1px solid #75b0a7; }
