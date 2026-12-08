@@ -1,5 +1,5 @@
 import { atlasStops, places } from './journey-atlas.js';
-import { caseStoryFor, repairGuideUrl } from './case-stories.js';
+import { academyComparisonUrl, caseStoryFor, repairGuideUrl } from './case-stories.js';
 import { journeyProfile, journeyTimeline } from './chapters.js';
 import { certifications } from './certifications.js';
 import { formatCredentialDate } from './credential-date.js';
@@ -13,6 +13,7 @@ const stopsById = Object.fromEntries(atlasStops.map(stop => [stop.id, stop]));
 const credentialProviders = [...new Set(certifications.map(item => item.provider))];
 const localExperiences = {
   'axinafa-ai': link('/projets/axinafa-ai/#operation', word('Analyser une opération sur le site', 'Analyse an operation on this site')),
+  'axiane-academy': link(academyComparisonUrl, word('Comparer deux formations publiques', 'Compare two public courses')),
   fasopport: link('/projets/fasopport/#rapprochement', word('Comparer des profils et des avis fictifs', 'Compare fictional profiles and tenders')),
   'faso-pratique': link(repairGuideUrl, word('Ouvrir un guide à enregistrer hors ligne', 'Open a guide you can save offline')),
   civilisation: link('/laboratoire/#atelier-civilisation', word('Comparer deux recherches de chemin', 'Compare two pathfinding searches')),

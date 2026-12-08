@@ -3,6 +3,7 @@ import { getText } from './projects.js';
 const copy = (fr, en) => ({ fr, en });
 
 export const repairGuideUrl = 'https://armelki.github.io/Mon_Portfolio/faso-pratique/guides/5d279d71-9c2d-5bf3-98bb-b19d6a855da6/';
+export const academyComparisonUrl = 'https://recette.academy.axianeagency.com/formations/comparer?a=initiation-python&b=decouvrir-chatgpt-30-min#comparaison';
 
 export const caseStories = {
   ankata: {
@@ -39,6 +40,15 @@ export const caseStories = {
       [copy('Accueil', 'Reception'), copy('Le patient est attendu ou se présente au guichet. Son passage sert de référence pour la suite.', 'The patient has an appointment or arrives at reception. Their visit provides a reference for the next steps.')],
       [copy('Prise en charge', 'Care'), copy('La consultation peut transmettre une demande au laboratoire ou une ordonnance à la pharmacie.', 'The consultation can send a lab request or a prescription to the pharmacy.')],
       [copy('Clôture', 'Checkout'), copy('La visite guidée suit aussi la caisse puis la remise d’un document.', 'The walkthrough also follows checkout and document handover.')],
+    ],
+  },
+  'axiane-academy': {
+    title: copy('Ce que la fiche doit dire avant l’inscription', 'What a course page should tell you before you enrol'),
+    contribution: copy('J’ai travaillé sur la recherche, les filtres et le comparateur du catalogue. J’ai aussi allégé les données chargées par les fiches publiques et testé leur charge.', 'I worked on catalogue search, filters and course comparison. I also reduced the data fetched by public course pages and tested them under load.'),
+    steps: [
+      [copy('Retrouver sa recherche', 'Return to your search'), copy('Les critères sont dans l’URL. Un lien partagé ouvre la même recherche, même avec JavaScript désactivé.', 'The URL stores the filters. A shared link opens the same search, even with JavaScript disabled.')],
+      [copy('Comparer sur les mêmes critères', 'Compare using the same criteria'), copy('Le comparateur présente la durée, le matériel, les prérequis et les livrables dans le même ordre pour chaque formation.', 'The comparison shows duration, equipment, prerequisites and deliverables in the same order for each course.')],
+      [copy('Vérifier le travail demandé', 'Check the work involved'), copy('Dans le cours Python, le programme public détaille les modules et le travail à rendre. On peut les consulter sans compte.', 'The public Python course outline lists the modules and what students submit. Anyone can read it without an account.')],
     ],
   },
   fasopport: {

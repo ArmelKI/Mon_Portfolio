@@ -97,6 +97,23 @@ function CareNarrative({ story, project, language, gallery, video, actions }) {
   </>;
 }
 
+function AcademyNarrative({ story, project, language, gallery, actions }) {
+  return <>
+    <section className="case-narrative academy-narrative" aria-labelledby="narrative-title">
+      <div>
+        <h2 id="narrative-title">{getText(story.title, language)}</h2>
+        <Contribution story={story} language={language} />
+      </div>
+      <div>
+        <StorySteps story={story} language={language} />
+        <p className="story-evidence-note">{getText(project.limitations, language)}</p>
+      </div>
+    </section>
+    {gallery}
+    {actions}
+  </>;
+}
+
 function OpportunityNarrative({ story, project, language, gallery, actions }) {
   const fr = language === 'fr';
   return <>
@@ -158,6 +175,7 @@ const layouts = {
   'tns-prospector': KanbanNarrative,
   'axinafa-ai': SalesNarrative,
   'axiane-cabinets': CareNarrative,
+  'axiane-academy': AcademyNarrative,
   fasopport: OpportunityNarrative,
   'faso-pratique': DirectoryNarrative,
   civilisation: GameNarrative,

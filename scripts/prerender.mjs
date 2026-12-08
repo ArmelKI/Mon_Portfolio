@@ -1,6 +1,6 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { getText } from '../src/data/projects.js';
-import { caseStoryFor, caseStoryText, repairGuideUrl } from '../src/data/case-stories.js';
+import { academyComparisonUrl, caseStoryFor, caseStoryText, repairGuideUrl } from '../src/data/case-stories.js';
 import { atlasStops, places } from '../src/data/journey-atlas.js';
 import { profile } from '../src/data/profile.js';
 import { labObjects } from '../src/data/atelier.js';
@@ -83,6 +83,7 @@ for (const project of orderedProjects) {
     href(project.video?.src, 'Voir le parcours en vidéo'),
     href(project.sampleExport?.href, fr(project.sampleExport?.label)),
     project.slug === 'faso-pratique' ? href(repairGuideUrl, 'Ouvrir le guide à enregistrer') : '',
+    project.slug === 'axiane-academy' ? href(academyComparisonUrl, 'Comparer deux formations publiques') : '',
     project.privateDemo ? href(`mailto:${profile.email}?subject=${encodeURIComponent('Démonstration — ' + projectName(project, 'fr'))}`, 'Demander une visite') : '',
   ].filter(Boolean);
   const body = [
