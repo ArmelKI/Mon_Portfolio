@@ -75,3 +75,44 @@ test('ambiguous and unsupported questions leave the choice with the visitor', ()
   assert.equal(unrelated.project, undefined);
   assert.equal(unrelated.title, 'Précise ta recherche');
 });
+
+test('named project comparisons keep each entry point and contribution attached to its project', () => {
+  const compared = answerGuide('Compare TNS Prospector and Ankata. What can I try?', 'en');
+  assert.deepEqual(compared.sections.map(section => section.title), ['TNS Prospector', 'Ankata']);
+  assert.match(compared.sections[0].text, /fictional records/);
+  assert.match(compared.sections[1].text, /before ticketing or payment/);
+  assert.equal(compared.sections[0].links[0].href, '/projets/tns-prospector/#jalon');
+  assert.match(compared.sections[1].links[0].href, /\/ankata\/$/);
+
+  const roles = answerGuide('Son rôle', 'fr', { previousSubject: compared.subject });
+  assert.deepEqual(roles.sections.map(section => section.text), ['tns-prospector', 'ankata'].map(slug => caseStoryFor(slug).contribution.fr));
+  assert.deepEqual(roles.sections.map(section => section.links[0].href), [
+    '/projets/tns-prospector/#narrative-title',
+    '/projets/ankata/#narrative-title',
+  ]);
+  const choices = answerGuide('Que puis-je tester sur Ankata ou Faso Pratique ?', 'fr');
+  assert.deepEqual(choices.subject.ids, ['ankata', 'faso-pratique']);
+});
+
+test('questions about real data point to the documented scope of the public proof', () => {
+  const care = answerGuide('Does AXIANE Care use real patient data?', 'en');
+  assert.equal(care.project, 'axiane-cabinets');
+  assert.match(care.text, /fictional data/);
+  assert.equal(care.links[0].href, '/demos/axiane-care-soins/');
+  const limits = answerGuide('Périmètre', 'fr', { currentProject: 'axinafa-ai' });
+  assert.match(limits.text, /OCR, Mobile Money et LLM ne sont pas actifs/);
+  assert.equal(limits.links[0].href, '/projets/axinafa-ai/#operation');
+});
+
+test('offline discovery distinguishes a stored guide from a replay and mobile discovery lists working proofs', () => {
+  const offline = answerGuide('Quelle démo puis-je essayer hors ligne ?', 'fr');
+  assert.deepEqual(offline.sections.map(section => section.title), ['Faso Pratique', 'Tondtenga']);
+  assert.match(offline.sections[0].text, /copie/);
+  assert.match(offline.sections[1].text, /rejeu/);
+  assert.match(offline.sections[0].links[0].href, /\/faso-pratique\/guides\//);
+  assert.equal(offline.sections[1].links[0].href, '/projets/tondtenga/#reprise');
+  const mobile = answerGuide('What can I try on my phone?', 'en');
+  assert.equal(mobile.title, 'Try on your phone');
+  assert.equal(mobile.links.length, 3);
+  assert.match(mobile.links[0].href, /\/ankata\/$/);
+});

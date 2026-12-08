@@ -50,10 +50,17 @@
 .guide-answer .guide-last-question { color: var(--guide-accent); font-size: .75rem; font-weight: 650; overflow-wrap: anywhere; }
 .guide-answer-links { display: grid; margin: .32rem 0 0; padding: 0; list-style: none; }
 .guide-answer-links a { display: flex; width: fit-content; min-height: 2.75rem; align-items: center; gap: .35rem; text-decoration: underline; text-underline-offset: .2rem; font-weight: 685; font-size: .82rem; }
+.portfolio-guide[data-comparison=true] { width: min(94vw, 40rem); }
+.guide-comparison { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; margin: .55rem 0 0; padding: 0; list-style: none; }
+.guide-comparison > li { padding: .62rem .68rem; border: 1px solid #c9b6bd; background: #fff7ec; }
+.guide-comparison h4 { margin: 0 0 .28rem; color: var(--guide-accent); font-size: .93rem; font-weight: 750; }
+.guide-comparison .guide-answer-links a { text-wrap: pretty; }
 @media (max-width: 550px) {
   .guide-launch { justify-content: center; gap: .28rem; padding: .36rem .48rem; font-size: .72rem; }
   .guide-launch svg { width: .98rem; height: .98rem; flex: none; }
   .portfolio-guide { inset: auto .4rem max(.4rem, env(safe-area-inset-bottom)) .4rem; width: auto; }
+  .portfolio-guide[data-comparison=true] { width: auto; }
+  .guide-comparison { grid-template-columns: minmax(0, 1fr); }
 }
 @media (prefers-reduced-motion: no-preference) {
   .portfolio-guide[open] { animation: guide-arrive .22s ease-out both; }

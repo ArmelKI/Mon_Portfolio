@@ -102,6 +102,9 @@ function normalize(value) {
 
 const includes = (query, term) => ` ${query} `.includes(` ${normalize(term)} `);
 const any = (query, terms) => terms.some(term => includes(query, term));
+const projectNames = project => [
+  projectName(project, 'fr'), projectName(project, 'en'), project.slug, ...(projectAliases[project.slug] ?? []),
+];
 
 function bestMatch(query, items, termsFor) {
   let result;
@@ -120,11 +123,15 @@ function bestMatch(query, items, termsFor) {
 
 const intentTerms = {
   code: ['code', 'github', 'depot', 'repo', 'repository', 'sources du projet', 'source files'],
-  contribution: ['role', 'contribution', 'contributions', 'contribue', 'part personnelle', 'qu a fait armel', 'qu a t il fait', 'il a fait quoi', 'fait dessus', 'travaille sur', 'a t il rendu', 'a t il construit', 'a t il developpe', 'developpe quoi', 'what did armel do', 'what did armel build', 'what did he build', 'what did he do', 'what he built', 'worked on', 'his part', 'personally build'],
+  contribution: ['role', 'roles', 'contribution', 'contributions', 'contribue', 'part personnelle', 'qu a fait armel', 'qu a t il fait', 'il a fait quoi', 'fait dessus', 'travaille sur', 'a t il rendu', 'a t il construit', 'a t il developpe', 'developpe quoi', 'what did armel do', 'what did armel build', 'what did he build', 'what did he do', 'what he built', 'worked on', 'his part', 'personally build'],
   technical: ['architecture', 'technologie', 'technologies', 'stack', 'outil', 'technique', 'techniques', 'frontend', 'backend', 'comment ca marche', 'how does it work', 'under the hood'],
   screens: ['capture', 'captures', 'screenshot', 'screenshots', 'ecran', 'ecrans', 'screen', 'screens', 'agrandir', 'agrandie', 'full size'],
   video: ['video', 'videos', 'walkthrough', 'film', 'filme', 'parcours filme', 'en action', 'in action'],
   export: ['telecharger', 'download', 'export', 'pdf', 'xlsx', 'excel', 'releves', 'output transcript'],
+  offline: ['hors ligne', 'hors connexion', 'sans connexion', 'sans reseau', 'pas de connexion', 'offline', 'without internet', 'without a connection'],
+  scope: ['donnees reelles', 'donnees fictives', 'donnees patients', 'vrais patients', 'vraies donnees', 'vrai paiement', 'paiement reel',
+    'payer vraiment', 'vrai billet', 'est ce reel', 'est ce fictif', 'en production', 'perimetre', 'real data', 'patient data',
+    'fictional data', 'sample data', 'real patients', 'real payments', 'actually pay', 'real ticket', 'is this real', 'what is real', 'demo scope'],
   try: ['demo', 'demos', 'demonstration', 'essai', 'essayer', 'essayable', 'tester', 'jouer', 'test', 'try', 'play', 'le voir fonctionner', 'la voir fonctionner', 'voir tourner', 'see it working', 'see it run', 'can i use it', 'use it myself'],
   map: ['sur la carte', 'on the map', 'where was that', 'ou se trouve ce lieu'],
   evidence: ['preuve', 'preuves', 'proof', 'source', 'sources', 'verification', 'verifier', 'verify', 'photo', 'photos', 'photograph', 'photographs'],
@@ -135,6 +142,7 @@ const nextPrompts = {
   contribution: word('Son rôle', 'Contribution'),
   technical: word('Architecture', 'Architecture'),
   try: word('Démo', 'Demo'),
+  scope: word('Périmètre', 'Demo scope'),
   screens: word('Captures', 'Screenshots'),
   video: word('Vidéo', 'Video'),
 };
@@ -150,6 +158,19 @@ const contextTerms = [
 
 const honourTerms = ['distinction', 'distinctions', 'recompenses', 'prix mjra', 'mjra', 'premier prix', 'gagne les olympiades', 'honours', 'honors', 'awards', 'award', 'prizes', 'mjra first prize', 'national olympiad'];
 const bookingTerms = ['application de reservation', 'booking app', 'reservation app'];
+const comparisonTerms = ['compare', 'comparer', 'comparaison', 'difference', 'differences', 'versus', 'vs', 'differ from', 'side by side', 'cote a cote'];
+const mobileTerms = ['sur mon telephone', 'sur telephone', 'sur mobile', 'sur mon smartphone', 'on my phone', 'on a phone', 'on mobile', 'from my phone'];
+const comparisonTitles = {
+  try: word('Ce que tu peux essayer', 'What you can try'),
+  scope: word('Périmètre des essais', 'What the demos cover'),
+  contribution: word('Contributions pour chaque projet', 'Contributions by project'),
+};
+const offlineExamples = {
+  'faso-pratique': word('Ouvre le guide avec une connexion, enregistre-le, puis rouvre sa copie depuis « Hors ligne » dans le même navigateur.',
+    'Open the guide while connected, save it, then reopen its copy from “Offline” in the same browser.'),
+  tondtenga: word('Le rejeu met en scène un signalement fictif, une coupure et la reprise de la synchronisation.',
+    'The replay shows a fictional report, a network outage and what happens when syncing resumes.'),
+};
 
 function proofLinks(project) {
   const page = projectHref(project.slug);
@@ -187,6 +208,20 @@ function projectAnswer(project, intent, language) {
         'Open the case study to see the available evidence.',
       ));
       links = [...trials, video, screens, sampleExport, file];
+      break;
+    case 'offline':
+      copy = offlineExamples[project.slug] ?? word(
+        'Les preuves de cette fiche documentent le parcours en ligne.',
+        'This case study documents the online workflow.',
+      );
+      links = [...trials, file];
+      break;
+    case 'scope':
+      copy = project.limitations ?? word(
+        'Le périmètre de la démo se lit dans la fiche et les preuves publiques.',
+        'The case study and its public evidence describe what the demo covers.',
+      );
+      links = [...trials, file, video];
       break;
     case 'contribution':
       copy = contribution ?? word(
@@ -233,12 +268,55 @@ function projectAnswer(project, intent, language) {
   const followUps = [
     contribution && 'contribution',
     'technical',
-    trials.length ? 'try' : video ? 'video' : false,
+    intent === 'try' && project.limitations ? 'scope' : trials.length ? 'try' : video ? 'video' : false,
     video ? 'video' : screens ? 'screens' : false,
   ].filter((next, index, list) => next && next !== intent && list.indexOf(next) === index)
     .map(next => nextPrompts[next]);
   return { title, text: getText(copy, language), links: uniqueLinks(links).slice(0, 4), followUps,
     project: project.slug, subject: { kind: 'project', id: project.slug } };
+}
+
+function comparisonProjects(query) {
+  const padded = ` ${query} `;
+  return orderedProjects.flatMap(project => {
+    const positions = projectNames(project).map(name => padded.indexOf(` ${normalize(name)} `)).filter(position => position >= 0);
+    return positions.length ? [{ project, position: Math.min(...positions) }] : [];
+  }).sort((a, b) => a.position - b.position).map(match => match.project);
+}
+
+function comparisonAnswer(projects, intent, language) {
+  const label = comparisonTitles[intent] ?? word('Projets côte à côte', 'Projects side by side');
+  const followUps = ['try', 'scope', 'contribution'].filter(next => next !== intent).map(next => nextPrompts[next]);
+  return {
+    title: getText(label, language),
+    sections: projects.map(project => {
+      const answer = projectAnswer(project, intent, language);
+      return { title: answer.title, text: answer.text, links: answer.links.slice(0, 2) };
+    }),
+    links: [],
+    followUps,
+    subject: { kind: 'comparison', ids: projects.map(project => project.slug) },
+  };
+}
+
+function offlineAnswer(language) {
+  return {
+    title: getText(word('Deux usages du hors-ligne', 'Two offline workflows'), language),
+    sections: Object.keys(offlineExamples).map(id => ({
+      title: projectName(projectsById[id], language),
+      text: getText(offlineExamples[id], language),
+      links: [localExperiences[id]],
+    })),
+    links: [],
+  };
+}
+
+function mobileAnswer(language) {
+  return {
+    title: getText(word('Essayer sur ton téléphone', 'Try on your phone'), language),
+    text: getText(word('Choisis une place d’autocar, catégorise une vente ou enregistre un guide de proximité.', 'Pick a coach seat, categorise a sale, or save a local guide.'), language),
+    links: [proofLinks(projectsById.ankata).demo, localExperiences['axinafa-ai'], localExperiences['faso-pratique']],
+  };
 }
 
 function milestoneAnswer(step, language, intent = 'overview') {
@@ -315,7 +393,7 @@ function credentialAnswer(item, language, intent = 'overview') {
 export function answerGuide(question, language, { currentProject, previousProject, previousSubject, topic } = {}) {
   if (topic) return topicAnswer(topic, language);
   const query = normalize(question);
-  const matchedProject = bestMatch(query, orderedProjects, project => [projectName(project, 'fr'), projectName(project, 'en'), project.slug, ...(projectAliases[project.slug] ?? [])]);
+  const matchedProject = bestMatch(query, orderedProjects, projectNames);
   const matchedStep = bestMatch(query, journeyTimeline, step => milestones[step.id] ?? []);
   const matchedLab = bestMatch(query, labs, lab => lab.aliases);
   const matchedCredential = bestMatch(query, certifications, item => [item.title]);
@@ -333,6 +411,11 @@ export function answerGuide(question, language, { currentProject, previousProjec
       text: language === 'fr' ? `${count} ${count === 1 ? 'attestation dans le catalogue' : 'attestations dans le catalogue'}.` : `${count} ${count === 1 ? 'credential in the catalogue' : 'credentials in the catalogue'}.`,
       links: [link(`/bibliotheque/?organisme=${encodeURIComponent(provider)}#certifications`, word('Voir les attestations de cet organisme', 'See credentials from this provider'))],
     };
+  }
+  const asksAboutSeveral = ['try', 'scope', 'contribution'].includes(intent) && any(query, ['et', 'ou', 'and', 'or']);
+  if (matchedProject.item && (asksAboutSeveral || any(query, comparisonTerms))) {
+    const compared = comparisonProjects(query);
+    if (compared.length > 1) return comparisonAnswer(compared, intent, language);
   }
   if (matchedProject.item && matchedProject.length >= matchedStep.length) return projectAnswer(matchedProject.item, intent, language);
   if (askingHonours && !any(query, ['chiba', 'imo', 'japon', 'japan'])) return honoursAnswer(language);
@@ -353,6 +436,7 @@ export function answerGuide(question, language, { currentProject, previousProjec
   const shortPrompt = intentTerms[intent]?.some(term => normalize(term) === query);
   const followUp = query.startsWith('et ') || query.startsWith('and ') || any(query, contextTerms);
   if (context && (shortPrompt || followUp) && intent !== 'overview') {
+    if (context.kind === 'comparison') return comparisonAnswer(context.ids.map(id => projectsById[id]), intent, language);
     if (context.kind === 'project' && projectsById[context.id]) return projectAnswer(projectsById[context.id], intent, language);
     if (context.kind === 'milestone' && ['map', 'evidence'].includes(intent)) {
       const step = journeyTimeline.find(step => step.id === context.id);
@@ -364,6 +448,8 @@ export function answerGuide(question, language, { currentProject, previousProjec
     }
   }
 
+  if (intent === 'offline') return offlineAnswer(language);
+  if (intent === 'try' && any(query, mobileTerms)) return mobileAnswer(language);
   if ((intent === 'try' && !followUp) || any(query, ['projets', 'projects', 'par ou commencer', 'where to start'])) return topicAnswer('demos', language);
   return {
     title: getText(word('Précise ta recherche', 'Narrow your question'), language),
