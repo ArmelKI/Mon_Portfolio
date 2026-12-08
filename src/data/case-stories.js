@@ -94,6 +94,15 @@ export const caseStories = {
       [copy('Reprendre la saisie', 'Resume editing'), copy('L’écran Flutter rouvre le parcours avec les champs conservés. Le service peut renvoyer le signalement corrigé en gardant son identifiant local.', 'The Flutter screen reopens the form with its saved fields. The service can resend the corrected report with the same local ID.')],
     ],
   },
+  'le-tiekson': {
+    title: copy('Du choix de cuisson au panier', 'From the cooking choice to the basket'),
+    contribution: copy('J’ai travaillé sur la carte publique, la fiche plat et le panier. J’ai ajouté le choix de cuisson du poisson avec un contrôle côté serveur et sa reprise dans le libellé de la commande.', 'I worked on the public menu, the dish page and the basket. I added the fish cooking choice, including server-side validation and carrying it into the order description.'),
+    steps: [
+      [copy('Trouver le plat', 'Find the dish'), copy('La carte regroupe les plats et les boissons. La recherche d’attiéké au poisson filtre la liste même si on saisit le nom sans accents.', 'The menu groups food and drinks. Searching for attiéké with fish filters the list even when the name is typed without accents.')],
+      [copy('Choisir la cuisson et la portion', 'Choose the cooking method and portion'), copy('Le prix unitaire suit la portion. Pour ce plat, l’ajout au panier est disponible une fois la cuisson choisie.', 'The unit price follows the portion size. For this dish, the basket button is enabled once a cooking method is selected.')],
+      [copy('Vérifier le montant et conserver le choix', 'Check the amount and keep the selection'), copy('Le devis de l’API confirme le prix. Au panier, le libellé garde la portion et la cuisson, et le sous-total tient compte du nombre d’assiettes.', 'The API quote confirms the price. The basket keeps the portion and cooking method in the line description and multiplies the price by the number of plates.')],
+    ],
+  },
   'tieris-fashion': {
     title: copy('Du motif à la demande de prix', 'From the pattern to the price enquiry'),
     contribution: copy('J’ai développé la vitrine de l’atelier, le catalogue photographique et le passage de la référence produit dans la demande de prix.', 'I built the workshop website, the photographic catalogue and the handoff of the product reference to the price enquiry.'),

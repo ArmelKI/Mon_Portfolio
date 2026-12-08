@@ -1,0 +1,87 @@
+.tiekson-opening {
+  display: grid;
+  grid-template-columns: minmax(0, .94fr) minmax(0, 1fr);
+  gap: clamp(1.05rem, 3.8vw, 3.5rem);
+  align-items: start;
+  padding: clamp(1rem, 4vw, 3.15rem);
+  color: #fff2dd;
+  background: #222b1e;
+  border-top: 3px solid #e8ad64;
+}
+.tiekson-board {
+  background-image: linear-gradient(90deg, #ffe9bc28 1px, transparent 1px);
+  background-repeat: no-repeat;
+  background-size: 4px 100%;
+  padding-left: clamp(.55rem,1.4vw,1.2rem);
+}
+.tiekson-board .case-opening-label { color: #f0bf80; }
+.tiekson-opening .tiekson-board h1 {
+  margin-block: .52rem .7rem;
+  font-size: clamp(3rem, 8.3vw, 7.25rem);
+  line-height: .87;
+  color: #ffdd9e;
+}
+.tiekson-board > p:last-of-type { max-width: 39ch; }
+.tiekson-photo { position: relative; margin: clamp(.8rem, 2vw, 1.55rem) 0 0; border: 1px solid #a68b69; }
+.tiekson-photo img { display: block; width: 100%; height: auto; aspect-ratio: 1.7; object-fit: cover; background: #342d24; }
+.tiekson-photo figcaption { background: #24211a; color: #f8e1c4; padding: .36rem .62rem; font-size: .73rem; }
+.tiekson-composer { padding: clamp(.8rem, 2.45vw, 1.65rem); background: #2d3828; border: 1px solid #75816a; min-width: 0; }
+.tiekson-composer h2 { margin: 0 0 .58rem; color: #ffe3ad; font: 400 clamp(1.95rem, 4vw, 3.4rem)/1 var(--display-cross); }
+.tiekson-options { min-width: 0; margin: 0; border: 0; padding: 0; }
+.tiekson-options legend, .tiekson-quantity > span { margin-bottom: .28rem; font-size: .8rem; font-weight: 720; }
+.tiekson-options > div { display: flex; flex-wrap: wrap; gap: .32rem; }
+.tiekson-options label { position: relative; display: flex; flex: 1 1 0; cursor: pointer; min-width: 0; }
+.tiekson-options input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.tiekson-options label > span {
+  display: grid;
+  place-content: center;
+  width: 100%;
+  padding: .3rem .28rem;
+  min-height: 2.75rem;
+  background: #394430;
+  border: 1px solid #8e9b81;
+  text-align: center;
+  font-size: clamp(.72rem, 1.7vw, .9rem);
+  font-weight: 650;
+}
+.tiekson-options input:checked + span { background: #f1c98b; border-color: #f1c98b; color: #292819; box-shadow: inset 0 0 0 2px #4f4b35; }
+.tiekson-options small { font-size: .73rem; white-space: nowrap; }
+.tiekson-composer-row { display: grid; grid-template-columns: minmax(0,1fr) max-content; gap: .62rem; align-items: end; margin-top: .66rem; }
+.tiekson-quantity > span { display: block; }
+.tiekson-quantity > div { display: flex; align-items: center; gap: .34rem; min-height: 2.75rem; }
+.tiekson-quantity > div > span { min-width: 1.2rem; text-align: center; font-variant-numeric: tabular-nums; }
+.tiekson-quantity button { display: grid; place-items: center; min-width: 2.75rem; min-height: 2.75rem; border: 1px solid #8e9b81; color: inherit; background: #394430; }
+.tiekson-quantity button:disabled { opacity: .53; }
+.tiekson-ticket { margin-top: .95rem; padding: .72rem .8rem; background: #f9e9cf; color: #2f2c20; border-block: 1px dashed #846448; }
+.tiekson-ticket-content { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .45rem .8rem; }
+.tiekson-ticket h3 { font-size: .92rem; font-weight: 750; }
+.tiekson-ticket p { font-size: .8rem; }
+.tiekson-total { display: grid; font-variant-numeric: tabular-nums; }
+.tiekson-total strong { font-size: 1.1rem; }
+.tiekson-evidence { margin-block: .66rem .4rem; font-size: .78rem; color: #f4e4cb; }
+.tiekson-links { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem .85rem; }
+.tiekson-opening .case-opening-action { background: #f2c981; color: #272519; }
+.tiekson-opening .case-opening-action:hover { background: #ffe2ae; }
+.tiekson-opening :focus-visible, .tiekson-options input:focus-visible + span { outline: 2px solid #fff0c7; outline-offset: 3px; }
+.tiekson-narrative { border-top: 1px solid #a99973; padding-top: clamp(.9rem, 3vw, 2rem); }
+.tiekson-narrative header { display: grid; grid-template-columns: minmax(0,1.1fr) minmax(0,.9fr); gap: .75rem 1.35rem; }
+.tiekson-narrative .story-steps { grid-template-columns: repeat(3,minmax(0,1fr)); gap: .75rem; margin-top: .8rem; }
+.tiekson-narrative .story-steps li { border-top: 1px dashed #9f8c66; padding-block: .65rem; }
+.tiekson-narrative .story-step-number { margin-bottom: .35rem; }
+@media (max-width: 830px) {
+  .tiekson-opening { grid-template-columns: minmax(0,1fr); }
+  .tiekson-opening .tiekson-board h1 { font-size: clamp(2.85rem,12vw,4.6rem); }
+  .tiekson-board > p:last-of-type { font-size: .88rem; }
+  .tiekson-photo img { aspect-ratio: 2.2; }
+}
+@media (max-width: 700px) {
+  .tiekson-narrative header, .tiekson-narrative .story-steps { grid-template-columns: minmax(0,1fr); }
+}
+@media (max-width: 355px) {
+  .tiekson-composer-row { grid-template-columns: minmax(0,1fr); gap: .45rem; }
+  .tiekson-quantity { display: flex; align-items: center; justify-content: space-between; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .tiekson-ticket-content { animation: tiekson-ticket-change .26s ease-out both; }
+  @keyframes tiekson-ticket-change { from { opacity: .65; translate: 0 .16rem; } }
+}

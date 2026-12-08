@@ -10,6 +10,7 @@ import TondtengaOpening from './TondtengaOpening';
 import WaliparkOpening from './WaliparkOpening';
 import PyCompressorOpening from './PyCompressorOpening';
 import TierisOpening from './TierisOpening';
+import TieksonOpening from './TieksonOpening';
 import AxinafaTrial from './AxinafaTrial';
 import { DirectoryOpening, GameOpening, OpportunityOpening } from './ProjectProofOpening';
 import './case-opening.css';
@@ -142,6 +143,7 @@ const openings = {
   walipark: WaliparkOpening,
   pycompressor: PyCompressorOpening,
   'tieris-fashion': TierisOpening,
+  'le-tiekson': TieksonOpening,
   fasopport: OpportunityOpening,
   'faso-pratique': DirectoryOpening,
   civilisation: GameOpening,

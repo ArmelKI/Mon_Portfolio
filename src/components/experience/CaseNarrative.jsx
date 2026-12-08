@@ -295,6 +295,20 @@ function TierisNarrative({ story, language, gallery }) {
   </>;
 }
 
+function TieksonNarrative({ story, language, gallery, video }) {
+  return <>
+    <section className="case-narrative tiekson-narrative" aria-labelledby="narrative-title">
+      <header>
+        <h2 id="narrative-title">{getText(story.title, language)}</h2>
+        <Contribution story={story} language={language} />
+      </header>
+      <StorySteps story={story} language={language} />
+    </section>
+    {video}
+    {gallery}
+  </>;
+}
+
 const layouts = {
   ankata: TripNarrative,
   'tns-prospector': KanbanNarrative,
@@ -308,6 +322,7 @@ const layouts = {
   walipark: WaliparkNarrative,
   pycompressor: CompressionNarrative,
   'tieris-fashion': TierisNarrative,
+  'le-tiekson': TieksonNarrative,
   fasopport: OpportunityNarrative,
   'faso-pratique': DirectoryNarrative,
   civilisation: GameNarrative,

@@ -239,10 +239,19 @@ export const notableProjects = [
   {
     slug: 'le-tiekson', title: 'Le Tiekson', status: l('Site de restaurant en ligne', 'Live restaurant website'),
     demoUrl: 'https://letiekson.com/carte',
-    demoLabel: l('Ouvrir la carte', 'Open the menu'),
-    description: l('Le site d’un restaurant à Bobo-Dioulasso relie une carte filtrable, la personnalisation des plats et l’espace de fidélité.', 'A restaurant website in Bobo-Dioulasso connects a filterable menu, dish customization and a loyalty area.'),
-    highlights: l(['Carte filtrable', 'Choix des portions et accompagnements', 'Espace fidélité'], ['Filterable menu', 'Portion and side choices', 'Loyalty area']), stack: ['React', 'TypeScript', 'Vite'],
-    media: { src: '/assets/images/projects/le-tiekson-carte.webp', width: 1440, height: 1000, alt: l('Carte du Tiekson avec recherche, filtres et plats du restaurant.', 'Le Tiekson menu with search, filters and restaurant dishes.'), caption: l('Capture du site public du restaurant.', 'Screenshot of the restaurant’s public website.') },
+    demoLabel: l('Ouvrir la carte du restaurant', 'Open the restaurant menu'),
+    description: l('La carte d’un attiékédrome à Bobo-Dioulasso. Le client choisit la portion et la cuisson de son poisson, puis retrouve ses choix et le montant vérifié dans le panier.', 'The menu of an attiéké restaurant in Bobo-Dioulasso. Guests choose a portion and how to cook the fish, then see their choices and the verified amount in the basket.'),
+    stack: ['React', 'TypeScript', 'Vite', 'NestJS', 'PostgreSQL'],
+    architecture: [l('Carte et fiche plat React', 'React menu and dish page'), l('Sélection de la portion et de la cuisson', 'Portion and cooking selection'), l('Vérification du devis par l’API', 'API quote validation'), l('Lignes du panier par composition', 'Basket lines by selection')],
+    challenge: l('La cuisson fait partie de l’identité de la ligne du panier. Deux assiettes de même portion, l’une grillée et l’autre frite, restent deux lignes. Le serveur vérifie la cuisson autorisée et le tarif de la référence.', 'The cooking method is part of the basket line identity. Two plates of the same size, one grilled and one fried, remain separate lines. The server validates the cooking method and the portion price.'),
+    limitations: l('Compose une assiette d’exemple sur le portfolio avec les montants relevés le 8 décembre 2026. La carte officielle donne les prix du jour. Le parcours filmé et les captures vont jusqu’au panier.', 'Build a sample plate on the portfolio using prices recorded on 8 December 2026. The official menu shows current prices. The recorded walkthrough and screenshots go as far as the basket.'),
+    media: { src: '/assets/images/projects/tiekson/assiette-bureau.webp', width: 1060, height: 450, alt: l('La fiche publique affiche une grande portion, du poisson frit, deux assiettes et un sous-total de 2 000 F CFA.', 'The public dish page shows a large portion, fried fish, two plates and a subtotal of 2,000 CFA francs.'), caption: l('Fiche plat du site public, avec une sélection de recette. Le visuel culinaire du site est une illustration.', 'Public dish page with a test selection. The menu’s food image is an illustration.') },
+    gallery: [
+      { src: '/assets/images/projects/tiekson/assiette-mobile.webp', width: 390, height: 844, alt: l('La fiche publique adapte les commandes de portion et de cuisson à l’écran d’un téléphone.', 'The public dish page adapts portion and cooking controls to a phone screen.') },
+      { src: '/assets/images/projects/tiekson/panier-mobile.webp', width: 390, height: 844, alt: l('Le panier sur mobile conserve deux grandes portions d’attiéké au poisson frit.', 'The mobile basket keeps two large portions of attiéké with fried fish.') },
+      { src: '/assets/images/projects/tiekson/panier-deux-cuissons-bureau.webp', width: 1224, height: 799, alt: l('Deux lignes distinctes au panier pour deux grandes portions de cuissons différentes.', 'Two distinct basket lines for two large portions cooked differently.') },
+    ],
+    video: { src: '/assets/videos/le-tiekson-carte-panier.mp4', summary: l('Recette filmée sur le site public. La recherche sans accents isole l’attiéké au poisson. La fiche passe à une grande portion, puis à la cuisson frite. Deux assiettes donnent un sous-total de 2 000 F CFA, repris dans le panier.', 'Recorded on the public site. Searching without accents finds attiéké with fish. The dish changes to a large portion, then to fried fish. Two plates total 2,000 CFA francs, and the basket retains that amount.') },
   },
   {
     slug: 'faso-pratique', title: 'Faso Pratique', privateDemo: true, status: l('Annuaire de proximité — démonstration 0.1.0', 'Local directory — demo 0.1.0'),

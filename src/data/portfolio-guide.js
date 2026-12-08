@@ -21,6 +21,7 @@ const localExperiences = {
   tondtenga: link('/projets/tondtenga/#reprise', word('Rejouer la reprise hors ligne', 'Replay offline recovery')),
   walipark: link('/projets/walipark/#enclos', word('Vérifier la capacité de l’enclos', 'Check the enclosure capacity')),
   pycompressor: link('/projets/pycompressor/#comparateur', word('Comparer les JPEG avant et après', 'Compare the before and after JPEGs')),
+  'le-tiekson': link('/projets/le-tiekson/#assiette', word('Composer une assiette d’exemple', 'Build a sample plate')),
   'tns-prospector': link('/projets/tns-prospector/#jalon', word('Déplacer un jalon sur le site', 'Move a milestone on this site')),
   fasopport: link('/projets/fasopport/#rapprochement', word('Comparer des profils et des avis fictifs', 'Compare fictional profiles and tenders')),
   'faso-pratique': link(repairGuideUrl, word('Ouvrir un guide à enregistrer hors ligne', 'Open a guide you can save offline')),
@@ -30,7 +31,7 @@ const localExperiences = {
 
 const projectAliases = {
   'axiane-cabinets': ['care', 'axiane cabinets', 'axianecare'],
-  'le-tiekson': ['tiekson'],
+  'le-tiekson': ['tiekson', 'attiekedrome', 'carte du restaurant', 'attieke au poisson', 'restaurant menu', 'attieke with fish'],
   'axinafa-ai': ['axi nafa', 'axinafa ai'],
   'faso-pratique': ['axiane pratique', 'axianepratique'],
   'axiane-academy': ['academy', 'axianeacademy'],
