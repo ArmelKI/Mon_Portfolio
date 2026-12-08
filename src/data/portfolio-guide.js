@@ -1,4 +1,5 @@
 import { atlasStops, fieldNotes, places } from './journey-atlas.js';
+import { caseContinuations } from './case-continuations.js';
 import { caseStoryFor } from './case-stories.js';
 import { journeyProfile, journeyTimeline } from './chapters.js';
 import { certifications } from './certifications.js';
@@ -113,7 +114,8 @@ function bestMatch(query, items, termsFor) {
 
 const intentTerms = {
   code: ['code', 'github', 'depot', 'repo', 'repository', 'sources du projet', 'source files'],
-  contribution: ['role', 'roles', 'contribution', 'contributions', 'contribue', 'part personnelle', 'qu a fait armel', 'qu a t il fait', 'il a fait quoi', 'fait dessus', 'travaille sur', 'a t il rendu', 'a t il construit', 'a t il developpe', 'developpe quoi', 'qui a cree', 'what did armel do', 'what did armel build', 'what did he build', 'what did he do', 'what he built', 'who built', 'who created', 'worked on', 'his part', 'personally build'],
+  contribution: ['role', 'roles', 'contribution', 'contributions', 'contribue', 'part personnelle', 'qu a fait armel', 'qu est ce qu armel a fait', 'qu est ce qu il a fait', 'qu a t il fait', 'il a fait quoi', 'fait dessus', 'travaille sur', 'a t il rendu', 'a t il construit', 'a t il developpe', 'developpe quoi', 'qui a cree', 'what did armel do', 'what did armel build', 'what did he build', 'what did he do', 'what he built', 'who built', 'who created', 'worked on', 'his part', 'personally build'],
+  continuation: ['poursuivre la visite', 'quoi voir ensuite', 'je regarde quoi apres', 'et apres', 'keep exploring', 'what can i do next', 'what should i see next', 'what next'],
   technical: ['architecture', 'technologie', 'technologies', 'stack', 'outil', 'technique', 'techniques', 'frontend', 'backend', 'comment ca marche', 'how does it work', 'under the hood'],
   screens: ['capture', 'captures', 'screenshot', 'screenshots', 'ecran', 'ecrans', 'screen', 'screens', 'agrandir', 'agrandie', 'full size'],
   video: ['video', 'videos', 'walkthrough', 'film', 'filme', 'parcours filme', 'en action', 'in action'],
@@ -135,6 +137,7 @@ const nextPrompts = {
   scope: word('Périmètre', 'Demo scope'),
   screens: word('Captures', 'Screenshots'),
   video: word('Vidéo', 'Video'),
+  continuation: word('Poursuivre la visite', 'Keep exploring'),
 };
 
 const contextTerms = [
@@ -150,7 +153,8 @@ const contextTerms = [
 const honourTerms = ['distinction', 'distinctions', 'recompenses', 'prix mjra', 'mjra', 'premier prix', 'gagne les olympiades', 'honours', 'honors', 'awards', 'award', 'prizes', 'mjra first prize', 'national olympiad'];
 const bookingTerms = ['application de reservation', 'booking app', 'reservation app'];
 const comparisonTerms = ['compare', 'comparer', 'comparaison', 'difference', 'differences', 'versus', 'vs', 'differ from', 'side by side', 'cote a cote'];
-const mobileTerms = ['sur mon telephone', 'sur telephone', 'sur mobile', 'sur mon smartphone', 'on my phone', 'on a phone', 'on mobile', 'from my phone'];
+const mobileTerms = ['sur mon telephone', 'sur telephone', 'sur mobile', 'sur mon smartphone', 'on my phone', 'on a phone', 'on mobile', 'from my phone', 'mobile demo', 'demo mobile'];
+const trainingTerms = ['formation liee', 'attestation liee', 'certification liee', 'formation associee', 'quel certificat', 'related training', 'related course', 'related certificate', 'certificate linked'];
 const comparisonTitles = {
   try: word('Ce que tu peux essayer', 'What you can try'),
   scope: word('Périmètre des essais', 'What the demos cover'),
@@ -186,6 +190,7 @@ function projectAnswer(project, intent, language) {
   const file = link(page, word(`Fiche ${projectName(project, 'fr')}`, `${projectName(project, 'en')} case study`));
   const { local, demo, video, screens, sampleExport } = proofLinks(project);
   const trials = [local, demo].filter(Boolean);
+  const continuations = caseContinuations[project.slug];
   const story = caseStoryFor(project.slug);
   const contribution = story?.contribution ?? project.prototypeOrigin ?? (project.slug === 'sql67' ? project.built : undefined);
   const contributionLink = story
@@ -196,6 +201,10 @@ function projectAnswer(project, intent, language) {
   let copy = overview;
   let links = [file, ...trials, video];
   switch (intent) {
+    case 'continuation':
+      copy = continuations ? continuations.map(item => getText(item.detail, language)).join(' ') : overview;
+      links = continuations ?? [file, ...trials, video];
+      break;
     case 'try':
       copy = project.limitations ?? (trials.length ? overview : word(
         'Les éléments disponibles se consultent depuis la fiche du projet.',
@@ -262,6 +271,7 @@ function projectAnswer(project, intent, language) {
   const followUps = [
     contribution && 'contribution',
     'technical',
+    continuations && 'continuation',
     intent === 'try' && project.limitations ? 'scope' : trials.length ? 'try' : video ? 'video' : false,
     video ? 'video' : screens ? 'screens' : false,
   ].filter((next, index, list) => next && next !== intent && list.indexOf(next) === index)
@@ -310,6 +320,15 @@ function mobileAnswer(language) {
     title: getText(word('Essayer sur ton téléphone', 'Try on your phone'), language),
     text: getText(word('Choisis une place d’autocar, catégorise une vente ou enregistre un guide de proximité.', 'Pick a coach seat, categorise a sale, or save a local guide.'), language),
     links: [proofLinks(projectsById.ankata).demo, localExperiences['axinafa-ai'], localExperiences['faso-pratique']],
+  };
+}
+
+function flutterAnswer(language) {
+  return {
+    title: 'Flutter',
+    text: getText(word('Choisis une place dans la démo d’Ankata ou rejoue un dossier de vente de MotoTigui et un signalement de Tondtenga.',
+      'Choose a seat in the Ankata demo, or replay a MotoTigui sales record and a Tondtenga report.'), language),
+    links: [hostedDemo(projectsById.ankata), localExperiences.mototigui, localExperiences.tondtenga],
   };
 }
 
@@ -396,8 +415,19 @@ export function answerGuide(question, language, { currentProject, previousProjec
   const askingCredentials = any(query, ['certification', 'certifications', 'certificate', 'certificates', 'credential', 'credentials', 'bibliotheque', 'library', 'formation en ligne', 'attestation', 'attestations']);
   const askingHonours = any(query, honourTerms);
   const intent = Object.entries(intentTerms).find(([, terms]) => any(query, terms))?.[0] ?? 'overview';
+  const context = previousSubject ?? ((previousProject ?? currentProject) && { kind: 'project', id: previousProject ?? currentProject });
+  const trainingProject = matchedProject.item ?? (context?.kind === 'project' ? projectsById[context.id] : undefined);
 
   if (matchedCredential.item && (askingCredentials || matchedCredential.length > matchedProject.length)) return credentialAnswer(matchedCredential.item, language, intent);
+  if (trainingProject && any(query, trainingTerms)) {
+    const related = caseContinuations[trainingProject.slug]?.filter(item => item.href.startsWith('/bibliotheque/?attestation='));
+    if (related?.length) return {
+      title: projectName(trainingProject, language),
+      text: related.map(item => getText(item.detail, language)).join(' '),
+      links: related,
+      subject: { kind: 'project', id: trainingProject.slug },
+    };
+  }
   if (askingCredentials && !matchedProject.item) {
     const { item: provider } = bestMatch(query, credentialProviders, candidate => [candidate]);
     if (!provider) return topicAnswer('library', language);
@@ -433,7 +463,6 @@ export function answerGuide(question, language, { currentProject, previousProjec
     return { title: 'Armel KI', text: getText(journeyProfile.short, language), links: topicAnswer('journey', language).links };
   }
 
-  const context = previousSubject ?? ((previousProject ?? currentProject) && { kind: 'project', id: previousProject ?? currentProject });
   const shortPrompt = intentTerms[intent]?.some(term => normalize(term) === query);
   const followUp = query.startsWith('et ') || query.startsWith('and ') || any(query, contextTerms);
   if (context && (shortPrompt || followUp) && intent !== 'overview') {
@@ -450,6 +479,7 @@ export function answerGuide(question, language, { currentProject, previousProjec
   }
 
   if (intent === 'offline') return offlineAnswer(language);
+  if (intent === 'try' && any(query, ['flutter'])) return flutterAnswer(language);
   if (intent === 'try' && any(query, mobileTerms)) return mobileAnswer(language);
   if ((intent === 'try' && !followUp) || any(query, ['projets', 'projects', 'par ou commencer', 'where to start'])) return topicAnswer('demos', language);
   return {

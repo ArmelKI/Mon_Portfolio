@@ -131,4 +131,26 @@ test('offline discovery distinguishes a stored guide from a replay and mobile di
   assert.equal(mobile.title, 'Try on your phone');
   assert.equal(mobile.links.length, 3);
   assert.match(mobile.links[0].href, /\/ankata\/$/);
+  assert.equal(answerGuide('Show me a mobile demo', 'en').title, 'Try on your phone');
+});
+
+test('natural questions about Flutter, contributions and what to explore next lead to specific evidence', () => {
+  const flutter = answerGuide('Je veux une démo Flutter', 'fr');
+  assert.deepEqual(flutter.links.map(item => item.href), [
+    'https://armelki.github.io/Mon_Portfolio/ankata/',
+    '/projets/mototigui/#dossier-vente',
+    '/projets/tondtenga/#reprise',
+  ]);
+  const role = answerGuide('Qu’est-ce qu’Armel a fait sur MotoTigui ?', 'fr');
+  assert.equal(role.text, caseStoryFor('mototigui').contribution.fr);
+  assert.equal(role.links[0].href, '/projets/mototigui/#narrative-title');
+  const next = answerGuide('What can I do next after Ankata?', 'en');
+  assert.deepEqual(next.links.map(item => item.href), [
+    '/projets/mototigui/#dossier-vente',
+    '/bibliotheque/?attestation=24#attestation-24',
+  ]);
+  const training = answerGuide('Quelle formation liée à ce projet ?', 'fr', { previousSubject: next.subject });
+  assert.deepEqual(training.links.map(item => item.href), ['/bibliotheque/?attestation=24#attestation-24']);
+  const followup = answerGuide('Poursuivre la visite', 'fr', { previousSubject: next.subject });
+  assert.equal(followup.links[0].href, '/projets/mototigui/#dossier-vente');
 });
