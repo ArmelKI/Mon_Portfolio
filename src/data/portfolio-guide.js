@@ -3,6 +3,7 @@ import { caseStoryFor } from './case-stories.js';
 import { journeyProfile, journeyTimeline } from './chapters.js';
 import { certifications } from './certifications.js';
 import { formatCredentialDate } from './credential-date.js';
+import { credentialSkills } from './credential-catalogue.js';
 import { credentialPractice } from './credential-shelves.js';
 import { journey } from './portfolio.js';
 import { getText } from './projects.js';
@@ -367,10 +368,12 @@ function credentialAnswer(item, language, intent = 'overview') {
   const verify = item.verifyUrl && link(item.verifyUrl, word('Vérifier auprès de l’organisme', 'Verify with the provider'));
   const pdf = item.pdf && link(item.pdf, word('Ouvrir le PDF', 'Open the PDF'));
   const practice = credentialPractice[item.id];
-  const project = practice && link(practice.href, word(`Voir le projet · ${practice.name}`, `See the project · ${practice.name}`));
+  const project = practice && link(practice.href, practice.href.startsWith('/laboratoire/')
+    ? word(`Essayer · ${practice.name}`, `Try · ${practice.name}`)
+    : word(`Voir le projet · ${practice.name}`, `See the project · ${practice.name}`));
   return {
     title: item.title,
-    text: `${item.provider} · ${formatCredentialDate(item.date, language)}. ${item.skills.join(' · ')}`,
+    text: `${item.provider} · ${formatCredentialDate(item.date, language)}. ${credentialSkills(item, language).join(' · ')}`,
     links: uniqueLinks(intent === 'export' ? [pdf, preview, verify] : intent === 'evidence' ? [verify, preview, pdf] : [preview, verify, project]),
     subject: { kind: 'credential', id: item.id },
     followUps: [pdf && intent !== 'export' && word('PDF', 'PDF'), verify && intent !== 'evidence' && word('Vérifier', 'Verify')].filter(Boolean),

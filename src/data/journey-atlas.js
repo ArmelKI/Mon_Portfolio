@@ -1,4 +1,4 @@
-import { imoDelegationPhoto, imoRecord } from './journey-evidence.js';
+import { imoDelegationPhoto, imoRecord, schoolAdmission } from './journey-evidence.js';
 
 // GeoNames city centres, with venues from OpenStreetMap ways 374815914 and 230416428.
 // The lines show the order of the stories.
@@ -52,6 +52,14 @@ export const photos = {
     title: { fr: 'Un taxi-brousse à Toussiana, 2011', en: 'A bush taxi in Toussiana, 2011' },
     author: 'Le Cacheux Bruno', license: '4.0',
     source: 'https://commons.wikimedia.org/wiki/File:P1130001_Taxi_brousse_%C3%A0_Toussiana.jpg',
+  },
+  'lycee-scientifique': {
+    label: { fr: '2020 · L’entrée au lycée scientifique', en: '2020 · Admission to the science high school' },
+    detail: {
+      fr: 'Le classement de la DGEC pour l’entrée au lycée scientifique régional des Hauts-Bassins indique mon nom, la note de 17,00 et le 25e rang.',
+      en: 'The DGEC admission ranking for the Hauts-Bassins regional science high school lists my name, the score of 17.00 and 25th place.',
+    },
+    links: [schoolAdmission],
   },
   bobo: { width: 1080, height: 810, name: 'Mosquée de Dioulasso-bâ, 2022', author: 'EKokou', license: '4.0',
     source: 'https://commons.wikimedia.org/wiki/File:Mosqu%C3%A9e_de_Dioulasso-b%C3%A2.jpg' },
