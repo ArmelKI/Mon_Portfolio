@@ -1,12 +1,12 @@
 import { useState } from 'react';
-import { ArrowDown, ArrowRight, ArrowUpRight, BusFront, CalendarDays, Check, CirclePlay, ClipboardList, RotateCcw } from 'lucide-react';
+import { ArrowDown, ArrowRight, ArrowUpRight, BusFront } from 'lucide-react';
 import { getText } from '../../data/projects';
-import { useClientReady } from '../../useBrowserState';
 import AcademyOpening from './AcademyOpening';
 import ReportingOpening from './ReportingOpening';
 import ImexOpening from './ImexOpening';
 import RentwiseOpening from './RentwiseOpening';
 import TondtengaOpening from './TondtengaOpening';
+import TnsOpening from './TnsOpening';
 import WaliparkOpening from './WaliparkOpening';
 import PyCompressorOpening from './PyCompressorOpening';
 import TierisOpening from './TierisOpening';
@@ -44,44 +44,6 @@ function TripOpening({ project, language }) {
         <img src={image.src} alt={getText(image.alt, language)} width={image.width} height={image.height} decoding="async" />
         <figcaption>{getText(image.caption ?? image.alt, language)}</figcaption>
       </figure>
-    </div>
-  </section>;
-}
-
-const columns = [
-  { fr: 'À venir', en: 'Upcoming' },
-  { fr: 'En cours', en: 'In progress' },
-  { fr: 'Terminé', en: 'Done' },
-];
-
-function KanbanOpening({ project, language }) {
-  const fr = language === 'fr';
-  const ready = useClientReady();
-  const [selected, setSelected] = useState(0);
-  const task = fr ? 'Valider le brief de l’atelier' : 'Approve the workshop brief';
-  return <section className="case-opening kanban-opening" aria-labelledby="kanban-opening-title">
-    <div className="kanban-copy">
-      <p className="case-opening-label"><ClipboardList size={17} aria-hidden="true" />{fr ? 'Projet d’équipe · Télécom Nancy' : 'Team project · Télécom Nancy'}</p>
-      <h1 id="kanban-opening-title">{fr ? 'Prospection TNS' : 'TNS Prospector'}</h1>
-      <p>{fr ? 'Après un rendez-vous avec un client, l’équipe doit passer de la discussion au travail à faire. Le Kanban permet à chacun de voir les prochaines échéances et ce qui a déjà commencé.' : 'After meeting a client, the team needs to turn the conversation into action. The board helps everyone see upcoming milestones and what is already in progress.'}</p>
-    </div>
-    <div className="kanban-desk" id="jalon">
-      <div className="kanban-desk-header">
-        <div><p>{fr ? 'Essai rapide · Dossier fictif' : 'Quick trial · Fictional case'}</p><h2>{fr ? 'Portail des ateliers' : 'Workshop portal'}</h2></div>
-        <button type="button" className="kanban-reset" disabled={!ready} onClick={() => setSelected(0)} aria-label={fr ? 'Réinitialiser le jalon' : 'Reset the milestone'}><RotateCcw size={19} aria-hidden="true" /></button>
-      </div>
-      <p>{fr ? 'Déplace le jalon en choisissant une colonne.' : 'Move the milestone by choosing a column.'}</p>
-      <div className="kanban-columns" role="group" aria-label={fr ? 'Statut du jalon' : 'Milestone status'}>
-        {columns.map((label, index) => <button key={label.en} type="button" disabled={!ready} aria-pressed={selected === index} aria-label={label[language]} onClick={() => setSelected(index)}>
-          <span>{label[language]}</span>
-          {selected === index && <span className="kanban-task"><CalendarDays size={16} aria-hidden="true" /><strong>{task}</strong></span>}
-        </button>)}
-      </div>
-      <p className="kanban-status" role="status"><Check size={17} aria-hidden="true" />{task} · {columns[selected][language]}</p>
-      <div className="kanban-links">
-        <a className="case-opening-action" href={project.demoUrl} target="_blank" rel="noreferrer">{getText(project.demoLabel, language)}<ArrowUpRight size={18} aria-hidden="true" /></a>
-        <a className="cross-link" href="#video"><CirclePlay size={16} aria-hidden="true" />{fr ? 'Voir le Kanban en vidéo' : 'Watch the Kanban walkthrough'}</a>
-      </div>
     </div>
   </section>;
 }
@@ -136,7 +98,7 @@ const openings = {
   'netflix-catalogue': CatalogueOpening,
   sql67: SqlCompilerProof,
   ankata: TripOpening,
-  'tns-prospector': KanbanOpening,
+  'tns-prospector': TnsOpening,
   'axinafa-ai': SalesOpening,
   'axiane-cabinets': CareOpening,
   'axiane-academy': AcademyOpening,

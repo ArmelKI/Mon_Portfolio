@@ -79,7 +79,7 @@ test('ambiguous and unsupported questions leave the choice with the visitor', ()
 test('named project comparisons keep each entry point and contribution attached to its project', () => {
   const compared = answerGuide('Compare TNS Prospector and Ankata. What can I try?', 'en');
   assert.deepEqual(compared.sections.map(section => section.title), ['TNS Prospector', 'Ankata']);
-  assert.match(compared.sections[0].text, /fictional records/);
+  assert.match(compared.sections[0].text, /create and move fictional milestones/);
   assert.match(compared.sections[1].text, /before ticketing or payment/);
   assert.equal(compared.sections[0].links[0].href, '/projets/tns-prospector/#jalon');
   assert.match(compared.sections[1].links[0].href, /\/ankata\/$/);

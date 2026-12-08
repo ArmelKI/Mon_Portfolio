@@ -1,0 +1,79 @@
+.kanban-opening {
+  --tns-ink: #2d243b;
+  --tns-accent: #573b78;
+  --tns-rule: #b6a9c5;
+  padding: clamp(1.05rem,4vw,3.5rem);
+  color: var(--tns-ink);
+  background: #e8e7f2;
+  border-block: 1px solid #b5b1c8;
+}
+.kanban-copy { display: grid; grid-template-columns: minmax(0,1fr) minmax(11rem,.62fr); gap: .35rem 1.3rem; align-items: end; }
+.kanban-copy .case-opening-label { grid-column: 1/-1; color: #583f74; }
+.kanban-copy h1 { font-size: clamp(3.35rem,8vw,6.6rem); line-height: .96; }
+.kanban-copy > p:last-child { padding-bottom: .65rem; font-size: .93rem; }
+.kanban-desk {
+  display: grid;
+  gap: .6rem;
+  padding: clamp(.55rem,2vw,1.35rem);
+  background: #f8f6fc;
+  border: 1px solid var(--tns-rule);
+  scroll-margin-top: .65rem;
+}
+.kanban-desk-header { display: flex; align-items: flex-start; justify-content: space-between; gap: .45rem; }
+.kanban-desk-header p { color: var(--tns-accent); font-size: .73rem; font-weight: 720; }
+.kanban-desk-header h2 { font: 400 clamp(1.75rem,4vw,3.05rem)/.97 var(--display-cross); }
+.kanban-desk > p { font-size: .81rem; }
+.kanban-reset { display: grid; place-items: center; min-height: 2.75rem; min-width: 2.75rem; border: 1px solid var(--tns-rule); background: #ede8f3; }
+.tns-toolbar, .tns-add-form, .tns-move { display: flex; flex-wrap: wrap; align-items: end; gap: .42rem .65rem; }
+.tns-toolbar label { flex: 1 1 11rem; }
+.tns-toolbar label, .tns-add-form label, .tns-move { font-size: .78rem; font-weight: 680; }
+.tns-toolbar select, .tns-add-form input, .tns-move select {
+  display: block; min-width: 0; width: 100%; min-height: 2.75rem; padding: .3rem .44rem;
+  border: 1px solid #8e7ba8; background: #fffefc; color: inherit; font-size: 1rem;
+}
+.tns-add-form { padding: .55rem; background: #e9e3f2; border-inline-start: .2rem solid var(--tns-accent); }
+.tns-add-form[hidden] { display: none; }
+.tns-add-form label:first-child { flex: 1 1 12rem; }
+.tns-add-form label:nth-child(2) { flex: 0 1 10rem; }
+.tns-add {
+  display: inline-flex; gap: .35rem; align-items: center; min-height: 2.75rem; max-width: 100%;
+  padding: .35rem .58rem; background: #eae5f3; border: 1px solid #8e7ba8; font-size: .82rem; font-weight: 740;
+}
+.tns-add svg { flex: 0 0 auto; }
+.tns-add-form .tns-add, .kanban-desk .case-opening-action { color: #fff2e4; background: #473060; }
+.tns-add-form .tns-add:hover, .kanban-desk .case-opening-action:hover { background: #69477f; }
+.tns-move { justify-content: space-between; align-items: center; padding: .36rem .55rem; background: #eee8f5; }
+.tns-move > span { flex: 1 1 9rem; min-width: 0; overflow-wrap: anywhere; }
+.tns-move select { flex: 0 1 9rem; }
+.tns-lanes { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: .42rem; }
+.tns-lane { min-width: 0; min-height: 6rem; padding: .46rem; border: 1px solid var(--tns-rule); border-top: 3px solid #9273ad; background: #eeeaf5; }
+.tns-lane[data-status=active] { border-top-color: #9c6241; background: #f2e9e4; }
+.tns-lane[data-status=done] { border-top-color: #467061; background: #e7efeb; }
+.tns-lane h3 { display: flex; justify-content: space-between; align-items: center; font-size: .83rem; font-weight: 760; }
+.tns-lane h3 span { color: #534565; font-size: .78rem; font-variant-numeric: tabular-nums; }
+.tns-lane ul { display: grid; gap: .32rem; margin: .32rem 0 0; padding: 0; list-style: none; }
+.tns-card {
+  display: flex; align-items: baseline; flex-wrap: wrap; justify-content: space-between; gap: .16rem .35rem;
+  width: 100%; min-height: 2.75rem; padding: .35rem .44rem; border: 1px solid #a798bc;
+  color: var(--tns-ink); background: #fffdf8; text-align: start; font-size: .8rem; overflow-wrap: anywhere;
+}
+.tns-card strong { min-width: 0; }
+.tns-card[aria-pressed=true] { border-color: #563d7a; background: #e5d7f0; box-shadow: inset .16rem 0 #775690; }
+.tns-card:enabled { cursor: grab; }
+.tns-card:active { cursor: grabbing; }
+.tns-card time { display: inline-flex; align-items: center; gap: .16rem; flex-shrink: 0; color: #5c436e; font-size: .74rem; }
+.tns-board-status { min-height: 1.5em; color: #513764; }
+.kanban-links { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .85rem; }
+.kanban-opening :focus-visible { outline: 2px solid #774d96; outline-offset: 3px; }
+@media (max-width: 700px) {
+  .kanban-copy { grid-template-columns: minmax(0,1fr); }
+  .kanban-copy h1 { margin-block: .2rem .25rem; }
+}
+@media (max-width: 590px) {
+  .tns-lanes { grid-template-columns: minmax(0,1fr); }
+  .tns-lane { min-height: 0; }
+  .tns-lane ul:empty { margin: 0; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .tns-card { transition: background .18s ease; }
+}
