@@ -1,0 +1,262 @@
+WaliPark Tycoon · Relevés de recette Java
+Projet académique collectif · Scénarios fictifs
+Base ab41773, changements de domaine f7bb06c et 8419c73, tests ea3a282.
+Les grilles et les indicateurs sont rendus par la vue console du projet.
+
+================================================================
+Capacité : 1 · nom renseigné
+
+État initial · Départ
++---------+
+|.........|
+|..0####..|
+|..#####..|
+|..#####..|
+|.........|
++---------+
+Trésorerie : 330   Enclos : 1   Animaux : 0   Visiteurs : 0   Satiété : 0%   Bonheur : 0%
+
+Naya · Wallaby · Achat accepté
++---------+
+|.........|
+|..1####..|
+|..#####..|
+|..#####..|
+|.........|
++---------+
+Trésorerie : 280   Enclos : 1   Animaux : 1   Visiteurs : 0   Satiété : 80%   Bonheur : 70%
+
+Kito · Tigre · Enclos plein
++---------+
+|.........|
+|..1####..|
+|..#####..|
+|..#####..|
+|.........|
++---------+
+Trésorerie : 280   Enclos : 1   Animaux : 1   Visiteurs : 0   Satiété : 80%   Bonheur : 70%
+
+Luma · Manchot · Enclos plein
++---------+
+|.........|
+|..1####..|
+|..#####..|
+|..#####..|
+|.........|
++---------+
+Trésorerie : 280   Enclos : 1   Animaux : 1   Visiteurs : 0   Satiété : 80%   Bonheur : 70%
+
+================================================================
+Capacité : 1 · nom manquant à la première demande
+
+État initial · Départ
++---------+
+|.........|
+|..0####..|
+|..#####..|
+|..#####..|
+|.........|
++---------+
+Trésorerie : 330   Enclos : 1   Animaux : 0   Visiteurs : 0   Satiété : 0%   Bonheur : 0%
+
+Sans nom · Wallaby · Nom manquant
++---------+
+|.........|
+|..0####..|
+|..#####..|
+|..#####..|
+|.........|
++---------+
+Trésorerie : 330   Enclos : 1   Animaux : 0   Visiteurs : 0   Satiété : 0%   Bonheur : 0%
+
+Kito · Tigre · Achat accepté
++---------+
+|.........|
+|..1####..|
+|..#####..|
+|..#####..|
+|.........|
++---------+
+Trésorerie : 130   Enclos : 1   Animaux : 1   Visiteurs : 0   Satiété : 80%   Bonheur : 70%
+
+Luma · Manchot · Enclos plein
++---------+
+|.........|
+|..1####..|
+|..#####..|
+|..#####..|
+|.........|
++---------+
+Trésorerie : 130   Enclos : 1   Animaux : 1   Visiteurs : 0   Satiété : 80%   Bonheur : 70%
+
+================================================================
+Capacité : 2 · nom renseigné
+
+État initial · Départ
++---------+
+|.........|
+|..0####..|
+|..#####..|
+|..#####..|
+|.........|
++---------+
+Trésorerie : 330   Enclos : 1   Animaux : 0   Visiteurs : 0   Satiété : 0%   Bonheur : 0%
+
+Naya · Wallaby · Achat accepté
++---------+
+|.........|
+|..1####..|
+|..#####..|
+|..#####..|
+|.........|
++---------+
+Trésorerie : 280   Enclos : 1   Animaux : 1   Visiteurs : 0   Satiété : 80%   Bonheur : 70%
+
+Kito · Tigre · Achat accepté
++---------+
+|.........|
+|..2####..|
+|..#####..|
+|..#####..|
+|.........|
++---------+
+Trésorerie : 80   Enclos : 1   Animaux : 2   Visiteurs : 0   Satiété : 80%   Bonheur : 70%
+
+Luma · Manchot · Enclos plein
++---------+
+|.........|
+|..2####..|
+|..#####..|
+|..#####..|
+|.........|
++---------+
+Trésorerie : 80   Enclos : 1   Animaux : 2   Visiteurs : 0   Satiété : 80%   Bonheur : 70%
+
+================================================================
+Capacité : 2 · nom manquant à la première demande
+
+État initial · Départ
++---------+
+|.........|
+|..0####..|
+|..#####..|
+|..#####..|
+|.........|
++---------+
+Trésorerie : 330   Enclos : 1   Animaux : 0   Visiteurs : 0   Satiété : 0%   Bonheur : 0%
+
+Sans nom · Wallaby · Nom manquant
++---------+
+|.........|
+|..0####..|
+|..#####..|
+|..#####..|
+|.........|
++---------+
+Trésorerie : 330   Enclos : 1   Animaux : 0   Visiteurs : 0   Satiété : 0%   Bonheur : 0%
+
+Kito · Tigre · Achat accepté
++---------+
+|.........|
+|..1####..|
+|..#####..|
+|..#####..|
+|.........|
++---------+
+Trésorerie : 130   Enclos : 1   Animaux : 1   Visiteurs : 0   Satiété : 80%   Bonheur : 70%
+
+Luma · Manchot · Achat accepté
++---------+
+|.........|
+|..2####..|
+|..#####..|
+|..#####..|
+|.........|
++---------+
+Trésorerie : 50   Enclos : 1   Animaux : 2   Visiteurs : 0   Satiété : 80%   Bonheur : 70%
+
+================================================================
+Capacité : 3 · nom renseigné
+
+État initial · Départ
++---------+
+|.........|
+|..0####..|
+|..#####..|
+|..#####..|
+|.........|
++---------+
+Trésorerie : 330   Enclos : 1   Animaux : 0   Visiteurs : 0   Satiété : 0%   Bonheur : 0%
+
+Naya · Wallaby · Achat accepté
++---------+
+|.........|
+|..1####..|
+|..#####..|
+|..#####..|
+|.........|
++---------+
+Trésorerie : 280   Enclos : 1   Animaux : 1   Visiteurs : 0   Satiété : 80%   Bonheur : 70%
+
+Kito · Tigre · Achat accepté
++---------+
+|.........|
+|..2####..|
+|..#####..|
+|..#####..|
+|.........|
++---------+
+Trésorerie : 80   Enclos : 1   Animaux : 2   Visiteurs : 0   Satiété : 80%   Bonheur : 70%
+
+Luma · Manchot · Achat accepté
++---------+
+|.........|
+|..3####..|
+|..#####..|
+|..#####..|
+|.........|
++---------+
+Trésorerie : 0   Enclos : 1   Animaux : 3   Visiteurs : 0   Satiété : 80%   Bonheur : 70%
+
+================================================================
+Capacité : 3 · nom manquant à la première demande
+
+État initial · Départ
++---------+
+|.........|
+|..0####..|
+|..#####..|
+|..#####..|
+|.........|
++---------+
+Trésorerie : 330   Enclos : 1   Animaux : 0   Visiteurs : 0   Satiété : 0%   Bonheur : 0%
+
+Sans nom · Wallaby · Nom manquant
++---------+
+|.........|
+|..0####..|
+|..#####..|
+|..#####..|
+|.........|
++---------+
+Trésorerie : 330   Enclos : 1   Animaux : 0   Visiteurs : 0   Satiété : 0%   Bonheur : 0%
+
+Kito · Tigre · Achat accepté
++---------+
+|.........|
+|..1####..|
+|..#####..|
+|..#####..|
+|.........|
++---------+
+Trésorerie : 130   Enclos : 1   Animaux : 1   Visiteurs : 0   Satiété : 80%   Bonheur : 70%
+
+Luma · Manchot · Achat accepté
++---------+
+|.........|
+|..2####..|
+|..#####..|
+|..#####..|
+|.........|
++---------+
+Trésorerie : 50   Enclos : 1   Animaux : 2   Visiteurs : 0   Satiété : 80%   Bonheur : 70%

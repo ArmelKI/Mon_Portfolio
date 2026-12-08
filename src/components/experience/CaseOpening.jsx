@@ -6,6 +6,7 @@ import ReportingOpening from './ReportingOpening';
 import ImexOpening from './ImexOpening';
 import RentwiseOpening from './RentwiseOpening';
 import TondtengaOpening from './TondtengaOpening';
+import WaliparkOpening from './WaliparkOpening';
 import AxinafaTrial from './AxinafaTrial';
 import { DirectoryOpening, GameOpening, OpportunityOpening } from './ProjectProofOpening';
 import './case-opening.css';
@@ -131,6 +132,7 @@ const openings = {
   'imex-horizon': ImexOpening,
   'rentwise-africa': RentwiseOpening,
   tondtenga: TondtengaOpening,
+  walipark: WaliparkOpening,
   fasopport: OpportunityOpening,
   'faso-pratique': DirectoryOpening,
   civilisation: GameOpening,

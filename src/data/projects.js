@@ -133,6 +133,17 @@ export const notableProjects = [
     ],
   },
   {
+    slug: 'walipark', title: 'WaliPark Tycoon', recordedProof: 'walipark',
+    status: l('Projet académique en équipe', 'Academic team project'),
+    description: l('Un parc simulé en Java. L’enclos décide s’il peut accueillir un animal. Le parc gère le paiement et la console affiche l’état obtenu.', 'A park simulation in Java. The enclosure decides whether it can admit an animal. The park handles payment and the console shows the resulting state.'),
+    challenge: l('Faire respecter la capacité au même endroit que la création de l’animal. La vue consulte un état en lecture, obtenu par un cas d’usage distinct de l’achat.', 'Enforce capacity where the animal is created. The view reads a snapshot from a separate use case rather than from the purchase operation.'),
+    limitations: l('Le rejeu utilise des sorties du domaine et de la console Java, avec un bus témoin. Il porte sur l’admission et la trésorerie dans six scénarios fictifs.', 'The replay uses output from the Java domain and console, with a test event bus. It covers admission and cash balance in six fictional scenarios.'),
+    stack: ['Java 21', 'JUnit 5', 'Gradle'],
+    architecture: [l('Demande d’achat', 'Purchase request'), l('Achat et trésorerie du parc', 'Purchase and park balance'), l('Contrôle et création dans l’enclos', 'Validation and creation in the enclosure'), l('État lu par la console', 'State read by the console')],
+    sampleExport: { href: '/assets/proofs/walipark-console.txt', label: l('Lire les relevés', 'Read the recorded output') },
+    media: { src: '/assets/images/projects/walipark-console.webp', width: 1052, height: 452, alt: l('Sortie de la console Java avec un wallaby admis et un deuxième achat refusé.', 'Java console output with one wallaby admitted and a second purchase declined.'), caption: l('Deux états de la recette Java. Le rejet du deuxième achat laisse un animal dans l’enclos et 280 crédits en caisse.', 'Two states from the Java test run. The second rejection leaves one animal in the enclosure and 280 credits in cash.') },
+  },
+  {
     slug: 'sql67', title: l('Compilateur SQL67', 'SQL67 compiler'), recordedProof: 'sql67',
     status: l('Projet académique en équipe', 'Academic team project'),
     description: l('Un compilateur qui transforme des requêtes SQL en programmes C autonomes, exécutés ensuite sur des fichiers CSV.', 'A compiler that turns SQL queries into standalone C programs that run on CSV files.'),

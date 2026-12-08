@@ -25,14 +25,14 @@ export const editorial = {
   },
   products: { title: words('Logiciels métier', 'Business software'), slugs: ['axiane-academy', 'school-reporting', 'rentwise-africa'] },
   engineering: { title: words('Ingénierie logicielle', 'Software engineering'), slugs: ['sql67', 'pycompressor', 'advent-of-code'] },
-  academic: { title: words('Projets d’équipe', 'Team projects'), slugs: ['tns-prospector'] },
+  academic: { title: words('Projets d’équipe', 'Team projects'), slugs: ['tns-prospector', 'walipark'] },
   web: { title: words('Applications web & mobiles', 'Web & mobile apps'), slugs: ['tondtenga', 'glow-soft', 'salon-shine', 'grill-go'] },
   archives: { title: words('Archives', 'Archives'), slugs: ['imex-horizon', 'quick-menu-africa', 'vetements-bf', 'delices-de-mira', 'sweet-site-studio'] },
 };
 
 export const themes = {
   data: { title: words('IA & données', 'AI & data'), slugs: ['fasopport', 'axinafa-ai', 'axiane-academy'] },
-  collaborative: { title: words('Académiques & collaboratifs', 'Academic & team projects'), slugs: ['civilisation', 'tns-prospector', 'sql67'] },
+  collaborative: { title: words('Académiques & collaboratifs', 'Academic & team projects'), slugs: ['civilisation', 'tns-prospector', 'sql67', 'walipark'] },
   experiments: { title: words('Expérimentations', 'Experiments'), slugs: ['civilisation', 'axinafa-ai', 'pycompressor', 'quick-menu-africa', 'advent-of-code'] },
 };
 

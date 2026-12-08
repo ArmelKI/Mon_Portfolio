@@ -248,6 +248,20 @@ function GameNarrative({ story, project, language, gallery, actions }) {
   </>;
 }
 
+function WaliparkNarrative({ story, project, language, gallery }) {
+  return (
+    <section className="case-narrative walipark-narrative" aria-labelledby="narrative-title">
+      <div>
+        <h2 id="narrative-title">{getText(story.title, language)}</h2>
+        <Contribution story={story} language={language} />
+        <StorySteps story={story} language={language} />
+        <p className="story-evidence-note">{getText(project.limitations, language)}</p>
+      </div>
+      {gallery}
+    </section>
+  );
+}
+
 const layouts = {
   ankata: TripNarrative,
   'tns-prospector': KanbanNarrative,
@@ -258,6 +272,7 @@ const layouts = {
   'imex-horizon': ImexNarrative,
   'rentwise-africa': RentwiseNarrative,
   tondtenga: TondtengaNarrative,
+  walipark: WaliparkNarrative,
   fasopport: OpportunityNarrative,
   'faso-pratique': DirectoryNarrative,
   civilisation: GameNarrative,

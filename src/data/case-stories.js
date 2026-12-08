@@ -4,6 +4,15 @@ export const repairGuideUrl = 'https://armelki.github.io/Mon_Portfolio/faso-prat
 export const academyComparisonUrl = 'https://recette.academy.axianeagency.com/formations/comparer?a=initiation-python&b=decouvrir-chatgpt-30-min#comparaison';
 
 export const caseStories = {
+  walipark: {
+    title: copy('Qui a le droit de créer un animal ?', 'Who gets to create an animal?'),
+    contribution: copy('Dans le projet d’équipe, j’ai ajouté les contrôles à la construction d’Animal et confié la création à Enclos. J’ai écrit les tests et documenté la décision d’architecture.', 'On the team project, I added validation to Animal and made Enclos responsible for creating animals. I wrote tests and documented the design decision.'),
+    steps: [
+      [copy('Le parc connaît le prix', 'The park knows the price'), copy('Il vérifie le solde avant la demande. Le débit suit l’admission réussie.', 'It checks the balance before sending the request. The charge happens after successful admission.')],
+      [copy('L’enclos connaît ses places', 'The enclosure knows its capacity'), copy('Il refuse l’accueil s’il est plein. Sinon, il crée l’animal et le place sur sa case d’origine.', 'It declines admission when full. Otherwise, it creates the animal and places it at the enclosure’s origin.')],
+      [copy('L’animal vérifie ses données', 'The animal validates its data'), copy('Il faut un nom renseigné, une espèce et une position pour construire l’objet.', 'An animal needs a non-blank name, a species and a position.')],
+    ],
+  },
   ankata: {
     title: copy('Du choix du départ au billet', 'From choosing a departure to getting a ticket'),
     contribution: copy('J’ai développé la recherche Flutter et le choix d’une place, ainsi que l’API de réservation Express et les tests associés.', 'I built the Flutter search and seat selection, the Express booking API and the related tests.'),

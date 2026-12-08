@@ -1,0 +1,145 @@
+.walipark-opening {
+  --park-ink: #20331e;
+  --park-paper: #eeebcd;
+  --park-line: #b7b68c;
+  --park-side: #253822;
+  display: grid;
+  grid-template-columns: minmax(0, .66fr) minmax(0, 1fr);
+  border: 1px solid var(--park-line);
+  background: var(--park-paper);
+  color: var(--park-ink);
+}
+.walipark-header {
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  padding: clamp(1.2rem, 3.8vw, 3.7rem);
+  background: radial-gradient(ellipse at 86% 108%, #415535, transparent 70%), var(--park-side);
+  color: #fffae5;
+}
+.walipark-opening .case-opening-label { color: #e7d99a; }
+.walipark-opening .walipark-header h1 { font-size: clamp(3rem, 6.7vw, 7.3rem); line-height: .89; }
+.walipark-header p { max-width: 35ch; }
+.walipark-replay-link { color: #fff3bb; margin-top: .9rem; }
+.walipark-desk {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(10.5rem, .92fr);
+  align-content: center;
+  gap: .75rem clamp(.8rem, 2vw, 1.6rem);
+  padding: clamp(.85rem, 2.2vw, 2.3rem);
+}
+.walipark-register h2 {
+  margin-bottom: .65rem;
+  font: 400 clamp(1.75rem, 2.7vw, 2.55rem)/1.02 var(--display-cross);
+}
+.walipark-controls { display: flex; flex-wrap: wrap; align-items: center; gap: .1rem .7rem; font-size: .79rem; }
+.walipark-controls label { display: inline-flex; min-height: 2.75rem; align-items: center; gap: .42rem; }
+.walipark-controls :is(input, select) { accent-color: #315027; }
+.walipark-controls select { min-width: 2.75rem; min-height: 2.75rem; background: #fcf9e3; border: 1px solid #6f7650; }
+.walipark-queue { list-style: none; padding: 0; margin: .25rem 0 .7rem; border-top: 1px solid var(--park-line); }
+.walipark-queue li {
+  display: grid;
+  grid-template-columns: 1.1rem minmax(0, 1fr) max-content;
+  align-items: center;
+  gap: .45rem;
+  padding-block: .48rem;
+  border-bottom: 1px solid var(--park-line);
+  font-size: .83rem;
+}
+.walipark-queue li > svg { color: #546346; }
+.walipark-queue li:is([data-result=full], [data-result=invalid]) :is(svg, small) { color: #812c24; }
+.walipark-queue small { display: block; font-size: .74rem; }
+.walipark-queue li[data-result=admitted] small { font-weight: 720; }
+.walipark-price { font-family: var(--mono-cross); font-variant-numeric: tabular-nums; }
+.walipark-actions { display: flex; flex-wrap: wrap; gap: .38rem; }
+.walipark-actions button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .4rem;
+  min-height: 2.75rem;
+  padding: .36rem .63rem;
+  border: 1px solid var(--park-side);
+  background: var(--park-side);
+  color: #fffae5;
+  font-weight: 700;
+  font-size: .83rem;
+}
+.walipark-actions button:disabled { border-color: #a7a78a; background: #e1dfc5; color: #565942; }
+.walipark-actions button:enabled:hover { background: #405835; }
+.walipark-actions .walipark-reset { min-width: 2.75rem; }
+.walipark-reading { align-self: center; min-width: 0; }
+.walipark-metrics {
+  display: flex;
+  flex-direction: column;
+  gap: .2rem;
+  margin: 0 0 .7rem;
+  font-size: .85rem;
+  font-variant-numeric: tabular-nums;
+}
+.walipark-occupancy { display: flex; align-items: center; flex-wrap: wrap; gap: .15rem .4rem; }
+.walipark-occupancy strong { font: 400 clamp(1.65rem, 3vw, 2.6rem)/1 var(--display-cross); }
+.walipark-balance-note { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.walipark-slots { display: flex; gap: .33rem; padding: .55rem; background: #d7d9a9; border: 3px double #6f7650; }
+.walipark-slots span {
+  display: grid;
+  place-items: center;
+  width: min(30%, 3.5rem);
+  min-height: 2.45rem;
+  border: 1px dashed #7b8159;
+  color: #fffae5;
+}
+.walipark-slots span[data-filled=true] { border-style: solid; background: #345331; }
+.walipark-console summary {
+  display: list-item;
+  min-height: 2.75rem;
+  padding-block: .55rem;
+  cursor: pointer;
+  font-size: .82rem;
+  text-decoration: underline;
+  text-underline-offset: .21em;
+}
+.walipark-console pre {
+  padding: .55rem;
+  margin: 0;
+  white-space: pre-wrap;
+  background: #1c2a19;
+  color: #faf3cf;
+  font: 400 .72rem/1.35 var(--mono-cross);
+}
+.walipark-console p, .walipark-run-note { font-size: .78rem; }
+.walipark-run-note { grid-column: 1 / -1; margin: .45rem 0 0; }
+.walipark-run-note a { text-decoration: underline; text-underline-offset: .22em; }
+.walipark-desk :focus-visible { outline: 2px solid #566342; outline-offset: 3px; }
+.walipark-header :focus-visible { outline: 2px solid #ffe6a1; outline-offset: 3px; }
+.walipark-narrative { display: grid; grid-template-columns: minmax(0, 1fr) minmax(16rem, .9fr); gap: clamp(1rem, 3vw, 3rem); align-items: start; margin-top: clamp(1.2rem, 3vw, 2.5rem); }
+.walipark-narrative .case-image { margin: 0; }
+.walipark-narrative .story-steps { grid-template-columns: repeat(3,minmax(0,1fr)); gap: .7rem; margin-block: 1.2rem .55rem; }
+.walipark-narrative .story-steps li { border-top: 2px solid #687c59; padding-block: .65rem; }
+@media (prefers-reduced-motion: no-preference) {
+  .walipark-slots span[data-filled=true] svg { animation: walipark-step .28s ease-out both; }
+  @keyframes walipark-step {
+    from { opacity: 0; transform: translateX(-.4rem); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+}
+@media (max-width: 870px) {
+  .walipark-opening, .walipark-narrative { grid-template-columns: minmax(0, 1fr); }
+  .walipark-opening .walipark-header h1 { font-size: clamp(2.6rem, 9.5vw, 5rem); }
+}
+@media (max-width: 500px) {
+  .walipark-desk, .walipark-narrative .story-steps { grid-template-columns: minmax(0, 1fr); }
+  .walipark-replay-link { display: none; }
+  .walipark-desk { gap: .45rem; }
+  .walipark-desk :is(.walipark-register, .walipark-reading) { display: contents; }
+  .walipark-register h2 { order: 1; margin: 0; }
+  .walipark-controls { order: 2; }
+  .walipark-metrics { order: 3; margin: 0; padding-block: .4rem; border-block: 1px solid var(--park-line); flex-direction: row; align-items: center; justify-content: space-between; gap: .25rem .8rem; flex-wrap: wrap; }
+  .walipark-queue { order: 4; margin: 0; border-top: 0; }
+  .walipark-actions { order: 5; }
+  .walipark-slots { order: 6; padding: .35rem; }
+  .walipark-console { order: 7; }
+  .walipark-run-note { order: 8; }
+}

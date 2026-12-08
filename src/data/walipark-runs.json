@@ -1,0 +1,188 @@
+{
+  "1": {
+    "true": [
+      {
+        "result": "start",
+        "price": 0,
+        "balance": 330,
+        "occupied": 0,
+        "console": "+---------+\n|.........|\n|..0####..|\n|..#####..|\n|..#####..|\n|.........|\n+---------+\nTrésorerie : 330   Enclos : 1   Animaux : 0   Visiteurs : 0   Satiété : 0%   Bonheur : 0%\n"
+      },
+      {
+        "result": "admitted",
+        "price": 50,
+        "balance": 280,
+        "occupied": 1,
+        "console": "+---------+\n|.........|\n|..1####..|\n|..#####..|\n|..#####..|\n|.........|\n+---------+\nTrésorerie : 280   Enclos : 1   Animaux : 1   Visiteurs : 0   Satiété : 80%   Bonheur : 70%\n"
+      },
+      {
+        "result": "full",
+        "price": 200,
+        "balance": 280,
+        "occupied": 1,
+        "console": "+---------+\n|.........|\n|..1####..|\n|..#####..|\n|..#####..|\n|.........|\n+---------+\nTrésorerie : 280   Enclos : 1   Animaux : 1   Visiteurs : 0   Satiété : 80%   Bonheur : 70%\n"
+      },
+      {
+        "result": "full",
+        "price": 80,
+        "balance": 280,
+        "occupied": 1,
+        "console": "+---------+\n|.........|\n|..1####..|\n|..#####..|\n|..#####..|\n|.........|\n+---------+\nTrésorerie : 280   Enclos : 1   Animaux : 1   Visiteurs : 0   Satiété : 80%   Bonheur : 70%\n"
+      }
+    ],
+    "false": [
+      {
+        "result": "start",
+        "price": 0,
+        "balance": 330,
+        "occupied": 0,
+        "console": "+---------+\n|.........|\n|..0####..|\n|..#####..|\n|..#####..|\n|.........|\n+---------+\nTrésorerie : 330   Enclos : 1   Animaux : 0   Visiteurs : 0   Satiété : 0%   Bonheur : 0%\n"
+      },
+      {
+        "result": "invalid",
+        "price": 50,
+        "balance": 330,
+        "occupied": 0,
+        "console": "+---------+\n|.........|\n|..0####..|\n|..#####..|\n|..#####..|\n|.........|\n+---------+\nTrésorerie : 330   Enclos : 1   Animaux : 0   Visiteurs : 0   Satiété : 0%   Bonheur : 0%\n"
+      },
+      {
+        "result": "admitted",
+        "price": 200,
+        "balance": 130,
+        "occupied": 1,
+        "console": "+---------+\n|.........|\n|..1####..|\n|..#####..|\n|..#####..|\n|.........|\n+---------+\nTrésorerie : 130   Enclos : 1   Animaux : 1   Visiteurs : 0   Satiété : 80%   Bonheur : 70%\n"
+      },
+      {
+        "result": "full",
+        "price": 80,
+        "balance": 130,
+        "occupied": 1,
+        "console": "+---------+\n|.........|\n|..1####..|\n|..#####..|\n|..#####..|\n|.........|\n+---------+\nTrésorerie : 130   Enclos : 1   Animaux : 1   Visiteurs : 0   Satiété : 80%   Bonheur : 70%\n"
+      }
+    ]
+  },
+  "2": {
+    "true": [
+      {
+        "result": "start",
+        "price": 0,
+        "balance": 330,
+        "occupied": 0,
+        "console": "+---------+\n|.........|\n|..0####..|\n|..#####..|\n|..#####..|\n|.........|\n+---------+\nTrésorerie : 330   Enclos : 1   Animaux : 0   Visiteurs : 0   Satiété : 0%   Bonheur : 0%\n"
+      },
+      {
+        "result": "admitted",
+        "price": 50,
+        "balance": 280,
+        "occupied": 1,
+        "console": "+---------+\n|.........|\n|..1####..|\n|..#####..|\n|..#####..|\n|.........|\n+---------+\nTrésorerie : 280   Enclos : 1   Animaux : 1   Visiteurs : 0   Satiété : 80%   Bonheur : 70%\n"
+      },
+      {
+        "result": "admitted",
+        "price": 200,
+        "balance": 80,
+        "occupied": 2,
+        "console": "+---------+\n|.........|\n|..2####..|\n|..#####..|\n|..#####..|\n|.........|\n+---------+\nTrésorerie : 80   Enclos : 1   Animaux : 2   Visiteurs : 0   Satiété : 80%   Bonheur : 70%\n"
+      },
+      {
+        "result": "full",
+        "price": 80,
+        "balance": 80,
+        "occupied": 2,
+        "console": "+---------+\n|.........|\n|..2####..|\n|..#####..|\n|..#####..|\n|.........|\n+---------+\nTrésorerie : 80   Enclos : 1   Animaux : 2   Visiteurs : 0   Satiété : 80%   Bonheur : 70%\n"
+      }
+    ],
+    "false": [
+      {
+        "result": "start",
+        "price": 0,
+        "balance": 330,
+        "occupied": 0,
+        "console": "+---------+\n|.........|\n|..0####..|\n|..#####..|\n|..#####..|\n|.........|\n+---------+\nTrésorerie : 330   Enclos : 1   Animaux : 0   Visiteurs : 0   Satiété : 0%   Bonheur : 0%\n"
+      },
+      {
+        "result": "invalid",
+        "price": 50,
+        "balance": 330,
+        "occupied": 0,
+        "console": "+---------+\n|.........|\n|..0####..|\n|..#####..|\n|..#####..|\n|.........|\n+---------+\nTrésorerie : 330   Enclos : 1   Animaux : 0   Visiteurs : 0   Satiété : 0%   Bonheur : 0%\n"
+      },
+      {
+        "result": "admitted",
+        "price": 200,
+        "balance": 130,
+        "occupied": 1,
+        "console": "+---------+\n|.........|\n|..1####..|\n|..#####..|\n|..#####..|\n|.........|\n+---------+\nTrésorerie : 130   Enclos : 1   Animaux : 1   Visiteurs : 0   Satiété : 80%   Bonheur : 70%\n"
+      },
+      {
+        "result": "admitted",
+        "price": 80,
+        "balance": 50,
+        "occupied": 2,
+        "console": "+---------+\n|.........|\n|..2####..|\n|..#####..|\n|..#####..|\n|.........|\n+---------+\nTrésorerie : 50   Enclos : 1   Animaux : 2   Visiteurs : 0   Satiété : 80%   Bonheur : 70%\n"
+      }
+    ]
+  },
+  "3": {
+    "true": [
+      {
+        "result": "start",
+        "price": 0,
+        "balance": 330,
+        "occupied": 0,
+        "console": "+---------+\n|.........|\n|..0####..|\n|..#####..|\n|..#####..|\n|.........|\n+---------+\nTrésorerie : 330   Enclos : 1   Animaux : 0   Visiteurs : 0   Satiété : 0%   Bonheur : 0%\n"
+      },
+      {
+        "result": "admitted",
+        "price": 50,
+        "balance": 280,
+        "occupied": 1,
+        "console": "+---------+\n|.........|\n|..1####..|\n|..#####..|\n|..#####..|\n|.........|\n+---------+\nTrésorerie : 280   Enclos : 1   Animaux : 1   Visiteurs : 0   Satiété : 80%   Bonheur : 70%\n"
+      },
+      {
+        "result": "admitted",
+        "price": 200,
+        "balance": 80,
+        "occupied": 2,
+        "console": "+---------+\n|.........|\n|..2####..|\n|..#####..|\n|..#####..|\n|.........|\n+---------+\nTrésorerie : 80   Enclos : 1   Animaux : 2   Visiteurs : 0   Satiété : 80%   Bonheur : 70%\n"
+      },
+      {
+        "result": "admitted",
+        "price": 80,
+        "balance": 0,
+        "occupied": 3,
+        "console": "+---------+\n|.........|\n|..3####..|\n|..#####..|\n|..#####..|\n|.........|\n+---------+\nTrésorerie : 0   Enclos : 1   Animaux : 3   Visiteurs : 0   Satiété : 80%   Bonheur : 70%\n"
+      }
+    ],
+    "false": [
+      {
+        "result": "start",
+        "price": 0,
+        "balance": 330,
+        "occupied": 0,
+        "console": "+---------+\n|.........|\n|..0####..|\n|..#####..|\n|..#####..|\n|.........|\n+---------+\nTrésorerie : 330   Enclos : 1   Animaux : 0   Visiteurs : 0   Satiété : 0%   Bonheur : 0%\n"
+      },
+      {
+        "result": "invalid",
+        "price": 50,
+        "balance": 330,
+        "occupied": 0,
+        "console": "+---------+\n|.........|\n|..0####..|\n|..#####..|\n|..#####..|\n|.........|\n+---------+\nTrésorerie : 330   Enclos : 1   Animaux : 0   Visiteurs : 0   Satiété : 0%   Bonheur : 0%\n"
+      },
+      {
+        "result": "admitted",
+        "price": 200,
+        "balance": 130,
+        "occupied": 1,
+        "console": "+---------+\n|.........|\n|..1####..|\n|..#####..|\n|..#####..|\n|.........|\n+---------+\nTrésorerie : 130   Enclos : 1   Animaux : 1   Visiteurs : 0   Satiété : 80%   Bonheur : 70%\n"
+      },
+      {
+        "result": "admitted",
+        "price": 80,
+        "balance": 50,
+        "occupied": 2,
+        "console": "+---------+\n|.........|\n|..2####..|\n|..#####..|\n|..#####..|\n|.........|\n+---------+\nTrésorerie : 50   Enclos : 1   Animaux : 2   Visiteurs : 0   Satiété : 80%   Bonheur : 70%\n"
+      }
+    ]
+  }
+}
