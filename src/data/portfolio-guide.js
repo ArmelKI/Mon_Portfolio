@@ -1,11 +1,12 @@
 import { atlasStops, fieldNotes, places } from './journey-atlas.js';
-import { academyComparisonUrl, caseStoryFor, repairGuideUrl } from './case-stories.js';
+import { caseStoryFor } from './case-stories.js';
 import { journeyProfile, journeyTimeline } from './chapters.js';
 import { certifications } from './certifications.js';
 import { formatCredentialDate } from './credential-date.js';
 import { credentialPractice } from './credential-shelves.js';
 import { journey } from './portfolio.js';
 import { getText } from './projects.js';
+import { hostedDemo, localExperiences, publicWalkthrough } from './project-proofs.js';
 import { orderedProjects, projectHref, projectName } from './traversees.js';
 
 const word = (fr, en) => ({ fr, en });
@@ -13,24 +14,6 @@ const link = (href, label) => ({ href, label });
 const projectsById = Object.fromEntries(orderedProjects.map(project => [project.slug, project]));
 const stopsById = Object.fromEntries(atlasStops.map(stop => [stop.id, stop]));
 const credentialProviders = [...new Set(certifications.map(item => item.provider))];
-const localExperiences = {
-  'axinafa-ai': link('/projets/axinafa-ai/#operation', word('Analyser une opération sur le site', 'Analyse an operation on this site')),
-  'axiane-academy': link(academyComparisonUrl, word('Comparer deux formations publiques', 'Compare two public courses')),
-  'school-reporting': link('/projets/school-reporting/#consolidation', word('Comparer les deux états du rapport', 'Compare the two report states')),
-  'imex-horizon': link('/projets/imex-horizon/#panier-mixte', word('Essayer le panier et préparer un devis', 'Try the basket and prepare a quote request')),
-  'rentwise-africa': link('/projets/rentwise-africa/#lecture-mensuelle', word('Comparer le résultat et la trésorerie', 'Compare profit and cash flow')),
-  tondtenga: link('/projets/tondtenga/#reprise', word('Rejouer la reprise hors ligne', 'Replay offline recovery')),
-  walipark: link('/projets/walipark/#enclos', word('Vérifier la capacité de l’enclos', 'Check the enclosure capacity')),
-  pycompressor: link('/projets/pycompressor/#comparateur', word('Comparer les JPEG avant et après', 'Compare the before and after JPEGs')),
-  'le-tiekson': link('/projets/le-tiekson/#assiette', word('Composer une assiette d’exemple', 'Build a sample plate')),
-  'tns-prospector': link('/projets/tns-prospector/#jalon', word('Déplacer un jalon sur le site', 'Move a milestone on this site')),
-  fasopport: link('/projets/fasopport/#rapprochement', word('Comparer des profils et des avis fictifs', 'Compare fictional profiles and tenders')),
-  'faso-pratique': link(repairGuideUrl, word('Ouvrir un guide à enregistrer hors ligne', 'Open a guide you can save offline')),
-  civilisation: link('/laboratoire/#atelier-civilisation', word('Comparer deux recherches de chemin', 'Compare two pathfinding searches')),
-  sql67: link('/projets/sql67/#execution', word('Comparer les exécutions enregistrées', 'Compare the recorded runs')),
-  'netflix-catalogue': link('/projets/netflix-catalogue/#comptage-pays', word('Comparer les deux comptages', 'Compare the two counting rules')),
-};
-
 const projectAliases = {
   'axiane-cabinets': ['care', 'axiane cabinets', 'axianecare'],
   'le-tiekson': ['tiekson', 'attiekedrome', 'carte du restaurant', 'attieke au poisson', 'restaurant menu', 'attieke with fish'],
@@ -175,8 +158,8 @@ const offlineExamples = {
 function proofLinks(project) {
   const page = projectHref(project.slug);
   const local = localExperiences[project.slug];
-  const demo = project.demoUrl && link(project.demoUrl, project.demoLabel ?? word('Ouvrir la démo', 'Open the demo'));
-  const video = project.video && link(`${page}#video`, word('Voir le parcours en vidéo', 'Watch the walkthrough'));
+  const demo = hostedDemo(project);
+  const video = publicWalkthrough(project);
   const original = project.media ?? project.gallery?.[0] ?? project.cover;
   const hasGallery = Number(Boolean(project.media)) + (project.gallery?.length ?? 0) > 1;
   const screens = hasGallery

@@ -23,10 +23,12 @@
 .reel-tabs button[aria-pressed=true], .reel-controls button[aria-pressed=true],
 .reel-tabs button:hover, .reel-controls button:hover { color: #211928; background: #ffc386; border-color: #ffc386; }
 .project-reel-view { min-width: 0; border: 1px solid #9a87af; background: #1b1a2c; box-shadow: .44rem .44rem 0 #755b81; }
-.reel-project a { display: grid; position: relative; background: #101623; color: #fff0dc; }
-.reel-project a span { display: flex; align-items: center; gap: .55rem; padding: .55rem .85rem; background: #131729; font-weight: 740; }
-.reel-project a:hover span { color: #ffc386; }
-.reel-project > p { display: flex; align-items: center; min-height: 4.4rem; border-top: 1px solid #736882; padding: .65rem .85rem; color: #e6e1f3; font-size: .85rem; }
+.reel-cover-link { display: grid; position: relative; background: #101623; color: #fff0dc; touch-action: pan-y pinch-zoom; }
+.reel-cover-link > span { display: flex; align-items: center; gap: .55rem; padding: .55rem .85rem; background: #131729; font-weight: 740; }
+.reel-cover-link:hover > span { color: #ffc386; }
+.reel-project-caption { border-top: 1px solid #736882; padding: .65rem .85rem .25rem; color: #e6e1f3; font-size: .85rem; }
+.reel-proof { display: inline-flex; gap: .4rem; align-items: center; min-height: 2.75rem; color: #ffd1a4; font-weight: 690; text-decoration: underline; text-underline-offset: .21em; }
+.reel-proof svg { flex: none; }
 .reel-controls { display: flex; align-items: center; gap: .45rem; padding: .65rem .85rem; border-top: 1px solid #736882; }
 .reel-controls button { display: grid; place-items: center; width: 2.75rem; }
 .reel-controls span { font-size: .81rem; font-variant-numeric: tabular-nums; }
@@ -68,7 +70,6 @@
 @media (max-width: 750px) {
   .project-reel, .lab-opening, .gradient-lab { grid-template-columns: minmax(0, 1fr); }
   .project-reel h1, .lab-opening h1 { font-size: clamp(3.5rem,12.4vw,5.85rem); }
-  .reel-project > p { min-height: 3rem; }
   .reel-tabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: thin; padding-bottom: .35rem; }
   .reel-tabs button { flex: 0 0 auto; }
 }

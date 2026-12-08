@@ -116,12 +116,16 @@
 .dossier-search { min-height: 2.72rem; display: flex; align-items: center; gap: .35rem; border: 1px solid var(--rule); background: #fff7ed; padding-inline: .5rem; }
 .dossier-search svg { width: .9rem; height: .9rem; color: var(--guide); }
 .dossier-search input { min-width: 0; flex: 1; width: 11rem; border: 0; background: transparent; font: 500 .82rem/1.4 system-ui, sans-serif; }
-.dossier-count { color: var(--guide); font: 580 .75rem/1.45 var(--mono-cross); margin-top: .7rem; }
+.dossier-toolbar-footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 .65rem; min-height: 2.75rem; }
+.dossier-count { color: var(--guide); font: 580 .75rem/1.45 var(--mono-cross); }
+.dossier-clear { min-height: 2.75rem; color: var(--rust); font-size: .82rem; font-weight: 690; text-decoration: underline; text-underline-offset: .21em; }
 .dossier-group { padding-top: 1.7rem; margin-top: .75rem; }
 .dossier-group h2 { font: 400 clamp(2.1rem, 4vw, 4.1rem)/1.03 var(--display-cross); letter-spacing: -.025em; margin-bottom: .95rem; }
 .dossier-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: .8rem 1.25rem; }
 .dossier-card { border-top: 1px solid var(--rule); padding-block: .7rem 1rem; min-width: 0; }
 .dossier-card a { display: block; text-decoration: none; }
+.dossier-card .dossier-proof { display: inline-flex; align-items: center; gap: .35rem; min-height: 2.75rem; color: var(--rust); font-size: .82rem; font-weight: 690; text-decoration: underline; text-underline-offset: .21em; }
+.dossier-proof svg { flex: none; }
 .dossier-cover { aspect-ratio: 1.8; overflow: hidden; background: #e9dac4; }
 .dossier-cover img { width: 100%; height: 100%; object-fit: cover; object-position: top; transition: transform .24s ease; }
 .dossier-card a:hover img { transform: scale(1.035); }
