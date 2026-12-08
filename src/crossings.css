@@ -98,6 +98,12 @@
 .case-image--ankata img, .case-image--civilisation img { max-height: 25rem; object-fit: contain; object-position: center; }
 .case-image figcaption { padding: .5rem .8rem; font-size: .81rem; color: var(--guide); }
 .case-file-body { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(15rem, .45fr); align-items: start; gap: clamp(1.5rem, 6vw, 6rem); }
+.case-continuations { margin-block: clamp(1.5rem, 4vw, 3.5rem); overflow-wrap: anywhere; }
+.case-continuations h2 { font: 400 clamp(1.65rem, 4vw, 3.15rem)/1.1 var(--display-cross); margin-bottom: .65rem; }
+.case-continuations ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: .6rem; list-style: none; margin: 0; padding: 0; }
+.case-continuations a { display: grid; align-content: start; grid-template-columns: minmax(0, 1fr) auto; gap: .25rem .5rem; min-height: 100%; padding: .8rem; border: 1px solid var(--rule); border-inline-start: 3px solid #87688c; color: var(--ink-cross); background: #f3e8ec; text-decoration: none; }
+.case-continuations a:is(:hover, :focus-visible) strong { text-decoration: underline; text-underline-offset: .23em; }
+.case-continuations a span { grid-column: 1 / -1; color: var(--guide); font-size: .86rem; }
 .case-attribution { display: grid; grid-template-columns: minmax(0, .45fr) minmax(0, 1fr); align-items: baseline; gap: .35rem 1.2rem; margin-block: 0 1.2rem; padding: .8rem 1rem; border-inline-start: 2px solid #79577b; background: #f3e8ec; color: #38273b; overflow-wrap: anywhere; scroll-margin-top: 5rem; }
 .case-attribution h2 { font: 400 clamp(1.3rem, 2.4vw, 2rem)/1.12 var(--display-cross); }
 .case-attribution p { max-width: 62ch; font-size: .9rem; }

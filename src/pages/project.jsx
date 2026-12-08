@@ -5,6 +5,7 @@ import { getText } from '../data/projects';
 import { profile } from '../data/profile';
 import { hasProjectStage } from '../data/project-compositions';
 import { caseStoryFor } from '../data/case-stories';
+import { caseContinuations } from '../data/case-continuations';
 import { useLanguage } from '../context/LanguageContext';
 import { useLocationHash } from '../useBrowserState';
 import CaseGallery from '../components/experience/CaseGallery';
@@ -61,6 +62,7 @@ export default function CasePage({ project }) {
     </video>
   </section>;
   const system = <CaseSystem project={project} language={language} id={hasOpening ? undefined : 'architecture'} />;
+  const continuations = caseContinuations[project.slug];
   return (
     <main id="contenu" className="crossing-content case-page">
       <div className="case-top terrain-shell"><a className="cross-link" href={siteHref('/projets/')}><ArrowLeft aria-hidden="true" />{fr ? 'Tous les projets' : 'All projects'}</a></div>
@@ -94,6 +96,14 @@ export default function CasePage({ project }) {
           {video}
         </>}
       </div>
+      {continuations && <nav className="terrain-shell case-continuations" aria-labelledby="case-continuations-title">
+        <h2 id="case-continuations-title">{fr ? 'Poursuivre la visite' : 'Keep exploring'}</h2>
+        <ul>{continuations.map(({ href, label, detail }) => <li key={href}>
+          <a href={siteHref(href)}><strong>{label[language]}</strong><ArrowUpRight size={17} aria-hidden="true" />
+            <span>{detail[language]}</span>
+          </a>
+        </li>)}</ul>
+      </nav>}
     </main>
   );
 }

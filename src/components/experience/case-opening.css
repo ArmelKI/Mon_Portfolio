@@ -12,7 +12,8 @@
 .trip-copy .case-opening-action { margin-block: .9rem .5rem; color: #2a1c17; background: #ffca98; }
 .trip-copy .case-opening-action:hover { background: #ffe2bd; }
 .trip-copy .case-opening-note { font-size: .79rem; }
-.trip-evidence { display: grid; justify-items: center; align-content: start; gap: .55rem; padding: clamp(.8rem,2.5vw,1.8rem); border-inline-start: 1px dashed #c69676; background: #3a2823; }
+.trip-evidence { display: grid; grid-template-columns: minmax(0,1fr); justify-items: center; align-content: start; gap: .55rem; padding: clamp(.8rem,2.5vw,1.8rem); border-inline-start: 1px dashed #c69676; background: #3a2823; }
+.case-page:has(.trip-opening) { overflow-wrap: anywhere; }
 .trip-steps { width: 100%; display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: .35rem; }
 .trip-steps button { min-height: 2.75rem; min-width: 0; padding: .22rem .3rem; border: 1px solid #be9479; color: #fff2e4; font-weight: 670; font-size: clamp(.7rem,2vw,.86rem); }
 .trip-steps button[aria-pressed=true], .trip-steps button:hover { color: #241913; background: #ffca98; }
