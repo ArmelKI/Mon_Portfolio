@@ -28,7 +28,7 @@ export function localizeHref(href, language) {
   const suffixAt = href.search(/[?#]/);
   const pathname = suffixAt < 0 ? href : href.slice(0, suffixAt);
   const suffix = suffixAt < 0 ? '' : href.slice(suffixAt);
-  if (pathname === '/demos/quick-menu-caisse/' && !suffix) return pathname + '?lang=en';
+  if ((pathname === '/demos/quick-menu-caisse/' || pathname === '/demos/mira-avis/') && !suffix) return pathname + '?lang=en';
   if (pathname === '/') return '/en/' + suffix;
   const [, section, ...rest] = pathname.split('/');
   if (!Object.hasOwn(sections, section)) return href;

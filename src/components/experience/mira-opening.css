@@ -1,0 +1,42 @@
+.mira-opening {
+  display: grid; grid-template-columns: minmax(0, .74fr) minmax(0, 1.26fr); grid-template-areas: 'intro book' 'links book';
+  gap: .9rem clamp(1.3rem, 3.8vw, 4rem); padding: clamp(1.12rem, 4.2vw, 4.6rem);
+  color: #382723; background: linear-gradient(120deg, #f8eddd, #f4dccc); border-block: 1px solid #bc8e7c;
+}
+.mira-intro { grid-area: intro; align-self: end; }
+.mira-intro .case-opening-label { color: #703953; }
+.mira-opening .mira-intro h1 { margin-block: .45rem .8rem; font-size: min(clamp(3.2rem, 6.8vw, 7.3rem), 17vw); }
+.mira-intro h1 em { color: #8d4251; }
+.mira-intro > p:not(.case-opening-label) { max-width: 35ch; }
+.mira-review-book { grid-area: book; align-self: center; min-width: 0; border-top: 3px solid #ac5a5e; background: #fff9f0; box-shadow: .36rem .36rem 0 #ac786b36; }
+.mira-states { display: flex; flex-wrap: wrap; gap: .28rem; min-width: 0; margin: 0; padding: .6rem clamp(.68rem, 2vw, 1.25rem); border: 0; border-bottom: 1px solid #bb9183; }
+.mira-states legend { margin-inline-start: .7rem; padding: 0 .24rem; color: #6a3950; font-size: .79rem; font-weight: 720; }
+.mira-states label { position: relative; cursor: pointer; }
+.mira-states input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.mira-states label span { display: flex; align-items: center; gap: .28rem; padding: .2rem .48rem; min-height: 2.75rem; border: 1px solid #bc8e7c; color: #65384a; font-size: .81rem; font-weight: 690; overflow-wrap: anywhere; }
+.mira-states label span svg { flex: none; }
+.mira-states input:checked + span { background: #65384a; color: #fff9f0; border-color: #65384a; }
+.mira-states input:focus-visible + span { outline: 2px solid #60344f; outline-offset: 3px; }
+.mira-proof { display: grid; grid-template-columns: minmax(0, .6fr) minmax(0, 1.4fr); align-items: start; gap: .55rem 1rem; margin: 0; padding: clamp(.72rem, 2.4vw, 1.45rem); background: #f2e4d7; }
+.mira-proof figcaption { overflow-wrap: anywhere; }
+.mira-proof figcaption strong { font: 400 clamp(1.3rem, 2.5vw, 2.05rem)/.97 var(--display-cross); }
+.mira-proof figcaption p { margin-top: .33rem; font-size: .86rem; }
+.mira-proof img { display: block; width: 100%; max-height: 17rem; height: auto; aspect-ratio: 4/3; object-fit: contain; object-position: left top; }
+.mira-links { grid-area: links; align-self: start; display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .85rem; }
+.mira-links .case-opening-action { color: #fff9ed; background: #65384a; }
+.mira-links .case-opening-action:hover { background: #7e465b; }
+.mira-links .cross-link { color: #65384a; }
+.mira-story { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 1rem 2.5rem; }
+.mira-story .story-steps { margin-top: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .mira-proof img { animation: mira-review-enter .27s ease-out both; }
+  @keyframes mira-review-enter { from { opacity: .55; transform: translateY(.3rem); } }
+}
+@media (max-width: 820px) {
+  .mira-opening, .mira-story { grid-template-columns: minmax(0, 1fr); }
+  .mira-opening { grid-template-areas: 'intro' 'book' 'links'; }
+}
+@media (max-width: 520px) {
+  .mira-proof { grid-template-columns: minmax(0, 1fr); }
+  .mira-proof img { max-height: 14rem; object-position: center; }
+}

@@ -36,7 +36,7 @@ const projectAliases = {
   'salon-shine': ['salon shine', 'creneau de coiffure', 'tressage', 'box braids', 'salon booking'],
   'grill-go': ['grillgo'],
   'vetements-bf': ['vetements bf'],
-  'delices-de-mira': ['delices de mira'],
+  'delices-de-mira': ['delices de mira', 'moderation des avis', 'publication d un avis', 'review moderation', 'approve a review'],
   'sweet-site-studio': ['sweet site'],
   sql67: ['sql 67', 'compilateur sql', 'sql compiler'],
   'netflix-catalogue': ['netflix', 'coproduction', 'coproductions', 'comptage pays', 'country rankings'],

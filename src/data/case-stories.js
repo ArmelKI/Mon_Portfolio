@@ -4,6 +4,15 @@ export const repairGuideUrl = 'https://armelki.github.io/Mon_Portfolio/faso-prat
 export const academyComparisonUrl = 'https://recette.academy.axianeagency.com/formations/comparer?a=initiation-python&b=decouvrir-chatgpt-30-min#comparaison';
 
 export const caseStories = {
+  'delices-de-mira': {
+    title: copy('Ce qui devient public', 'What becomes public'),
+    contribution: copy('J’ai développé la modération des avis, leurs filtres et les réponses dans l’administration de la pâtisserie. Pour cette démo, j’ai isolé les mêmes écrans et corrigé le retrait d’une réponse sans supprimer l’avis.', 'I built review moderation, filters and replies in the bakery’s admin interface. For this demo I isolated the same screens and fixed the flow for removing a reply while keeping the review.'),
+    steps: [
+      [copy('Recevoir un avis', 'Receive a review'), copy('La vitrine recueille une note et un commentaire. L’avis arrive dans la liste en attente.', 'The storefront takes a rating and comment. The review enters the pending queue.')],
+      [copy('Décider de sa publication', 'Decide when to publish'), copy('L’administrateur approuve l’avis. La vitrine affiche jusqu’à neuf avis approuvés, du plus récent au plus ancien.', 'The admin approves the review. The storefront shows up to nine approved reviews, newest first.')],
+      [copy('Répondre et revenir sur la réponse', 'Reply and revise'), copy('La pâtisserie peut répondre, modifier son texte ou retirer la réponse. Le commentaire initial reste publié.', 'The bakery can reply, edit its text or remove the reply. The original review remains public.')],
+    ],
+  },
   'salon-shine': {
     title: copy('Réserver jusqu’à l’heure de fin', 'Book through to the end time'),
     contribution: copy('La vitrine a commencé avec Lovable. J’ai isolé la réservation publique, puis ajouté le calcul des débuts possibles selon la durée du service et les heures d’ouverture du salon fictif.', 'The storefront started with Lovable. I isolated the public booking flow, then added start times calculated from service duration and the fictional salon’s opening hours.'),

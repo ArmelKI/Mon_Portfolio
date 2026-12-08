@@ -333,9 +333,10 @@ export const explorations = [
     video: { src: '/assets/videos/quick-menu-caisse.mp4', summary: l('Deux articles passent en caisse, puis le ticket de 5 000 FCFA est rouvert dans l’historique après rechargement.', 'Two items go through checkout, then the CFA 5,000 receipt is reopened in the sales history after a reload.') },
   },
   {
-    slug: 'sweet-site-studio', title: 'Sweet Site Studio', status: l('Expérience commerce interactive', 'Interactive commerce experience'),
-    description: l('Une expérience de commande pour pâtisserie, du catalogue au checkout, avec un back-office local.', 'A bakery ordering experience from catalog to checkout, with a local back office.'),
-    highlights: l(['Catalogue & panier', 'Gâteaux sur mesure', 'Back-office local'], ['Catalog & cart', 'Custom cakes', 'Local back office']), stack: ['React', 'TypeScript', 'Tailwind', 'Framer Motion'], url: 'https://github.com/ArmelKI/sweet-site-studio',
+    slug: 'sweet-site-studio', title: 'Sweet Site Studio', status: l('Prototype Lovable · Archive', 'Lovable prototype · Archive'),
+    description: l('Un prototype de formulaire pour préparer une demande de gâteau sur mesure. Il recueille la date, le nombre d’invités, le parfum et le budget.', 'A prototype form for preparing a custom cake request. It captures the date, number of guests, flavour and budget.'),
+    limitations: l('La demande reste dans le navigateur. Le prototype a été généré avec Lovable.', 'The request stays in the browser. The prototype was generated with Lovable.'),
+    stack: ['React', 'TypeScript', 'Tailwind', 'Framer Motion'], url: 'https://github.com/ArmelKI/sweet-site-studio',
     media: { src: '/assets/images/projects/sweet-site-home.webp', width: 1440, height: 1000, alt: l('Accueil de Sweet Site Studio exécuté depuis le dépôt public.', 'Sweet Site Studio home screen run from the public repository.') },
   },
   {
@@ -379,10 +380,24 @@ export const explorations = [
     media: { src: '/assets/images/projects/vetements-bf-home.webp', width: 1440, height: 857, alt: l('Accueil de Vêtements BF exécuté depuis le dépôt public.', 'Vêtements BF home screen run from the public repository.') },
   },
   {
-    slug: 'delices-de-mira', title: 'Les Délices de Mira', privateDemo: true, status: l('Application e-commerce avec administration — démo sur demande', 'E-commerce application with administration — demo on request'),
-    description: l('Une expérience de pâtisserie qui relie catalogue filtrable, panier, commande WhatsApp et espace d’administration.', 'A bakery experience connecting a filterable catalog, cart, WhatsApp ordering and an administration space.'),
-    highlights: l(['Catalogue & filtres', 'Panier & WhatsApp', 'Administration & export CSV'], ['Catalog & filters', 'Cart & WhatsApp', 'Administration & CSV export']), stack: ['React', 'Vite', 'Tailwind CSS', 'Supabase'],
-    media: { src: '/assets/images/projects/delices-mira-home.webp', width: 1440, height: 900, alt: l('Accueil des Délices de Mira exécuté localement.', 'Les Délices de Mira home screen run locally.') },
+    slug: 'delices-de-mira', title: 'Les Délices de Mira', privateDemo: true, status: l('Vitrine et administration · Démo des avis', 'Storefront and admin · Review demo'),
+    demoUrl: '/demos/mira-avis/', demoLabel: l('Modérer un avis fictif', 'Moderate a fictional review in French'),
+    description: l('Une vitrine de pâtisserie où chaque avis passe par la modération. La démo permet de déposer un avis, de l’approuver, puis d’y répondre côté administration.', 'A bakery storefront where each review goes through moderation. The demo lets you submit a review, approve it and reply from the admin view.'),
+    architecture: [l('Formulaire et note', 'Review form and rating'), l('File de modération', 'Moderation queue'), l('Vitrine des avis validés', 'Approved review wall')],
+    challenge: l('La validation et la réponse sont deux états distincts. La vitrine filtre sur l’approbation et le retrait d’une réponse laisse l’avis intact.', 'Approval and reply are separate states. The storefront filters by approval, and removing a reply leaves the review intact.'),
+    limitations: l('La démo d’avis est en français. Elle réutilise les écrans de la vitrine et de modération sur des avis fictifs, avec stockage dans l’onglet. La boutique complète relie également le catalogue, les commandes et Supabase.', 'The review demo is in French. It reuses the storefront and moderation views with fictional reviews stored in the tab. The full shop also connects the catalogue, orders and Supabase.'),
+    stack: ['React', 'Vite', 'Tailwind CSS', 'Supabase'],
+    media: { src: '/assets/images/projects/mira/etape-moderation.webp', width: 1120, height: 830, alt: l('Modération dans la démo des Délices de Mira, sur avis fictifs.', 'Moderation in the Les Délices de Mira demo, using fictional reviews.') },
+    gallery: [
+      { src: '/assets/images/projects/mira/avis-attente.webp', width: 350, height: 246, alt: l('Dans l’administration, l’avis fictif d’Awa porte la mention En attente.', 'In the admin view, Awa’s fictional review is marked pending.') },
+      { src: '/assets/images/projects/mira/avis-publie.webp', width: 318, height: 188, alt: l('L’avis d’Awa est visible sur la vitrine après validation.', 'Awa’s review appears on the storefront after approval.') },
+      { src: '/assets/images/projects/mira/avis-reponse.webp', width: 318, height: 282, alt: l('La réponse de Mira s’affiche sous l’avis d’Awa.', 'Mira’s reply appears below Awa’s review.') },
+    ],
+    video: {
+      src: '/assets/videos/mira-moderation.mp4', poster: '/assets/images/projects/mira/etape-moderation.webp',
+      captions: l('/assets/videos/mira-moderation-fr.vtt', '/assets/videos/mira-moderation-en.vtt'),
+      summary: l('L’avis fictif d’Awa est approuvé côté modération, puis la réponse saisie apparaît sous le même avis sur la vitrine.', 'Awa’s fictional review is approved in moderation. The reply then appears below the same review on the storefront.'),
+    },
   },
   {
     slug: 'pycompressor', title: 'PyCompressor', status: l('Outil desktop fonctionnel', 'Functional desktop tool'),

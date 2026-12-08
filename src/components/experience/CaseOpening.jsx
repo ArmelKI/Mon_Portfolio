@@ -16,6 +16,7 @@ import CatalogueOpening from './CatalogueOpening';
 import QuickMenuOpening from './QuickMenuOpening';
 import GlowOpening from './GlowOpening';
 import SalonOpening from './SalonOpening';
+import MiraOpening from './MiraOpening';
 import AxinafaTrial from './AxinafaTrial';
 import { DirectoryOpening, GameOpening, OpportunityOpening } from './ProjectProofOpening';
 import './case-opening.css';
@@ -98,6 +99,7 @@ function CareOpening({ project, language }) {
 }
 
 const openings = {
+  'delices-de-mira': MiraOpening,
   'salon-shine': SalonOpening,
   'glow-soft': GlowOpening,
   'quick-menu-africa': QuickMenuOpening,
