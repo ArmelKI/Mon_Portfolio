@@ -27,8 +27,8 @@ export const editorial = {
   products: { title: words('Logiciels métier', 'Business software'), slugs: ['axiane-academy', 'school-reporting', 'rentwise-africa'] },
   engineering: { title: words('Ingénierie & données', 'Engineering & data'), slugs: ['sql67', 'pycompressor', 'advent-of-code', 'netflix-catalogue'] },
   academic: { title: words('Projets d’équipe', 'Team projects'), slugs: ['tns-prospector', 'walipark'] },
-  web: { title: words('Applications web & mobiles', 'Web & mobile apps'), slugs: ['tondtenga', 'glow-soft', 'tieris-fashion', 'salon-shine', 'grill-go'] },
-  archives: { title: words('Archives', 'Archives'), slugs: ['imex-horizon', 'quick-menu-africa', 'vetements-bf', 'delices-de-mira', 'sweet-site-studio'] },
+  web: { title: words('Applications web & mobiles', 'Web & mobile apps'), slugs: ['tondtenga', 'glow-soft', 'tieris-fashion', 'salon-shine'] },
+  archives: { title: words('Archives', 'Archives'), slugs: ['imex-horizon', 'quick-menu-africa', 'grill-go', 'vetements-bf', 'delices-de-mira', 'sweet-site-studio'] },
 };
 
 export const themes = {

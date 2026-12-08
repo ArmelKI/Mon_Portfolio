@@ -1,5 +1,5 @@
 import { useRef } from 'react';
-import { ArrowUpRight, Search } from 'lucide-react';
+import { ArrowUpRight, ChevronDown, Search } from 'lucide-react';
 import { editorial, orderedProjects, projectHref, projectName, themes } from '../data/traversees';
 import { getText } from '../data/projects';
 import { collectionProof } from '../data/project-proofs';
@@ -21,6 +21,31 @@ function updateFilters(changes) {
   url.hash = 'dossiers';
   history.replaceState(history.state, '', url.href);
   window.dispatchEvent(new PopStateEvent('popstate', { state: history.state }));
+}
+
+function DossierCards({ cards, language, siteHref }) {
+  return (
+    <div className="dossier-grid">
+      {cards.map(project => {
+        const name = projectName(project, language);
+        const proof = collectionProof(project);
+        return <article key={project.slug} className="dossier-card" data-project={project.slug}>
+          <a href={siteHref(projectHref(project.slug))}>
+            <figure className="dossier-cover"><ProjectThumbnail project={project} language={language} card /></figure>
+            <div className="dossier-card-body">
+              <p>{getText(project.status, language)}</p>
+              <h3>{name} <ArrowUpRight aria-hidden="true" /></h3>
+              <p>{getText(project.summary ?? project.description, language)}</p>
+            </div>
+          </a>
+          {proof && <a className="dossier-proof" href={siteHref(proof.href)}
+            target={proof.href.startsWith('https://') ? '_blank' : undefined} rel={proof.href.startsWith('https://') ? 'noreferrer' : undefined}>
+            {proof.label[language]}<span className="sr-only"> · {name}</span><ArrowUpRight size={15} aria-hidden="true" />
+          </a>}
+        </article>;
+      })}
+    </div>
+  );
 }
 
 export default function ProjectsPage() {
@@ -68,29 +93,19 @@ export default function ProjectsPage() {
         {groupsToShow.map(([key, group]) => {
           const cards = matches.filter(item => group.slugs.includes(item.slug));
           if (!cards.length) return null;
+          const prototypes = cards.filter(project => project.prototypeOrigin);
+          const cases = prototypes.length ? cards.filter(project => !project.prototypeOrigin) : cards;
           return (
             <section key={key} className={`dossier-group dossier-group--${key}`} aria-labelledby={`group-${key}`}>
               <h2 id={`group-${key}`}>{group.title[language]}</h2>
-              <div className="dossier-grid">
-                {cards.map(project => {
-                  const name = projectName(project, language);
-                  const proof = collectionProof(project);
-                  return <article key={project.slug} className="dossier-card" data-project={project.slug}>
-                    <a href={siteHref(projectHref(project.slug))}>
-                      <figure className="dossier-cover"><ProjectThumbnail project={project} language={language} card /></figure>
-                      <div className="dossier-card-body">
-                        <p>{getText(project.status, language)}</p>
-                        <h3>{name} <ArrowUpRight aria-hidden="true" /></h3>
-                        <p>{getText(project.summary ?? project.description, language)}</p>
-                      </div>
-                    </a>
-                    {proof && <a className="dossier-proof" href={siteHref(proof.href)}
-                      target={proof.href.startsWith('https://') ? '_blank' : undefined} rel={proof.href.startsWith('https://') ? 'noreferrer' : undefined}>
-                      {proof.label[language]}<span className="sr-only"> · {name}</span><ArrowUpRight size={15} aria-hidden="true" />
-                    </a>}
-                  </article>;
-                })}
-              </div>
+              {cases.length > 0 && <DossierCards cards={cases} language={language} siteHref={siteHref} />}
+              {prototypes.length > 0 && <details className="dossier-prototypes" open={(chapter !== 'all' || Boolean(terms.length) || withDemo) || undefined}>
+                <summary>
+                  <span>{fr ? 'Prototypes de boutique et de commande' : 'Shop and ordering prototypes'}</span>
+                  <ChevronDown size={18} aria-hidden="true" />
+                </summary>
+                <DossierCards cards={prototypes} language={language} siteHref={siteHref} />
+              </details>}
             </section>
           );
         })}

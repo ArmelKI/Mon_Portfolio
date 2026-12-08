@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { answerGuide } from '../src/data/portfolio-guide.js';
 import { certifications } from '../src/data/certifications.js';
 import { caseStoryFor } from '../src/data/case-stories.js';
-import { projectHref } from '../src/data/traversees.js';
+import { collected, projectHref } from '../src/data/traversees.js';
 
 test('ordinary questions about contributions point to the documented work', () => {
   const cases = [
@@ -19,6 +19,22 @@ test('ordinary questions about contributions point to the documented work', () =
     assert.equal(reply.text, caseStoryFor(slug).contribution[language]);
     assert.equal(reply.links[0].href, projectHref(slug) + '#narrative-title');
   }
+});
+
+test('prototype questions attribute the original and link to the documented archive', () => {
+  const grill = collected.find(project => project.slug === 'grill-go');
+  const question = answerGuide('Qui a créé Grill Go ?', 'fr');
+  assert.equal(question.text, grill.prototypeOrigin.fr);
+  assert.deepEqual(question.links.map(item => item.href), [
+    projectHref('grill-go') + '#contribution',
+    grill.demoUrl,
+    grill.url,
+  ]);
+  const clothing = answerGuide('Who built Vêtements BF?', 'en');
+  assert.match(clothing.text, /Lovable generated.*local copy/);
+  assert.equal(clothing.links[0].href, projectHref('vetements-bf') + '#contribution');
+  assert.equal(answerGuide('Can I try it?', 'en', { previousSubject: clothing.subject }).links[0].href,
+    projectHref('vetements-bf') + '#captures');
 });
 
 test('project follow-ups keep the latest named subject and link to the requested proof', () => {

@@ -76,6 +76,10 @@ export default function CasePage({ project }) {
             {project.challenge && <p className="story-evidence-note">{getText(project.challenge, language)}</p>}
           </details>
         </> : <>
+          {project.prototypeOrigin && <section className="case-attribution" id="contribution" aria-labelledby="origin-title">
+            <h2 id="origin-title">{fr ? 'Origine du prototype' : 'Prototype origin'}</h2>
+            <p>{getText(project.prototypeOrigin, language)}</p>
+          </section>}
           {stage && <ProjectStage project={project} language={language} />}
           {gallery}
           <div className="case-file-body">

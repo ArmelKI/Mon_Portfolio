@@ -112,7 +112,7 @@ function bestMatch(query, items, termsFor) {
 
 const intentTerms = {
   code: ['code', 'github', 'depot', 'repo', 'repository', 'sources du projet', 'source files'],
-  contribution: ['role', 'roles', 'contribution', 'contributions', 'contribue', 'part personnelle', 'qu a fait armel', 'qu a t il fait', 'il a fait quoi', 'fait dessus', 'travaille sur', 'a t il rendu', 'a t il construit', 'a t il developpe', 'developpe quoi', 'what did armel do', 'what did armel build', 'what did he build', 'what did he do', 'what he built', 'worked on', 'his part', 'personally build'],
+  contribution: ['role', 'roles', 'contribution', 'contributions', 'contribue', 'part personnelle', 'qu a fait armel', 'qu a t il fait', 'il a fait quoi', 'fait dessus', 'travaille sur', 'a t il rendu', 'a t il construit', 'a t il developpe', 'developpe quoi', 'qui a cree', 'what did armel do', 'what did armel build', 'what did he build', 'what did he do', 'what he built', 'who built', 'who created', 'worked on', 'his part', 'personally build'],
   technical: ['architecture', 'technologie', 'technologies', 'stack', 'outil', 'technique', 'techniques', 'frontend', 'backend', 'comment ca marche', 'how does it work', 'under the hood'],
   screens: ['capture', 'captures', 'screenshot', 'screenshots', 'ecran', 'ecrans', 'screen', 'screens', 'agrandir', 'agrandie', 'full size'],
   video: ['video', 'videos', 'walkthrough', 'film', 'filme', 'parcours filme', 'en action', 'in action'],
@@ -140,6 +140,7 @@ const contextTerms = [
   'ce projet', 'this project', 'ce produit', 'this app', 'sur cette fiche', 'on this page',
   'dessus', 'son role', 'sa contribution', 'his role', 'his contribution', 'what did he do',
   'le voir fonctionner', 'la voir fonctionner', 'voir tourner', 'see it working', 'see it run',
+  'je peux l essayer', 'puis je l essayer', 'je peux le tester', 'je peux la tester', 'can i try it', 'can i test it',
   'can i use it', 'use it myself', 'comment ca marche', 'how does it work', 'under the hood',
   'la capture', 'les captures', 'the screenshot', 'the screenshots', 'sa video', 'the video',
   'le pdf', 'the pdf', 'sur la carte', 'on the map', 'where was that', 'ou se trouve ce lieu', 'de la delegation', 'the delegation',
@@ -185,7 +186,10 @@ function projectAnswer(project, intent, language) {
   const { local, demo, video, screens, sampleExport } = proofLinks(project);
   const trials = [local, demo].filter(Boolean);
   const story = caseStoryFor(project.slug);
-  const contribution = story?.contribution ?? (project.slug === 'sql67' ? project.built : undefined);
+  const contribution = story?.contribution ?? project.prototypeOrigin ?? (project.slug === 'sql67' ? project.built : undefined);
+  const contributionLink = story
+    ? link(`${page}#narrative-title`, word('Lire le récit du projet', 'Read the project story'))
+    : project.prototypeOrigin ? link(`${page}#contribution`, word('Voir l’origine du prototype', 'See the prototype’s origin')) : file;
   const repository = project.repoUrl ?? project.url;
   const code = repository && link(repository, word('Ouvrir le dépôt public', 'Open the public repository'));
   let copy = overview;
@@ -217,7 +221,7 @@ function projectAnswer(project, intent, language) {
         'La fiche décrit le travail réalisé. Elle ne détaille pas encore la répartition des contributions individuelles.',
         'The case study describes the work. It does not yet document the individual contributions.',
       );
-      links = [...(story ? [link(`${page}#narrative-title`, word('Lire le récit du projet', 'Read the project story'))] : [file]), ...trials];
+      links = [contributionLink, ...trials, code];
       break;
     case 'technical':
       copy = [getText(project.challenge, language), (project.architecture?.length ? project.architecture : project.stack)
@@ -225,7 +229,7 @@ function projectAnswer(project, intent, language) {
       links = [link(`${page}#architecture`, word('Consulter les détails techniques', 'Read the technical details')), file];
       break;
     case 'code':
-      copy = code ? project.built ?? overview : word(
+      copy = code ? project.prototypeOrigin ?? project.built ?? overview : word(
         'Le site donne accès aux preuves publiques disponibles sur cette fiche.',
         'The case study links to the public evidence available for this project.',
       );
