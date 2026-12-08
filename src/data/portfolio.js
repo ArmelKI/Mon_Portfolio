@@ -25,8 +25,8 @@ export const journey = {
     { date: l('Sept. 2016 — juil. 2020', 'Sep. 2016 — Jul. 2020'), title: l('Brevet d’étude du premier cycle', 'Lower secondary school certificate'), place: 'Lycée Privé Moderne de Toussiana', description: l('Cycle secondaire achevé avant le parcours scientifique.', 'Secondary-school cycle completed before the scientific curriculum.'), details: l(['Enseignement secondaire général', 'Base du parcours académique'], ['General secondary education', 'Foundation of the academic journey']) },
   ],
   distinctions: [
-    { date: '2025', title: l('1er Prix — Olympiades nationales', '1st Prize — National Olympiad'), place: 'Mathématiques & culture générale · MJRA', description: l('Distinction académique nationale.', 'National academic distinction.') },
-    { date: '2023', title: l('Représentant du Burkina Faso', 'Representative of Burkina Faso'), place: 'International Mathematical Olympiad · Chiba, Japon', description: l('Sélectionné pour participer à l’Olympiade internationale de mathématiques avec l’équipe nationale.', 'Selected to participate in the International Mathematical Olympiad with the national team.') },
+    { date: '2025', title: l('1er Prix — Olympiades nationales', '1st Prize — National Olympiad'), place: l('Mathématiques & culture générale · MJRA', 'Mathematics & general knowledge · MJRA'), description: l('Distinction académique nationale.', 'National academic distinction.') },
+    { date: '2023', title: l('Représentant du Burkina Faso', 'Representative of Burkina Faso'), place: l('International Mathematical Olympiad · Chiba, Japon', 'International Mathematical Olympiad · Chiba, Japan'), description: l('Sélectionné pour participer à l’Olympiade internationale de mathématiques avec l’équipe nationale.', 'Selected to participate in the International Mathematical Olympiad with the national team.') },
   ],
 };
 

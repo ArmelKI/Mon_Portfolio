@@ -30,8 +30,8 @@ function CaseActions({ project, language, copy, showDemo = true, showVideo = tru
   );
 }
 
-function CaseSystem({ project, language }) {
-  return <aside className="case-system">
+function CaseSystem({ project, language, id }) {
+  return <aside className="case-system" id={id}>
     <h2>{language === 'fr' ? 'Architecture & outils' : 'Architecture & tools'}</h2>
     {project.architecture?.length && <ol>{project.architecture.map((item, index) => <li key={getText(item, 'fr')}>{getText(item, language)}{index < project.architecture.length - 1 && <ArrowDownRight aria-hidden="true" />}</li>)}</ol>}
     <ul className="tech-list">{project.stack.map((item) => <li key={item}>{item}</li>)}</ul>
@@ -56,7 +56,7 @@ export default function CasePage({ project }) {
     <p>{getText(project.video.summary, language)}</p>
     <video controls playsInline preload="none" poster={hasOpening ? project.media?.src : undefined} aria-labelledby="video-title"><source src={project.video.src} type={project.video.type ?? 'video/mp4'} /><a href={project.video.src}>{fr ? 'Ouvrir la vidéo' : 'Open the video'}</a></video>
   </section>;
-  const system = <CaseSystem project={project} language={language} />;
+  const system = <CaseSystem project={project} language={language} id={hasOpening ? undefined : 'architecture'} />;
   return (
     <main id="contenu" className="crossing-content case-page">
       <div className="case-top terrain-shell"><a className="cross-link" href="/projets/"><ArrowLeft aria-hidden="true" />{fr ? 'Tous les projets' : 'All projects'}</a></div>

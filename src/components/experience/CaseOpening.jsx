@@ -60,7 +60,7 @@ function KanbanOpening({ project, language }) {
       <h1 id="kanban-opening-title">{fr ? 'Prospection TNS' : 'TNS Prospector'}</h1>
       <p>{fr ? 'Après un rendez-vous avec un client, l’équipe doit passer de la discussion au travail à faire. Le Kanban permet à chacun de voir les prochaines échéances et ce qui a déjà commencé.' : 'After meeting a client, the team needs to turn the conversation into action. The board helps everyone see upcoming milestones and what is already in progress.'}</p>
     </div>
-    <div className="kanban-desk">
+    <div className="kanban-desk" id="jalon">
       <div className="kanban-desk-header">
         <div><p>{fr ? 'Essai rapide · Dossier fictif' : 'Quick trial · Fictional case'}</p><h2>{fr ? 'Portail des ateliers' : 'Workshop portal'}</h2></div>
         <button type="button" className="kanban-reset" disabled={!ready} onClick={() => setSelected(0)} aria-label={fr ? 'Réinitialiser le jalon' : 'Reset the milestone'}><RotateCcw size={19} aria-hidden="true" /></button>

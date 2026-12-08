@@ -30,7 +30,9 @@
 .guide-topic-list { display: grid; gap: .4rem; margin: 0; padding: 0; list-style: none; }
 .guide-topic-list button { display: flex; width: 100%; text-align: left; align-items: center; justify-content: space-between; gap: .45rem; padding: .53rem .65rem; border: 1px solid var(--guide-rule); background: #fff7ec; }
 .guide-topic-list button svg, .guide-answer-links svg { flex: 0 0 auto; color: var(--guide-accent); }
-.guide-topic-list button:hover, .guide-topic-list button[aria-pressed=true] { border-color: var(--guide-accent); background: #eee0dc; }
+.guide-topic-list button:hover, .guide-topic-list button[aria-expanded=true] { border-color: var(--guide-accent); background: #eee0dc; }
+.guide-topic-list button[aria-expanded=true] svg { transform: rotate(90deg); }
+.guide-topic-links { padding-inline: .6rem; border-inline-start: 2px solid var(--guide-accent); background: #f0e2d9; }
 .guide-topic-list strong { font-size: .91rem; }
 .guide-topic-list small { display: block; color: #574255; font-size: .77rem; line-height: 1.32; }
 .guide-question label { display: block; margin-bottom: .28rem; font-size: .82rem; font-weight: 680; }

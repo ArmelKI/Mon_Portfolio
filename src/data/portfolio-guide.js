@@ -1,8 +1,9 @@
-import { atlasStops, places } from './journey-atlas.js';
+import { atlasStops, fieldNotes, places } from './journey-atlas.js';
 import { academyComparisonUrl, caseStoryFor, repairGuideUrl } from './case-stories.js';
 import { journeyProfile, journeyTimeline } from './chapters.js';
 import { certifications } from './certifications.js';
 import { formatCredentialDate } from './credential-date.js';
+import { journey } from './portfolio.js';
 import { getText } from './projects.js';
 import { orderedProjects, projectHref, projectName } from './traversees.js';
 
@@ -19,6 +20,7 @@ const localExperiences = {
   'rentwise-africa': link('/projets/rentwise-africa/#lecture-mensuelle', word('Comparer le résultat et la trésorerie', 'Compare profit and cash flow')),
   tondtenga: link('/projets/tondtenga/#reprise', word('Rejouer la reprise hors ligne', 'Replay offline recovery')),
   walipark: link('/projets/walipark/#enclos', word('Vérifier la capacité de l’enclos', 'Check the enclosure capacity')),
+  'tns-prospector': link('/projets/tns-prospector/#jalon', word('Déplacer un jalon sur le site', 'Move a milestone on this site')),
   fasopport: link('/projets/fasopport/#rapprochement', word('Comparer des profils et des avis fictifs', 'Compare fictional profiles and tenders')),
   'faso-pratique': link(repairGuideUrl, word('Ouvrir un guide à enregistrer hors ligne', 'Open a guide you can save offline')),
   civilisation: link('/laboratoire/#atelier-civilisation', word('Comparer deux recherches de chemin', 'Compare two pathfinding searches')),
@@ -37,8 +39,8 @@ const projectAliases = {
   'school-reporting': ['school reporting', 'rapports de rentree', 'rapport de rentree', 'consolidation provinciale', 'provincial school reports'],
   'rentwise-africa': ['rentwise', 'rapport rentwise', 'tresorerie locative', 'rental cash flow'],
   tondtenga: ['tondtenga', 'file hors ligne', 'signalement citoyen', 'offline queue', 'civic reporting'],
-  walipark: ['walipark', 'walypark', 'wali park', 'enclos', 'enclosure', 'conception objet', 'object oriented design'],
-  ankata: ['autocar', 'car au burkina', 'coach booking'],
+  walipark: ['walipark', 'walypark', 'wali park', 'enclos', 'enclosure', 'admissions du parc', 'park admissions', 'conception objet', 'object oriented design'],
+  ankata: ['autocar', 'car au burkina', 'reservation de bus', 'reservation d autocar', 'coach booking', 'bus booking', 'coach seat'],
   'imex-horizon': ['imex', 'im ex', 'import export', 'panier mixte', 'mixed basket'],
   'tns-prospector': ['tns', 'prospector', 'kanban', 'prospection tns', 'tns prospector'],
   'quick-menu-africa': ['quick menu', 'quickmenu'],
@@ -52,20 +54,16 @@ const projectAliases = {
   'advent-of-code': ['aoc', 'kruskal', 'relier les stations'],
 };
 
-const personalContributions = {
-  sql67: projectsById.sql67.built,
-};
-
 const milestones = {
   toussiana: ['toussiana', 'internat', 'boarding school', 'be pc', 'bepc', '2016'],
   'hounde-prevention': ['hounde', 'paludisme', 'malaria', 'benevolat', 'volunteering'],
   'hounde-telecel': ['telecel'],
   'lycee-scientifique': ['bobo dioulasso', 'lycee scientifique', 'baccalaureat', 'lycee', 'high school'],
-  'imo-2023': ['chiba', 'japon', 'japan', 'olympiade', 'olympiades', 'olympiad', 'imo'],
+  'imo-2023': ['chiba', 'japon', 'japan', 'olympiade', 'olympiades', 'olympiad', 'imo', 'delegation burkinabe', 'burkina faso delegation'],
   cpge: ['cpge', 'prepa', 'mpsi', 'preparatory classes'],
   'cpge-mp': ['classe mp', 'preparatory mp'],
   'club-genie-logiciel': ['club de genie logiciel', 'software engineering club', '10000 codeurs'],
-  'telecom-nancy': ['nancy', 'telecom nancy', 'ecole d ingenieur', 'engineering school'],
+  'telecom-nancy': ['nancy', 'telecom nancy', 'ecole d ingenieur', 'engineering school', 'fise', 'fisa'],
   'telecom-nancy-services': ['telecom nancy services'],
   'axiane-kia': ['axiane agency'],
   'wp-ai': ['wp ai', 'ouagadougou', 'minieres', 'mining', 'geologiques'],
@@ -88,6 +86,7 @@ export const guideTopics = [
   { id: 'journey', title: word('Suivre son parcours', 'Follow his journey'), detail: word('De l’internat de Toussiana aux olympiades de Chiba.', 'From boarding school in Toussiana to the Olympiad in Chiba.') },
   { id: 'lab', title: word('Manipuler un système', 'Experiment with a system'), detail: word('Coordonner des agents, entraîner un réseau ou couper un nœud.', 'Coordinate agents, train a network, or take a node offline.') },
   { id: 'library', title: word('Ouvrir les attestations', 'Browse the certificates'), detail: word('Consulter les PDF et les liens de vérification.', 'Open the PDFs and verification links.') },
+  { id: 'honours', title: word('Voir les distinctions', 'See honours'), detail: word('Retrouver les olympiades de Chiba et le premier prix MJRA.', 'Find the Chiba Olympiad and the MJRA first prize.') },
 ];
 
 function normalize(value) {
@@ -102,75 +101,184 @@ function bestMatch(query, items, termsFor) {
   let length = 0;
   for (const item of items) {
     for (const term of termsFor(item)) {
-      if (term.length > length && includes(query, term)) {
+      const size = normalize(term).length;
+      if (size > length && includes(query, term)) {
         result = item;
-        length = term.length;
+        length = size;
       }
     }
   }
   return { item: result, length };
 }
 
-function trialLinks(project) {
-  const links = [];
-  if (localExperiences[project.slug]) links.push(localExperiences[project.slug]);
-  if (project.demoUrl) links.push(link(project.demoUrl, project.demoLabel ?? word('Ouvrir la démo', 'Open the demo')));
-  if (project.video) links.push(link(`${projectHref(project.slug)}#video`, word('Voir le parcours en vidéo', 'Watch the walkthrough')));
-  return links;
+const intentTerms = {
+  code: ['code', 'github', 'depot', 'repo', 'repository', 'sources du projet', 'source files'],
+  contribution: ['role', 'contribution', 'contributions', 'contribue', 'part personnelle', 'qu a fait armel', 'qu a t il fait', 'il a fait quoi', 'fait dessus', 'travaille sur', 'a t il rendu', 'a t il construit', 'a t il developpe', 'developpe quoi', 'what did armel do', 'what did armel build', 'what did he build', 'what did he do', 'what he built', 'worked on', 'his part', 'personally build'],
+  technical: ['architecture', 'technologie', 'technologies', 'stack', 'outil', 'technique', 'techniques', 'frontend', 'backend', 'comment ca marche', 'how does it work', 'under the hood'],
+  screens: ['capture', 'captures', 'screenshot', 'screenshots', 'ecran', 'ecrans', 'screen', 'screens', 'agrandir', 'agrandie', 'full size'],
+  video: ['video', 'videos', 'walkthrough', 'film', 'filme', 'parcours filme', 'en action', 'in action'],
+  export: ['telecharger', 'download', 'export', 'pdf', 'xlsx', 'excel', 'releves', 'output transcript'],
+  try: ['demo', 'demos', 'demonstration', 'essai', 'essayer', 'essayable', 'tester', 'jouer', 'test', 'try', 'play', 'le voir fonctionner', 'la voir fonctionner', 'voir tourner', 'see it working', 'see it run', 'can i use it', 'use it myself'],
+  map: ['sur la carte', 'on the map', 'where was that', 'ou se trouve ce lieu'],
+  evidence: ['preuve', 'preuves', 'proof', 'source', 'sources', 'verification', 'verifier', 'verify', 'photo', 'photos', 'photograph', 'photographs'],
+  result: ['resultat', 'resultats', 'results', 'outcome', 'outcomes', 'mesures', 'benchmarks'],
+};
+
+const nextPrompts = {
+  contribution: word('Son rôle', 'Contribution'),
+  technical: word('Architecture', 'Architecture'),
+  try: word('Démo', 'Demo'),
+  screens: word('Captures', 'Screenshots'),
+  video: word('Vidéo', 'Video'),
+};
+
+const contextTerms = [
+  'ce projet', 'this project', 'ce produit', 'this app', 'sur cette fiche', 'on this page',
+  'dessus', 'son role', 'sa contribution', 'his role', 'his contribution', 'what did he do',
+  'le voir fonctionner', 'la voir fonctionner', 'voir tourner', 'see it working', 'see it run',
+  'can i use it', 'use it myself', 'comment ca marche', 'how does it work', 'under the hood',
+  'la capture', 'les captures', 'the screenshot', 'the screenshots', 'sa video', 'the video',
+  'le pdf', 'the pdf', 'sur la carte', 'on the map', 'where was that', 'ou se trouve ce lieu', 'de la delegation', 'the delegation',
+];
+
+const honourTerms = ['distinction', 'distinctions', 'recompenses', 'prix mjra', 'mjra', 'premier prix', 'gagne les olympiades', 'honours', 'honors', 'awards', 'award', 'prizes', 'mjra first prize', 'national olympiad'];
+const bookingTerms = ['application de reservation', 'booking app', 'reservation app'];
+
+function proofLinks(project) {
+  const page = projectHref(project.slug);
+  const local = localExperiences[project.slug];
+  const demo = project.demoUrl && link(project.demoUrl, project.demoLabel ?? word('Ouvrir la démo', 'Open the demo'));
+  const video = project.video && link(`${page}#video`, word('Voir le parcours en vidéo', 'Watch the walkthrough'));
+  const original = project.media ?? project.gallery?.[0] ?? project.cover;
+  const hasGallery = Number(Boolean(project.media)) + (project.gallery?.length ?? 0) > 1;
+  const screens = hasGallery
+    ? link(`${page}#captures`, word('Voir et agrandir les captures', 'View and enlarge screenshots'))
+    : original && link(original.src, word('Ouvrir l’image originale', 'Open the original image'));
+  const sampleExport = project.sampleExport && link(project.sampleExport.href, project.sampleExport.label);
+  return { local, demo, video, screens, sampleExport };
 }
+
+const uniqueLinks = (links) => [...new Map(links.filter(Boolean).map(item => [item.href, item])).values()];
 
 function projectAnswer(project, intent, language) {
   const title = projectName(project, language);
+  const page = projectHref(project.slug);
   const overview = project.summary ?? project.description;
-  const file = link(projectHref(project.slug), word(`Fiche ${projectName(project, 'fr')}`, `${projectName(project, 'en')} case study`));
-  const trials = trialLinks(project);
-  const sampleExport = project.sampleExport && link(project.sampleExport.href, project.sampleExport.label);
+  const file = link(page, word(`Fiche ${projectName(project, 'fr')}`, `${projectName(project, 'en')} case study`));
+  const { local, demo, video, screens, sampleExport } = proofLinks(project);
+  const trials = [local, demo].filter(Boolean);
+  const story = caseStoryFor(project.slug);
+  const contribution = story?.contribution ?? (project.slug === 'sql67' ? project.built : undefined);
   const repository = project.repoUrl ?? project.url;
   const code = repository && link(repository, word('Ouvrir le dépôt public', 'Open the public repository'));
-  const technical = project.architecture?.length ? project.architecture : project.stack;
   let copy = overview;
-  let links = [file, ...trials.slice(0, 2)];
-  if (intent === 'try') {
-    copy = project.limitations ?? (trials.length ? project.video?.summary ?? overview : word('La fiche décrit ce qui est présenté publiquement et les preuves disponibles.', 'The case study describes what is publicly available and the evidence you can inspect.'));
-    links = [...trials, ...(sampleExport ? [sampleExport] : []), file];
+  let links = [file, ...trials, video];
+  switch (intent) {
+    case 'try':
+      copy = project.limitations ?? (trials.length ? overview : word(
+        'Les éléments disponibles se consultent depuis la fiche du projet.',
+        'Open the case study to see the available evidence.',
+      ));
+      links = [...trials, video, screens, sampleExport, file];
+      break;
+    case 'contribution':
+      copy = contribution ?? word(
+        'La fiche décrit le travail réalisé. Elle ne détaille pas encore la répartition des contributions individuelles.',
+        'The case study describes the work. It does not yet document the individual contributions.',
+      );
+      links = [...(story ? [link(`${page}#narrative-title`, word('Lire le récit du projet', 'Read the project story'))] : [file]), ...trials];
+      break;
+    case 'technical':
+      copy = [getText(project.challenge, language), (project.architecture?.length ? project.architecture : project.stack)
+        .map(item => getText(item, language)).join(' · ')].filter(Boolean).join(' ');
+      links = [link(`${page}#architecture`, word('Consulter les détails techniques', 'Read the technical details')), file];
+      break;
+    case 'code':
+      copy = code ? project.built ?? overview : word(
+        'Le site donne accès aux preuves publiques disponibles sur cette fiche.',
+        'The case study links to the public evidence available for this project.',
+      );
+      links = [code, file, ...trials, video];
+      break;
+    case 'screens':
+      copy = screens ? word(
+        'Tu peux ouvrir les images en taille originale.',
+        'You can open the images at full size.',
+      ) : word('La fiche regroupe les preuves disponibles.', 'The case study gathers the available evidence.');
+      links = [screens, file, video, ...trials];
+      break;
+    case 'video':
+      copy = project.video?.summary ?? word(
+        'La fiche propose les éléments publics disponibles pour découvrir le projet.',
+        'Open the case study to see the public material available for this project.',
+      );
+      links = [video, screens, ...trials, file];
+      break;
+    case 'export':
+      copy = project.limitations ?? overview;
+      links = [sampleExport, ...trials, file, video];
+      break;
+    case 'result':
+      copy = project.result ?? project.limitations ?? overview;
+      links = [sampleExport, ...trials, video, file];
+      break;
   }
-  const story = caseStoryFor(project.slug);
-  if (intent === 'contribution') {
-    copy = story?.contribution ?? personalContributions[project.slug] ?? word(
-      'Cette fiche décrit le travail réalisé sur le projet. La répartition détaillée des contributions individuelles y reste à préciser.',
-      'This case study explains the work done on the project. It does not yet document a detailed split of individual contributions.',
-    );
-    if (story) links = [link(`${projectHref(project.slug)}#narrative-title`, word('Lire le récit du projet', 'Read the project story')), ...trials.slice(0, 2)];
-  }
-  if (intent === 'technical') {
-    const stack = technical.map(item => getText(item, language)).join(' · ');
-    copy = [project.challenge ? getText(project.challenge, language) : '', stack].filter(Boolean).join(' ');
-    if (story) links = [link(`${projectHref(project.slug)}#architecture`, word('Consulter les détails techniques', 'Read the technical details')), file];
-  }
-  if (intent === 'code') {
-    copy = code ? project.built ?? overview : word('La fiche rassemble les preuves publiques disponibles, dont les captures ou démonstrations quand elles existent.', 'The case study gathers the available public evidence, including screenshots or demos where available.');
-    links = [...(code ? [code] : []), file];
-  }
-  if (intent === 'export' && sampleExport) {
-    copy = project.limitations ?? overview;
-    links = [sampleExport, ...trials.slice(0, 1), file];
-  }
-  return { title, text: getText(copy, language), links, project: project.slug };
+  const followUps = [
+    contribution && 'contribution',
+    'technical',
+    trials.length ? 'try' : video ? 'video' : false,
+    video ? 'video' : screens ? 'screens' : false,
+  ].filter((next, index, list) => next && next !== intent && list.indexOf(next) === index)
+    .map(next => nextPrompts[next]);
+  return { title, text: getText(copy, language), links: uniqueLinks(links).slice(0, 4), followUps,
+    project: project.slug, subject: { kind: 'project', id: project.slug } };
 }
 
-function milestoneAnswer(step, language) {
+function milestoneAnswer(step, language, intent = 'overview') {
   const stop = stopsById[step.id];
   const title = getText(step.title, language);
   const date = getText(step.period, language);
   const source = link(`/parcours/#${step.id}`, word('Lire cette étape', 'Read this milestone'));
   const location = stop && link(`/parcours/#escale-${step.id}`, word(`Voir ${places[stop.at].name} sur la carte`, `See ${places[stop.at].name} on the map`));
-  return { title, text: `${date}. ${getText(step.detail ?? step.summary, language)}`, links: [source, ...(location ? [location] : []), ...(step.links?.slice(0, 1) ?? [])] };
+  const evidence = fieldNotes[step.id]?.links ?? [];
+  const sources = [...evidence, ...(step.links?.slice(0, 1) ?? [])];
+  const links = intent === 'map' ? [location, source, ...sources]
+    : intent === 'evidence' ? [...sources, location, source]
+      : [source, location, ...sources];
+  return { title, text: `${date}. ${getText(step.detail ?? step.summary, language)}`,
+    links: uniqueLinks(links), subject: { kind: 'milestone', id: step.id },
+    followUps: [stop && intent !== 'map' && word('Sur la carte', 'On the map'), sources.length > 0 && intent !== 'evidence' && word('Sources', 'Sources')].filter(Boolean) };
+}
+
+function honoursAnswer(language) {
+  const imo = journeyTimeline.find(step => step.id === 'imo-2023');
+  return {
+    title: getText(word('Distinctions et olympiades', 'Honours and Olympiads'), language),
+    text: journey.distinctions.map(item => `${item.date} · ${getText(item.title, language)} (${getText(item.place, language)})`).join('. ') + '.',
+    links: [
+      link('/parcours/#mathematiques', word('Lire le récit des olympiades', 'Read about the Olympiads')),
+      imo.links[0],
+      link('/parcours/#escale-imo-2023', word('Rejoindre Chiba sur la carte', 'Find Chiba on the map')),
+    ],
+  };
+}
+
+function bookingAnswer(language) {
+  return {
+    title: getText(word('De quelle réservation parles-tu ?', 'Which booking did you mean?'), language),
+    text: getText(word('Ankata sert à réserver un trajet en autocar. Salon Shine propose une prise de rendez-vous.', 'Ankata handles coach bookings. Salon Shine offers appointment scheduling.'), language),
+    links: [
+      link(projectHref('ankata'), word('Ankata · Trajet en autocar', 'Ankata · Coach trip')),
+      link(projectHref('salon-shine'), word('Salon Shine · Rendez-vous', 'Salon Shine · Appointment')),
+    ],
+  };
 }
 
 function topicAnswer(id, language) {
+  if (id === 'honours') return honoursAnswer(language);
   const topic = guideTopics.find(item => item.id === id);
   const linksByTopic = {
-    demos: [localExperiences['axinafa-ai'], ...trialLinks(projectsById.ankata).slice(0, 1), ...trialLinks(projectsById['tns-prospector']).slice(0, 1), link('/projets/?demo=1#dossiers', word('Toutes les démos', 'All demos'))],
+    demos: [localExperiences['axinafa-ai'], proofLinks(projectsById.ankata).demo, localExperiences['tns-prospector'], link('/projets/?demo=1#dossiers', word('Toutes les démos', 'All demos'))],
     journey: [link('/parcours/#voyage', word('Ouvrir la carte du parcours', 'Open the journey map')), link('/parcours/#escale-imo-2023', word('Rejoindre Chiba en 2023', 'Jump to Chiba in 2023'))],
     lab: [labs[2], labs[1], labs[3]].map(lab => link(`/laboratoire/#${lab.id}`, lab.label)),
     library: [link('/bibliotheque/#certifications', word('Ouvrir le catalogue', 'Open the catalogue')), link('/parcours/#imo-2023', word('Lire l’étape des olympiades', 'Read the Olympiad milestone'))],
@@ -180,17 +288,20 @@ function topicAnswer(id, language) {
     : getText(topic.detail, language), links: linksByTopic[id] };
 }
 
-function credentialAnswer(item, language) {
+function credentialAnswer(item, language, intent = 'overview') {
   const preview = link(`/bibliotheque/?attestation=${item.id}#attestation-${item.id}`, word('Ouvrir cette attestation', 'Open this credential'));
   const verify = item.verifyUrl && link(item.verifyUrl, word('Vérifier auprès de l’organisme', 'Verify with the provider'));
+  const pdf = item.pdf && link(item.pdf, word('Ouvrir le PDF', 'Open the PDF'));
   return {
     title: item.title,
     text: `${item.provider} · ${formatCredentialDate(item.date, language)}. ${item.skills.join(' · ')}`,
-    links: [preview, ...(verify ? [verify] : [])],
+    links: uniqueLinks(intent === 'export' ? [pdf, preview, verify] : intent === 'evidence' ? [verify, preview, pdf] : [preview, verify]),
+    subject: { kind: 'credential', id: item.id },
+    followUps: [pdf && intent !== 'export' && word('PDF', 'PDF'), verify && intent !== 'evidence' && word('Vérifier', 'Verify')].filter(Boolean),
   };
 }
 
-export function answerGuide(question, language, { currentProject, previousProject, topic } = {}) {
+export function answerGuide(question, language, { currentProject, previousProject, previousSubject, topic } = {}) {
   if (topic) return topicAnswer(topic, language);
   const query = normalize(question);
   const matchedProject = bestMatch(query, orderedProjects, project => [projectName(project, 'fr'), projectName(project, 'en'), project.slug, ...(projectAliases[project.slug] ?? [])]);
@@ -198,12 +309,10 @@ export function answerGuide(question, language, { currentProject, previousProjec
   const matchedLab = bestMatch(query, labs, lab => lab.aliases);
   const matchedCredential = bestMatch(query, certifications, item => [item.title]);
   const askingCredentials = any(query, ['certification', 'certifications', 'certificate', 'certificates', 'credential', 'credentials', 'bibliotheque', 'library', 'formation en ligne', 'attestation', 'attestations']);
-  const intent = any(query, ['code', 'github', 'depot', 'repo', 'repository']) ? 'code'
-    : any(query, ['role', 'contribution', 'contributions', 'contribue', 'part personnelle', 'worked on', 'developpe quoi', 'fait dessus', 'qu a fait armel', 'qu a t il fait', 'what did armel do', 'what did he do']) ? 'contribution'
-      : any(query, ['architecture', 'technologie', 'technologies', 'stack', 'outil', 'technique', 'techniques', 'frontend', 'backend']) ? 'technical'
-        : any(query, ['telecharger', 'download', 'export', 'xlsx', 'excel']) ? 'export'
-          : any(query, ['demo', 'demos', 'demonstration', 'essayer', 'essayable', 'tester', 'jouer', 'test', 'try', 'play', 'video', 'walkthrough']) ? 'try' : 'overview';
-  if (matchedCredential.item && (askingCredentials || matchedCredential.length > matchedProject.length)) return credentialAnswer(matchedCredential.item, language);
+  const askingHonours = any(query, honourTerms);
+  const intent = Object.entries(intentTerms).find(([, terms]) => any(query, terms))?.[0] ?? 'overview';
+
+  if (matchedCredential.item && (askingCredentials || matchedCredential.length > matchedProject.length)) return credentialAnswer(matchedCredential.item, language, intent);
   if (askingCredentials && !matchedProject.item) {
     const { item: provider } = bestMatch(query, credentialProviders, candidate => [candidate]);
     if (!provider) return topicAnswer('library', language);
@@ -215,10 +324,12 @@ export function answerGuide(question, language, { currentProject, previousProjec
     };
   }
   if (matchedProject.item && matchedProject.length >= matchedStep.length) return projectAnswer(matchedProject.item, intent, language);
-  if (matchedStep.item) return milestoneAnswer(matchedStep.item, language);
+  if (askingHonours && !any(query, ['chiba', 'imo', 'japon', 'japan'])) return honoursAnswer(language);
+  if (matchedStep.item) return milestoneAnswer(matchedStep.item, language, intent);
   if (matchedLab.item) {
     return { title: getText(matchedLab.item.label, language), text: getText(word('Cette expérience est disponible directement dans le laboratoire.', 'This experiment runs directly in the Lab.'), language), links: [link(`/laboratoire/#${matchedLab.item.id}`, matchedLab.item.label)] };
   }
+  if (any(query, bookingTerms)) return bookingAnswer(language);
   if (any(query, ['contact', 'contacter', 'mail', 'email', 'linkedin', 'joindre', 'reach', 'get in touch'])) {
     return { title: getText(word('Contacter Armel', 'Contact Armel'), language), text: getText(word('La page de contact réunit son adresse professionnelle et ses profils publics.', 'The contact page lists his professional email and public profiles.'), language), links: [link('/contact/', word('Ouvrir le contact', 'Open the contact page'))] };
   }
@@ -226,11 +337,23 @@ export function answerGuide(question, language, { currentProject, previousProjec
   if (any(query, ['qui est armel', 'who is armel', 'qui es tu', 'who are you', 'ton parcours', 'son parcours', 'parcours', 'background', 'etudes', 'education', 'ou a t il etudie', 'where did he study'])) {
     return { title: 'Armel KI', text: getText(journeyProfile.short, language), links: topicAnswer('journey', language).links };
   }
-  const contextualProject = projectsById[previousProject ?? currentProject];
-  const followup = query.startsWith('et ') || query.startsWith('and ') || any(query, ['ce projet', 'this project', 'dessus', 'son role', 'sa contribution']);
-  const shortPrompt = ['code', 'github', 'role', 'contribution', 'demo', 'architecture', 'technologies', 'stack', 'video', 'export', 'xlsx', 'excel'].includes(query);
-  if (contextualProject && intent !== 'overview' && (followup || shortPrompt)) return projectAnswer(contextualProject, intent, language);
-  if (intent === 'try' || any(query, ['projets', 'projects', 'par ou commencer', 'where to start'])) return topicAnswer('demos', language);
+
+  const context = previousSubject ?? ((previousProject ?? currentProject) && { kind: 'project', id: previousProject ?? currentProject });
+  const shortPrompt = intentTerms[intent]?.some(term => normalize(term) === query);
+  const followUp = query.startsWith('et ') || query.startsWith('and ') || any(query, contextTerms);
+  if (context && (shortPrompt || followUp) && intent !== 'overview') {
+    if (context.kind === 'project' && projectsById[context.id]) return projectAnswer(projectsById[context.id], intent, language);
+    if (context.kind === 'milestone' && ['map', 'evidence'].includes(intent)) {
+      const step = journeyTimeline.find(step => step.id === context.id);
+      if (step) return milestoneAnswer(step, language, intent);
+    }
+    if (context.kind === 'credential' && ['export', 'evidence'].includes(intent)) {
+      const credential = certifications.find(item => item.id === context.id);
+      if (credential) return credentialAnswer(credential, language, intent);
+    }
+  }
+
+  if ((intent === 'try' && !followUp) || any(query, ['projets', 'projects', 'par ou commencer', 'where to start'])) return topicAnswer('demos', language);
   return {
     title: getText(word('Précise ta recherche', 'Narrow your question'), language),
     text: getText(word('Essaie le nom d’un projet, un lieu du parcours ou une expérience précise. Par exemple, « Que fait Ankata ? » ou « Comment essayer le quorum ? »', 'Try a project name, a place from the journey, or a specific experiment. For example, “What does Ankata do?” or “How can I try the quorum?”'), language),

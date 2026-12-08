@@ -11,7 +11,7 @@
 .universe-header { color: var(--chrome); background: #101323; border-color: #b9a2ff30; }
 .universe-header .cross-header-inner { width: min(96%, 1510px); min-height: 3.65rem; }
 .universe-header .cross-brand { gap: .55rem; }
-.universe-header .universe-brand > span { width: auto; height: auto; border: 0; border-radius: 0; font: italic 800 1.65rem/1 system-ui,sans-serif; letter-spacing: -.18em; margin-right: .18em; color: #d3baff; }
+.universe-header .universe-brand > span { flex: none; width: auto; height: auto; border: 0; border-radius: 0; font: italic 800 1.65rem/1 system-ui,sans-serif; letter-spacing: -.18em; margin-right: .18em; color: #d3baff; white-space: nowrap; }
 .universe-brand strong { font: 670 .88rem/1.1 system-ui,sans-serif; }
 .universe-brand small { display: block; color: var(--ice); font-size: .62rem; font-weight: 450; margin-top: .18rem; }
 .universe-header .cross-nav { gap: .18rem; }

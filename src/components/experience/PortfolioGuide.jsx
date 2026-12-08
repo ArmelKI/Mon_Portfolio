@@ -14,6 +14,7 @@ export default function PortfolioGuide({ project, dialog }) {
   const { language } = useLanguage();
   const fr = language === 'fr';
   const questionField = useRef(null);
+  const resultTitle = useRef(null);
   const [mode, setMode] = useState('explore');
   const [question, setQuestion] = useState('');
   const [exchange, setExchange] = useState(null);
@@ -25,10 +26,11 @@ export default function PortfolioGuide({ project, dialog }) {
     if (!dialog.current.open) dialog.current.showModal();
   }, [dialog]);
 
-  function ask(value, useHistory = true) {
+  function ask(value, { useHistory = true, focusResult = false } = {}) {
     if (!value.trim()) return;
-    setExchange({ question: value.trim(), context: { currentProject: project, previousProject: useHistory ? answer?.project : undefined } });
+    setExchange({ question: value.trim(), context: { currentProject: project, previousSubject: useHistory ? answer?.subject : undefined } });
     setQuestion('');
+    if (focusResult) requestAnimationFrame(() => resultTitle.current?.focus());
   }
 
   function showQuestions() {
@@ -60,32 +62,40 @@ export default function PortfolioGuide({ project, dialog }) {
       <div className="guide-sheet">
         {mode === 'explore' ? <>
           <ul className="guide-topic-list">
-            {guideTopics.map(topic => <li key={topic.id}><button type="button" aria-pressed={suggestion === topic.id} onClick={() => setSuggestion(topic.id)}>
-              <span><strong>{topic.title[language]}</strong><small>{topic.detail[language]}</small></span><ArrowRight size={17} aria-hidden="true" />
-            </button></li>)}
+            {guideTopics.map(topic => {
+              const open = suggestion === topic.id;
+              const section = `guide-topic-${topic.id}`;
+              return <li key={topic.id}>
+                <button type="button" aria-expanded={open} aria-controls={open ? section : undefined} onClick={() => setSuggestion(open ? null : topic.id)}>
+                  <span><strong>{topic.title[language]}</strong><small>{topic.detail[language]}</small></span><ArrowRight size={17} aria-hidden="true" />
+                </button>
+                {open && <div id={section} className="guide-topic-links">{resultLinks(answerGuide('', language, { topic: topic.id }))}</div>}
+              </li>;
+            })}
           </ul>
-          {suggestion && <div className="guide-answer" aria-live="polite">{resultLinks(answerGuide('', language, { topic: suggestion }))}</div>}
         </> : <>
           <form className="guide-question" onSubmit={event => { event.preventDefault(); ask(question); }}>
             <label htmlFor="portfolio-guide-question">{fr ? 'À propos de quoi ?' : 'What would you like to know?'}</label>
             <div className="guide-input-row">
-              <input ref={questionField} id="portfolio-guide-question" type="text" maxLength={240} value={question} onChange={event => setQuestion(event.target.value)} placeholder={fr ? 'Un projet, une étape, une attestation…' : 'A project, a milestone, a credential…'} required />
+              <input ref={questionField} id="portfolio-guide-question" type="text" maxLength={240} value={question} onChange={event => setQuestion(event.target.value)} placeholder="Ankata, Chiba, SQL…" required />
               <button type="submit" aria-label={fr ? 'Envoyer la question' : 'Send question'}><ArrowRight size={20} aria-hidden="true" /></button>
             </div>
           </form>
           {answer ? <>
-            <div className="guide-answer" role="status">
+            <section className="guide-answer" aria-labelledby="guide-answer-title">
               <p className="guide-last-question">{exchange.question}</p>
-              <h3>{answer.title}</h3>
-              <p>{answer.text}</p>
+              <div role="status">
+                <h3 id="guide-answer-title" ref={resultTitle} tabIndex={-1}>{answer.title}</h3>
+                <p>{answer.text}</p>
+              </div>
               {resultLinks(answer)}
-            </div>
-            {answer.project && <div className="guide-starters" role="group" aria-label={fr ? 'Approfondir ce projet' : 'Learn more about this project'}>
-              {[(fr ? 'Son rôle' : 'Contribution'), 'Architecture', (fr ? 'Démo' : 'Demo')].map(prompt => <button key={prompt} type="button" onClick={() => ask(prompt)}>{prompt}</button>)}
+            </section>
+            {answer.followUps?.length > 0 && <div className="guide-starters" role="group" aria-label={fr ? 'Approfondir cette réponse' : 'Explore this answer'}>
+              {answer.followUps.map(prompt => <button key={prompt.en} type="button" onClick={() => ask(prompt[language], { focusResult: true })}>{prompt[language]}</button>)}
             </div>}
           </> : <div className="guide-starters" role="group" aria-label={fr ? 'Exemples de questions' : 'Example questions'}>
-            {project && <button type="button" onClick={() => ask(currentQuestion, false)}>{currentQuestion}</button>}
-            {starters.map(prompt => <button key={prompt.en} type="button" onClick={() => ask(prompt[language])}>{prompt[language]}</button>)}
+            {project && <button type="button" onClick={() => ask(currentQuestion, { useHistory: false, focusResult: true })}>{currentQuestion}</button>}
+            {starters.map(prompt => <button key={prompt.en} type="button" onClick={() => ask(prompt[language], { focusResult: true })}>{prompt[language]}</button>)}
           </div>}
         </>}
       </div>
