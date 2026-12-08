@@ -1,8 +1,7 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { ArrowRight, ArrowUpRight, Compass, MessageCircle, X } from 'lucide-react';
 import { useLanguage } from '../../context/LanguageContext';
 import { answerGuide, guideTopics } from '../../data/portfolio-guide';
-import './portfolio-guide.css';
 
 const starters = [
   { fr: 'Comment essayer Ankata ?', en: 'How can I try Ankata?' },
@@ -11,10 +10,9 @@ const starters = [
   { fr: 'Où est son attestation Python Data Analytics ?', en: 'Where is his Python Data Analytics credential?' },
 ];
 
-export default function PortfolioGuide({ project }) {
+export default function PortfolioGuide({ project, dialog }) {
   const { language } = useLanguage();
   const fr = language === 'fr';
-  const dialog = useRef(null);
   const questionField = useRef(null);
   const [mode, setMode] = useState('explore');
   const [question, setQuestion] = useState('');
@@ -22,6 +20,10 @@ export default function PortfolioGuide({ project }) {
   const [suggestion, setSuggestion] = useState(null);
   const answer = exchange && answerGuide(exchange.question, language, exchange.context);
   const currentQuestion = fr ? 'Que puis-je essayer sur ce projet ?' : 'What can I try on this project?';
+
+  useEffect(() => {
+    if (!dialog.current.open) dialog.current.showModal();
+  }, [dialog]);
 
   function ask(value, useHistory = true) {
     if (!value.trim()) return;
@@ -46,11 +48,7 @@ export default function PortfolioGuide({ project }) {
     </ul>;
   }
 
-  return <>
-    <button className="guide-launch" type="button" aria-haspopup="dialog" aria-label={fr ? 'Ouvrir le guide du portfolio' : 'Open the portfolio guide'} onClick={() => dialog.current.showModal()}>
-      <Compass size={21} aria-hidden="true" /><span>Guide</span>
-    </button>
-    <dialog className="portfolio-guide" ref={dialog} aria-labelledby="portfolio-guide-title">
+  return <dialog className="portfolio-guide" ref={dialog} aria-labelledby="portfolio-guide-title">
       <header className="guide-head">
         <div><p>Armel KI</p><h2 id="portfolio-guide-title">{fr ? 'Guide du portfolio' : 'Portfolio guide'}</h2></div>
         <form method="dialog"><button type="submit" className="guide-close" autoFocus aria-label={fr ? 'Fermer le guide' : 'Close the guide'}><X size={21} aria-hidden="true" /></button></form>
@@ -91,6 +89,5 @@ export default function PortfolioGuide({ project }) {
           </div>}
         </>}
       </div>
-    </dialog>
-  </>;
+    </dialog>;
 }

@@ -1,9 +1,9 @@
 import { ArrowDown, ArrowRight, ArrowUpRight } from 'lucide-react';
-import { useLanguage } from '../../context/LanguageContext';
-import { journeyProfile } from '../../data/chapters';
-import { collected, projectHref, projectName } from '../../data/traversees';
-import { getText } from '../../data/projects';
-import './portfolio-home.css';
+import { useLanguage } from '../context/LanguageContext';
+import { journeyProfile } from '../data/chapters';
+import { collected, projectHref, projectName } from '../data/traversees';
+import { getText } from '../data/projects';
+import '../components/experience/portfolio-home.css';
 
 const axinafa = collected.find(project => project.slug === 'axinafa-ai');
 const projects = ['faso-pratique', 'axiane-academy', 'school-reporting'].map(slug => collected.find(project => project.slug === slug));

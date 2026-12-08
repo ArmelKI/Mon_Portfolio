@@ -1,12 +1,12 @@
 import { useEffect, useRef, useState } from 'react';
 import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, BookOpen, FileText, Pause, Play, ShieldCheck } from 'lucide-react';
-import SelectedCredentials from '../sections/SelectedCredentials';
-import { certifications } from '../../data/certifications';
-import { formatCredentialDate } from '../../data/credential-date';
-import { credentialShelves, matchesCredentialShelf } from '../../data/credential-shelves';
-import { useLanguage } from '../../context/LanguageContext';
-import CredentialReader from './CredentialReader';
-import './library-orbit.css';
+import SelectedCredentials from '../components/sections/SelectedCredentials';
+import { certifications } from '../data/certifications';
+import { formatCredentialDate } from '../data/credential-date';
+import { credentialShelves, matchesCredentialShelf } from '../data/credential-shelves';
+import { useLanguage } from '../context/LanguageContext';
+import CredentialReader from '../components/experience/CredentialReader';
+import '../components/experience/library-orbit.css';
 
 function CredentialOrbit({ shelf, language, onPreview, readerOpen }) {
   const fr = language === 'fr';

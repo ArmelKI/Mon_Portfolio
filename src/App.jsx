@@ -1,12 +1,9 @@
 import { useEffect } from 'react';
 import { ArrowUpRight, FlaskConical, Github, Globe2, Home, Layers3, LibraryBig, Linkedin, Mail, Route } from 'lucide-react';
 import { useLanguage } from './context/LanguageContext';
-import { directNav, getPage } from './data/traversees';
+import { directNav } from './data/traversees';
 import { profile } from './data/profile';
-import PortfolioHome from './components/experience/PortfolioHome';
-import LibraryRoom from './components/experience/LibraryRoom';
-import PortfolioGuide from './components/experience/PortfolioGuide';
-import { CasePage, ContactPage, JourneyPage, LabPage, MissingPage, ProjectsPage } from './components/experience/Pages';
+import GuideLaunch from './components/experience/GuideLaunch';
 
 const headerIcons = [Home, Layers3, Route, FlaskConical, LibraryBig];
 
@@ -26,7 +23,7 @@ function PortalHeader({ project }) {
           <a href="/contact/" aria-current={location.pathname === '/contact/' ? 'page' : undefined}><Mail aria-hidden="true" />Contact</a>
         </nav>
         <div className="portal-tools">
-          <PortfolioGuide project={project?.slug} />
+          <GuideLaunch project={project?.slug} />
           <button type="button" className="cross-language" lang={fr ? 'en' : 'fr'} onClick={() => setLanguage(fr ? 'en' : 'fr')} aria-label={fr ? 'Switch to English' : 'Passer en français'}><Globe2 size={13} aria-hidden="true" />{fr ? 'FR' : 'EN'}</button>
         </div>
       </div>
@@ -47,9 +44,7 @@ function PortalFooter() {
   </footer>;
 }
 
-const current = getPage(location.pathname, location.hash);
-
-export default function App() {
+export default function App({ current, Page }) {
   const { language, t } = useLanguage();
   const { kind, project } = current;
   useEffect(() => {
@@ -58,7 +53,7 @@ export default function App() {
     if (!id) return;
     const frame = requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView());
     return () => cancelAnimationFrame(frame);
-  }, [kind]);
+  }, [current]);
 
   useEffect(() => {
     const labels = language === 'fr'
@@ -68,19 +63,11 @@ export default function App() {
     document.title = `${label} — Armel KI`;
   }, [kind, language, project]);
 
-  let content = <PortfolioHome />;
-  if (kind === 'projects') content = <ProjectsPage />;
-  if (kind === 'project') content = <CasePage project={project} />;
-  if (kind === 'journey') content = <JourneyPage />;
-  if (kind === 'library') content = <LibraryRoom />;
-  if (kind === 'lab') content = <LabPage />;
-  if (kind === 'contact') content = <ContactPage />;
-  if (kind === 'missing') content = <MissingPage />;
   return (
     <div className="crossing-site universe-site" data-view={kind}>
       <a className="skip-link" href="#contenu">{t.skip}</a>
       <PortalHeader project={project} />
-      {content}
+      <Page project={project} />
       <PortalFooter />
     </div>
   );

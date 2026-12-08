@@ -9,16 +9,41 @@ import { certifications } from '../src/data/certifications.js';
 import { selectedCredentialIds } from '../src/data/portfolio.js';
 import sqlProof from '../src/data/sql67-examples.json' with { type: 'json' };
 import matchingProof from '../src/data/fasopport-sample.json' with { type: 'json' };
-import { directNav, journal, orderedProjects, projectHref, projectName } from '../src/data/traversees.js';
+import { directNav, getPage, journal, orderedProjects, projectHref, projectName } from '../src/data/traversees.js';
 
 const dist = new URL('../dist/', import.meta.url);
 const html = await readFile(new URL('index.html', dist), 'utf8');
+const manifest = JSON.parse(await readFile(new URL('.vite/manifest.json', dist), 'utf8'));
 const root = '<div id="root"></div>';
 const escapeHtml = (text) => String(text)
   .replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
 const href = (url, label) => url ? `<a href="${escapeHtml(url)}">${escapeHtml(label)}</a>` : '';
 const fr = (localized) => getText(localized, 'fr');
 const site = profile.siteUrl.replace(/\/$/, '');
+const notFoundPath = '/404.html';
+
+function includeImports(entry, files) {
+  const { file, css = [], imports = [] } = manifest[entry];
+  if (files.has(file)) return;
+  files.add(file);
+  css.forEach(stylesheet => files.add(stylesheet));
+  imports.forEach(dependency => includeImports(dependency, files));
+}
+
+const initialFiles = new Set();
+includeImports('index.html', initialFiles);
+
+function preloadPage(path) {
+  const entry = `src/pages/${getPage(path, '').kind}.jsx`;
+  const files = new Set(initialFiles);
+  includeImports(entry, files);
+  return [...files]
+    .filter(file => !initialFiles.has(file))
+    .map(file => file.endsWith('.css')
+      ? `<link rel="stylesheet" href="/${escapeHtml(file)}">`
+      : `<link rel="modulepreload" crossorigin href="/${escapeHtml(file)}">`)
+    .join('');
+}
 
 const pages = [];
 function add(path, title, lead, content) {
@@ -91,21 +116,28 @@ add('/laboratoire/', 'Armel’s Lab', 'Des expériences pour comprendre comment 
   <h2 id="connexions">Relier les stations</h2><p>Une visualisation de l’algorithme de Kruskal appliqué à dix points fictifs.</p>
   <ul>${labObjects.map(item => `<li id="atelier-${item.slug}">${href(projectHref(item.slug), item.name + ' · ' + item.title.fr)}</li>`).join('')}</ul>
   <noscript>Active JavaScript pour manipuler les expériences interactives.</noscript>`);
+add(notFoundPath, 'Un détour', 'Cette adresse ne mène à aucune page du portfolio.',
+  `<p>${href('/', 'Revenir à l’accueil')} · ${href('/projets/', 'Voir les projets')}</p>`);
 
 if (!html.includes(root)) throw new Error('Vite build is missing the root mount point.');
 for (const { path, title, lead, content } of pages) {
   const absolute = site + path;
-  const folder = new URL('.' + path, dist);
-  await mkdir(folder, { recursive: true });
+  const isMissing = path === notFoundPath;
+  const output = new URL(isMissing ? './404.html' : `.${path}index.html`, dist);
+  await mkdir(new URL('.', output), { recursive: true });
   const result = html
+    .replace('</head>', () => `${preloadPage(path)}${path === '/' ? '<link rel="preload" as="image" fetchpriority="high" href="/assets/images/armel-portrait.webp">' : ''}</head>`)
     .replace(/<title>[^<]*<\/title>/u, () => `<title>${escapeHtml(title)} — Armel KI</title>`)
     .replace(/<meta name="description" content="[^"]*"\s*\/>/u, () => `<meta name="description" content="${escapeHtml(lead)}" />`)
-    .replace(/<link rel="canonical" href="[^"]*"\s*\/>/u, () => `<link rel="canonical" href="${absolute}" />`)
+    .replace(/<link rel="canonical" href="[^"]*"\s*\/>/u, () => isMissing
+      ? '<meta name="robots" content="noindex" />'
+      : `<link rel="canonical" href="${absolute}" />`)
     .replace(/<meta property="og:url" content="[^"]*"\s*\/>/u, () => `<meta property="og:url" content="${absolute}" />`)
     .replace(/<meta (property="og:title"|name="twitter:title") content="[^"]*"\s*\/>/gu, (_match, tag) => `<meta ${tag} content="${escapeHtml(title)} — Armel KI" />`)
     .replace(/<meta (property="og:description"|name="twitter:description") content="[^"]*"\s*\/>/gu, (_match, tag) => `<meta ${tag} content="${escapeHtml(lead)}" />`)
     .replace(root, () => `<div id="root"><main id="contenu" style="max-width:1120px;margin:auto;padding:28px 20px;font-family:system-ui">${nav}<h1>${escapeHtml(title)}</h1><p>${escapeHtml(lead)}</p>${content}</main></div>`);
-  await writeFile(new URL('index.html', folder), result);
+  await writeFile(output, result);
 }
-const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pages.map(({ path }) => `  <url><loc>${site + path}</loc></url>`).join('\n')}\n</urlset>\n`;
+const indexedPages = pages.filter(({ path }) => path !== notFoundPath);
+const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${indexedPages.map(({ path }) => `  <url><loc>${site + path}</loc></url>`).join('\n')}\n</urlset>\n`;
 await writeFile(new URL('sitemap.xml', dist), sitemap);

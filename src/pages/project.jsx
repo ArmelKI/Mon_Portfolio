@@ -1,0 +1,90 @@
+import { ArrowDownRight, ArrowLeft, ArrowUpRight, CirclePlay, FileText, Github, Mail } from 'lucide-react';
+import { projectName } from '../data/traversees';
+import { getText } from '../data/projects';
+import { profile } from '../data/profile';
+import { hasProjectStage } from '../data/project-compositions';
+import { caseStoryFor } from '../data/case-stories';
+import { useLanguage } from '../context/LanguageContext';
+import CaseGallery from '../components/experience/CaseGallery';
+import CaseNarrative from '../components/experience/CaseNarrative';
+import CaseOpening from '../components/experience/CaseOpening';
+import PageIntro from '../components/experience/PageIntro';
+import ProjectStage from '../components/experience/ProjectStage';
+import ProjectThumbnail from '../components/experience/ProjectThumbnail';
+import SqlCompilerProof from '../components/experience/SqlCompilerProof';
+
+function CaseActions({ project, language, copy, showDemo = true, showVideo = true }) {
+  const fr = language === 'fr';
+  const code = project.repoUrl ?? project.url;
+  const visit = encodeURIComponent((fr ? 'Démonstration — ' : 'Walkthrough — ') + projectName(project, language));
+  return (
+    <div className="case-actions">
+      {showDemo && project.demoUrl && <a className="cross-button cross-button--primary" href={project.demoUrl} target={project.demoUrl.startsWith('/laboratoire/') ? undefined : '_blank'} rel="noreferrer">{getText(project.demoLabel, language) || copy.demo}<ArrowUpRight aria-hidden="true" /></a>}
+      {project.recordedProof === 'sql67' && <a className="cross-button cross-button--primary" href="#execution">{fr ? 'Comparer les exécutions' : 'Compare runs'}<ArrowDownRight aria-hidden="true" /></a>}
+      {showVideo && project.video && <a className="cross-button cross-button--paper" href="#video"><CirclePlay aria-hidden="true" />{fr ? 'Voir le parcours' : 'Watch the walkthrough'}</a>}
+      {project.sampleExport && <a className="cross-button cross-button--paper" href={project.sampleExport.href} download><FileText aria-hidden="true" />{getText(project.sampleExport.label, language)}</a>}
+      {code && <a className="cross-button cross-button--paper" href={code} target="_blank" rel="noreferrer"><Github aria-hidden="true" />{copy.code}</a>}
+      {project.privateDemo && <a className="cross-link" href={`mailto:${profile.email}?subject=${visit}`}><Mail aria-hidden="true" />{fr ? 'Demander une visite' : 'Request a walkthrough'}</a>}
+    </div>
+  );
+}
+
+function CaseSystem({ project, language }) {
+  return <aside className="case-system">
+    <h2>{language === 'fr' ? 'Architecture & outils' : 'Architecture & tools'}</h2>
+    {project.architecture?.length && <ol>{project.architecture.map((item, index) => <li key={getText(item, 'fr')}>{getText(item, language)}{index < project.architecture.length - 1 && <ArrowDownRight aria-hidden="true" />}</li>)}</ol>}
+    <ul className="tech-list">{project.stack.map((item) => <li key={item}>{item}</li>)}</ul>
+  </aside>;
+}
+
+export default function CasePage({ project }) {
+  const { language, t } = useLanguage();
+  const fr = language === 'fr';
+  const notes = [[t.projects.problem, project.problem], [t.projects.built, project.built], [t.projects.challenge, project.challenge], [t.projects.result, project.result], [t.projects.state, project.limitations]].filter(([, value]) => value);
+  const images = [project.media, ...(project.gallery ?? [])].filter(Boolean);
+  const hasOpening = Boolean(caseStoryFor(project.slug));
+  const stage = !hasOpening && hasProjectStage(project);
+  const actions = <CaseActions project={project} language={language} copy={t.projects}
+    showDemo={!hasOpening || project.slug === 'axinafa-ai'} showVideo={!hasOpening} />;
+  const gallery = images.length > 1
+    ? <CaseGallery key={project.slug} images={images} label={projectName(project, language)} language={language} />
+    : !stage && project.media && <figure className={`case-image case-image--${project.slug}`}><ProjectThumbnail project={project} language={language} />{project.media.caption && <figcaption>{getText(project.media.caption, language)}</figcaption>}</figure>;
+  const video = project.video && <section className="case-screen" id="video" aria-labelledby="video-title">
+    <h2 id="video-title">{fr ? 'Parcours filmé' : 'Recorded walkthrough'}</h2>
+    <p>{getText(project.video.summary, language)}</p>
+    <video controls playsInline preload="none" poster={hasOpening ? project.media?.src : undefined} aria-labelledby="video-title"><source src={project.video.src} type="video/mp4" /><a href={project.video.src}>{fr ? 'Ouvrir la vidéo' : 'Open the video'}</a></video>
+  </section>;
+  const system = <CaseSystem project={project} language={language} />;
+  return (
+    <main id="contenu" className="crossing-content case-page">
+      <div className="case-top terrain-shell"><a className="cross-link" href="/projets/"><ArrowLeft aria-hidden="true" />{fr ? 'Tous les projets' : 'All projects'}</a></div>
+      {hasOpening ? <CaseOpening project={project} language={language} />
+        : <PageIntro label={getText(project.status, language)} title={projectName(project, language)}
+          description={getText(project.summary ?? project.description, language)}>{actions}</PageIntro>}
+      <div className="terrain-shell case-file">
+        {hasOpening ? <>
+          <CaseNarrative project={project} language={language} actions={actions} gallery={gallery} video={video} />
+          <details className="case-story-technical" id="architecture" open={location.hash === '#architecture' || undefined}>
+            <summary>{fr ? 'Consulter les détails techniques' : 'Read the technical details'}</summary>
+            {system}
+            {project.challenge && <p className="story-evidence-note">{getText(project.challenge, language)}</p>}
+          </details>
+        </> : <>
+          {stage && <ProjectStage project={project} language={language} />}
+          {gallery}
+          {project.slug === 'sql67' && <SqlCompilerProof />}
+          <div className="case-file-body">
+            {notes.length > 0 && <section aria-label={fr ? 'Étude de cas' : 'Case study'}>
+              {notes.map(([heading, content]) => <div className="case-section" key={heading}><h2>{heading}</h2><p>{getText(content, language)}</p></div>)}
+            </section>}
+            {project.highlights && <section className="case-section"><h2>{fr ? 'Ce que le projet montre' : 'What the project demonstrates'}</h2>
+              <ul>{getText(project.highlights, language).map(item => <li key={item}>{item}</li>)}</ul>
+            </section>}
+            {system}
+          </div>
+          {video}
+        </>}
+      </div>
+    </main>
+  );
+}
