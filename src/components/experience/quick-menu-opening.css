@@ -1,0 +1,28 @@
+.case-opening.register-opening {
+  display: grid; grid-template-columns: minmax(0, .77fr) minmax(0, 1.23fr); align-items: center;
+  gap: clamp(1.05rem, 5vw, 4.25rem); color: #27170f; background: #e8c29d;
+}
+.register-copy { padding: clamp(.85rem, 2.45vw, 2.15rem); }
+.register-copy > svg { color: #773922; }
+.register-copy h1 { margin: .55rem 0 .72rem; font-size: clamp(3.35rem, 5.75vw, 6.3rem); overflow-wrap: anywhere; }
+.register-copy > p { line-height: 1.5; max-width: 39ch; }
+.register-cta { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem .9rem; margin-top: 1.18rem; }
+.register-cta a { min-height: 2.75rem; }
+.register-try { display: inline-flex; align-items: center; gap: .5rem; padding: .3rem .66rem; background: #603019; color: #fff4e3; font-weight: 720; }
+.register-try:hover { background: #482211; }
+.register-copy .register-disclosure { margin-top: .54rem; color: #674127; font-size: .79rem; }
+.register-evidence {
+  min-width: 0; padding: .67rem .67rem .82rem; border: 1px solid #89583b; background: #fff3e4;
+  box-shadow: .45rem .45rem 0 #b9855c;
+}
+.register-switch { display: flex; flex-wrap: wrap; gap: .26rem; margin-bottom: .55rem; }
+.register-switch button { min-height: 2.75rem; padding: .24rem .59rem; background: #fff3e4; border: 1px solid #997254; color: #4a2d1f; font-size: .84rem; font-weight: 700; }
+.register-switch button[aria-pressed=true], .register-switch button:hover { color: #fff4e3; background: #603019; border-color: #603019; }
+.register-evidence img { width: 100%; height: auto; border: 1px solid #a87d5c; }
+.register-evidence figcaption { margin-top: .42rem; color: #543a2a; font-size: .79rem; }
+.register-narrative { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: clamp(1rem, 4vw, 3rem); }
+.register-narrative h2 { margin-bottom: .65rem; }
+@media (max-width: 760px) {
+  .case-opening.register-opening, .register-narrative { grid-template-columns: minmax(0, 1fr); }
+  .register-copy h1 { font-size: min(clamp(2.8rem, 12.9vw, 5.25rem), 17vw); }
+}

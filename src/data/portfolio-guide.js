@@ -31,7 +31,7 @@ const projectAliases = {
   ankata: ['autocar', 'car au burkina', 'reservation de bus', 'reservation d autocar', 'coach booking', 'bus booking', 'coach seat'],
   'imex-horizon': ['imex', 'im ex', 'import export', 'panier mixte', 'mixed basket'],
   'tns-prospector': ['tns', 'prospector', 'kanban', 'prospection tns', 'tns prospector'],
-  'quick-menu-africa': ['quick menu', 'quickmenu'],
+  'quick-menu-africa': ['quick menu', 'quickmenu', 'ticket de caisse', 'caisse de restaurant', 'point of sale'],
   'salon-shine': ['salon shine'],
   'grill-go': ['grillgo'],
   'vetements-bf': ['vetements bf'],

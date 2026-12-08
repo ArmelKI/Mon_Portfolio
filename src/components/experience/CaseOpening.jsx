@@ -13,6 +13,7 @@ import TierisOpening from './TierisOpening';
 import TieksonOpening from './TieksonOpening';
 import SqlCompilerProof from './SqlCompilerProof';
 import CatalogueOpening from './CatalogueOpening';
+import QuickMenuOpening from './QuickMenuOpening';
 import AxinafaTrial from './AxinafaTrial';
 import { DirectoryOpening, GameOpening, OpportunityOpening } from './ProjectProofOpening';
 import './case-opening.css';
@@ -95,6 +96,7 @@ function CareOpening({ project, language }) {
 }
 
 const openings = {
+  'quick-menu-africa': QuickMenuOpening,
   'netflix-catalogue': CatalogueOpening,
   sql67: SqlCompilerProof,
   ankata: TripOpening,

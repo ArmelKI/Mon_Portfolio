@@ -305,17 +305,22 @@ export const notableProjects = [
 
 export const explorations = [
   {
-    slug: 'quick-menu-africa', title: 'Quick Menu Africa', status: l('Interface SaaS pour restaurateurs', 'SaaS interface for restaurant owners'),
-    description: l('Une suite d’interface pour restaurateurs : menu QR, commandes, caisse, stock, clients, promotions et analytics.', 'An interface suite for restaurant owners: QR menu, orders, POS, inventory, customers, promotions and analytics.'),
-    result: l('Dans l’interface de caisse, un plat et une boisson donnent un ticket fictif de 5 000 FCFA. La vente reste dans l’historique du navigateur après rechargement.', 'In the POS interface, an item and a drink produce a fictional CFA 5,000 receipt. The sale remains in the browser history after reloading.'),
-    limitations: l('La vidéo montre le mode de démonstration local. Le choix du mode de paiement enregistre une vente fictive dans le navigateur.', 'The video shows the local demonstration mode. Choosing a payment method records a fictional sale in the browser.'),
-    highlights: l(['Menu QR & commande', 'Caisse & stock', 'Couche API typée'], ['QR menu & ordering', 'POS & inventory', 'Typed API layer']), stack: ['React', 'TypeScript', 'Vite', 'React Query', 'Recharts'], url: 'https://github.com/ArmelKI/quick-menu-africa',
-    media: { src: '/assets/images/projects/quick-menu-dashboard.webp', width: 1440, height: 900, alt: l('Tableau de bord Quick Menu Africa avec données de démonstration.', 'Quick Menu Africa dashboard with demonstration data.') },
+    slug: 'quick-menu-africa', title: 'Quick Menu Africa', status: l('Prototype · Caisse jouable', 'Prototype · Interactive point of sale'),
+    demoUrl: '/demos/quick-menu-caisse/',
+    demoLabel: l('Essayer la caisse', 'Try the point of sale'),
+    description: l('Une caisse de restaurant où les articles, le total et le moyen de paiement forment un ticket consultable après la vente.', 'A restaurant point of sale where items, totals and payment methods form a receipt you can reopen after checkout.'),
+    result: l('Un poulet braisé et un bissap donnent un ticket fictif de 5 000 FCFA. On peut le rouvrir dans l’onglet après rechargement.', 'Grilled chicken and bissap make a fictional CFA 5,000 receipt. It can be reopened in the same tab after a reload.'),
+    limitations: l('Le menu et les tarifs sont fictifs. L’encaissement est simulé et les tickets restent dans l’onglet. La démo couvre la caisse.', 'The menu and prices are fictional. Payment is simulated and receipts stay in the current tab. The demo covers the point of sale.'),
+    architecture: [l('Articles et tarifs de démonstration', 'Sample items and prices'), l('Quantités et total du panier', 'Cart quantities and total'), l('Ticket et historique de l’onglet', 'Receipt and tab history')],
+    challenge: l('Regrouper un article déjà saisi, annuler un encaissement en gardant le panier et faire survivre le ticket à un rechargement.', 'Combine duplicate items, retain the cart if checkout is cancelled, and preserve the receipt across a reload.'),
+    stack: ['React', 'TypeScript', 'Vite', 'Radix UI', 'sessionStorage'], url: 'https://github.com/ArmelKI/quick-menu-africa/tree/codex/caisse-demo',
+    media: { src: '/assets/images/projects/quick-menu-caisse.webp', width: 1440, height: 900, alt: l('La caisse et le ticket de poulet braisé et de bissap, d’un total de 5 000 FCFA.', 'The point of sale and a receipt for grilled chicken and bissap, totalling CFA 5,000.') },
     gallery: [
-      { src: '/assets/images/projects/quick-menu-caisse.webp', width: 1440, height: 900, alt: l('Caisse Quick Menu avec une vente fictive de poulet braisé et de bissap.', 'The Quick Menu point of sale with a fictional order for grilled chicken and bissap.') },
-      { src: '/assets/images/projects/quick-menu-ticket.webp', width: 1440, height: 900, alt: l('Ticket fictif de 5 000 FCFA généré après la confirmation.', 'Fictional CFA 5,000 receipt generated after confirmation.') },
+      { src: '/assets/images/projects/quick-menu-ticket.webp', width: 1440, height: 900, alt: l('Ticket fictif de 5 000 FCFA généré après avoir choisi le paiement en espèces.', 'Fictional CFA 5,000 receipt generated after choosing cash.') },
+      { src: '/assets/images/projects/quick-menu-historique.webp', width: 1440, height: 900, alt: l('Historique de la caisse avec le ticket enregistré après rechargement.', 'Sales history showing the saved receipt after a reload.') },
+      { src: '/assets/images/projects/quick-menu-mobile.webp', width: 390, height: 844, alt: l('Ticket fictif en anglais ouvert sur téléphone.', 'Fictional receipt open on a phone in English.') },
     ],
-    video: { src: '/assets/videos/quick-menu-caisse.mp4', summary: l('Deux articles sont ajoutés au ticket. La confirmation fictive en espèces affiche le reçu et met à jour le total des ventes.', 'Two items are added to the ticket. Confirming a fictional cash sale displays the receipt and updates sales totals.') },
+    video: { src: '/assets/videos/quick-menu-caisse.mp4', summary: l('Deux articles passent en caisse, puis le ticket de 5 000 FCFA est rouvert dans l’historique après rechargement.', 'Two items go through checkout, then the CFA 5,000 receipt is reopened in the sales history after a reload.') },
   },
   {
     slug: 'sweet-site-studio', title: 'Sweet Site Studio', status: l('Expérience commerce interactive', 'Interactive commerce experience'),

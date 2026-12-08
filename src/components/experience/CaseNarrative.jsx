@@ -334,7 +334,28 @@ function CatalogueNarrative({ story, project, language, gallery }) {
   </>;
 }
 
+function RegisterNarrative({ story, project, language, gallery, video, actions }) {
+  const fr = language === 'fr';
+  return <>
+    <section className="case-narrative register-narrative" aria-labelledby="narrative-title">
+      <header>
+        <h2 id="narrative-title">{getText(story.title, language)}</h2>
+        <p>{getText(story.contribution, language)}</p>
+        <p className="story-evidence-note">{getText(project.limitations, language)}</p>
+      </header>
+      <StorySteps story={story} language={language} />
+    </section>
+    {video}
+    {actions}
+    <details className="case-source-gallery">
+      <summary>{fr ? 'Voir les captures en grand' : 'See the screenshots at full size'}<ArrowRight size={16} aria-hidden="true" /></summary>
+      {gallery}
+    </details>
+  </>;
+}
+
 const layouts = {
+  'quick-menu-africa': RegisterNarrative,
   'netflix-catalogue': CatalogueNarrative,
   sql67: CompilerNarrative,
   ankata: TripNarrative,

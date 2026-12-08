@@ -18,5 +18,5 @@ test('project search matches terms across translations and technical details', (
 test('project collection links straight to verified hands-on or recorded proof', () => {
   assert.equal(collectionProof(project('tns-prospector')).href, '/projets/tns-prospector/#jalon');
   assert.equal(collectionProof(project('civilisation')).href, project('civilisation').demoUrl);
-  assert.equal(collectionProof(project('quick-menu-africa')).href, '/projets/quick-menu-africa/#video');
+  assert.equal(collectionProof(project('quick-menu-africa')).href, '/demos/quick-menu-caisse/');
 });

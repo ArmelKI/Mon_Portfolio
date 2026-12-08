@@ -4,6 +4,15 @@ export const repairGuideUrl = 'https://armelki.github.io/Mon_Portfolio/faso-prat
 export const academyComparisonUrl = 'https://recette.academy.axianeagency.com/formations/comparer?a=initiation-python&b=decouvrir-chatgpt-30-min#comparaison';
 
 export const caseStories = {
+  'quick-menu-africa': {
+    title: copy('Du comptoir à l’historique', 'From the counter to the sales history'),
+    contribution: copy('Ce prototype a commencé avec Lovable. La version présentée isole sa caisse et permet de refaire le trajet complet, des articles au ticket rouvert.', 'This prototype started with Lovable. The version shown here isolates its point of sale and lets you replay the full flow, from adding items to reopening the receipt.'),
+    steps: [
+      [copy('Composer la vente', 'Build the order'), copy('Un article ajouté deux fois reste sur la même ligne. Sa quantité fait évoluer le total.', 'Adding an item twice keeps it on one line. Changing its quantity updates the total.')],
+      [copy('Confirmer au comptoir', 'Confirm at the counter'), copy('Le choix du mode de paiement crée un ticket fictif. Fermer cette étape avant de choisir conserve le panier.', 'Choosing a payment method creates a fictional receipt. Closing the dialog before choosing one keeps the cart.')],
+      [copy('Retrouver le ticket', 'Find the receipt'), copy('Un rechargement de l’onglet garde l’historique. On peut rouvrir un ticket, l’imprimer ou vider les ventes de démo.', 'Reloading the tab preserves the history. You can reopen or print a receipt, or clear the demo sales.')],
+    ],
+  },
   'netflix-catalogue': {
     title: copy('Une règle change la lecture', 'One rule changes the reading'),
     notebook: 'https://github.com/ArmelKI/Netflix_data_Analysis_V2/blob/codex/catalogue-reproductible/notebooks/netflix_analysis.ipynb',
