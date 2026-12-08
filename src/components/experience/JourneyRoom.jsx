@@ -1,9 +1,9 @@
-import { memo, useEffect, useRef, useState } from 'react';
+import { memo, useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { ArrowDown, ArrowDownRight, ArrowRight, ArrowUpRight, BusFront, Globe2, MapPin, Plane } from 'lucide-react';
 import { useLanguage } from '../../context/LanguageContext';
-import { useReducedMotion } from '../../useBrowserState';
+import { useClientReady, useReducedMotion } from '../../useBrowserState';
 import { journeyTimeline } from '../../data/chapters';
-import { atlasStops, mapHeight, mapPoint, mapWidth, photos, places, projection, views } from '../../data/journey-atlas';
+import { atlasStops, fieldNotes, mapHeight, mapPoint, mapWidth, photos, places, projection, views } from '../../data/journey-atlas';
 import departureGeography from '../../data/journey-departure-geography.json';
 import './journey-room.css';
 
@@ -13,6 +13,15 @@ const limit = (value) => Math.max(0, Math.min(1, value));
 const curve = (value) => value * value * (3 - 2 * value);
 const departAt = .27;
 const arriveAt = .73;
+const compactAtlas = '(max-width: 720px)';
+const shortMapHeight = 220;
+const isCompact = () => matchMedia(compactAtlas).matches;
+
+function subscribeToAtlasSize(update) {
+  const media = matchMedia(compactAtlas);
+  media.addEventListener('change', update);
+  return () => media.removeEventListener('change', update);
+}
 
 function blendFrames(start, end, position) {
   return Object.fromEntries(Object.keys(start).map(key => [key, start[key] + (end[key] - start[key]) * curve(position)]));
@@ -52,10 +61,19 @@ function useStoryScroll(list) {
   const [state, setState] = useState({ index: 0, progress: 1 });
   useEffect(() => {
     let frame = 0;
+    let activeFragment = location.hash;
+    let fragmentProgress = 'waiting';
+    let landingScroll = 0;
     const panels = Array.from(list.current.children);
+    const anchors = new Map(panels.map((panel, index) => [`#${panel.id}`, index]));
     function measure() {
       frame = 0;
       const line = window.innerHeight * (window.innerWidth <= 720 ? .52 : .66);
+      const fragment = location.hash;
+      if (fragment !== activeFragment) {
+        activeFragment = fragment;
+        fragmentProgress = 'waiting';
+      }
       let index = 0;
       let position = panels[0].getBoundingClientRect();
       for (let i = 1; i < panels.length; i++) {
@@ -64,20 +82,47 @@ function useStoryScroll(list) {
         index = i;
         position = next;
       }
-      const progress = index === 0 ? 1 : Math.round(100 * limit((line - position.top) / Math.min(position.height, window.innerHeight * .58))) / 100;
+      const selected = anchors.get(fragment);
+      if (selected !== undefined && fragmentProgress !== 'passed') {
+        const anchor = panels[selected];
+        const anchorPosition = anchor.getBoundingClientRect();
+        const nearAnchor = Math.abs(anchorPosition.top - stopScrollOffset(anchor)) < 56;
+        if (fragmentProgress !== 'arrived' && nearAnchor) {
+          landingScroll = window.scrollY;
+          fragmentProgress = 'arrived';
+        }
+        if (fragmentProgress === 'arrived') {
+          if (nearAnchor || Math.abs(window.scrollY - landingScroll) < 56 || index === selected) {
+            index = selected;
+            position = anchorPosition;
+          } else {
+            fragmentProgress = 'passed';
+          }
+        }
+      }
+      const progress = index === 0 || fragmentProgress === 'arrived' ? 1
+        : Math.round(100 * limit((line - position.top) / Math.min(position.height, window.innerHeight * .58))) / 100;
       setState(previous => previous.index === index && previous.progress === progress ? previous : { index, progress });
     }
     function schedule() { if (!frame) frame = requestAnimationFrame(measure); }
     window.addEventListener('scroll', schedule, { passive: true });
     window.addEventListener('resize', schedule);
+    window.addEventListener('hashchange', schedule);
     schedule();
     return () => {
       cancelAnimationFrame(frame);
       window.removeEventListener('scroll', schedule);
       window.removeEventListener('resize', schedule);
+      window.removeEventListener('hashchange', schedule);
     };
   }, [list]);
   return state;
+}
+
+function stopScrollOffset(stop) {
+  const padding = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+  const margin = parseFloat(getComputedStyle(stop).scrollMarginTop) || 0;
+  return padding + margin;
 }
 
 const AtlasLand = memo(function AtlasLand({ countries, region }) {
@@ -87,7 +132,7 @@ const AtlasLand = memo(function AtlasLand({ countries, region }) {
     vectorEffect="non-scaling-stroke" />);
 });
 
-function Atlas({ index, progress, overview, reducedMotion, countries }) {
+function Atlas({ index, progress, overview, reducedMotion, countries, compact }) {
   const current = stops[index];
   const frame = getMapFrame(index, progress, overview, reducedMotion);
   const previous = stops[index - 1];
@@ -116,7 +161,10 @@ function Atlas({ index, progress, overview, reducedMotion, countries }) {
   const labelPositions = [];
   const pins = visiblePlaces.sort(([first], [second]) => Number(second === current.at) - Number(first === current.at));
   const travelling = route && travel > 0 && travel < 1;
-  return <svg className="journey-atlas-map" viewBox={`0 0 ${mapWidth} ${mapHeight}`} preserveAspectRatio={overview ? 'xMidYMid meet' : 'xMidYMid slice'} aria-hidden="true">
+  const focusY = travelling ? route.y : mapPoint(current.location, frame)[1];
+  const shortTop = Math.max(0, Math.min(mapHeight - shortMapHeight, (overview ? mapHeight / 2 : focusY) - shortMapHeight / 2));
+  const viewBox = compact ? `0 ${shortTop} ${mapWidth} ${shortMapHeight}` : `0 0 ${mapWidth} ${mapHeight}`;
+  return <svg className="journey-atlas-map" viewBox={viewBox} preserveAspectRatio={compact || overview ? 'xMidYMid meet' : 'xMidYMid slice'} aria-hidden="true">
     <rect width={mapWidth} height={mapHeight} className="atlas-sea" />
     <g className="atlas-grid">{grid}</g>
     <g transform={`translate(${frame.x} ${frame.y}) scale(${frame.xScale} ${frame.yScale})`}>
@@ -158,19 +206,43 @@ function StopPhoto({ photo }) {
   </figure>;
 }
 
+function FieldNote({ note, language }) {
+  return <div className="journey-field-note">
+    <p className="journey-field-date">{note.label[language]}</p>
+    <p>{note.detail[language]}</p>
+    <div>{note.links.map(({ href, label }) => <a key={href} href={href}>{label[language]}<ArrowUpRight size={14} aria-hidden="true" /></a>)}</div>
+  </div>;
+}
+
 export default function JourneyRoom({ onRead }) {
   const { language } = useLanguage();
   const fr = language === 'fr';
   const list = useRef(null);
+  const sequence = useRef(null);
+  const atlas = useRef(null);
   const stopIndex = useRef(null);
   const { index, progress } = useStoryScroll(list);
   const [overview, setOverview] = useState(false);
   const [mapOpen, setMapOpen] = useState(true);
+  const compact = useSyncExternalStore(subscribeToAtlasSize, isCompact, () => false);
+  const ready = useClientReady();
   // Show the departure area while the complete Natural Earth atlas loads.
   const [countries, setCountries] = useState(departureGeography);
   const reducedMotion = useReducedMotion();
   const active = stops[index];
   const departure = stops[index - 1]?.location.name;
+  useEffect(() => {
+    const root = sequence.current;
+    const card = atlas.current;
+    function update() {
+      root.style.setProperty('--journey-atlas-height', `${Math.ceil(card.getBoundingClientRect().height)}px`);
+      root.style.setProperty('--journey-scroll-padding', getComputedStyle(document.documentElement).scrollPaddingTop);
+    }
+    update();
+    const observer = new ResizeObserver(update);
+    observer.observe(card);
+    return () => observer.disconnect();
+  }, []);
   useEffect(() => {
     let active = true;
     import('../../data/journey-geography.json').then(geography => {
@@ -178,9 +250,20 @@ export default function JourneyRoom({ onRead }) {
     }).catch(() => { /* The stops and simplified route remain visible. */ });
     return () => { active = false; };
   }, []);
-  function jumpToStop(id) {
+  function jumpToStop(event, id) {
+    if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    const target = document.getElementById(`escale-${id}`);
+    if (!target) return;
+    event.preventDefault();
+    const hash = `#${target.id}`;
+    if (location.hash !== hash) {
+      const oldURL = location.href;
+      history.pushState(null, '', hash);
+      window.dispatchEvent(new HashChangeEvent('hashchange', { oldURL, newURL: location.href }));
+    }
     stopIndex.current.open = false;
-    document.getElementById(`escale-${id}`)?.focus({ preventScroll: true });
+    target.focus({ preventScroll: true });
+    window.scrollTo({ top: window.scrollY + target.getBoundingClientRect().top - stopScrollOffset(target), behavior: 'instant' });
   }
 
   return <section id="chapitres" className="journey-room" aria-labelledby="journey-room-title">
@@ -199,13 +282,18 @@ export default function JourneyRoom({ onRead }) {
         <figcaption>Armel Stéphane Novak KI</figcaption>
       </figure>
     </header>
-    <div id="voyage" className="journey-sequence">
-      <aside className="journey-atlas" data-stop={active.id} data-overview={overview} data-expanded={mapOpen} aria-label={fr ? 'Carte du parcours' : 'Journey map'}>
+    <div id="voyage" className="journey-sequence" ref={sequence}>
+      <aside className="journey-atlas" ref={atlas} data-stop={active.id} data-overview={overview} data-expanded={mapOpen} aria-label={fr ? 'Carte du parcours' : 'Journey map'}>
         <div className="journey-atlas-heading">
           <div><p>{fr ? 'Sur la carte' : 'On the map'}</p><strong>{active.location.name}</strong></div>
           <div className="journey-map-controls">
-            <button type="button" className="journey-map-overview" aria-pressed={overview} onClick={() => setOverview(value => !value)}><Globe2 size={17} aria-hidden="true" />{fr ? 'Vue d’ensemble' : 'Overview'}</button>
-            <button type="button" className="journey-map-toggle" aria-expanded={mapOpen} aria-controls="journey-map-panel" onClick={() => setMapOpen(value => !value)}>{mapOpen ? (fr ? 'Replier' : 'Collapse') : (fr ? 'Carte' : 'Map')}</button>
+            <button type="button" className="journey-map-toggle" aria-expanded={mapOpen} aria-controls="journey-map-panel" disabled={!ready} onClick={() => setMapOpen(value => !value)}>{mapOpen ? (fr ? 'Replier' : 'Collapse') : (fr ? 'Carte' : 'Map')}</button>
+            <details className="journey-atlas-index" ref={stopIndex}>
+              <summary aria-label={fr ? 'Aller à une étape' : 'Jump to a stop'}>{fr ? 'Étapes' : 'Stops'}</summary>
+              <nav aria-label={fr ? 'Étapes du voyage' : 'Travel stops'}>{stops.map(stop => <a key={stop.id} href={`#escale-${stop.id}`}
+                onClick={event => jumpToStop(event, stop.id)}
+                aria-current={stop.id === active.id ? 'location' : undefined}>{stop.location.name} · {stop.period[language]}</a>)}</nav>
+            </details>
           </div>
         </div>
         <div className="journey-map-progress">
@@ -213,21 +301,18 @@ export default function JourneyRoom({ onRead }) {
           <span aria-hidden="true">{index + 1} / {stops.length}</span>
         </div>
         <div id="journey-map-panel">
-          <Atlas index={index} progress={progress} overview={overview} reducedMotion={reducedMotion} countries={countries} />
-          <p className="journey-map-leg">
-            {departure ? <><span>{departure}</span><ArrowRight size={14} aria-hidden="true" /><strong>{active.location.name}</strong></>
-              : <span>{fr ? 'Burkina Faso · Départ du récit' : 'Burkina Faso · The journey begins'}</span>}
-          </p>
+          <Atlas index={index} progress={progress} overview={overview} reducedMotion={reducedMotion} countries={countries} compact={compact} />
           <div className="journey-atlas-footer">
-            <a href="https://www.naturalearthdata.com/">Natural Earth</a><a href="https://www.geonames.org/">GeoNames</a>
+            <div className="journey-map-meta">
+              <p className="journey-map-leg">
+                {departure ? <><span>{departure}</span><ArrowRight size={14} aria-hidden="true" /><strong>{active.location.name}</strong></>
+                  : <span>{fr ? 'Burkina Faso · Départ du récit' : 'Burkina Faso · The journey begins'}</span>}
+              </p>
+              <div className="journey-map-credits"><a href="https://www.naturalearthdata.com/">Natural Earth</a><a href="https://www.geonames.org/">GeoNames</a></div>
+            </div>
+            <button type="button" className="journey-map-overview" aria-pressed={overview} disabled={!ready} onClick={() => setOverview(value => !value)}><Globe2 size={16} aria-hidden="true" />{fr ? 'Vue d’ensemble' : 'Overview'}</button>
           </div>
         </div>
-        <details className="journey-atlas-index" ref={stopIndex}>
-          <summary>{fr ? 'Aller à une étape' : 'Jump to a stop'}</summary>
-          <nav aria-label={fr ? 'Étapes du voyage' : 'Travel stops'}>{stops.map(stop => <a key={stop.id} href={`#escale-${stop.id}`}
-            onClick={() => jumpToStop(stop.id)}
-            aria-current={stop.id === active.id ? 'location' : undefined}>{stop.location.name} · {stop.period[language]}</a>)}</nav>
-        </details>
       </aside>
       <ol className="journey-travel-stops" ref={list}>
         {stops.map((stop, position) => <li key={stop.id} id={`escale-${stop.id}`} className="journey-travel-stop" tabIndex={-1} data-current={position === index}>
@@ -237,9 +322,9 @@ export default function JourneyRoom({ onRead }) {
           </header>
           {stop.photo && <StopPhoto photo={stop.photo} />}
           <p>{stop.summary[language]}</p>
+          {fieldNotes[stop.id] && <FieldNote note={fieldNotes[stop.id]} language={language} />}
           <div className="journey-stop-links">
             <a className="journey-stop-more" href={`#${stop.id}`} onClick={() => onRead(stop.id)}>{fr ? 'Lire cette étape' : 'Read this milestone'} <ArrowUpRight size={16} aria-hidden="true" /></a>
-            {stop.id === 'imo-2023' && <a className="journey-stop-more" href="https://cmathburkina.org/nouvelles.html">{fr ? 'Photo de la délégation · CMath' : 'Delegation photo · CMath'} <ArrowUpRight size={16} aria-hidden="true" /></a>}
           </div>
         </li>)}
       </ol>

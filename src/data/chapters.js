@@ -198,7 +198,7 @@ export const journeyTimeline = [
       "In July 2023, I represented Burkina Faso at the International Mathematical Olympiad in Chiba, Japan. After intensive preparation in complex problem-solving, I experienced a demanding international environment in which rigour, perseverance and teamwork were central.",
     ),
     links: [
-      link("https://www.imo-official.org/results/individual/year/2023/", "Registre officiel de l’IMO", "Official IMO record"),
+      link("https://www.imo-official.org/results/contestant/33531/", "Ma fiche officielle à l’IMO", "My official IMO record"),
       link("/laboratoire/#enigme", "Essayer une énigme au Lab", "Try a puzzle in the Lab"),
     ],
   },

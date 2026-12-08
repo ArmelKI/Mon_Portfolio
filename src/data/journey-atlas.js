@@ -38,6 +38,30 @@ export const photos = {
     source: 'https://commons.wikimedia.org/wiki/File:MakuhariMesse20110828.jpg' },
 };
 
+export const fieldNotes = {
+  'imo-2023': {
+    label: { fr: '8–9 juillet 2023 · Les épreuves', en: '8–9 July 2023 · The contest' },
+    detail: {
+      fr: 'À Makuhari Messe, je participe aux deux journées d’épreuves avec la délégation du Burkina Faso.',
+      en: 'At Makuhari Messe, I compete over two days as part of the Burkina Faso delegation.',
+    },
+    links: [
+      { href: 'https://www.imo-official.org/results/contestant/33531/', label: { fr: 'Ma fiche officielle à l’IMO', en: 'My official IMO record' } },
+      { href: 'https://cmathburkina.org/nouvelles.html', label: { fr: 'Photo de la délégation · CMath', en: 'Delegation photo · CMath' } },
+    ],
+  },
+  'cpge-mp': {
+    label: { fr: '28 juin 2025 · Forum 10 000 Codeurs', en: '28 June 2025 · 10,000 Coders forum' },
+    detail: {
+      fr: 'Le programme du forum à Bobo-Dioulasso commence par une découverte des métiers du numérique.',
+      en: 'The programme in Bobo-Dioulasso opens with an introduction to careers in tech.',
+    },
+    links: [
+      { href: 'https://10000codeurs.com/evenements/bobo-dioulasso', label: { fr: 'Programme du forum', en: 'Forum programme' } },
+    ],
+  },
+};
+
 export const mapWidth = 720;
 export const mapHeight = 475;
 
