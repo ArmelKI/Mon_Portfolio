@@ -82,6 +82,7 @@ const labs = [
   { id: 'connexions', label: word('Relier les stations', 'Connect the stations'), aliases: ['stations', 'kruskal', 'arbre couvrant', 'spanning tree'] },
   { id: 'atelier-civilisation', label: word('Comparer BFS et A*', 'Compare BFS and A*'), aliases: ['bfs', 'a star', 'pathfinding', 'labyrinthe', 'maze', 'recherche de chemin'] },
   { id: 'execution', label: word('Explorer les sorties du compilateur', 'Explore compiler output'), aliases: ['compilation', 'compilateur', 'compiler'] },
+  { id: 'dames', label: word('Placer les dames sur l’échiquier', 'Place the queens on the chessboard'), aliases: ['dames', 'dame', 'echiquier', 'queens', 'chessboard', 'backtracking', 'retour en arriere'] },
   { id: 'enigme', label: word('Résoudre une intégrale', 'Solve an integral'), aliases: ['enigme', 'puzzle', 'integrale', 'integral'] },
 ];
 
@@ -285,7 +286,7 @@ function topicAnswer(id, language) {
   const linksByTopic = {
     demos: [localExperiences['axinafa-ai'], proofLinks(projectsById.ankata).demo, localExperiences['tns-prospector'], link('/projets/?demo=1#dossiers', word('Toutes les démos', 'All demos'))],
     journey: [link('/parcours/#voyage', word('Ouvrir la carte du parcours', 'Open the journey map')), link('/parcours/#escale-imo-2023', word('Rejoindre Chiba en 2023', 'Jump to Chiba in 2023'))],
-    lab: [labs[2], labs[1], labs[3]].map(lab => link(`/laboratoire/#${lab.id}`, lab.label)),
+    lab: [labs.find(lab => lab.id === 'dames'), labs[2], labs[1], labs[3]].map(lab => link(`/laboratoire/#${lab.id}`, lab.label)),
     library: [link('/bibliotheque/#certifications', word('Ouvrir le catalogue', 'Open the catalogue')), link('/bibliotheque/#archives-parcours', word('Ouvrir les archives du parcours', 'Open the journey archives'))],
   };
   return { title: getText(topic.title, language), text: id === 'library'
