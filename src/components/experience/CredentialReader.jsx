@@ -1,13 +1,18 @@
 import { useEffect, useRef } from 'react';
-import { FileText, ShieldCheck, X } from 'lucide-react';
+import { ArrowUpRight, FileText, ShieldCheck, X } from 'lucide-react';
 import { formatCredentialDate } from '../../data/credential-date';
+import { credentialPractice } from '../../data/credential-shelves';
+import { useLanguage } from '../../context/LanguageContext';
 
 export default function CredentialReader({ item, language, onClose }) {
   const dialog = useRef(null);
+  const { siteHref } = useLanguage();
   const fr = language === 'fr';
+  const applied = item && credentialPractice[item.id];
 
   useEffect(() => {
     if (item && !dialog.current.open) dialog.current.showModal();
+    else if (!item && dialog.current.open) dialog.current.close();
   }, [item]);
 
   return <dialog className="credential-reader" ref={dialog} aria-labelledby="credential-reader-title" onClose={onClose}>
@@ -35,6 +40,11 @@ export default function CredentialReader({ item, language, onClose }) {
             <a href={item.pdf} target="_blank" rel="noreferrer"><FileText size={17} aria-hidden="true" />{fr ? 'Ouvrir le PDF' : 'Open the PDF'}</a>
             {item.verifyUrl && <a href={item.verifyUrl} target="_blank" rel="noreferrer"><ShieldCheck size={17} aria-hidden="true" />{fr ? 'Vérifier auprès de l’organisme' : 'Verify with the provider'}</a>}
           </div>
+          {applied && <aside className="credential-application" aria-label={fr ? 'Projet associé' : 'Related project'}>
+            <h3>{fr ? 'En pratique' : 'In practice'}</h3>
+            <p>{applied.detail[language]}</p>
+            <a className="cross-link" href={siteHref(applied.href)}>{applied.name}<ArrowUpRight size={16} aria-hidden="true" /></a>
+          </aside>}
         </div>
       </div>
     </>}

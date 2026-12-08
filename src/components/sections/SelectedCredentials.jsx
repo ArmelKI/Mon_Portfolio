@@ -3,7 +3,7 @@ import { ArrowUpRight, FileText, Search, ShieldCheck } from 'lucide-react';
 import { certifications } from '../../data/certifications';
 import { credentialTimestamp, formatCredentialDate } from '../../data/credential-date';
 import { credentialShelves, matchesCredentialShelf } from '../../data/credential-shelves';
-import { credentialOverrides, selectedCredentialIds } from '../../data/portfolio';
+import { credentialNotes, selectedCredentialIds } from '../../data/portfolio';
 import { getText } from '../../data/projects';
 import { useLanguage } from '../../context/LanguageContext';
 import { useLocationSearch } from '../../useBrowserState';
@@ -46,8 +46,7 @@ export default function SelectedCredentials({ showAll = false, shelf, onShelfCha
       {!showAll && <SectionHeading eyebrow={t.credentials.eyebrow} title={t.credentials.title} intro={t.credentials.intro} />}
       {!showAll && <div className="selected-credentials">
         {selected.map((item) => {
-          const override = credentialOverrides[item.id];
-          return <article key={item.id}><div><h3>{item.title}</h3><p>{item.provider} · {getText(override.date, language)}</p><small>{getText(override.note, language)}</small></div><div className="credential-actions">{item.verifyUrl && <a href={item.verifyUrl} target="_blank" rel="noreferrer"><ShieldCheck />{t.credentials.verify}</a>}{item.pdf && <a href={item.pdf} target="_blank" rel="noreferrer"><FileText />PDF</a>}</div></article>;
+          return <article key={item.id}><div><h3>{item.title}</h3><p>{item.provider} · {formatCredentialDate(item.date, language)}</p><small>{getText(credentialNotes[item.id], language)}</small></div><div className="credential-actions">{item.verifyUrl && <a href={item.verifyUrl} target="_blank" rel="noreferrer"><ShieldCheck />{t.credentials.verify}</a>}{item.pdf && <a href={item.pdf} target="_blank" rel="noreferrer"><FileText />PDF</a>}</div></article>;
         })}
       </div>}
       {!showAll && <a className="cross-link" href={siteHref('/bibliotheque/')}>{language === 'fr' ? 'Entrer dans la bibliothèque' : 'Enter the library'}<ArrowUpRight aria-hidden="true" /></a>}

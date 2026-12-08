@@ -1,3 +1,5 @@
+import { imoDelegationPhoto, imoRecord } from './journey-evidence.js';
+
 // Populated-place coordinates from GeoNames. The lines show the order of the stories.
 export const places = {
   toussiana: { name: 'Toussiana', lat: 10.83333, lon: -4.61667, region: 'bf', dx: -10, dy: 17 },
@@ -45,10 +47,7 @@ export const fieldNotes = {
       fr: 'À Makuhari Messe, je participe aux deux journées d’épreuves avec la délégation du Burkina Faso.',
       en: 'At Makuhari Messe, I compete over two days as part of the Burkina Faso delegation.',
     },
-    links: [
-      { href: 'https://www.imo-official.org/results/contestant/33531/', label: { fr: 'Ma fiche officielle à l’IMO', en: 'My official IMO record' } },
-      { href: 'https://cmathburkina.org/nouvelles.html', label: { fr: 'Photo de la délégation · CMath', en: 'Delegation photo · CMath' } },
-    ],
+    links: [imoRecord, imoDelegationPhoto],
   },
   'cpge-mp': {
     label: { fr: '28 juin 2025 · Forum 10 000 Codeurs', en: '28 June 2025 · 10,000 Coders forum' },

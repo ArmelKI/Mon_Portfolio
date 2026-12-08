@@ -3,6 +3,7 @@ import { academyComparisonUrl, caseStoryFor, repairGuideUrl } from './case-stori
 import { journeyProfile, journeyTimeline } from './chapters.js';
 import { certifications } from './certifications.js';
 import { formatCredentialDate } from './credential-date.js';
+import { credentialPractice } from './credential-shelves.js';
 import { journey } from './portfolio.js';
 import { getText } from './projects.js';
 import { orderedProjects, projectHref, projectName } from './traversees.js';
@@ -260,6 +261,7 @@ function honoursAnswer(language) {
     text: journey.distinctions.map(item => `${item.date} · ${getText(item.title, language)} (${getText(item.place, language)})`).join('. ') + '.',
     links: [
       link('/parcours/#mathematiques', word('Lire le récit des olympiades', 'Read about the Olympiads')),
+      link('/bibliotheque/#archives-parcours', word('Ouvrir les archives du parcours', 'Open the journey archives')),
       imo.links[0],
       link('/parcours/#escale-imo-2023', word('Rejoindre Chiba sur la carte', 'Find Chiba on the map')),
     ],
@@ -284,7 +286,7 @@ function topicAnswer(id, language) {
     demos: [localExperiences['axinafa-ai'], proofLinks(projectsById.ankata).demo, localExperiences['tns-prospector'], link('/projets/?demo=1#dossiers', word('Toutes les démos', 'All demos'))],
     journey: [link('/parcours/#voyage', word('Ouvrir la carte du parcours', 'Open the journey map')), link('/parcours/#escale-imo-2023', word('Rejoindre Chiba en 2023', 'Jump to Chiba in 2023'))],
     lab: [labs[2], labs[1], labs[3]].map(lab => link(`/laboratoire/#${lab.id}`, lab.label)),
-    library: [link('/bibliotheque/#certifications', word('Ouvrir le catalogue', 'Open the catalogue')), link('/parcours/#imo-2023', word('Lire l’étape des olympiades', 'Read the Olympiad milestone'))],
+    library: [link('/bibliotheque/#certifications', word('Ouvrir le catalogue', 'Open the catalogue')), link('/bibliotheque/#archives-parcours', word('Ouvrir les archives du parcours', 'Open the journey archives'))],
   };
   return { title: getText(topic.title, language), text: id === 'library'
     ? getText(word(`Le catalogue réunit ${certifications.length} attestations de formation. Il se filtre par domaine, année et organisme.`, `The catalogue has ${certifications.length} training credentials. You can filter by subject, year, and provider.`), language)
@@ -295,10 +297,12 @@ function credentialAnswer(item, language, intent = 'overview') {
   const preview = link(`/bibliotheque/?attestation=${item.id}#attestation-${item.id}`, word('Ouvrir cette attestation', 'Open this credential'));
   const verify = item.verifyUrl && link(item.verifyUrl, word('Vérifier auprès de l’organisme', 'Verify with the provider'));
   const pdf = item.pdf && link(item.pdf, word('Ouvrir le PDF', 'Open the PDF'));
+  const practice = credentialPractice[item.id];
+  const project = practice && link(practice.href, word(`Voir le projet · ${practice.name}`, `See the project · ${practice.name}`));
   return {
     title: item.title,
     text: `${item.provider} · ${formatCredentialDate(item.date, language)}. ${item.skills.join(' · ')}`,
-    links: uniqueLinks(intent === 'export' ? [pdf, preview, verify] : intent === 'evidence' ? [verify, preview, pdf] : [preview, verify]),
+    links: uniqueLinks(intent === 'export' ? [pdf, preview, verify] : intent === 'evidence' ? [verify, preview, pdf] : [preview, verify, project]),
     subject: { kind: 'credential', id: item.id },
     followUps: [pdf && intent !== 'export' && word('PDF', 'PDF'), verify && intent !== 'evidence' && word('Vérifier', 'Verify')].filter(Boolean),
   };

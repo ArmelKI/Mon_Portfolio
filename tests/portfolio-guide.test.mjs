@@ -52,12 +52,16 @@ test('milestone and credential follow-ups use their own sources', () => {
   const training = answerGuide('Where is his Python Data Analytics credential?', 'en');
   const pdf = answerGuide('And can I download the PDF?', 'en', { previousSubject: training.subject });
   assert.equal(pdf.links[0].href, certifications.find(item => item.title === 'Python Data Analytics').pdf);
+  const sql = answerGuide('Where is his Data Analysis with Spreadsheets and SQL certificate?', 'en');
+  assert.equal(sql.links[0].href, '/bibliotheque/?attestation=4#attestation-4');
+  assert.ok(sql.links.some(item => item.href === '/projets/sql67/#execution'));
   const french = answerGuide('Quelles sont ses distinctions ?', 'fr');
   assert.match(french.text, /2025.*MJRA.*2023.*Chiba/);
   const english = answerGuide('What awards did he win?', 'en');
   assert.match(english.text, /2025.*First Prize|2025.*1st Prize/);
   assert.match(english.text, /2023.*Representative/);
   assert.equal(english.links[0].href, '/parcours/#mathematiques');
+  assert.ok(english.links.some(item => item.href === '/bibliotheque/#archives-parcours'));
 });
 
 test('ambiguous and unsupported questions leave the choice with the visitor', () => {

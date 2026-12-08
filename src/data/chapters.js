@@ -1,3 +1,5 @@
+import { imoRecord, journeyPosts } from './journey-evidence.js';
+
 const text = (fr, en) => ({ fr, en });
 const link = (href, fr, en) => ({ href, label: text(fr, en) });
 
@@ -21,7 +23,7 @@ export const journeyChapters = [
       'En juillet 2023, j’ai représenté le Burkina Faso à l’Olympiade internationale de mathématiques à Chiba, au Japon. Deux ans plus tard, à Bobo, j’ai remporté le premier prix des Olympiades de culture générale et de mathématiques du MJRA.',
       'In July 2023, I represented Burkina Faso at the International Mathematical Olympiad in Chiba, Japan. Two years later, in Bobo, I won first prize in the MJRA General Knowledge and Mathematics Olympiad.',
     ),
-    links: [link('https://www.imo-official.org/results/individual/country/BFA/', 'Consulter le registre officiel de l’IMO', 'See the official IMO record'), link('https://www.linkedin.com/in/armel-stephane-novak-ki/recent-activity/all/', 'Retrouver mon annonce du prix MJRA', 'Find my post about the MJRA award'), link('/laboratoire/#enigme', 'Résoudre une intégrale', 'Solve an integral')],
+    links: [link('https://www.imo-official.org/results/individual/country/BFA/', 'Consulter le registre officiel de l’IMO', 'See the official IMO record'), journeyPosts, link('/laboratoire/#enigme', 'Résoudre une intégrale', 'Solve an integral')],
   },
   {
     id: 'engagement', places: ['bobo'], title: text('Mon engagement', 'Community and leadership'),
@@ -198,7 +200,7 @@ export const journeyTimeline = [
       "In July 2023, I represented Burkina Faso at the International Mathematical Olympiad in Chiba, Japan. After intensive preparation in complex problem-solving, I experienced a demanding international environment in which rigour, perseverance and teamwork were central.",
     ),
     links: [
-      link("https://www.imo-official.org/results/contestant/33531/", "Ma fiche officielle à l’IMO", "My official IMO record"),
+      imoRecord,
       link("/laboratoire/#enigme", "Essayer une énigme au Lab", "Try a puzzle in the Lab"),
     ],
   },

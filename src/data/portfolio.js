@@ -32,10 +32,10 @@ export const journey = {
 
 export const selectedCredentialIds = [2, 4, 3, 24, 31];
 
-export const credentialOverrides = {
-  2: { date: l('15 avr. 2025', 'Apr. 15, 2025'), note: l('Python, Pandas et analyse de données.', 'Python, Pandas and data analysis.') },
-  4: { date: l('6 jan. 2025', 'Jan. 6, 2025'), note: l('SQL, feuilles de calcul et traitement de données.', 'SQL, spreadsheets and data processing.') },
-  3: { date: l('26 déc. 2024', 'Dec. 26, 2024'), note: l('Introduction à l’analytique de données dans Google Cloud.', 'Introduction to data analytics in Google Cloud.') },
-  24: { date: l('5 févr. 2025', 'Feb. 5, 2025'), note: l('Fondamentaux du développement d’applications mobiles.', 'Mobile application development fundamentals.') },
-  31: { date: l('29 oct. 2025', 'Oct. 29, 2025'), note: l('Fondamentaux de la gestion de projet.', 'Project management fundamentals.') },
+export const credentialNotes = {
+  2: l('Python, Pandas et analyse de données.', 'Python, Pandas and data analysis.'),
+  4: l('SQL, feuilles de calcul et traitement de données.', 'SQL, spreadsheets and data processing.'),
+  3: l('Introduction à l’analytique de données dans Google Cloud.', 'Introduction to data analytics in Google Cloud.'),
+  24: l('Fondamentaux du développement d’applications mobiles.', 'Mobile application development fundamentals.'),
+  31: l('Fondamentaux de la gestion de projet.', 'Project management fundamentals.'),
 };
