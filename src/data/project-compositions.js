@@ -12,5 +12,3 @@ export const compositions = {
 };
 
 export const hasProjectStage = project => Object.hasOwn(compositions, project.slug);
-
-export const openingProjects = ['ankata', 'tns-prospector', 'axinafa-ai', 'axiane-cabinets'];

@@ -2,6 +2,8 @@ import { getText } from './projects.js';
 
 const copy = (fr, en) => ({ fr, en });
 
+export const repairGuideUrl = 'https://armelki.github.io/Mon_Portfolio/faso-pratique/guides/5d279d71-9c2d-5bf3-98bb-b19d6a855da6/';
+
 export const caseStories = {
   ankata: {
     title: copy('Du choix du départ au billet', 'From choosing a departure to getting a ticket'),
@@ -37,6 +39,33 @@ export const caseStories = {
       [copy('Accueil', 'Reception'), copy('Le patient est attendu ou se présente au guichet. Son passage sert de référence pour la suite.', 'The patient has an appointment or arrives at reception. Their visit provides a reference for the next steps.')],
       [copy('Prise en charge', 'Care'), copy('La consultation peut transmettre une demande au laboratoire ou une ordonnance à la pharmacie.', 'The consultation can send a lab request or a prescription to the pharmacy.')],
       [copy('Clôture', 'Checkout'), copy('La visite guidée suit aussi la caisse puis la remise d’un document.', 'The walkthrough also follows checkout and document handover.')],
+    ],
+  },
+  fasopport: {
+    title: copy('De l’avis publié au score', 'From a published tender to a score'),
+    contribution: copy('J’ai travaillé sur le pipeline d’ingestion et sur les parcours entreprise et candidat. J’ai exposé le détail du rapprochement pour montrer d’où viennent les points.', 'I worked on the ingestion pipeline and the employer and candidate workflows. I exposed the matching breakdown so visitors can see where the points come from.'),
+    steps: [
+      [copy('Collecter', 'Collect'), copy('Plusieurs sources alimentent le produit en avis. Les documents passent par une chaîne d’extraction et de structuration.', 'Several sources feed notices into the product. Documents go through extraction and structuring.')],
+      [copy('Rapprocher', 'Match'), copy('Un profil exprime des préférences. Le moteur compare notamment son secteur, sa région et ses mots-clés avec ceux de l’avis.', 'A profile captures preferences. The engine compares fields such as sector, region and keywords against the notice.')],
+      [copy('Ouvrir le détail', 'Inspect the breakdown'), copy('Les contributions restent visibles pour expliquer pourquoi un avis monte ou descend dans les résultats.', 'Individual contributions stay visible to explain why an opportunity ranks higher or lower.')],
+    ],
+  },
+  'faso-pratique': {
+    title: copy('Avant de perdre la connexion', 'Before the connection drops'),
+    contribution: copy('J’ai travaillé sur les fiches sourcées, la lecture hors connexion et l’export public de démonstration.', 'I worked on source-backed listings, offline reading and the public demonstration export.'),
+    steps: [
+      [copy('Trouver un atelier', 'Find a repair shop'), copy('Recherche « réparateur téléphone » à Bobo-Dioulasso et ouvre la fiche fictive de l’Atelier Déclic Mobile.', 'Search for “réparateur téléphone” in Bobo-Dioulasso and open the fictional Atelier Déclic Mobile listing.')],
+      [copy('Regarder la source', 'Check the source'), copy('La fiche sépare la description des sources et des dates. Le lecteur voit quand l’information a été revue.', 'The listing separates its description from sources and dates. Readers can see when the information was reviewed.')],
+      [copy('Garder le guide', 'Save the guide'), copy('Enregistre le guide sur l’appareil. La lecture hors ligne réutilise cette copie jusqu’à son expiration, dans un délai maximal de 24 heures.', 'Save the guide on your device. Offline reading uses that copy until it expires, after no more than 24 hours.')],
+    ],
+  },
+  civilisation: {
+    title: copy('Contourner l’eau, une case à la fois', 'Getting around water one tile at a time'),
+    contribution: copy('Dans ce projet d’équipe, j’ai travaillé sur l’IA, le déplacement des barbares par recherche en largeur et la compilation. J’ai ensuite porté le jeu SDL2 dans le navigateur.', 'In this team project I worked on AI, barbarian movement using breadth-first search, and the build. I later ported the SDL2 game to the browser.'),
+    steps: [
+      [copy('Avancer d’un tour', 'Advance a turn'), copy('Lance une partie, puis passe au tour suivant avec N au clavier ou le bouton sur téléphone.', 'Start a game, then advance a turn with N on the keyboard or the button on a phone.')],
+      [copy('Explorer les cases accessibles', 'Explore reachable tiles'), copy('Le déplacement des barbares s’appuie sur une recherche en largeur. Les tests vérifient notamment qu’une unité contourne un obstacle d’eau.', 'Barbarian movement uses breadth-first search. Tests include checking that a unit goes around a water obstacle.')],
+      [copy('Changer les obstacles dans le Lab', 'Change the obstacles in the Lab'), copy('Le plateau du Lab reprend cette idée sur une grille simplifiée et ajoute A* pour comparer les cases explorées.', 'The Lab applies the idea on a simplified board and adds A* to compare the tiles each search explores.')],
     ],
   },
 };

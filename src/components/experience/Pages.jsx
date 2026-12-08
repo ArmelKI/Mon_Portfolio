@@ -21,7 +21,8 @@ import NeuralLab from './NeuralLab';
 import QuorumLab from './QuorumLab';
 import ProjectReel from './ProjectReel';
 import ProjectStage from './ProjectStage';
-import { hasProjectStage, openingProjects } from '../../data/project-compositions';
+import { hasProjectStage } from '../../data/project-compositions';
+import { caseStoryFor } from '../../data/case-stories';
 import CaseOpening from './CaseOpening';
 import CaseNarrative from './CaseNarrative';
 import SqlCompilerProof from './SqlCompilerProof';
@@ -119,8 +120,6 @@ function CaseActions({ project, language, copy, showDemo = true, showVideo = tru
   const visit = encodeURIComponent((fr ? 'Démonstration — ' : 'Walkthrough — ') + projectName(project, language));
   return (
     <div className="case-actions">
-      {project.slug === 'fasopport' && <a className="cross-button cross-button--primary" href="/laboratoire/#rapprochement">{fr ? 'Comparer des profils fictifs' : 'Compare sample profiles'} <ArrowUpRight aria-hidden="true" /></a>}
-      {project.slug === 'civilisation' && <a className="cross-link" href="/laboratoire/#atelier-civilisation">{fr ? 'Comparer deux recherches de chemin' : 'Compare two pathfinding searches'} <ArrowUpRight aria-hidden="true" /></a>}
       {showDemo && project.demoUrl && <a className="cross-button cross-button--primary" href={project.demoUrl} target={project.demoUrl.startsWith('/laboratoire/') ? undefined : '_blank'} rel="noreferrer">{getText(project.demoLabel, language) || copy.demo}<ArrowUpRight aria-hidden="true" /></a>}
       {project.recordedProof === 'sql67' && <a className="cross-button cross-button--primary" href="#execution">{fr ? 'Comparer les exécutions' : 'Compare runs'}<ArrowDownRight aria-hidden="true" /></a>}
       {showVideo && project.video && <a className="cross-button cross-button--paper" href="#video"><CirclePlay aria-hidden="true" />{fr ? 'Voir le parcours' : 'Watch the walkthrough'}</a>}
@@ -144,7 +143,7 @@ export function CasePage({ project }) {
   const fr = language === 'fr';
   const notes = [[t.projects.problem, project.problem], [t.projects.built, project.built], [t.projects.challenge, project.challenge], [t.projects.result, project.result], [t.projects.state, project.limitations]].filter(([, value]) => value);
   const images = [project.media, ...(project.gallery ?? [])].filter(Boolean);
-  const hasOpening = openingProjects.includes(project.slug);
+  const hasOpening = Boolean(caseStoryFor(project.slug));
   const stage = !hasOpening && hasProjectStage(project);
   const actions = <CaseActions project={project} language={language} copy={t.projects}
     showDemo={!hasOpening || project.slug === 'axinafa-ai'} showVideo={!hasOpening} />;

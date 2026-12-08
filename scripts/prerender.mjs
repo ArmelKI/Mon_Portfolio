@@ -1,6 +1,6 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { getText } from '../src/data/projects.js';
-import { caseStoryFor, caseStoryText } from '../src/data/case-stories.js';
+import { caseStoryFor, caseStoryText, repairGuideUrl } from '../src/data/case-stories.js';
 import { atlasStops, places } from '../src/data/journey-atlas.js';
 import { profile } from '../src/data/profile.js';
 import { labObjects } from '../src/data/atelier.js';
@@ -8,6 +8,7 @@ import { chapterHref, journeyChapters, journeyProfile, journeyTimeline } from '.
 import { certifications } from '../src/data/certifications.js';
 import { selectedCredentialIds } from '../src/data/portfolio.js';
 import sqlProof from '../src/data/sql67-examples.json' with { type: 'json' };
+import matchingProof from '../src/data/fasopport-sample.json' with { type: 'json' };
 import { directNav, journal, orderedProjects, projectHref, projectName } from '../src/data/traversees.js';
 
 const dist = new URL('../dist/', import.meta.url);
@@ -56,6 +57,7 @@ for (const project of orderedProjects) {
     href(project.notebookUrl ?? project.repoUrl ?? project.url, 'Voir le code'),
     href(project.video?.src, 'Voir le parcours en vidéo'),
     href(project.sampleExport?.href, fr(project.sampleExport?.label)),
+    project.slug === 'faso-pratique' ? href(repairGuideUrl, 'Ouvrir le guide à enregistrer') : '',
     project.privateDemo ? href(`mailto:${profile.email}?subject=${encodeURIComponent('Démonstration — ' + projectName(project, 'fr'))}`, 'Demander une visite') : '',
   ].filter(Boolean);
   const body = [
@@ -68,6 +70,7 @@ for (const project of orderedProjects) {
   add(projectHref(project.slug), projectName(project, 'fr'), overview, `
     <p>${escapeHtml(fr(project.status))}</p>
     ${links.length ? `<p>${links.join(' · ')}</p>` : ''}
+    ${project.slug === 'fasopport' ? `<section id="rapprochement"><h2>Rapprochement sur un avis fictif</h2><p>Le moteur PHP donne ${matchingProof.maintenance.network.score} points au profil maintenance et ${matchingProof.training.network.score} au profil formation pour le même avis de maintenance.</p></section>` : ''}
     ${story ? `<section><h2 id="narrative-title">${escapeHtml(fr(story.title))}</h2>${caseStoryText(story, 'fr').map(line => `<p>${escapeHtml(line)}</p>`).join('')}</section>` : ''}
     <div id="captures">${[project.media, ...(project.gallery ?? [])].filter(Boolean).map(image => `<figure><img src="${escapeHtml(image.src)}" alt="${escapeHtml(fr(image.alt))}" width="${image.width}" height="${image.height}" loading="lazy" style="max-width:100%;height:auto;max-height:85vh;object-fit:contain"><figcaption>${escapeHtml(fr(image.caption ?? image.alt))}</figcaption></figure>`).join('')}</div>
     ${project.slug === 'sql67' ? `<section id="execution"><h2>Trois exécutions du compilateur</h2>${Object.values(sqlProof.examples).map(run => `<pre>${escapeHtml(run.query)}</pre><pre>${escapeHtml(run.output)}</pre>`).join('')}</section>` : ''}

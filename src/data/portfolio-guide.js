@@ -1,5 +1,5 @@
 import { atlasStops, places } from './journey-atlas.js';
-import { caseStoryFor } from './case-stories.js';
+import { caseStoryFor, repairGuideUrl } from './case-stories.js';
 import { journeyProfile, journeyTimeline } from './chapters.js';
 import { certifications } from './certifications.js';
 import { getText } from './projects.js';
@@ -11,7 +11,8 @@ const projectsById = Object.fromEntries(orderedProjects.map(project => [project.
 const stopsById = Object.fromEntries(atlasStops.map(stop => [stop.id, stop]));
 const localExperiences = {
   'axinafa-ai': link('/projets/axinafa-ai/#operation', word('Analyser une opération sur le site', 'Analyse an operation on this site')),
-  fasopport: link('/laboratoire/#rapprochement', word('Comparer des profils et des avis fictifs', 'Compare fictional profiles and tenders')),
+  fasopport: link('/projets/fasopport/#rapprochement', word('Comparer des profils et des avis fictifs', 'Compare fictional profiles and tenders')),
+  'faso-pratique': link(repairGuideUrl, word('Ouvrir un guide à enregistrer hors ligne', 'Open a guide you can save offline')),
   civilisation: link('/laboratoire/#atelier-civilisation', word('Comparer deux recherches de chemin', 'Compare two pathfinding searches')),
   sql67: link('/projets/sql67/#execution', word('Comparer les exécutions enregistrées', 'Compare the recorded runs')),
 };
@@ -43,10 +44,6 @@ const projectAliases = {
 
 const personalContributions = {
   'imex-horizon': word('Armel a développé la recherche du catalogue, le panier achat et devis, et le transfert des articles sélectionnés vers le formulaire de sourcing.', 'Armel built catalogue search, the purchase and quote cart, and the handoff from selected items to the sourcing form.'),
-  civilisation: word(
-    'Armel a travaillé sur l’IA du jeu, le comportement des barbares, le Makefile et des extensions, dans le cadre d’un projet d’équipe à Télécom Nancy.',
-    'Armel worked on the game AI, barbarian behaviour, the Makefile and extensions as part of a team project at Télécom Nancy.',
-  ),
   sql67: projectsById.sql67.built,
 };
 

@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { ArrowDown, ArrowRight, ArrowUpRight, BusFront, CalendarDays, Check, ClipboardList, RotateCcw } from 'lucide-react';
 import { getText } from '../../data/projects';
 import AxinafaTrial from './AxinafaTrial';
+import { DirectoryOpening, GameOpening, OpportunityOpening } from './ProjectProofOpening';
 import './case-opening.css';
 
 const tripSteps = [
@@ -120,6 +121,9 @@ const openings = {
   'tns-prospector': KanbanOpening,
   'axinafa-ai': SalesOpening,
   'axiane-cabinets': CareOpening,
+  fasopport: OpportunityOpening,
+  'faso-pratique': DirectoryOpening,
+  civilisation: GameOpening,
 };
 
 export default function CaseOpening({ project, language }) {

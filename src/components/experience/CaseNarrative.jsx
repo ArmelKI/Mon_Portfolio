@@ -97,7 +97,71 @@ function CareNarrative({ story, project, language, gallery, video, actions }) {
   </>;
 }
 
-const layouts = { ankata: TripNarrative, 'tns-prospector': KanbanNarrative, 'axinafa-ai': SalesNarrative, 'axiane-cabinets': CareNarrative };
+function OpportunityNarrative({ story, project, language, gallery, actions }) {
+  const fr = language === 'fr';
+  return <>
+    <section className="case-narrative opportunity-narrative" aria-labelledby="narrative-title">
+      <header>
+        <h2 id="narrative-title">{getText(story.title, language)}</h2>
+        <Contribution story={story} language={language} />
+      </header>
+      <StorySteps story={story} language={language} />
+      <p className="story-evidence-note">{fr ? 'L’essai couvre le rapprochement. L’ingestion et la gestion des comptes restent dans la version de développement.' : 'The exercise covers matching. Ingestion and account management remain in the development version.'}</p>
+      <a className="cross-link" href="/laboratoire/#rapprochement">{fr ? 'Retrouver l’expérience dans le Lab' : 'Find this experiment in the Lab'} <ArrowUpRight size={17} aria-hidden="true" /></a>
+    </section>
+    {gallery}
+    <p className="story-evidence-note">{getText(project.limitations, language)}</p>
+    {actions}
+  </>;
+}
+
+function DirectoryNarrative({ story, project, language, gallery, video, actions }) {
+  const fr = language === 'fr';
+  return <>
+    <section className="case-narrative directory-narrative" aria-labelledby="narrative-title">
+      <aside className="directory-note">
+        <h2 id="narrative-title">{getText(story.title, language)}</h2>
+        <Contribution story={story} language={language} />
+        <a className="cross-link" href={project.demoUrl} target="_blank" rel="noreferrer">{getText(project.demoLabel, language)} <ArrowUpRight size={17} aria-hidden="true" /></a>
+      </aside>
+      <StorySteps story={story} language={language} />
+    </section>
+    {video}
+    <p className="story-evidence-note">{getText(project.limitations, language)}</p>
+    {actions}
+    {gallery}
+    <p className="story-evidence-note">{fr ? 'La sauvegarde peut se faire depuis le guide ouvert plus haut. La copie se retrouve dans la rubrique « Hors ligne » du même navigateur.' : 'Save from the guide linked above. The copy appears in the Offline section in the same browser.'}</p>
+  </>;
+}
+
+function GameNarrative({ story, project, language, gallery, actions }) {
+  const fr = language === 'fr';
+  return <>
+    <section className="case-narrative game-narrative" aria-labelledby="narrative-title">
+      <h2 id="narrative-title">{getText(story.title, language)}</h2>
+      <div className="game-narrative-body">
+        <StorySteps story={story} language={language} />
+        <div>
+          <Contribution story={story} language={language} />
+          <a className="cross-link" href="/laboratoire/#atelier-civilisation">{fr ? 'Comparer deux recherches de chemin' : 'Compare two pathfinding searches'} <ArrowUpRight size={17} aria-hidden="true" /></a>
+          <p className="story-evidence-note">{getText(project.limitations, language)}</p>
+        </div>
+      </div>
+    </section>
+    {actions}
+    {gallery}
+  </>;
+}
+
+const layouts = {
+  ankata: TripNarrative,
+  'tns-prospector': KanbanNarrative,
+  'axinafa-ai': SalesNarrative,
+  'axiane-cabinets': CareNarrative,
+  fasopport: OpportunityNarrative,
+  'faso-pratique': DirectoryNarrative,
+  civilisation: GameNarrative,
+};
 
 export default function CaseNarrative(props) {
   const { project } = props;
