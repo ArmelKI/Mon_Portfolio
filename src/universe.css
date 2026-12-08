@@ -140,7 +140,7 @@
 .campus-stage :focus-visible, .campus-direct :focus-visible { outline: 2px solid #e6ccff; outline-offset: 3px; }
 .scene-icon-link { display: grid; place-items: center; width: 2.45rem; height: 2.45rem; border: 1px solid #d5ace78a; border-radius: 50%; color: #f1e4ff; }
 .scene-icon-link svg { width: 1.11rem; }
-.universe-site :is(.coordination,.dossier-index) { margin-top: 2.65rem; scroll-margin-top: 1rem; }
+.universe-site .dossier-index { margin-top: 2.65rem; scroll-margin-top: 1rem; }
 .lab-puzzle { margin-bottom: 3rem; border-block: 1px solid var(--rule); padding-block: 1.1rem 1.65rem; }
 .lab-puzzle h2 { font: 400 clamp(1.9rem,4.2vw,3.85rem)/1 var(--display-cross); }
 .lab-integral { padding: 1.2rem 0; font: 400 clamp(1.6rem,3vw,3rem)/1.14 Georgia, serif; }

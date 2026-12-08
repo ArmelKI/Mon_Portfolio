@@ -6,6 +6,21 @@ export const crossingAgents = [
 ];
 
 export const obstructions = [8, 12, 16, 18, 30, 32, 36, 40];
+const cells = Array.from({ length: field.rows * field.columns }, (_, cell) => cell);
+
+export const coordinationScenarios = {
+  crossing: { agents: crossingAgents, blocked: obstructions },
+  junction: {
+    agents: [
+      { id: 'a', start: 3, end: 24 },
+      { id: 'b', start: 21, end: 27 },
+      { id: 'c', start: 45, end: 1 },
+    ],
+    blocked: cells.filter(cell => cell % field.columns !== 3 && Math.floor(cell / field.columns) !== 3 && ![1, 2, 16].includes(cell)),
+  },
+};
+
+const orders = ['abc', 'acb', 'bac', 'bca', 'cab', 'cba'];
 
 function adjacent(cell, { columns, rows }) {
   const x = cell % columns;
@@ -66,4 +81,21 @@ export function coordinate(agents, blocked, shape = field) {
 
 export function positionsAt(plan, time) {
   return plan.paths.map(path => ({ id: path.id, cell: at(path.cells, time) }));
+}
+
+export function compareOrders(agents, blocked) {
+  const agentsById = new Map(agents.map(agent => [agent.id, agent]));
+  return orders.map(order => ({
+    order,
+    plan: coordinate(Array.from(order, id => agentsById.get(id)), blocked),
+  }));
+}
+
+export function movesAt(plan, time) {
+  return plan.paths.map(({ id, cells }) => {
+    const cell = at(cells, time);
+    if (time === 0) return { id, cell, state: 'start' };
+    if (time >= cells.length - 1) return { id, cell, state: 'arrived' };
+    return { id, cell, state: cell === at(cells, time - 1) ? 'wait' : 'move' };
+  });
 }

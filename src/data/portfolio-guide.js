@@ -62,13 +62,17 @@ const milestones = {
 const labs = [
   { id: 'gradient', label: word('Ajuster le taux de descente de gradient', 'Change the gradient descent learning rate'), aliases: ['gradient', 'minimum', 'learning rate'] },
   { id: 'reseau', label: word('Entraîner un réseau de neurones', 'Train a neural network'), aliases: ['reseau de neurones', 'neurones', 'neural network', 'xor'] },
-  { id: 'agents', label: word('Coordonner trois agents', 'Coordinate three agents'), aliases: ['agents', 'orchestration', 'multi agents', 'multi agent', 'coordination'] },
+  { id: 'agents', label: word('Coordonner trois agents', 'Coordinate three agents'), aliases: ['agents', 'orchestration', 'multi agents', 'multi agent', 'coordination', 'ordre de priorite', 'priority order'],
+    detail: word('Change les priorités, déplace une arrivée ou ajoute un obstacle. Le curseur permet de voir quel agent attend à chaque pas.', 'Change priorities, move a destination or add a wall. Use the slider to see which agent waits at each step.') },
   { id: 'quorum', label: word('Couper un nœud du réseau', 'Take a node offline'), aliases: ['quorum', 'distribue', 'distribues', 'distributed', 'noeud', 'node', 'panne de serveur'] },
   { id: 'connexions', label: word('Relier les stations', 'Connect the stations'), aliases: ['stations', 'kruskal', 'arbre couvrant', 'spanning tree'] },
   { id: 'atelier-civilisation', label: word('Comparer BFS et A*', 'Compare BFS and A*'), aliases: ['bfs', 'a star', 'pathfinding', 'labyrinthe', 'maze', 'recherche de chemin'] },
   { id: 'execution', label: word('Explorer les sorties du compilateur', 'Explore compiler output'), aliases: ['compilation', 'compilateur', 'compiler'] },
   { id: 'dames', label: word('Placer les dames sur l’échiquier', 'Place the queens on the chessboard'), aliases: ['dames', 'dame', 'echiquier', 'queens', 'chessboard', 'backtracking', 'retour en arriere'] },
   { id: 'enigme', label: word('Résoudre une intégrale', 'Solve an integral'), aliases: ['enigme', 'puzzle', 'integrale', 'integral'] },
+  { id: 'passage-etroit', href: '/laboratoire/?scenario=passage#agents',
+    label: word('Ouvrir le passage étroit', 'Open the narrow passage'), aliases: ['passage etroit', 'narrow passage'],
+    detail: word('A occupe le centre une fois arrivé. Dans cette grille, trois des six ordres laissent passer tout le monde.', 'A holds the centre after arriving. On this grid, three of the six orders let every agent through.') },
 ];
 
 export const guideTopics = [
@@ -404,7 +408,12 @@ export function answerGuide(question, language, { currentProject, previousProjec
   if (askingHonours && !any(query, ['chiba', 'imo', 'japon', 'japan'])) return honoursAnswer(language);
   if (matchedStep.item) return milestoneAnswer(matchedStep.item, language, intent);
   if (matchedLab.item) {
-    return { title: getText(matchedLab.item.label, language), text: getText(word('Cette expérience est disponible directement dans le laboratoire.', 'This experiment runs directly in the Lab.'), language), links: [link(`/laboratoire/#${matchedLab.item.id}`, matchedLab.item.label)] };
+    const { id, href, label, detail } = matchedLab.item;
+    return {
+      title: getText(label, language),
+      text: getText(detail ?? word('Cette expérience est disponible directement dans le laboratoire.', 'This experiment runs directly in the Lab.'), language),
+      links: [link(href ?? `/laboratoire/#${id}`, label)],
+    };
   }
   if (any(query, bookingTerms)) return bookingAnswer(language);
   if (any(query, ['contact', 'contacter', 'mail', 'email', 'linkedin', 'joindre', 'reach', 'get in touch'])) {
