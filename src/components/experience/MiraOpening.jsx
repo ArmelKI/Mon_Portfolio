@@ -34,7 +34,7 @@ export default function MiraOpening({ project, language }) {
     <header className="mira-intro">
       <p className="case-opening-label">{fr ? 'Vitrine de pâtisserie' : 'Bakery storefront'}</p>
       <h1 id="mira-title">Les Délices <em>de Mira</em></h1>
-      <p>{fr ? 'Suis l’avis fictif d’Awa, de la modération à la vitrine de la pâtisserie.' : 'Follow Awa’s fictional review from the moderation queue to the bakery storefront.'}</p>
+      <p>{getText(project.description, language)}</p>
     </header>
     <div className="mira-review-book">
       <fieldset className="mira-states" disabled={!ready}>

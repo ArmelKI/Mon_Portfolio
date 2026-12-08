@@ -29,7 +29,7 @@ export const caseStories = {
   },
   'delices-de-mira': {
     title: copy('Ce qui devient public', 'What becomes public'),
-    contribution: copy('J’ai développé la modération des avis, leurs filtres et les réponses dans l’administration de la pâtisserie. Pour cette démo, j’ai isolé les mêmes écrans et corrigé le retrait d’une réponse sans supprimer l’avis.', 'I built review moderation, filters and replies in the bakery’s admin interface. For this demo I isolated the same screens and fixed the flow for removing a reply while keeping the review.'),
+    contribution: copy('J’ai développé seul Les Délices de Mira, de la vitrine et du catalogue à la prise de commande et au back-office. J’ai relié l’ensemble à Supabase et créé les outils de gestion des produits, des commandes, de la FAQ et des avis.', 'I built Les Délices de Mira on my own, from the storefront and catalogue to ordering and the admin interface. I integrated Supabase and built the tools for managing products, orders, FAQs and reviews.'),
     steps: [
       [copy('Recevoir un avis', 'Receive a review'), copy('La vitrine recueille une note et un commentaire. L’avis arrive dans la liste en attente.', 'The storefront takes a rating and comment. The review enters the pending queue.')],
       [copy('Décider de sa publication', 'Decide when to publish'), copy('L’administrateur approuve l’avis. La vitrine affiche jusqu’à neuf avis approuvés, du plus récent au plus ancien.', 'The admin approves the review. The storefront shows up to nine approved reviews, newest first.')],
@@ -93,7 +93,7 @@ export const caseStories = {
   },
   ankata: {
     title: copy('Du choix du départ au billet', 'From choosing a departure to getting a ticket'),
-    contribution: copy('J’ai développé la recherche Flutter et le choix d’une place, ainsi que l’API de réservation Express et les tests associés.', 'I built the Flutter search and seat selection, the Express booking API and the related tests.'),
+    contribution: copy('J’ai conçu et développé Ankata, de l’application Flutter à l’API Express et à la base PostgreSQL. J’ai construit l’authentification, la recherche de trajets, le choix des places et le parcours de réservation, puis automatisé leurs tests.', 'I designed and built Ankata, from the Flutter app to the Express API and PostgreSQL database. I built authentication, trip search, seat selection and booking, and automated their tests.'),
     steps: [
       [copy('Comparer les départs', 'Compare departures'), copy('L’itinéraire et la date servent à trouver les départs, leurs tarifs et leur disponibilité.', 'The route and date determine which departures, fares and availability are shown.')],
       [copy('Choisir une place', 'Choose a seat'), copy('Le plan de l’autocar écarte les places occupées avant le récapitulatif.', 'The coach map marks occupied seats as unavailable before the summary.')],
@@ -120,7 +120,7 @@ export const caseStories = {
   },
   'axiane-cabinets': {
     title: copy('Le même passage, plusieurs équipes', 'One visit, several teams'),
-    contribution: copy('J’ai travaillé sur le rattachement au passage des demandes d’examens, des ordonnances et de la caisse. Les écrans ci-dessus montrent trois espaces professionnels en recette.', 'I worked on linking exam requests, prescriptions and checkout to a visit. The screens above show three of the professional workspaces in staging.'),
+    contribution: copy('J’ai développé le socle multi-cabinet, de la création d’un espace et de ses accès à la gestion des rendez-vous et des passages patients. J’ai relié à ces passages les demandes d’examens, les ordonnances et la caisse.', 'I built the multi-practice foundation, from setting up a practice and its access controls to managing appointments and patient visits. I connected lab requests, prescriptions and checkout to each visit.'),
     steps: [
       [copy('Accueil', 'Reception'), copy('Le patient est attendu ou se présente au guichet. Son passage sert de référence pour la suite.', 'The patient has an appointment or arrives at reception. Their visit provides a reference for the next steps.')],
       [copy('Prise en charge', 'Care'), copy('La consultation peut transmettre une demande au laboratoire ou une ordonnance à la pharmacie.', 'The consultation can send a lab request or a prescription to the pharmacy.')],
@@ -129,7 +129,7 @@ export const caseStories = {
   },
   'axiane-academy': {
     title: copy('Ce que la fiche doit dire avant l’inscription', 'What a course page should tell you before you enrol'),
-    contribution: copy('J’ai travaillé sur la recherche, les filtres et le comparateur du catalogue. J’ai aussi allégé les données chargées par les fiches publiques et testé leur charge.', 'I worked on catalogue search, filters and course comparison. I also reduced the data fetched by public course pages and tested them under load.'),
+    contribution: copy('J’ai développé la plateforme d’apprentissage, du catalogue à la salle de classe, avec progression, quiz et attestations. J’ai aussi construit les outils de gestion des formations, des modules et des leçons côté administration.', 'I built the learning platform from the course catalogue to the classroom, including progress tracking, quizzes and certificates. I also built the admin tools for managing courses, modules and lessons.'),
     steps: [
       [copy('Retrouver sa recherche', 'Return to your search'), copy('Les critères sont dans l’URL. Un lien partagé ouvre la même recherche, même avec JavaScript désactivé.', 'The URL stores the filters. A shared link opens the same search, even with JavaScript disabled.')],
       [copy('Comparer sur les mêmes critères', 'Compare using the same criteria'), copy('Le comparateur présente la durée, le matériel, les prérequis et les livrables dans le même ordre pour chaque formation.', 'The comparison shows duration, equipment, prerequisites and deliverables in the same order for each course.')],
@@ -138,7 +138,7 @@ export const caseStories = {
   },
   'school-reporting': {
     title: copy('Des chiffres que la province peut expliquer', 'Figures the province can explain'),
-    contribution: copy('J’ai développé la consolidation par commune, le rapprochement des sous-totaux avec l’export provincial et le retour en correction d’un rapport validé.', 'I built aggregation by municipality, reconciliation of subtotals with the provincial export, and the workflow for reopening an approved report.'),
+    contribution: copy('J’ai développé cette application Django de collecte scolaire, depuis les modèles et les formulaires des établissements jusqu’à la validation provinciale et l’export Excel. J’ai aussi construit le retour en correction et la consolidation par commune.', 'I built this Django school reporting application, from the data models and school forms to provincial approval and Excel export. I also built the revision workflow and municipality-level aggregation.'),
     steps: [
       [copy('Enregistrer par établissement', 'Record figures by school'), copy('L’établissement saisit ses effectifs et ses classes par niveau. La province suit les rapports attendus pour la campagne.', 'Each school enters its enrolment and class counts by grade. The province tracks which reports it expects for the campaign.')],
       [copy('Faire relire puis valider', 'Review and approve'), copy('Le gestionnaire valide le rapport dans son périmètre. Une réouverture motivée est enregistrée dans l’historique et rend la saisie à l’établissement.', 'An authorised manager approves the report. Reopening it records a reason in the history and returns it to the school for editing.')],
@@ -147,7 +147,7 @@ export const caseStories = {
   },
   'imex-horizon': {
     title: copy('Du catalogue au formulaire prérempli', 'From catalogue to prefilled form'),
-    contribution: copy('J’ai développé la recherche du catalogue, le panier mixte et le transfert des articles sur devis vers le formulaire de sourcing.', 'I built catalogue search, the mixed basket and the handoff from quoted items to the sourcing form.'),
+    contribution: copy('J’ai développé le site bilingue, l’espace client et le back-office. J’ai conçu le parcours qui distingue les articles achetables de ceux qui exigent un devis et fait passer ces derniers du catalogue au formulaire de sourcing.', 'I built the bilingual website, customer portal and back office. I designed the flow that distinguishes items available for purchase from those that require a quote and takes the latter from the catalogue to the sourcing form.'),
     steps: [
       [copy('Trouver le produit', 'Find the product'), copy('La recherche mène à la fiche du produit. Le catalogue indique un prix ferme ou une estimation selon le mode de vente.', 'Search leads to the product page. The catalogue shows a fixed price or an estimate according to how the item is sold.')],
       [copy('Séparer les montants', 'Separate the amounts'), copy('Le montant à régler regroupe les lignes à prix ferme. Les lignes sur devis ont leur propre estimation et le transport se calcule selon la destination.', 'The amount to pay includes the fixed-price lines. Items requiring a quote have their own estimate, and shipping is calculated for the destination.')],
@@ -174,7 +174,7 @@ export const caseStories = {
   },
   'le-tiekson': {
     title: copy('Du choix de cuisson au panier', 'From the cooking choice to the basket'),
-    contribution: copy('J’ai travaillé sur la carte publique, la fiche plat et le panier. J’ai ajouté le choix de cuisson du poisson avec un contrôle côté serveur et sa reprise dans le libellé de la commande.', 'I worked on the public menu, the dish page and the basket. I added the fish cooking choice, including server-side validation and carrying it into the order description.'),
+    contribution: copy('J’ai développé la vitrine, le catalogue, le panier et la gestion des commandes. Pour le poisson, j’ai aussi relié le choix de cuisson au contrôle côté serveur et à la commande reçue par le restaurant.', 'I built the storefront, catalogue, basket and order management. For fish dishes, I also connected the cooking preference to server-side validation and the order received by the restaurant.'),
     steps: [
       [copy('Trouver le plat', 'Find the dish'), copy('La carte regroupe les plats et les boissons. La recherche d’attiéké au poisson filtre la liste même si on saisit le nom sans accents.', 'The menu groups food and drinks. Searching for attiéké with fish filters the list even when the name is typed without accents.')],
       [copy('Choisir la cuisson et la portion', 'Choose the cooking method and portion'), copy('Le prix unitaire suit la portion. Pour ce plat, l’ajout au panier est disponible une fois la cuisson choisie.', 'The unit price follows the portion size. For this dish, the basket button is enabled once a cooking method is selected.')],
@@ -201,7 +201,7 @@ export const caseStories = {
   },
   fasopport: {
     title: copy('De l’avis publié au score', 'From a published tender to a score'),
-    contribution: copy('J’ai travaillé sur le pipeline d’ingestion et sur les parcours entreprise et candidat. J’ai exposé le détail du rapprochement pour montrer d’où viennent les points.', 'I worked on the ingestion pipeline and the employer and candidate workflows. I exposed the matching breakdown so visitors can see where the points come from.'),
+    contribution: copy('J’ai développé le backend Laravel et le frontend Vue, de la collecte d’offres aux espaces candidat et entreprise. J’ai construit le pipeline d’ingestion et rendu le score de rapprochement explicable critère par critère.', 'I built the Laravel backend and Vue frontend, from collecting opportunities to the candidate and employer workspaces. I built the ingestion pipeline and made the matching score explainable criterion by criterion.'),
     steps: [
       [copy('Collecter', 'Collect'), copy('Plusieurs sources alimentent le produit en avis. Les documents passent par une chaîne d’extraction et de structuration.', 'Several sources feed notices into the product. Documents go through extraction and structuring.')],
       [copy('Rapprocher', 'Match'), copy('Un profil exprime des préférences. Le moteur compare notamment son secteur, sa région et ses mots-clés avec ceux de l’avis.', 'A profile captures preferences. The engine compares fields such as sector, region and keywords against the notice.')],
