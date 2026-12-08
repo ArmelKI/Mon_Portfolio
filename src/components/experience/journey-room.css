@@ -32,6 +32,7 @@
   letter-spacing: -.038em;
 }
 .journey-title-block h1 em { color: var(--journey-orange); }
+.journey-title-block h1, .journey-travel-stop h2 { hyphens: auto; }
 .journey-title-block > p:not(.journey-room-kicker) {
   max-width: 39ch;
   color: #e2e4ed;
@@ -276,7 +277,7 @@
 .chiba-calculation span { display: block; }
 .chiba-notebook-footer { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .85rem; margin-top: .5rem; }
 .chiba-steps { display: flex; align-items: center; gap: .3rem; font-size: .78rem; font-variant-numeric: tabular-nums; }
-.chiba-steps button { display: grid; place-items: center; padding: 0; }
+.chiba-steps button { display: grid; place-items: center; min-width: max(44px, 2rem); padding: 0; }
 .chiba-steps span { min-width: 2rem; text-align: center; }
 .chiba-source {
   display: inline-flex;
@@ -300,13 +301,13 @@
 }
 @media (max-width: 720px) {
   .journey-room-intro { grid-template-columns: minmax(0, 1fr); gap: 1.4rem; padding: 2.15rem 6% 1.7rem; }
-  .journey-title-block h1 { font-size: clamp(3.45rem, 12.5vw, 5rem); }
+  .journey-title-block h1 { font-size: min(clamp(3.45rem, 12.5vw, 5rem), 20vw); }
   .journey-entry-links { margin-top: .95rem; }
   .journey-cover-photo { width: min(100%, 26rem); }
   .journey-cover-photo img { aspect-ratio: 1.56; object-position: center 71%; }
   .journey-sequence { display: block; width: 92%; padding-block: 1rem 2rem; }
   .journey-atlas { top: .25rem; box-shadow: .22rem .22rem 0 #d9c8ac; }
-  .journey-atlas-heading { padding: .12rem .45rem; }
+  .journey-atlas-heading { flex-wrap: wrap; padding: .12rem .45rem; }
   .journey-atlas-heading p { display: none; }
   .journey-atlas-heading strong { font-size: clamp(.88rem, 3.8vw, 1.07rem); }
   .journey-atlas-map { height: auto; aspect-ratio: 720 / 220; max-height: min(6.3rem, 12.5svh); }
@@ -335,7 +336,7 @@
     @keyframes photo-arrival { from { clip-path: inset(0 10% 12% 0); } to { clip-path: inset(0); } }
   }
 }
-.journey-map-controls { display: flex; align-items: center; gap: .3rem; }
+.journey-map-controls { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem; }
 .journey-map-controls .journey-map-toggle { display: none; }
 .journey-map-progress { display: flex; align-items: center; gap: .4rem; padding: 0 .85rem; background: #10182c; color: #efdbbd; }
 .journey-map-progress progress { display: block; width: 100%; height: .3rem; accent-color: var(--journey-orange); }
