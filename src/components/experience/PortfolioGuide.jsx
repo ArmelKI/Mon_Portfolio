@@ -8,6 +8,7 @@ const starters = [
   { fr: 'Comment essayer Ankata ?', en: 'How can I try Ankata?' },
   { fr: 'Quel était son rôle dans SQL67 ?', en: 'What was his role in SQL67?' },
   { fr: 'Que s’est-il passé à Chiba ?', en: 'What happened in Chiba?' },
+  { fr: 'Où est son attestation Python Data Analytics ?', en: 'Where is his Python Data Analytics credential?' },
 ];
 
 export default function PortfolioGuide({ project }) {
@@ -70,7 +71,7 @@ export default function PortfolioGuide({ project }) {
           <form className="guide-question" onSubmit={event => { event.preventDefault(); ask(question); }}>
             <label htmlFor="portfolio-guide-question">{fr ? 'À propos de quoi ?' : 'What would you like to know?'}</label>
             <div className="guide-input-row">
-              <input ref={questionField} id="portfolio-guide-question" type="text" maxLength={240} value={question} onChange={event => setQuestion(event.target.value)} placeholder={fr ? 'Un projet, une étape, une démo…' : 'A project, a milestone, a demo…'} required />
+              <input ref={questionField} id="portfolio-guide-question" type="text" maxLength={240} value={question} onChange={event => setQuestion(event.target.value)} placeholder={fr ? 'Un projet, une étape, une attestation…' : 'A project, a milestone, a credential…'} required />
               <button type="submit" aria-label={fr ? 'Envoyer la question' : 'Send question'}><ArrowRight size={20} aria-hidden="true" /></button>
             </div>
           </form>

@@ -2,11 +2,13 @@ import { useEffect, useRef, useState } from 'react';
 import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, BookOpen, FileText, Pause, Play, ShieldCheck } from 'lucide-react';
 import SelectedCredentials from '../sections/SelectedCredentials';
 import { certifications } from '../../data/certifications';
+import { formatCredentialDate } from '../../data/credential-date';
 import { credentialShelves, matchesCredentialShelf } from '../../data/credential-shelves';
 import { useLanguage } from '../../context/LanguageContext';
+import CredentialReader from './CredentialReader';
 import './library-orbit.css';
 
-function CredentialOrbit({ shelf, language }) {
+function CredentialOrbit({ shelf, language, onPreview, readerOpen }) {
   const fr = language === 'fr';
   const items = certifications.filter(item => matchesCredentialShelf(item, shelf.id));
   const [index, setIndex] = useState(() => Math.max(0, items.findIndex(item => item.featured)));
@@ -16,7 +18,7 @@ function CredentialOrbit({ shelf, language }) {
   const [hovered, setHovered] = useState(false);
   const frame = useRef(null);
   const active = items[index];
-  const spinning = running && inView;
+  const spinning = running && inView && !readerOpen;
   const autoAdvance = spinning && !hasFocus && !hovered;
 
   useEffect(() => {
@@ -48,12 +50,12 @@ function CredentialOrbit({ shelf, language }) {
         onFocus={() => setHasFocus(true)} onBlur={event => {
           if (!event.currentTarget.contains(event.relatedTarget)) setHasFocus(false);
         }} onMouseEnter={() => setHovered(true)} onMouseLeave={() => setHovered(false)}>
-        <a className="credential-preview" href={active.pdf} target="_blank" rel="noreferrer"
+        <button className="credential-preview" type="button" onClick={() => onPreview(active)} aria-haspopup="dialog"
           aria-label={fr ? `Ouvrir l’attestation de ${active.title}` : `Open the certificate for ${active.title}`}>
           <img src={`/assets/images/credentials/${active.id}.webp`} alt="" decoding="async" />
-        </a>
+        </button>
         <div className="credential-bookplate">
-          <p><BookOpen size={16} aria-hidden="true" />{active.provider}<span className="credential-date">{active.date}</span></p>
+          <p><BookOpen size={16} aria-hidden="true" />{active.provider}<span className="credential-date">{formatCredentialDate(active.date, language)}</span></p>
           <h2>{active.title}</h2>
           <p className="orbit-skills">{active.skills.join(' · ')}</p>
           <div className="orbit-actions">
@@ -78,7 +80,20 @@ export default function LibraryRoom() {
   const fr = language === 'fr';
   const [orbitShelf, setOrbitShelf] = useState(credentialShelves[0].id);
   const [catalogShelf, setCatalogShelf] = useState('all');
+  const [credential, setCredential] = useState(() => {
+    const id = new URLSearchParams(location.search).get('attestation');
+    return certifications.find(item => String(item.id) === id) ?? null;
+  });
   const chosen = credentialShelves.find(item => item.id === orbitShelf);
+
+  function closeReader() {
+    const url = new URL(location.href);
+    if (url.searchParams.has('attestation')) {
+      url.searchParams.delete('attestation');
+      history.replaceState(history.state, '', url);
+    }
+    setCredential(null);
+  }
 
   return <main id="contenu" className="crossing-content library-page">
     <section className="library-observatory" aria-labelledby="library-title">
@@ -97,8 +112,9 @@ export default function LibraryRoom() {
           {chosen.related && <a href={chosen.related}>{fr ? 'Voir ces compétences en pratique' : 'See these skills in practice'}<ArrowUpRight size={16} aria-hidden="true" /></a>}
         </div>
       </header>
-      <CredentialOrbit key={chosen.id} shelf={chosen} language={language} />
+      <CredentialOrbit key={chosen.id} shelf={chosen} language={language} onPreview={setCredential} readerOpen={Boolean(credential)} />
     </section>
-    <SelectedCredentials showAll shelf={catalogShelf} onShelfChange={setCatalogShelf} />
+    <SelectedCredentials showAll shelf={catalogShelf} onShelfChange={setCatalogShelf} onPreview={setCredential} />
+    <CredentialReader item={credential} language={language} onClose={closeReader} />
   </main>;
 }

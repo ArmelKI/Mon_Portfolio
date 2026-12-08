@@ -2,6 +2,7 @@ import { atlasStops, places } from './journey-atlas.js';
 import { caseStoryFor, repairGuideUrl } from './case-stories.js';
 import { journeyProfile, journeyTimeline } from './chapters.js';
 import { certifications } from './certifications.js';
+import { formatCredentialDate } from './credential-date.js';
 import { getText } from './projects.js';
 import { orderedProjects, projectHref, projectName } from './traversees.js';
 
@@ -9,6 +10,7 @@ const word = (fr, en) => ({ fr, en });
 const link = (href, label) => ({ href, label });
 const projectsById = Object.fromEntries(orderedProjects.map(project => [project.slug, project]));
 const stopsById = Object.fromEntries(atlasStops.map(stop => [stop.id, stop]));
+const credentialProviders = [...new Set(certifications.map(item => item.provider))];
 const localExperiences = {
   'axinafa-ai': link('/projets/axinafa-ai/#operation', word('Analyser une opération sur le site', 'Analyse an operation on this site')),
   fasopport: link('/projets/fasopport/#rapprochement', word('Comparer des profils et des avis fictifs', 'Compare fictional profiles and tenders')),
@@ -162,8 +164,18 @@ function topicAnswer(id, language) {
     library: [link('/bibliotheque/#certifications', word('Ouvrir le catalogue', 'Open the catalogue')), link('/parcours/#imo-2023', word('Lire l’étape des olympiades', 'Read the Olympiad milestone'))],
   };
   return { title: getText(topic.title, language), text: id === 'library'
-    ? getText(word(`Le catalogue réunit ${certifications.length} attestations de formation, classées par domaine et année.`, `The catalogue has ${certifications.length} training certificates organised by subject and year.`), language)
+    ? getText(word(`Le catalogue réunit ${certifications.length} attestations de formation. Il se filtre par domaine, année et organisme.`, `The catalogue has ${certifications.length} training credentials. You can filter by subject, year, and provider.`), language)
     : getText(topic.detail, language), links: linksByTopic[id] };
+}
+
+function credentialAnswer(item, language) {
+  const preview = link(`/bibliotheque/?attestation=${item.id}#attestation-${item.id}`, word('Ouvrir cette attestation', 'Open this credential'));
+  const verify = item.verifyUrl && link(item.verifyUrl, word('Vérifier auprès de l’organisme', 'Verify with the provider'));
+  return {
+    title: item.title,
+    text: `${item.provider} · ${formatCredentialDate(item.date, language)}. ${item.skills.join(' · ')}`,
+    links: [preview, ...(verify ? [verify] : [])],
+  };
 }
 
 export function answerGuide(question, language, { currentProject, previousProject, topic } = {}) {
@@ -172,10 +184,23 @@ export function answerGuide(question, language, { currentProject, previousProjec
   const matchedProject = bestMatch(query, orderedProjects, project => [projectName(project, 'fr'), projectName(project, 'en'), project.slug, ...(projectAliases[project.slug] ?? [])]);
   const matchedStep = bestMatch(query, journeyTimeline, step => milestones[step.id] ?? []);
   const matchedLab = bestMatch(query, labs, lab => lab.aliases);
+  const matchedCredential = bestMatch(query, certifications, item => [item.title]);
+  const askingCredentials = any(query, ['certification', 'certifications', 'certificate', 'certificates', 'credential', 'credentials', 'bibliotheque', 'library', 'formation en ligne', 'attestation', 'attestations']);
   const intent = any(query, ['code', 'github', 'depot', 'repo', 'repository']) ? 'code'
     : any(query, ['role', 'contribution', 'contributions', 'contribue', 'part personnelle', 'worked on', 'developpe quoi', 'fait dessus', 'qu a fait armel', 'qu a t il fait', 'what did armel do', 'what did he do']) ? 'contribution'
       : any(query, ['architecture', 'technologie', 'technologies', 'stack', 'outil', 'technique', 'techniques', 'frontend', 'backend']) ? 'technical'
         : any(query, ['demo', 'demos', 'demonstration', 'essayer', 'essayable', 'tester', 'jouer', 'test', 'try', 'play', 'video', 'walkthrough']) ? 'try' : 'overview';
+  if (matchedCredential.item && (askingCredentials || matchedCredential.length > matchedProject.length)) return credentialAnswer(matchedCredential.item, language);
+  if (askingCredentials && !matchedProject.item) {
+    const { item: provider } = bestMatch(query, credentialProviders, candidate => [candidate]);
+    if (!provider) return topicAnswer('library', language);
+    const count = certifications.filter(item => item.provider === provider).length;
+    return {
+      title: provider,
+      text: language === 'fr' ? `${count} ${count === 1 ? 'attestation dans le catalogue' : 'attestations dans le catalogue'}.` : `${count} ${count === 1 ? 'credential in the catalogue' : 'credentials in the catalogue'}.`,
+      links: [link(`/bibliotheque/?organisme=${encodeURIComponent(provider)}#certifications`, word('Voir les attestations de cet organisme', 'See credentials from this provider'))],
+    };
+  }
   if (matchedProject.item && matchedProject.length >= matchedStep.length) return projectAnswer(matchedProject.item, intent, language);
   if (matchedStep.item) return milestoneAnswer(matchedStep.item, language);
   if (matchedLab.item) {
@@ -184,7 +209,6 @@ export function answerGuide(question, language, { currentProject, previousProjec
   if (any(query, ['contact', 'contacter', 'mail', 'email', 'linkedin', 'joindre', 'reach', 'get in touch'])) {
     return { title: getText(word('Contacter Armel', 'Contact Armel'), language), text: getText(word('La page de contact réunit son adresse professionnelle et ses profils publics.', 'The contact page lists his professional email and public profiles.'), language), links: [link('/contact/', word('Ouvrir le contact', 'Open the contact page'))] };
   }
-  if (any(query, ['certification', 'certifications', 'certificate', 'certificates', 'bibliotheque', 'library', 'formation en ligne', 'attestation', 'attestations'])) return topicAnswer('library', language);
   if (any(query, ['laboratoire', 'lab', 'experiences interactives', 'experiments'])) return topicAnswer('lab', language);
   if (any(query, ['qui est armel', 'who is armel', 'qui es tu', 'who are you', 'ton parcours', 'son parcours', 'parcours', 'background', 'etudes', 'education', 'ou a t il etudie', 'where did he study'])) {
     return { title: 'Armel KI', text: getText(journeyProfile.short, language), links: topicAnswer('journey', language).links };

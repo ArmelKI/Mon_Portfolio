@@ -84,7 +84,7 @@ add('/parcours/', 'Parcours', 'De l’internat de Toussiana en 2016 aux olympiad
   <section id="chapitres"><h2>Les lieux du parcours</h2>${chapterList}</section><section id="certifications"><h2>Certifications</h2><ul>${credentialLinks}</ul>${href('/bibliotheque/', 'Entrer dans la bibliothèque')}</section><section id="contact"><h2>Contact</h2>${href('mailto:' + profile.email, 'M’écrire')}</section>`);
 
 add('/bibliotheque/', 'Ma bibliothèque', `${certifications.length} certifications avec attestations et liens de vérification.`,
-  `<section id="certifications"><h2>Catalogue des certifications</h2><ul>${certifications.map(item => `<li><strong>${escapeHtml(item.title)}</strong> · ${escapeHtml(item.provider)} · ${href(item.pdf, 'Attestation PDF')} ${href(item.verifyUrl, 'Vérifier')}</li>`).join('')}</ul></section>`);
+  `<section id="certifications"><h2>Catalogue des certifications</h2><ul>${certifications.map(item => `<li id="attestation-${item.id}"><strong>${escapeHtml(item.title)}</strong> · ${escapeHtml(item.provider)} · ${href(item.pdf, 'Attestation PDF')} ${href(item.verifyUrl, 'Vérifier')}</li>`).join('')}</ul></section>`);
 
 add('/laboratoire/', 'Armel’s Lab', 'Des expériences pour comprendre comment les systèmes se comportent.', `
   <h2>Coordination d’agents</h2><p>Une expérimentation de planification de trajets sans collision.</p>

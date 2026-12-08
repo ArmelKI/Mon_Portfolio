@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { ArrowUpRight, FileText, Search, ShieldCheck } from 'lucide-react';
 import { certifications } from '../../data/certifications';
+import { formatCredentialDate } from '../../data/credential-date';
 import { credentialShelves, matchesCredentialShelf } from '../../data/credential-shelves';
 import { credentialOverrides, selectedCredentialIds } from '../../data/portfolio';
 import { getText } from '../../data/projects';
@@ -10,23 +11,31 @@ import SectionHeading from '../ui/SectionHeading';
 const categories = ['all', ...credentialShelves.map(shelf => shelf.id)];
 const credentialYear = (item) => item.date.match(/\b\d{4}\b/)?.[0];
 const availableYears = [...new Set(certifications.map(credentialYear).filter(Boolean))].sort().reverse();
+const availableProviders = [...new Set(certifications.map(item => item.provider))].sort((a, b) => a.localeCompare(b));
+const normaliseQuery = (text) => text.trim().toLowerCase().normalize('NFD').replace(/\p{Diacritic}/gu, '');
 
-export default function SelectedCredentials({ showAll = false, shelf, onShelfChange }) {
+export default function SelectedCredentials({ showAll = false, shelf, onShelfChange, onPreview }) {
   const { language, t } = useLanguage();
+  const fr = language === 'fr';
   const [libraryOpen, setLibraryOpen] = useState(false);
   const [query, setQuery] = useState('');
   const [year, setYear] = useState('all');
+  const [provider, setProvider] = useState(() => {
+    const requested = showAll ? new URLSearchParams(location.search).get('organisme') : null;
+    return availableProviders.includes(requested) ? requested : 'all';
+  });
   const [localCategory, setCategory] = useState('all');
   const category = shelf ?? localCategory;
   const changeCategory = onShelfChange ?? setCategory;
   const selected = selectedCredentialIds.map((id) => certifications.find((item) => item.id === id)).filter(Boolean);
   const filtered = useMemo(() => {
-    const text = query.trim().toLowerCase();
+    const text = normaliseQuery(query);
     const matches = certifications.filter(item => matchesCredentialShelf(item, category)
       && (year === 'all' || credentialYear(item) === year)
-      && `${item.title} ${item.provider} ${item.skills.join(' ')}`.toLowerCase().includes(text));
+      && (provider === 'all' || item.provider === provider)
+      && normaliseQuery(`${item.title} ${item.provider} ${item.skills.join(' ')}`).includes(text));
     return showAll ? matches.sort((first, second) => Date.parse(second.date) - Date.parse(first.date)) : matches;
-  }, [category, query, showAll, year]);
+  }, [category, provider, query, showAll, year]);
   const labels = language === 'fr'
     ? { all: 'Toutes', 'data-ai': 'Data & IA', 'cyber-cloud': 'Cyber & cloud', dev: 'Développement', management: 'Gestion', library: `Explorer les ${certifications.length} certifications`, close: 'Replier la bibliothèque', search: 'Rechercher une certification', count: 'résultats' }
     : { all: 'All', 'data-ai': 'Data & AI', 'cyber-cloud': 'Cyber & cloud', dev: 'Development', management: 'Management', library: `Explore all ${certifications.length} credentials`, close: 'Close the library', search: 'Search credentials', count: 'results' };
@@ -53,11 +62,28 @@ export default function SelectedCredentials({ showAll = false, shelf, onShelfCha
           </div>}
           <div className="library-tools">
             <label><Search aria-hidden="true" /><span className="sr-only">{labels.search}</span><input type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder={labels.search} /></label>
+            {showAll && <label className="library-provider">
+              <span className="sr-only">{fr ? 'Organisme de formation' : 'Training provider'}</span>
+              <select value={provider} onChange={event => setProvider(event.target.value)}>
+                <option value="all">{fr ? 'Tous les organismes' : 'All providers'}</option>
+                {availableProviders.map(item => <option key={item} value={item}>{item}</option>)}
+              </select>
+            </label>}
             <div className="filter-row" role="group" aria-label={language === 'fr' ? 'Filtrer les certifications' : 'Filter credentials'}>{categories.map((item) => <button type="button" key={item} aria-pressed={category === item} onClick={() => changeCategory(item)}>{labels[item]}</button>)}</div>
           </div>
           <p className="result-count" aria-live="polite">{filtered.length} {labels.count}</p>
           <div className="credential-table" role="list">
-            {filtered.map((item) => <article role="listitem" key={item.id}><div><h3>{item.title}</h3><p>{item.provider} · {item.date}</p>{showAll && <p className="credential-skills">{item.skills.join(' · ')}</p>}</div><div className="credential-actions">{item.verifyUrl && <a href={item.verifyUrl} target="_blank" rel="noreferrer" aria-label={`${t.credentials.verify} — ${item.title}`}><ShieldCheck />{t.credentials.verify}<ArrowUpRight /></a>}{item.pdf && <a href={item.pdf} target="_blank" rel="noreferrer" aria-label={`${t.credentials.pdf} — ${item.title}`}><FileText />PDF</a>}</div></article>)}
+            {filtered.map((item) => <article role="listitem" key={item.id} id={`attestation-${item.id}`}>
+              <div>
+                <h3>{onPreview ? <button className="credential-entry-title" type="button" aria-haspopup="dialog" onClick={() => onPreview(item)}>{item.title}</button> : item.title}</h3>
+                <p>{item.provider} · {formatCredentialDate(item.date, language)}</p>
+                {showAll && <p className="credential-skills">{item.skills.join(' · ')}</p>}
+              </div>
+              <div className="credential-actions">
+                {item.verifyUrl && <a href={item.verifyUrl} target="_blank" rel="noreferrer" aria-label={`${t.credentials.verify} — ${item.title}`}><ShieldCheck />{t.credentials.verify}<ArrowUpRight /></a>}
+                {item.pdf && <a href={item.pdf} target="_blank" rel="noreferrer" aria-label={`${t.credentials.pdf} — ${item.title}`}><FileText />PDF</a>}
+              </div>
+            </article>)}
           </div>
         </div>
       )}
