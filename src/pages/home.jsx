@@ -12,8 +12,8 @@ const axinafa = collected.find(project => project.slug === 'axinafa-ai');
 const projects = ['faso-pratique', 'axiane-academy', 'school-reporting'].map(slug => collected.find(project => project.slug === slug));
 const stops = [['Toussiana', 'toussiana'], ['Bobo-Dioulasso', 'lycee-scientifique'], ['Chiba', 'imo-2023'], ['Nancy', 'telecom-nancy']];
 const preview = [
-  { title: { fr: 'Saisir une vente', en: 'Record a sale' }, detail: { fr: '« Vente jus gingembre 6500 » devient une recette de 6 500 FCFA. Awa voit la catégorie proposée avant d’enregistrer.', en: '“Ginger juice sale 6500” becomes 6,500 CFA francs in revenue. Awa sees the suggested category before saving.' } },
-  { title: { fr: 'Lire le pré-score', en: 'Read the preliminary score' }, detail: { fr: 'Awa retrouve les trois facteurs du pré-score. Elle peut ensuite exporter un dossier PDF avec le résumé de son activité.', en: 'Awa can see the three factors behind the preliminary score. She can then export a PDF that summarises her activity.' } },
+  { crop: '/assets/images/projects/axinafa-saisie-detail.webp', title: { fr: 'Saisir une vente', en: 'Record a sale' }, detail: { fr: '« Vente jus gingembre 6500 » devient une recette de 6 500 FCFA. Awa voit la catégorie proposée avant d’enregistrer.', en: '“Ginger juice sale 6500” becomes 6,500 CFA francs in revenue. Awa sees the suggested category before saving.' } },
+  { crop: '/assets/images/projects/axinafa-score-detail.webp', title: { fr: 'Lire le pré-score', en: 'Read the preliminary score' }, detail: { fr: 'Awa retrouve les trois facteurs du pré-score. Elle peut ensuite exporter un dossier PDF avec le résumé de son activité.', en: 'Awa can see the three factors behind the preliminary score. She can then export a PDF that summarises her activity.' } },
 ];
 
 const clampProgress = value => Math.max(0, Math.min(1, value));
@@ -110,13 +110,8 @@ export default function PortfolioHome() {
       <div className="cover-project-inner">
         <p className="cover-project-label"><strong>AxiNafa</strong><span>{fr ? 'Prototype de concours' : 'Competition prototype'}</span></p>
         <div className="cover-project-copy">
-          <h2 id="cover-project-title">{fr ? 'D’une vente de jus à un dossier' : 'From juice sales to a funding application'}</h2>
+          <h2 id="cover-project-title">{fr ? 'De la vente au financement' : 'From a sale to a funding application'}</h2>
           <p>{fr ? 'Dans ce scénario fictif, Awa note ses ventes à Bobo-Dioulasso. AxiNafa l’aide à préparer son dossier de financement.' : 'In this fictional scenario, Awa records her sales in Bobo-Dioulasso. AxiNafa helps her prepare a funding application.'}</p>
-          <CoverOperation fr={fr} ready={ready} />
-          <div className="cover-actions">
-            <a className="cover-primary" href={siteHref(projectHref(axinafa.slug))}>{fr ? 'Découvrir AxiNafa' : 'Explore AxiNafa'}<ArrowRight size={18} aria-hidden="true" /></a>
-            <a href={axinafa.demoUrl}>{fr ? 'Essayer la démo' : 'Try the demo'}<ArrowUpRight size={17} aria-hidden="true" /></a>
-          </div>
         </div>
         <div className="cover-proof">
           <div className="cover-proof-controls" role="group" aria-label={fr ? 'Étapes dans AxiNafa' : 'Steps in AxiNafa'}>
@@ -125,13 +120,23 @@ export default function PortfolioHome() {
           </div>
           <div className="cover-screens" ref={screens}>
             {axinafa.gallery.map((item, index) => <figure key={item.src} data-selected={selected === index}>
-              <img src={item.src} alt={getText(item.alt, language)} width={item.width} height={item.height} loading="lazy" decoding="async" />
+              <picture>
+                <source media="(max-width: 760px)" srcSet={preview[index].crop} width="860" height="1000" />
+                <img src={item.src} alt={getText(item.alt, language)} width={item.width} height={item.height} loading="lazy" decoding="async" />
+              </picture>
             </figure>)}
           </div>
           <div className="cover-proof-detail" id="cover-proof-detail">
             <p aria-live="polite">{getText(preview[selected].detail, language)}</p>
             <a href={axinafa.gallery[selected].src} target="_blank" rel="noreferrer">{fr ? 'Agrandir la capture' : 'Open the screenshot at full size'}<ArrowUpRight size={14} aria-hidden="true" /></a>
             <noscript><a href={axinafa.gallery[1].src}>{fr ? 'Voir l’écran de pré-score' : 'See the preliminary score screen'}<ArrowUpRight size={14} aria-hidden="true" /></a></noscript>
+          </div>
+        </div>
+        <div className="cover-project-practice">
+          <CoverOperation fr={fr} ready={ready} />
+          <div className="cover-actions">
+            <a className="cover-primary" href={siteHref(projectHref(axinafa.slug))}>{fr ? 'Découvrir AxiNafa' : 'Explore AxiNafa'}<ArrowRight size={18} aria-hidden="true" /></a>
+            <a href={axinafa.demoUrl}>{fr ? 'Essayer la démo' : 'Try the demo'}<ArrowUpRight size={17} aria-hidden="true" /></a>
           </div>
         </div>
       </div>

@@ -57,7 +57,8 @@
 .cover-thread::after { background: var(--cover-peach); transform-origin: top; }
 .cover-project-inner {
   position: relative;
-  display: grid; grid-template-columns: minmax(0,1.05fr) minmax(0,.95fr); align-items: center; gap: clamp(1rem, 5vw, 5rem);
+  display: grid; grid-template-columns: minmax(0,1.05fr) minmax(0,.95fr); grid-template-rows: auto 1fr;
+  grid-template-areas: 'intro proof' 'practice proof'; align-items: start; column-gap: clamp(1rem, 5vw, 5rem);
   padding: clamp(2.25rem, 4vw, 4rem) clamp(1.05rem, 3.5vw, 3.7rem) clamp(1.4rem, 3.45vw, 3.6rem);
   border: 1px solid #e8c69f;
   background: radial-gradient(ellipse at 86% 49%, #ecdfc8, transparent 62%), var(--cover-paper);
@@ -65,7 +66,8 @@
 }
 .cover-project-label { position: absolute; z-index: 2; top: 0; left: var(--cover-bobo); translate: -50% -50%; display: inline-flex; align-items: baseline; gap: .38rem; padding: .48rem .62rem; border: 1px solid #cca16c; color: #342516; background: #ffdaaa; font-size: .76rem; white-space: nowrap; }
 .cover-project-label strong { font-size: .9rem; }
-.cover-project-copy { align-self: start; padding-top: clamp(1rem, 3.2vw, 3.6rem); }
+.cover-project-copy { grid-area: intro; padding-top: clamp(1rem, 3.2vw, 3.6rem); }
+.cover-project-practice { grid-area: practice; min-width: 0; }
 .cover-project h2, .cover-collection h2 {
   margin: .3rem 0 .8rem; font: 400 clamp(2.8rem, 5.5vw, 6.05rem)/.89 var(--display-cross); letter-spacing: -.035em; text-wrap: balance;
 }
@@ -93,7 +95,7 @@
 .cover-operation output { display: flex; flex-wrap: wrap; align-items: baseline; gap: .12rem .5rem; min-height: 1.8rem; margin-top: .52rem; font-size: .78rem; }
 .cover-operation output strong { font-size: .85rem; }
 .cover-operation output i { font-style: normal; font-weight: 670; }
-.cover-proof { min-width: 0; }
+.cover-proof { grid-area: proof; align-self: center; min-width: 0; }
 .cover-proof-controls { display: flex; gap: .35rem; position: relative; z-index: 1; align-items: stretch; justify-content: center; }
 .cover-proof-controls button { padding: .35rem .7rem; min-height: 2.75rem; color: #23332d; border: 1px solid #819082; background: #f2eddd; font-size: clamp(.77rem, 1.1vw, .87rem); font-weight: 740; }
 .cover-proof-controls button[aria-pressed=true] { color: #fff3dc; background: #224538; border-color: #224538; }
@@ -154,16 +156,21 @@
   .cover-person { width: min(100%, 27rem); margin-inline: auto; justify-self: center; aspect-ratio: 1.4; box-shadow: .45rem .45rem 0 #11152570; }
   .cover-route a { font-size: .73rem; overflow-wrap: anywhere; }
   .cover-route a svg { display: none; }
-  .cover-project-inner { gap: 1.05rem; }
+  .cover-project-inner { grid-template-areas: 'intro' 'proof' 'practice'; grid-template-rows: auto; gap: 1.05rem; }
   .cover-project-label { max-width: calc(var(--cover-bobo) * 2 - .7rem); justify-content: center; flex-wrap: wrap; gap: .12rem .38rem; text-align: center; white-space: normal; }
   .cover-project-copy { padding-top: 0; }
   .portfolio-cover :is(.cover-project h2, .cover-collection h2, .cover-actions a) { max-width: 100%; overflow-wrap: anywhere; }
   .cover-proof-controls { flex-wrap: wrap; }
-  .cover-screens { width: min(100%, 14.5rem); grid-template-columns: minmax(0, 1fr); margin-inline: auto; padding: .75rem .45rem .45rem; }
+  .cover-screens { width: min(100%, 18.5rem); grid-template-columns: minmax(0, 1fr); margin-inline: auto; padding: .6rem .45rem .45rem; }
+  .cover-screens img { aspect-ratio: 43 / 50; }
   .cover-screens figure:is(:first-child, :last-child) { --turn: 0deg; --offset: 0rem; }
   .cover-screens figure[data-selected=false] { display: none; }
   .cover-screens figure[data-selected=true] { scale: 1; }
   .cover-project-grid { grid-template-columns: minmax(0,1fr); gap: 1.3rem; }
+}
+@media (max-width: 760px) and (prefers-reduced-motion: no-preference) {
+  .cover-screens figure[data-selected=true] img { animation: cover-screen-in .24s ease-out both; }
+  @keyframes cover-screen-in { from { opacity: .56; transform: translateY(3px); } }
 }
 @media (max-width: 365px) {
   .cover-operation button svg { display: none; }
