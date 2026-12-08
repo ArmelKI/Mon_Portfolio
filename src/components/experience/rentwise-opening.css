@@ -1,7 +1,7 @@
 .rentwise-opening { --rent-ink: #172044; --rent-paper: #faf4e5; --rent-edge: #8c9bbb; color: var(--rent-paper); background: var(--rent-ink); border: 1px solid var(--rent-edge); }
 .rentwise-heading { display: grid; grid-template-columns: minmax(0,1.5fr) minmax(0,.8fr); gap: 1rem 2rem; align-items: end; padding: clamp(1.05rem,3.8vw,3.5rem); }
 .rentwise-heading .case-opening-label { color: #b7c8f2; }
-.rentwise-heading h1 { font-size: clamp(2.85rem,7.3vw,7.4rem); line-height: .91; margin-block: .32rem 0; text-wrap: balance; }
+.rentwise-opening .rentwise-heading h1 { font-size: clamp(2.85rem,7.3vw,7.4rem); line-height: .91; margin-block: .32rem 0; text-wrap: balance; }
 .rentwise-heading > div:last-child > p { max-width: 39ch; color: #ecedf6; }
 .rentwise-link { display: inline-flex; gap: .42rem; align-items: center; min-height: 2.75rem; text-decoration: underline; text-underline-offset: .27em; font-weight: 720; font-size: .85rem; }
 .rentwise-link svg { flex: 0 0 auto; }
@@ -46,7 +46,7 @@
 @media (max-width: 760px) {
   .rentwise-heading, .rentwise-spread, .rentwise-narrative { grid-template-columns: minmax(0,1fr); }
   .rentwise-heading { gap: .65rem; }
-  .rentwise-heading h1 { font-size: clamp(2.2rem,7.5vw,4.2rem); text-wrap: balance; }
+  .rentwise-opening .rentwise-heading h1 { font-size: clamp(2.2rem,7.5vw,4.2rem); }
   .rentwise-receipt { border-inline-start: 0; border-top: 1px solid var(--rent-edge); }
 }
 @media (prefers-reduced-motion: no-preference) {
