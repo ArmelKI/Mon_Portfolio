@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { explorations, projects, notableProjects, privateProjects, validateProjects } from '../src/data/projects.js';
 import { certifications } from '../src/data/certifications.js';
 import { selectedCredentialIds } from '../src/data/portfolio.js';
+import { getPage } from '../src/data/traversees.js';
 
 test('featured project selection stays factual and ordered', () => {
   assert.deepEqual(validateProjects(), []);
@@ -11,8 +12,13 @@ test('featured project selection stays factual and ordered', () => {
 });
 
 test('notable work has a reachable proof', () => {
+  const isPortfolioDemo = (href) => {
+    if (!href?.startsWith('/')) return false;
+    const url = new URL(href, 'https://portfolio.example');
+    return getPage(url.pathname, url.hash).kind !== 'missing';
+  };
   assert.ok(notableProjects.every((item) => item.privateDemo || item.recordedProof
-    || item.demoUrl?.startsWith('https://') || item.demoUrl?.startsWith('/laboratoire/#') || item.url?.startsWith('https://github.com/ArmelKI/')));
+    || item.demoUrl?.startsWith('https://') || isPortfolioDemo(item.demoUrl) || item.url?.startsWith('https://github.com/ArmelKI/')));
   assert.ok(notableProjects.filter((item) => item.privateDemo).every((item) => !item.url));
 });
 

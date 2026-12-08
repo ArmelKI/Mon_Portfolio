@@ -282,6 +282,19 @@ function CompressionNarrative({ story, project, language, gallery, actions }) {
   </>;
 }
 
+function TierisNarrative({ story, language, gallery }) {
+  return <>
+    <section className="case-narrative tieris-context" aria-labelledby="narrative-title">
+      <header>
+        <h2 id="narrative-title">{getText(story.title, language)}</h2>
+        <Contribution story={story} language={language} />
+      </header>
+      <StorySteps story={story} language={language} />
+    </section>
+    {gallery}
+  </>;
+}
+
 const layouts = {
   ankata: TripNarrative,
   'tns-prospector': KanbanNarrative,
@@ -294,6 +307,7 @@ const layouts = {
   tondtenga: TondtengaNarrative,
   walipark: WaliparkNarrative,
   pycompressor: CompressionNarrative,
+  'tieris-fashion': TierisNarrative,
   fasopport: OpportunityNarrative,
   'faso-pratique': DirectoryNarrative,
   civilisation: GameNarrative,

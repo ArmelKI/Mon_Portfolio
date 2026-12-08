@@ -5,6 +5,7 @@ import { explorations, projects, notableProjects } from '../src/data/projects.js
 import { getPage } from '../src/data/traversees.js';
 import schoolReportingExports from '../src/data/school-reporting-exports.json' with { type: 'json' };
 import compressionEvidence from '../src/data/pycompressor-evidence.json' with { type: 'json' };
+import { tierisSampleImage, tierisSamples } from '../src/data/tieris-samples.js';
 
 const missing = [];
 for (const item of certifications) {
@@ -26,6 +27,10 @@ for (const image of [compressionEvidence.original, ...compressionEvidence.varian
   const path = compressionEvidence.assetPath + image.name;
   const file = await stat(resolve('public', path.slice(1))).catch(() => undefined);
   if (file?.size !== image.bytes) missing.push(`${path} (expected ${image.bytes} bytes)`);
+}
+for (const { ref } of tierisSamples) {
+  const path = tierisSampleImage(ref);
+  try { await access(resolve('public', path.slice(1))); } catch { missing.push(path); }
 }
 const index = await readFile('index.html', 'utf8');
 for (const path of ['/favicon.svg', '/site.webmanifest', '/assets/images/og-armel-ki.png']) {

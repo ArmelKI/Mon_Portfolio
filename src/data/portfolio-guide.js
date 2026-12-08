@@ -37,6 +37,7 @@ const projectAliases = {
   fasopport: ['fasopport', 'faso opport', 'fas opport'],
   civilisation: ['civilisation', 'incivilises', 'the uncivilized', 'le jeu de strategie', 'strategy game'],
   'glow-soft': ['glow soft', 'glowsoft'],
+  'tieris-fashion': ['tieris', 'na koni', 'pagne', 'pagnes', 'faso danfani', 'textile catalogue', 'fabric catalogue'],
   'school-reporting': ['school reporting', 'rapports de rentree', 'rapport de rentree', 'consolidation provinciale', 'provincial school reports'],
   'rentwise-africa': ['rentwise', 'rapport rentwise', 'tresorerie locative', 'rental cash flow'],
   tondtenga: ['tondtenga', 'file hors ligne', 'signalement citoyen', 'offline queue', 'civic reporting'],

@@ -223,6 +223,20 @@ export const notableProjects = [
     ],
   },
   {
+    slug: 'tieris-fashion', title: 'Tieris Fashion', status: l('Catalogue d’atelier · Aperçu interactif', 'Workshop catalogue · Interactive preview'),
+    demoUrl: '/projets/tieris-fashion/#nuancier',
+    demoLabel: l('Essayer le nuancier', 'Try the fabric selector'),
+    description: l('Un catalogue photographique de pagnes tissés à Ouagadougou. La référence du motif est reprise dans la demande de prix destinée à l’atelier.', 'A photographic catalogue of woven fabrics from Ouagadougou. Each pattern’s reference is carried over to the price enquiry for the workshop.'),
+    stack: ['HTML', 'CSS', 'JavaScript', 'SVG'],
+    architecture: [l('Photographies et références', 'Photographs and reference codes'), l('Catalogue statique à défilement horizontal', 'Static horizontal catalogue'), l('Message prérempli dans WhatsApp', 'Prefilled WhatsApp message')],
+    challenge: l('Les 64 tissus défilent au toucher, à la souris ou au clavier. Le site calcule les références à partir d’une liste unique et charge les photos à mesure qu’on s’en approche.', 'All 64 fabrics can be browsed with touch, mouse or keyboard. The site assigns references from a single list and loads photos as visitors approach them.'),
+    limitations: l('Le nuancier du portfolio reprend cinq références du catalogue photographique. Il montre le texte de la demande sans ouvrir WhatsApp ni contacter l’atelier.', 'The portfolio preview covers five references from the photographic catalogue. It shows the enquiry text without opening WhatsApp or contacting the workshop.'),
+    media: { src: '/assets/images/projects/tieris/catalogue-desktop.webp', width: 1278, height: 874, alt: l('Catalogue Tieris Fashion avec des pagnes photographiés, leurs références et la demande de prix.', 'Tieris Fashion catalogue with fabric photos, reference codes and price enquiry links.'), caption: l('Capture du catalogue d’origine ouvert sur ordinateur dans la branche de recette.', 'Desktop screenshot of the original catalogue on the test branch.') },
+    gallery: [
+      { src: '/assets/images/projects/tieris/catalogue-mobile.webp', width: 369, height: 900, alt: l('Catalogue Tieris Fashion sur mobile, avec une photo par référence et les commandes de défilement.', 'Tieris Fashion catalogue on mobile, with one photo per reference and browse controls.'), caption: l('Le catalogue sur téléphone. Le bouton de demande est associé au tissu TF-01.', 'The catalogue on a phone. The price enquiry link belongs to fabric TF-01.') },
+    ],
+  },
+  {
     slug: 'le-tiekson', title: 'Le Tiekson', status: l('Site de restaurant en ligne', 'Live restaurant website'),
     demoUrl: 'https://letiekson.com/carte',
     demoLabel: l('Ouvrir la carte', 'Open the menu'),

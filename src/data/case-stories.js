@@ -94,6 +94,15 @@ export const caseStories = {
       [copy('Reprendre la saisie', 'Resume editing'), copy('L’écran Flutter rouvre le parcours avec les champs conservés. Le service peut renvoyer le signalement corrigé en gardant son identifiant local.', 'The Flutter screen reopens the form with its saved fields. The service can resend the corrected report with the same local ID.')],
     ],
   },
+  'tieris-fashion': {
+    title: copy('Du motif à la demande de prix', 'From the pattern to the price enquiry'),
+    contribution: copy('J’ai développé la vitrine de l’atelier, le catalogue photographique et le passage de la référence produit dans la demande de prix.', 'I built the workshop website, the photographic catalogue and the handoff of the product reference to the price enquiry.'),
+    steps: [
+      [copy('Voir la matière', 'See the fabric'), copy('Le catalogue présente 64 photos fournies par l’atelier. Les visiteurs peuvent examiner plus facilement les couleurs et les motifs avant de faire leur choix.', 'The catalogue shows 64 photos supplied by the workshop. Visitors can look closely at the colours and patterns before choosing.')],
+      [copy('Garder le bon tissu', 'Keep track of the right fabric'), copy('Chaque photo reçoit une référence, comme TF-01. Le même identifiant reste visible dans la demande de prix.', 'Each photo gets a reference such as TF-01. The same code appears in the price enquiry.')],
+      [copy('Laisser l’atelier confirmer', 'Let the workshop confirm'), copy('Le site prépare le message WhatsApp. L’atelier peut ensuite confirmer le prix et le métrage disponible.', 'The website prepares the WhatsApp message. The workshop can then confirm the price and the length available.')],
+    ],
+  },
   pycompressor: {
     title: copy('Compresser un lot sans bloquer la fenêtre', 'Compress a batch while keeping the window responsive'),
     contribution: copy('J’ai développé l’utilitaire et repris le traitement par lot. Les fichiers de sortie existent avant que l’interface affiche le résultat, et les fichiers en échec restent disponibles pour un nouvel essai.', 'I built the utility and revised the batch workflow. The output files exist before the interface reports a result, and failed files stay available for another attempt.'),
