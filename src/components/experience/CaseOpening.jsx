@@ -15,6 +15,7 @@ import SqlCompilerProof from './SqlCompilerProof';
 import CatalogueOpening from './CatalogueOpening';
 import QuickMenuOpening from './QuickMenuOpening';
 import GlowOpening from './GlowOpening';
+import SalonOpening from './SalonOpening';
 import AxinafaTrial from './AxinafaTrial';
 import { DirectoryOpening, GameOpening, OpportunityOpening } from './ProjectProofOpening';
 import './case-opening.css';
@@ -97,6 +98,7 @@ function CareOpening({ project, language }) {
 }
 
 const openings = {
+  'salon-shine': SalonOpening,
   'glow-soft': GlowOpening,
   'quick-menu-africa': QuickMenuOpening,
   'netflix-catalogue': CatalogueOpening,

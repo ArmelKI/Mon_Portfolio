@@ -33,7 +33,7 @@ const projectAliases = {
   'imex-horizon': ['imex', 'im ex', 'import export', 'panier mixte', 'mixed basket'],
   'tns-prospector': ['tns', 'prospector', 'kanban', 'prospection tns', 'tns prospector'],
   'quick-menu-africa': ['quick menu', 'quickmenu', 'ticket de caisse', 'caisse de restaurant', 'point of sale'],
-  'salon-shine': ['salon shine'],
+  'salon-shine': ['salon shine', 'creneau de coiffure', 'tressage', 'box braids', 'salon booking'],
   'grill-go': ['grillgo'],
   'vetements-bf': ['vetements bf'],
   'delices-de-mira': ['delices de mira'],

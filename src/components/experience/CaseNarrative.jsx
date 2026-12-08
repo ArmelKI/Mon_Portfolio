@@ -373,7 +373,24 @@ function GlowNarrative({ story, project, language, gallery, video }) {
   </>;
 }
 
+function SalonNarrative({ story, project, language, gallery, video, actions }) {
+  return <>
+    <section className="case-narrative salon-story" aria-labelledby="narrative-title">
+      <header>
+        <h2 id="narrative-title">{getText(story.title, language)}</h2>
+        <Contribution story={story} language={language} />
+        <p className="story-evidence-note">{getText(project.limitations, language)}</p>
+      </header>
+      <StorySteps story={story} language={language} />
+    </section>
+    {video}
+    {actions}
+    {gallery}
+  </>;
+}
+
 const layouts = {
+  'salon-shine': SalonNarrative,
   'glow-soft': GlowNarrative,
   'quick-menu-africa': RegisterNarrative,
   'netflix-catalogue': CatalogueNarrative,

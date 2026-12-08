@@ -4,6 +4,15 @@ export const repairGuideUrl = 'https://armelki.github.io/Mon_Portfolio/faso-prat
 export const academyComparisonUrl = 'https://recette.academy.axianeagency.com/formations/comparer?a=initiation-python&b=decouvrir-chatgpt-30-min#comparaison';
 
 export const caseStories = {
+  'salon-shine': {
+    title: copy('Réserver jusqu’à l’heure de fin', 'Book through to the end time'),
+    contribution: copy('La vitrine a commencé avec Lovable. J’ai isolé la réservation publique, puis ajouté le calcul des débuts possibles selon la durée du service et les heures d’ouverture du salon fictif.', 'The storefront started with Lovable. I isolated the public booking flow, then added start times calculated from service duration and the fictional salon’s opening hours.'),
+    steps: [
+      [copy('Choisir la prestation', 'Choose the service'), copy('Une coupe de 30 minutes peut démarrer à 17 h 30 le dimanche. Le même horaire ferait finir un tressage de quatre heures à 21 h 30.', 'A 30-minute haircut can start at 17:30 on Sunday. The same start time would put the end of a four-hour braiding appointment at 21:30.')],
+      [copy('Calculer la fin', 'Calculate the end time'), copy('Le dimanche, le salon fictif ferme à 18 h. Le dernier départ pour le tressage est 14 h. Le lundi, sa fermeture à 20 h rend possible un départ à 16 h.', 'The fictional salon closes at 18:00 on Sunday. The last start for braiding is 14:00. On Monday, the 20:00 close makes a 16:00 start possible.')],
+      [copy('Revenir sur le choix', 'Revise the booking'), copy('Modifier le jour fait choisir une heure dans la nouvelle liste. Le récapitulatif conserve la prestation et affiche le début et la fin.', 'Changing the day asks you to choose a time from the updated list. The summary keeps the service and shows both the start and end.')],
+    ],
+  },
   'glow-soft': {
     title: copy('Deux langues, le même panier', 'Two languages, the same basket'),
     contribution: copy('J’ai développé la boutique Next.js à partir des maquettes, du catalogue à la préparation de la commande WhatsApp. Le panier et la langue choisie sont conservés dans le navigateur.', 'I built the Next.js storefront from the design mockups, from browsing the catalogue to preparing a WhatsApp order. The basket and chosen language are stored in the browser.'),

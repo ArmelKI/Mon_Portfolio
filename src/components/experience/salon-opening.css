@@ -1,0 +1,66 @@
+.salon-opening {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: .85rem;
+  padding: clamp(1.1rem, 4vw, 4rem);
+  color: #fff3e7;
+  background: linear-gradient(130deg, #26192a 20%, #482b36 87%);
+  border-block: 1px solid #ac7787;
+}
+.salon-intro { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: .6rem 1rem; margin-bottom: .28rem; }
+.salon-intro .case-opening-label { color: #efbe97; }
+.salon-opening .salon-intro h1 { margin-block: .42rem .18rem; font-size: min(clamp(3.35rem, 6.4vw, 7.3rem), 16vw); }
+.salon-intro h1 em { color: #ffc78f; }
+.salon-intro > p:not(.case-opening-label) { max-width: 32ch; color: #f2e2e2; overflow-wrap: anywhere; }
+.salon-links { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .85rem; }
+.salon-links .case-opening-action { color: #321b28; background: #ffce9d; }
+.salon-links .case-opening-action:hover { background: #ffdebd; }
+.salon-links .cross-link { color: #ffe4c7; }
+.salon-opening :focus-visible { outline: 2px solid #ffce9d; outline-offset: 3px; }
+.salon-agenda {
+  display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); align-items: center;
+  gap: .85rem clamp(1rem, 3vw, 2.8rem); min-width: 0; padding: clamp(.85rem, 2.4vw, 2.25rem);
+  color: #342431; background: #fff3e4; border: 1px solid #c1917f;
+}
+.salon-agenda h2 { grid-column: 1/-1; font: 400 clamp(1.75rem, 3.2vw, 3.35rem)/.95 var(--display-cross); overflow-wrap: anywhere; }
+.salon-pickers { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .8fr); gap: .55rem .85rem; }
+.salon-pickers fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+.salon-pickers fieldset:last-child { grid-column: 1/-1; }
+.salon-pickers legend { padding: 0 0 .24rem; color: #664254; font-size: .79rem; font-weight: 720; }
+.salon-pickers fieldset > div { display: flex; flex-wrap: wrap; gap: .3rem; }
+.salon-pickers label { position: relative; max-width: 100%; cursor: pointer; }
+.salon-pickers label input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.salon-pickers label span {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 0 .28rem; min-width: 2.75rem; min-height: 2.75rem; padding: .18rem .47rem;
+  color: #56324a; border: 1px solid #ad827d; background: #fff8f1; font-size: .81rem; font-weight: 690; overflow-wrap: anywhere;
+}
+.salon-pickers label small { font-size: .72em; }
+.salon-pickers input:checked + span { color: #fff4e8; border-color: #543048; background: #543048; }
+.salon-pickers input:focus-visible + span { outline: 2px solid #69374f; outline-offset: 3px; }
+.salon-slot { padding-inline-start: clamp(1rem, 3vw, 2.8rem); border-inline-start: 1px solid #c8a493; --slot-color: #3e6651; }
+.salon-slot[data-fits=false] { --slot-color: #963c46; }
+.salon-hours { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .3rem .8rem; }
+.salon-hours p { display: grid; gap: .04rem; font-size: .82rem; }
+.salon-hours strong { font-size: 1rem; font-variant-numeric: tabular-nums; }
+.salon-timeline {
+  position: relative; height: 1.12rem; margin-top: .53rem; background: repeating-linear-gradient(90deg, transparent 0 calc(25% - 1px), #b1878d calc(25% - 1px) 25%), #ebd6ce;
+  border: 1px solid #b1878d;
+}
+.salon-closed { position: absolute; inset: 0 0 0 var(--salon-closes); background: repeating-linear-gradient(133deg, #fff4e8 0 3px, #c7939a 4px 5px, #fff4e8 6px 9px); }
+.salon-interval { position: absolute; inset: 2px auto 2px var(--slot-start); width: calc(var(--slot-end) - var(--slot-start)); background: var(--slot-color); }
+.salon-closing-mark { position: absolute; inset: -.2rem auto -.2rem var(--salon-closes); width: 2px; background: #5c394d; }
+.salon-ticks { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 .2rem; margin-top: .24rem; color: #654253; font-size: .73rem; }
+.salon-verdict { display: flex; align-items: center; gap: .35rem; margin-top: .42rem; color: var(--slot-color); font-size: .83rem; font-weight: 725; }
+.salon-verdict svg { flex: none; }
+.salon-story { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 1rem 2.5rem; }
+.salon-story .story-steps { margin-top: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .salon-interval { transition: inset-inline-start .28s ease, left .28s ease, width .28s ease, background-color .18s ease; }
+}
+@media (max-width: 820px) {
+  .salon-agenda, .salon-story { grid-template-columns: minmax(0, 1fr); }
+  .salon-slot { padding: .7rem 0 0; border-inline-start: 0; border-top: 1px solid #c8a493; }
+}
+@media (max-width: 415px) {
+  .salon-pickers { grid-template-columns: minmax(0, 1fr); }
+}
