@@ -9,12 +9,12 @@
   --line: #b7ace249;
 }
 .universe-header { color: var(--chrome); background: #101323; border-color: #b9a2ff30; }
-.universe-header .cross-header-inner { width: min(96%, 1510px); min-height: 3.65rem; }
+.universe-header .cross-header-inner { width: min(96%, 1510px); min-height: 3.65rem; grid-template-columns: auto minmax(0, 1fr) auto; }
 .universe-header .cross-brand { gap: .55rem; }
 .universe-header .universe-brand > span { flex: none; width: auto; height: auto; border: 0; border-radius: 0; font: italic 800 1.65rem/1 system-ui,sans-serif; letter-spacing: -.18em; margin-right: .18em; color: #d3baff; white-space: nowrap; }
 .universe-brand strong { font: 670 .88rem/1.1 system-ui,sans-serif; }
 .universe-brand small { display: block; color: var(--ice); font-size: .62rem; font-weight: 450; margin-top: .18rem; }
-.universe-header .cross-nav { gap: .18rem; }
+.universe-header .cross-nav { flex-wrap: wrap; gap: .18rem; }
 .universe-header .cross-nav a { position: relative; isolation: isolate; color: var(--ice); padding: .36rem .62rem; gap: .37rem; border: 1px solid transparent; border-radius: 99px; white-space: nowrap; font-size: .79rem; }
 .universe-header .cross-nav a:hover { color: #fff; background: #f2e9ff10; text-decoration: none; }
 .universe-header .cross-nav a[aria-current] { color: #fff; text-decoration: none; }

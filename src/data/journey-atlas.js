@@ -53,14 +53,6 @@ export const photos = {
     author: 'Le Cacheux Bruno', license: '4.0',
     source: 'https://commons.wikimedia.org/wiki/File:P1130001_Taxi_brousse_%C3%A0_Toussiana.jpg',
   },
-  'lycee-scientifique': {
-    label: { fr: '2020 · L’entrée au lycée scientifique', en: '2020 · Admission to the science high school' },
-    detail: {
-      fr: 'Le classement de la DGEC pour l’entrée au lycée scientifique régional des Hauts-Bassins indique mon nom, la note de 17,00 et le 25e rang.',
-      en: 'The DGEC admission ranking for the Hauts-Bassins regional science high school lists my name, the score of 17.00 and 25th place.',
-    },
-    links: [schoolAdmission],
-  },
   bobo: { width: 1080, height: 810, name: 'Mosquée de Dioulasso-bâ, 2022', author: 'EKokou', license: '4.0',
     source: 'https://commons.wikimedia.org/wiki/File:Mosqu%C3%A9e_de_Dioulasso-b%C3%A2.jpg' },
   chiba: { width: 800, height: 450, name: 'Makuhari Messe, Chiba, 2011', author: '三人日', license: '3.0',
@@ -78,6 +70,14 @@ export const fieldNotes = {
       { href: 'https://www.educationcatholiquebf.org/index.php/component/k2/item/126-college-moderne-prive-de-toussiana',
         label: { fr: 'Fiche du collège', en: 'School directory entry' } },
     ],
+  },
+  'lycee-scientifique': {
+    label: { fr: '2020 · L’entrée au lycée scientifique', en: '2020 · Admission to the science high school' },
+    detail: {
+      fr: 'Le classement de la DGEC pour l’entrée au lycée scientifique régional des Hauts-Bassins indique mon nom, la note de 17,00 et le 25e rang.',
+      en: 'The DGEC admission ranking for the Hauts-Bassins regional science high school lists my name, the score of 17.00 and 25th place.',
+    },
+    links: [schoolAdmission],
   },
   'imo-2023': {
     label: { fr: '8–9 juillet 2023 · Les épreuves', en: '8–9 July 2023 · The contest' },
