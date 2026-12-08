@@ -1,6 +1,11 @@
 import { useSyncExternalStore } from 'react';
 
 const empty = () => '';
+const subscribeToMount = () => () => {};
+
+export function useClientReady() {
+  return useSyncExternalStore(subscribeToMount, () => true, () => false);
+}
 
 function subscribeToLocation(update) {
   window.addEventListener('hashchange', update);

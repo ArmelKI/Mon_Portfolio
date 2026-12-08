@@ -4,12 +4,14 @@ import { useLanguage } from './context/LanguageContext';
 import { directNav } from './data/traversees';
 import { profile } from './data/profile';
 import GuideLaunch from './components/experience/GuideLaunch';
+import { useClientReady } from './useBrowserState';
 
 const headerIcons = [Home, Layers3, Route, FlaskConical, LibraryBig];
 
 function PortalHeader({ pathname, project }) {
   const { language, setLanguage } = useLanguage();
   const fr = language === 'fr';
+  const ready = useClientReady();
   const route = pathname.replace(/\/+$/, '') + '/';
   return (
     <header className="cross-header universe-header">
@@ -25,7 +27,7 @@ function PortalHeader({ pathname, project }) {
         </nav>
         <div className="portal-tools">
           <GuideLaunch project={project?.slug} />
-          <button type="button" className="cross-language" lang={fr ? 'en' : 'fr'} onClick={() => setLanguage(fr ? 'en' : 'fr')} aria-label={fr ? 'Switch to English' : 'Passer en français'}><Globe2 size={13} aria-hidden="true" />{fr ? 'FR' : 'EN'}</button>
+          <button type="button" className="cross-language" disabled={!ready} lang={fr ? 'en' : 'fr'} onClick={() => setLanguage(fr ? 'en' : 'fr')} aria-label={fr ? 'Switch to English' : 'Passer en français'}><Globe2 size={13} aria-hidden="true" />{fr ? 'FR' : 'EN'}</button>
         </div>
       </div>
     </header>

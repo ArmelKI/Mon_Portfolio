@@ -1,11 +1,13 @@
 import { useRef, useState } from 'react';
 import { Compass, RotateCw } from 'lucide-react';
 import { useLanguage } from '../../context/LanguageContext';
+import { useClientReady } from '../../useBrowserState';
 import './portfolio-guide.css';
 
 export default function GuideLaunch({ project }) {
   const { language } = useLanguage();
   const fr = language === 'fr';
+  const ready = useClientReady();
   const dialog = useRef(null);
   const [Guide, setGuide] = useState(null);
   const [loading, setLoading] = useState(false);
@@ -38,7 +40,7 @@ export default function GuideLaunch({ project }) {
   }
 
   return <>
-    <button className="guide-launch" type="button" aria-haspopup={failed ? undefined : 'dialog'} aria-busy={loading}
+    <button className="guide-launch" type="button" disabled={!ready} aria-haspopup={failed ? undefined : 'dialog'} aria-busy={!ready || loading}
       aria-label={label} title={failed ? label : undefined} onClick={openGuide}>
       {failed ? <RotateCw size={21} aria-hidden="true" /> : <Compass size={21} aria-hidden="true" />}<span>Guide</span>
     </button>

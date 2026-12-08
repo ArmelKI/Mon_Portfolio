@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { ArrowDown, Check, ClipboardList, Download, FileCheck, RotateCcw } from 'lucide-react';
 import recordings from '../../data/school-reporting-exports.json';
+import { useClientReady } from '../../useBrowserState';
 import './reporting-opening.css';
 
 const stages = [
@@ -26,6 +27,7 @@ const stages = [
 
 export default function ReportingOpening({ project, language }) {
   const fr = language === 'fr';
+  const ready = useClientReady();
   const [picked, setPicked] = useState(stages[0]);
   const figures = recordings[picked.id];
   const correctionUrl = recordings.correction.file;
@@ -52,7 +54,7 @@ export default function ReportingOpening({ project, language }) {
         <div role="group" aria-label={fr ? 'État du rapport' : 'Report status'}>
           {stages.map(stage => {
             const { id, icon: Icon, title, note } = stage;
-            return <button type="button" key={id} aria-pressed={picked.id === id} onClick={() => setPicked(stage)}>
+            return <button type="button" key={id} disabled={!ready} aria-pressed={picked.id === id} onClick={() => setPicked(stage)}>
               <span className="reporting-stage-icon"><Icon size={18} aria-hidden="true" /></span>
               <span><strong>{title[language]}</strong><small>{note[language]}</small></span>
               {picked.id === id && <Check size={18} aria-hidden="true" />}

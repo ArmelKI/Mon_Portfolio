@@ -4,7 +4,8 @@
   color: #fff1db; background: #27233d; border: 1px solid #c1a8da; border-radius: .5rem;
   font-size: .82rem; font-weight: 720;
 }
-.guide-launch:hover { background: #4a355d; }
+.guide-launch:enabled:hover { background: #4a355d; }
+.guide-launch:disabled { cursor: wait; background: transparent; }
 .guide-launch:focus-visible { outline-color: #944624; }
 .portfolio-guide {
   --guide-ink: #262339; --guide-paper: #faf2e5; --guide-accent: #71405d; --guide-rule: #c9b6bd;
