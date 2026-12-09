@@ -47,6 +47,7 @@ export default function PortfolioHome() {
   const reduced = useReducedMotion();
   const [selected, setSelected] = useState(0);
   const portrait = useRef(null);
+  const departure = useRef(null);
   const route = useRef(null);
   const feature = useRef(null);
   const screens = useRef(null);
@@ -55,9 +56,11 @@ export default function PortfolioHome() {
   useEffect(() => {
     if (reduced) return;
     const photo = portrait.current;
+    const firstLeg = departure.current;
     const trace = route.current;
     const unfold = screens.current;
     const panel = feature.current;
+    const mobile = window.matchMedia('(max-width: 760px)');
     let frame = 0;
     function render() {
       frame = 0;
@@ -65,8 +68,14 @@ export default function PortfolioHome() {
       const scroll = window.scrollY;
       const edge = panel.getBoundingClientRect().top;
       const progress = clampProgress((height * .92 - edge) / (height * .67));
+      const departureDistance = Math.min(140, height * .21);
+      const firstLegProgress = clampProgress(scroll / departureDistance);
       photo.style.setProperty('--portrait-exit', clampProgress(scroll / (height * .85)).toFixed(3));
-      trace.style.setProperty('--route-travel', clampProgress(.36 + scroll / (height * .8)).toFixed(3));
+      firstLeg.style.setProperty('--departure-progress', firstLegProgress.toFixed(3));
+      const routeProgress = mobile.matches
+        ? (firstLegProgress + 2 * clampProgress((scroll - departureDistance) / (height * .8))) / 3
+        : clampProgress(.36 + scroll / (height * .8));
+      trace.style.setProperty('--route-travel', routeProgress.toFixed(3));
       unfold.style.setProperty('--spread-open', progress.toFixed(3));
       panel.style.setProperty('--cover-arrival', progress.toFixed(3));
     }
@@ -81,6 +90,7 @@ export default function PortfolioHome() {
       window.removeEventListener('scroll', schedule);
       window.removeEventListener('resize', schedule);
       photo.style.removeProperty('--portrait-exit');
+      firstLeg.style.removeProperty('--departure-progress');
       trace.style.removeProperty('--route-travel');
       unfold.style.removeProperty('--spread-open');
       panel.style.removeProperty('--cover-arrival');
@@ -92,6 +102,11 @@ export default function PortfolioHome() {
       <div className="cover-copy">
         <p className="cover-kicker">Burkina Faso · France</p>
         <h1 id="cover-title">Armel <em>KI</em></h1>
+        <div className="cover-departure" ref={departure}>
+          <a href={siteHref('/parcours/#escale-toussiana')}>Toussiana <small>· 2016</small></a>
+          <span className="cover-departure-track" aria-hidden="true"><i /></span>
+          <span className="cover-departure-stop">Bobo-Dioulasso</span>
+        </div>
         <p className="cover-lede">{journeyProfile.short[language]}</p>
         <div className="cover-actions">
           <a href={siteHref('/parcours/#voyage')} className="cover-primary">{fr ? 'Suivre mon parcours' : 'Follow my journey'}<ArrowUpRight size={19} aria-hidden="true" /></a>
