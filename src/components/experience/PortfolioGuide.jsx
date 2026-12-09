@@ -1,10 +1,11 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowRight, ArrowUpRight, Compass, MessageCircle, RotateCcw, X } from 'lucide-react';
 import { useLanguage } from '../../context/LanguageContext';
-import { answerGuide, guideTopics } from '../../data/portfolio-guide';
+import { answerGuide, guideReplyLanguage, guideTopics } from '../../data/portfolio-guide';
 
 const starters = [
   { fr: 'Par quoi commencer en deux minutes ?', en: 'Where should I start in two minutes?' },
+  { fr: 'Quel est son profil IA ?', en: 'What is his AI profile?' },
   { fr: 'Comparer les démos d’Ankata et TNS', en: 'Compare the Ankata and TNS demos' },
   { fr: 'Qu’est-ce qu’Armel a construit pour Mira ?', en: 'What did Armel build for Mira?' },
   { fr: 'Que s’est-il passé à Chiba ?', en: 'What happened in Chiba?' },
@@ -28,12 +29,13 @@ function readConversation() {
 function answerConversation(prompts) {
   let subject;
   return prompts.map(turn => {
-    const answer = answerGuide(turn.question, turn.language, {
+    const replyLanguage = guideReplyLanguage(turn.question, turn.language);
+    const answer = answerGuide(turn.question, replyLanguage, {
       currentProject: turn.project,
       previousSubject: turn.useHistory ? subject : undefined,
     });
     subject = answer.subject ?? subject;
-    return { ...turn, answer };
+    return { ...turn, answer, replyLanguage };
   });
 }
 
@@ -141,7 +143,7 @@ export default function PortfolioGuide({ project, dialog }) {
                 <button type="button" lang={turn.language} aria-expanded={open} onClick={() => setExpandedTurn(open ? null : index)}>
                   <MessageCircle size={14} aria-hidden="true" />{turn.question}
                 </button>
-                {open && <div className="guide-history-reply" lang={turn.language}>
+                {open && <div className="guide-history-reply" lang={turn.replyLanguage}>
                   <strong>{turn.answer.title}</strong>
                   {turn.answer.text && <p>{turn.answer.text}</p>}
                   {resultDetails(turn.answer)}
@@ -149,9 +151,9 @@ export default function PortfolioGuide({ project, dialog }) {
               </li>;
             })}
           </ol>}
-          <section className="guide-answer" lang={latest.language} aria-labelledby="guide-answer-title">
+          <section className="guide-answer" aria-labelledby="guide-answer-title">
             <p className="guide-last-question">{latest.question}</p>
-            <div className="guide-answer-body">
+            <div className="guide-answer-body" lang={latest.replyLanguage}>
               <div role="status">
                 <h3 id="guide-answer-title" ref={resultTitle} tabIndex={-1}>{answer.title}</h3>
                 {answer.text && <p>{answer.text}</p>}

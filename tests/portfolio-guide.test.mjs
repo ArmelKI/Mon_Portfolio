@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { answerGuide } from '../src/data/portfolio-guide.js';
+import { answerGuide, guideReplyLanguage } from '../src/data/portfolio-guide.js';
 import { certifications } from '../src/data/certifications.js';
 import { caseStoryFor } from '../src/data/case-stories.js';
 import { collected, projectHref } from '../src/data/traversees.js';
@@ -28,6 +28,28 @@ test('a short visit contains actionable, distinct demos and respects the selecte
   const paths = en.sections.map(section => section.links[0].href);
   assert.equal(new Set(paths).size, 3);
   assert.deepEqual(paths, fr.sections.map(section => section.links[0].href));
+});
+
+test('ordinary identity questions separate the assistant from Armel in either language', () => {
+  for (const question of ['qui est-tu?', 'Qui es-tu ?', 'Tu es qui exactement ?', 'T’es qui ?']) {
+    assert.equal(guideReplyLanguage(question, 'en'), 'fr');
+    assert.match(answerGuide(question, 'fr').text, /^Je suis l’assistant du portfolio d’Armel/);
+  }
+  assert.equal(guideReplyLanguage('Who are you?', 'fr'), 'en');
+  assert.match(answerGuide('Who are you?', 'en').text, /^I’m Armel’s portfolio assistant/);
+  assert.equal(answerGuide('Qui est Armel ?', 'fr').title, 'Armel KI');
+  assert.equal(answerGuide('Who is Armel?', 'en').title, 'Armel KI');
+});
+
+test('an open-ended follow-up explains the previous project and points to evidence', () => {
+  const project = answerGuide('Parle-moi d’Ankata', 'fr');
+  for (const [question, language] of [['Dis-m’en plus', 'fr'], ['Tell me more', 'en']]) {
+    const reply = answerGuide(question, language, { previousSubject: project.subject });
+    assert.equal(reply.project, 'ankata');
+    assert.match(reply.text, /Flutter/);
+    assert.ok(reply.links.some(link => link.href === '/projets/ankata/#preuves'));
+  }
+  assert.match(answerGuide('Quelle est sa couleur préférée ?', 'fr', { previousSubject: project.subject }).text, /pas trouvé/);
 });
 
 test('ordinary questions about contributions point to the documented work', () => {
