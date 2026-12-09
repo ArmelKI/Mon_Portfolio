@@ -4,6 +4,31 @@ import { answerGuide } from '../src/data/portfolio-guide.js';
 import { certifications } from '../src/data/certifications.js';
 import { caseStoryFor } from '../src/data/case-stories.js';
 import { collected, projectHref } from '../src/data/traversees.js';
+import { projectEvidence } from '../src/data/project-evidence.js';
+
+test('every project has a bilingual evidence description and the assistant points to it', () => {
+  assert.deepEqual(Object.keys(projectEvidence).sort(), collected.map(project => project.slug).sort());
+  for (const [language, question, followUp] of [
+    ['fr', 'Qu’est-ce qu’Armel a construit pour Mira ?', 'Ce que je peux vérifier'],
+    ['en', 'What did Armel build for Mira?', 'What I can verify'],
+  ]) {
+    const role = answerGuide(question, language);
+    assert.match(role.text, /Supabase/);
+    const proof = answerGuide(followUp, language, { previousSubject: role.subject });
+    assert.equal(proof.text, projectEvidence['delices-de-mira'][language]);
+    assert.equal(proof.links[0].href, '/projets/delices-de-mira/#preuves');
+  }
+});
+
+test('a short visit contains actionable, distinct demos and respects the selected language', () => {
+  const fr = answerGuide('Par quoi commencer en deux minutes ?', 'fr');
+  const en = answerGuide('Where should I start in two minutes?', 'en');
+  assert.equal(fr.title, 'Deux minutes pour explorer');
+  assert.equal(en.title, 'Two minutes to explore');
+  const paths = en.sections.map(section => section.links[0].href);
+  assert.equal(new Set(paths).size, 3);
+  assert.deepEqual(paths, fr.sections.map(section => section.links[0].href));
+});
 
 test('ordinary questions about contributions point to the documented work', () => {
   const cases = [

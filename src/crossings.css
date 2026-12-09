@@ -103,6 +103,10 @@
 .case-image img { width: 100%; height: auto; max-height: 66vh; object-fit: cover; object-position: top; }
 .case-image--ankata img, .case-image--civilisation img { max-height: 25rem; object-fit: contain; object-position: center; }
 .case-image figcaption { padding: .5rem .8rem; font-size: .81rem; color: var(--guide); }
+.case-evidence { margin-block: 1.5rem; padding: clamp(.85rem, 3vw, 1.65rem); border-block: 1px solid var(--rule); }
+.case-evidence h2 { margin: 0 0 .45rem; font: 400 clamp(1.7rem, 3.8vw, 2.8rem)/1.05 var(--display-cross); }
+.case-evidence p { max-width: 62ch; line-height: 1.55; }
+.case-evidence ul { display: flex; flex-wrap: wrap; gap: .3rem 1.25rem; padding: 0; margin: .45rem 0 0; list-style: none; }
 .case-file-body { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(15rem, .45fr); align-items: start; gap: clamp(1.5rem, 6vw, 6rem); }
 .case-continuations { margin-block: clamp(1.5rem, 4vw, 3.5rem); overflow-wrap: anywhere; }
 .case-continuations h2 { font: 400 clamp(1.65rem, 4vw, 3.15rem)/1.1 var(--display-cross); margin-bottom: .65rem; }

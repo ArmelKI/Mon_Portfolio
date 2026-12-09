@@ -17,13 +17,16 @@
 .portfolio-guide[open] { display: flex; flex-direction: column; }
 .portfolio-guide::backdrop { background: #211b2c65; }
 .guide-head { display: flex; justify-content: space-between; align-items: flex-start; gap: .5rem; padding: .85rem 1rem; color: #fff1dd; background: #27233d; }
+.guide-head > div:first-child { min-width: 0; overflow-wrap: anywhere; }
+.guide-head-controls { display: flex; flex: none; gap: .35rem; }
 .guide-head h2 { margin: .15rem 0 0; font: 400 clamp(1.7rem, 5vw, 2.6rem)/.98 var(--display-cross); }
 .guide-head p { font: 650 .67rem/1.1 var(--mono-cross); letter-spacing: .08em; color: #ffc386; }
 .guide-close, .guide-input-row button { display: grid; place-items: center; min-width: 2.75rem; min-height: 2.75rem; border: 1px solid currentColor; border-radius: .25rem; }
 .guide-close:hover { background: #49365b; }
 .guide-head :focus-visible { outline-color: #ffc386; }
 .guide-modes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-bottom: 1px solid var(--guide-rule); }
-.guide-modes button { display: flex; align-items: center; justify-content: center; gap: .35rem; min-height: 2.75rem; padding: .3rem; border-bottom: 3px solid transparent; font-size: .83rem; font-weight: 690; }
+.guide-modes button { display: flex; align-items: center; justify-content: center; gap: .35rem; min-width: 0; min-height: 2.75rem; padding: .3rem; border-bottom: 3px solid transparent; font-size: .83rem; font-weight: 690; overflow-wrap: anywhere; }
+.guide-modes svg { flex: none; }
 .guide-modes button[aria-pressed=true] { border-color: var(--guide-accent); background: #ecdfdc; }
 .guide-modes button:focus-visible { outline-offset: -3px; }
 .guide-sheet { padding: .8rem 1rem 1rem; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
@@ -36,6 +39,8 @@
 .guide-topic-list strong { font-size: .91rem; }
 .guide-topic-list small { display: block; color: #574255; font-size: .77rem; line-height: 1.32; }
 .guide-question label { display: block; margin-bottom: .28rem; font-size: .82rem; font-weight: 680; }
+.guide-question { flex: none; padding: .65rem 1rem; border-top: 1px solid var(--guide-rule); background: #fff7ec; }
+.guide-question > p { margin-top: .3rem; color: #574255; font-size: .72rem; }
 .guide-input-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .35rem; }
 .guide-input-row input { min-width: 0; padding: .46rem .58rem; background: #fffaf3; color: inherit; border: 1px solid var(--guide-rule); border-radius: .25rem; font-size: 1rem; }
 .guide-input-row input::placeholder { color: #64596e; opacity: 1; }
@@ -44,10 +49,16 @@
 .guide-starters { display: flex; flex-wrap: wrap; gap: .32rem; margin-top: .55rem; }
 .guide-starters button { min-height: 2.75rem; padding: .34rem .5rem; border: 1px solid var(--guide-rule); color: var(--guide-accent); border-radius: .25rem; font-size: .77rem; font-weight: 680; text-align: left; }
 .guide-starters button:hover { background: #eee0dc; }
-.guide-answer { margin-top: .65rem; padding: .55rem .65rem; border-inline-start: 2px solid var(--guide-accent); background: #f0e2d9; }
+.guide-answer-body { margin-top: .55rem; padding: .55rem .65rem; border-inline-start: 2px solid var(--guide-accent); background: #f0e2d9; }
 .guide-answer h3 { margin: .2rem 0; font: 400 1.55rem/1.03 var(--display-cross); }
 .guide-answer p { font-size: .87rem; line-height: 1.42; }
-.guide-answer .guide-last-question { color: var(--guide-accent); font-size: .75rem; font-weight: 650; overflow-wrap: anywhere; }
+.guide-last-question { width: fit-content; max-width: 90%; margin-inline-start: auto; padding: .48rem .7rem; border-radius: .65rem .65rem .1rem .65rem; background: #392b49; color: #fff1dd; font-size: .83rem; font-weight: 650; overflow-wrap: anywhere; }
+.guide-greeting { padding: .7rem; border-inline-start: 2px solid var(--guide-accent); background: #f0e2d9; font-size: .9rem; }
+.guide-history { display: grid; gap: .32rem; margin: 0 0 .65rem; padding: 0; list-style: none; }
+.guide-history button { display: flex; align-items: center; gap: .4rem; width: 100%; min-height: 2.75rem; padding: .3rem .44rem; border: 1px solid var(--guide-rule); text-align: start; font-size: .78rem; overflow-wrap: anywhere; }
+.guide-history button svg { flex: none; color: var(--guide-accent); }
+.guide-history button:hover, .guide-history button[aria-expanded=true] { background: #ecdfdc; }
+.guide-history-reply { padding: .55rem .65rem; background: #f0e2d9; font-size: .84rem; }
 .guide-answer-links { display: grid; margin: .32rem 0 0; padding: 0; list-style: none; }
 .guide-answer-links a { display: flex; width: fit-content; min-height: 2.75rem; align-items: center; gap: .35rem; text-decoration: underline; text-underline-offset: .2rem; font-weight: 685; font-size: .82rem; }
 .portfolio-guide[data-comparison=true] { width: min(94vw, 40rem); }

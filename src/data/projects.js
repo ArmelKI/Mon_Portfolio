@@ -368,9 +368,13 @@ export const explorations = [
     slug: 'sweet-site-studio', title: 'Sweet Site Studio', status: l('Prototype Lovable · Archive', 'Lovable prototype · Archive'),
     description: l('Un prototype de formulaire pour préparer une demande de gâteau sur mesure. Il recueille la date, le nombre d’invités, le parfum et le budget.', 'A prototype form for preparing a custom cake request. It captures the date, number of guests, flavour and budget.'),
     prototypeOrigin: l('Lovable a généré le prototype. La preuve présentée est un essai du formulaire avec des données fictives.', 'Lovable generated the prototype. The evidence shown comes from a form test with fictional data.'),
-    limitations: l('La demande est enregistrée dans le navigateur. L’écran de confirmation apparaît à la fin de la saisie.', 'The request is saved in the browser. The confirmation screen appears at the end of the form.'),
+    limitations: l('Le formulaire enregistre la demande dans le navigateur. L’écran d’origine affiche un message d’envoi, mais la recette a vérifié que la demande reste locale.', 'The form saves the request in the browser. The original screen displays a sent message, but testing confirmed that the request stays local.'),
     stack: ['React', 'TypeScript', 'Tailwind', 'Framer Motion'], url: 'https://github.com/ArmelKI/sweet-site-studio',
     media: { src: '/assets/images/projects/sweet-site-home.webp', width: 1440, height: 1000, alt: l('Accueil de Sweet Site Studio exécuté depuis le dépôt public.', 'Sweet Site Studio home screen run from the public repository.') },
+    gallery: [
+      { src: '/assets/images/projects/sweet-site-formulaire.png', width: 672, height: 1039, alt: l('Vrai formulaire de gâteau sur mesure avec un exemple fictif pour huit invités.', 'The actual custom cake form with a fictional order for eight guests.') },
+      { src: '/assets/images/projects/sweet-site-confirmation.png', width: 390, height: 844, alt: l('Confirmation de l’interface d’origine sur téléphone, après sauvegarde locale de la demande fictive.', 'Original confirmation screen on a phone after saving the fictional request locally.'), caption: l('Capture de l’application après sauvegarde locale. Le message d’envoi est celui du prototype. Le test bloque toute transmission.', 'Application screenshot after saving locally. The sent message belongs to the prototype. The test blocks all submissions.') },
+    ],
   },
   {
     slug: 'salon-shine', title: 'Salon Shine', status: l('Réservation · Démo publique', 'Booking · Public demo'),

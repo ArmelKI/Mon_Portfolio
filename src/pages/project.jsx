@@ -6,6 +6,8 @@ import { profile } from '../data/profile';
 import { hasProjectStage } from '../data/project-compositions';
 import { caseStoryFor } from '../data/case-stories';
 import { caseContinuations } from '../data/case-continuations';
+import { projectEvidence } from '../data/project-evidence';
+import { collectionProof, publicWalkthrough } from '../data/project-proofs';
 import { useLanguage } from '../context/LanguageContext';
 import { useLocationHash } from '../useBrowserState';
 import CaseGallery from '../components/experience/CaseGallery';
@@ -36,6 +38,22 @@ function CaseSystem({ project, language, id }) {
     {project.architecture?.length && <ol>{project.architecture.map((item, index) => <li key={getText(item, 'fr')}>{getText(item, language)}{index < project.architecture.length - 1 && <ArrowDownRight aria-hidden="true" />}</li>)}</ol>}
     <ul className="tech-list">{project.stack.map((item) => <li key={item}>{item}</li>)}</ul>
   </aside>;
+}
+
+function CaseEvidence({ project, language, siteHref }) {
+  const fr = language === 'fr';
+  const film = publicWalkthrough(project);
+  const proof = collectionProof(project);
+  const links = [...new Map([proof, film].filter(Boolean).map(item => [item.href, item])).values()];
+  if (project.gallery?.length) links.push({ href: '#captures', label: { fr: 'Voir les captures', en: 'See the screenshots' } });
+  else if (!links.length && project.media) links.push({ href: project.media.src, label: { fr: 'Ouvrir la capture', en: 'Open the screenshot' } });
+  return <section className="case-evidence" id="preuves" aria-labelledby="case-evidence-title">
+    <h2 id="case-evidence-title">{fr ? 'Ce que tu peux vérifier' : 'What you can verify'}</h2>
+    <p>{getText(projectEvidence[project.slug], language)}</p>
+    <ul>{links.map(item => <li key={item.href}>
+      <a className="cross-link" href={siteHref(item.href)}>{getText(item.label, language)}<ArrowUpRight aria-hidden="true" /></a>
+    </li>)}</ul>
+  </section>;
 }
 
 export default function CasePage({ project }) {
@@ -96,6 +114,7 @@ export default function CasePage({ project }) {
           {video}
         </>}
       </div>
+      <div className="terrain-shell"><CaseEvidence project={project} language={language} siteHref={siteHref} /></div>
       {continuations && <nav className="terrain-shell case-continuations" aria-labelledby="case-continuations-title">
         <h2 id="case-continuations-title">{fr ? 'Poursuivre la visite' : 'Keep exploring'}</h2>
         <ul>{continuations.map(({ href, label, detail }) => <li key={href}>
