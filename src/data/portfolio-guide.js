@@ -231,7 +231,7 @@ function projectAnswer(project, intent, language) {
         'La fiche décrit le travail réalisé. Elle ne détaille pas encore la répartition des contributions individuelles.',
         'The case study describes the work. It does not yet document the individual contributions.',
       );
-      links = [contributionLink, ...trials, code];
+      links = [contributionLink, ...trials, code, story && screens];
       break;
     case 'technical':
       copy = [getText(project.challenge, language), (project.architecture?.length ? project.architecture : project.stack)

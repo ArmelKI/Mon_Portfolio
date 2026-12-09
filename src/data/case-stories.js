@@ -29,7 +29,7 @@ export const caseStories = {
   },
   'delices-de-mira': {
     title: copy('Ce qui devient public', 'What becomes public'),
-    contribution: copy('J’ai développé seul Les Délices de Mira, de la vitrine et du catalogue à la prise de commande et au back-office. J’ai relié l’ensemble à Supabase et créé les outils de gestion des produits, des commandes, de la FAQ et des avis.', 'I built Les Délices de Mira on my own, from the storefront and catalogue to ordering and the admin interface. I integrated Supabase and built the tools for managing products, orders, FAQs and reviews.'),
+    contribution: copy('J’ai conçu et développé Les Délices de Mira. Côté client, j’ai relié le catalogue, le panier et le formulaire qui prépare la commande pour WhatsApp. Côté administration, j’ai connecté à Supabase la gestion des produits, des commandes, de la FAQ et des avis.', 'I designed and built Les Délices de Mira. For customers, I connected the catalogue, basket and form that prepares an order for WhatsApp. For the admin interface, I integrated Supabase for managing products, orders, FAQs and reviews.'),
     steps: [
       [copy('Recevoir un avis', 'Receive a review'), copy('La vitrine recueille une note et un commentaire. L’avis arrive dans la liste en attente.', 'The storefront takes a rating and comment. The review enters the pending queue.')],
       [copy('Décider de sa publication', 'Decide when to publish'), copy('L’administrateur approuve l’avis. La vitrine affiche jusqu’à neuf avis approuvés, du plus récent au plus ancien.', 'The admin approves the review. The storefront shows up to nine approved reviews, newest first.')],
@@ -56,7 +56,7 @@ export const caseStories = {
   },
   'quick-menu-africa': {
     title: copy('Du comptoir à l’historique', 'From the counter to the sales history'),
-    contribution: copy('Ce prototype a commencé avec Lovable. La version présentée isole sa caisse et permet de refaire le trajet complet, des articles au ticket rouvert.', 'This prototype started with Lovable. The version shown here isolates its point of sale and lets you replay the full flow, from adding items to reopening the receipt.'),
+    contribution: copy('J’ai consacré la démonstration à la caisse du prototype réalisé avec Lovable. J’ai isolé le menu, l’encaissement fictif et l’historique de session pour qu’on puisse rouvrir le ticket après avoir rechargé la page.', 'I focused this demonstration on the point of sale in the Lovable prototype. I isolated the menu, fictional checkout and session history so visitors can reopen a receipt after reloading the page.'),
     steps: [
       [copy('Composer la vente', 'Build the order'), copy('Un article ajouté deux fois reste sur la même ligne. Sa quantité fait évoluer le total.', 'Adding an item twice keeps it on one line. Changing its quantity updates the total.')],
       [copy('Confirmer au comptoir', 'Confirm at the counter'), copy('Le choix du mode de paiement crée un ticket fictif. Fermer cette étape avant de choisir conserve le panier.', 'Choosing a payment method creates a fictional receipt. Closing the dialog before choosing one keeps the cart.')],
@@ -75,7 +75,7 @@ export const caseStories = {
   },
   sql67: {
     title: copy('Trier avant de découper', 'Sort before slicing'),
-    contribution: copy('Dans le premier fragment du projet d’équipe, j’ai travaillé sur le tri, la pagination et la conversion des valeurs numériques. J’ai écrit des régressions autour des identifiants, de la comparaison des nombres et des limites du langage.', 'For the first fragment of the team project, I worked on sorting, pagination and numeric conversion. I wrote regression tests around identifiers, numeric comparison and language boundaries.'),
+    contribution: copy('Dans le premier fragment du compilateur d’équipe, j’ai implémenté le tri, la pagination et les conversions numériques. J’ai ajouté des tests qui vérifient le code compilé sur des identifiants, des comparaisons de nombres et des cas hors limites.', 'In the team compiler’s first fragment, I implemented sorting, pagination and numeric conversions. I added tests for identifiers, numeric comparisons and out-of-range values in the compiled output.'),
     steps: [
       [copy('Analyser SQL', 'Parse SQL'), copy('Le parseur Python identifie la table, les colonnes, l’ordre et la fenêtre demandée.', 'The Python parser identifies the table, columns, ordering and requested window.')],
       [copy('Générer du C', 'Generate C'), copy('Le générateur décrit les colonnes, la clé de tri et les bornes. GCC produit le binaire qui lit le fichier CSV.', 'The generator describes the columns, sort key and bounds. GCC produces the binary that reads the CSV file.')],
@@ -102,7 +102,7 @@ export const caseStories = {
   },
   'tns-prospector': {
     title: copy('Après le rendez-vous client', 'After the client meeting'),
-    contribution: copy('Dans ce projet d’équipe, j’ai travaillé sur la création des projets, les fiches de détail et le Kanban, notamment ses contrôles de création et de déplacement des jalons.', 'On this team project I worked on project creation, detail pages and the Kanban board, including its controls for adding and moving milestones.'),
+    contribution: copy('Dans ce projet d’équipe, j’ai développé les écrans de création et de détail des projets. J’ai relié leurs jalons au Kanban, avec les contrôles de saisie et de déplacement nécessaires pour passer du suivi d’un projet à celui de ses échéances.', 'In this team project, I built the project creation and detail screens. I connected their milestones to the Kanban board, including input and move validation, so users can move from a project overview to its deadlines.'),
     steps: [
       [copy('Rattacher au dossier', 'Link it to the project'), copy('Une échéance appartient à un projet client.', 'A milestone belongs to a client project.')],
       [copy('Déplacer le jalon', 'Move the milestone'), copy('Le tableau transmet le nouveau statut au serveur.', 'The board sends the new status to the server.')],
@@ -111,7 +111,7 @@ export const caseStories = {
   },
   'axinafa-ai': {
     title: copy('Ce qui entre dans le pré-score', 'What goes into the preliminary score'),
-    contribution: copy('J’ai développé le prototype du carnet, de la catégorisation des opérations jusqu’au pré-score détaillé et à l’export PDF.', 'I built the financial notebook prototype, from transaction classification to the detailed preliminary score and PDF export.'),
+    contribution: copy('J’ai conçu et développé le carnet financier du concours, de la saisie des opérations au dossier PDF de financement. J’ai relié la catégorisation aux tendances et à un pré-score détaillé pour que le commerçant puisse comprendre les chiffres présentés.', 'I designed and built the competition prototype, from recording transactions to creating the funding application PDF. I connected transaction categories to trends and a detailed preliminary score so merchants can see how the figures are produced.'),
     factors: [
       { weight: 45, label: copy('Régularité', 'Consistency'), detail: copy('Variation des ventes entre les jours actifs.', 'Variation in sales across active days.') },
       { weight: 20, label: copy('Ancienneté', 'Time in business'), detail: copy('Durée d’activité déclarée.', 'Reported time in business.') },
@@ -165,7 +165,7 @@ export const caseStories = {
   },
   tondtenga: {
     title: copy('Conserver la saisie jusqu’à sa prise en charge', 'Keep the report until it can be handled'),
-    contribution: copy('J’ai travaillé sur le parcours mobile de signalement et la file hors ligne. Cette recette vérifie aussi la séparation entre reprise automatique et correction manuelle.', 'I worked on the mobile reporting flow and the offline queue. This test run also verifies the separation between automatic retry and manual correction.'),
+    contribution: copy('J’ai développé le parcours Flutter de signalement et la file qui conserve les envois lorsque le réseau coupe. J’ai distingué la reprise automatique d’une demande à corriger, pour que l’utilisateur retrouve son formulaire sans ressaisir ses données.', 'I developed the Flutter incident reporting flow and the queue that keeps submissions when the connection drops. I separated automatic retries from submissions that need editing, so users can reopen the form with their details intact.'),
     steps: [
       [copy('Conserver sur le téléphone', 'Keep it on the phone'), copy('Après un échec réseau, le signalement reste dans la file Hive. La recette ferme et rouvre le stockage avant de relancer le service.', 'After a network failure, the report stays in the Hive queue. The test closes and reopens storage before running the service again.')],
       [copy('Relancer le bon envoi', 'Retry the right report'), copy('La file garde les incidents réseau pour un prochain passage. Un refus de validation reste visible et sort des réessais automatiques.', 'The queue keeps network failures for a later retry. A validation rejection remains visible and is skipped during automatic retries.')],
@@ -174,7 +174,7 @@ export const caseStories = {
   },
   'le-tiekson': {
     title: copy('Du choix de cuisson au panier', 'From the cooking choice to the basket'),
-    contribution: copy('J’ai développé la vitrine, le catalogue, le panier et la gestion des commandes. Pour le poisson, j’ai aussi relié le choix de cuisson au contrôle côté serveur et à la commande reçue par le restaurant.', 'I built the storefront, catalogue, basket and order management. For fish dishes, I also connected the cooking preference to server-side validation and the order received by the restaurant.'),
+    contribution: copy('J’ai développé le site du restaurant et le parcours de commande, du catalogue à la gestion des commandes. Le choix de cuisson illustre le lien entre ces écrans : le serveur valide l’option et la commande reçue par le restaurant garde le choix du client.', 'I built the restaurant website and ordering flow, from the catalogue to order management. The cooking preference shows how those screens connect: the server validates the option and the restaurant sees the customer’s choice in the order.'),
     steps: [
       [copy('Trouver le plat', 'Find the dish'), copy('La carte regroupe les plats et les boissons. La recherche d’attiéké au poisson filtre la liste même si on saisit le nom sans accents.', 'The menu groups food and drinks. Searching for attiéké with fish filters the list even when the name is typed without accents.')],
       [copy('Choisir la cuisson et la portion', 'Choose the cooking method and portion'), copy('Le prix unitaire suit la portion. Pour ce plat, l’ajout au panier est disponible une fois la cuisson choisie.', 'The unit price follows the portion size. For this dish, the basket button is enabled once a cooking method is selected.')],
@@ -183,7 +183,7 @@ export const caseStories = {
   },
   'tieris-fashion': {
     title: copy('Du motif à la demande de prix', 'From the pattern to the price enquiry'),
-    contribution: copy('J’ai développé la vitrine de l’atelier, le catalogue photographique et le passage de la référence produit dans la demande de prix.', 'I built the workshop website, the photographic catalogue and the handoff of the product reference to the price enquiry.'),
+    contribution: copy('J’ai conçu le site de l’atelier autour du catalogue de pagnes. J’ai relié chaque motif à une demande de prix qui conserve sa référence, pour que l’atelier sache précisément quel tissu intéresse le client.', 'I designed the workshop site around its textile catalogue. I connected each pattern to a price enquiry that carries its reference, so the workshop knows which fabric the customer is asking about.'),
     steps: [
       [copy('Voir la matière', 'See the fabric'), copy('Le catalogue présente 64 photos fournies par l’atelier. Les visiteurs peuvent examiner plus facilement les couleurs et les motifs avant de faire leur choix.', 'The catalogue shows 64 photos supplied by the workshop. Visitors can look closely at the colours and patterns before choosing.')],
       [copy('Garder le bon tissu', 'Keep track of the right fabric'), copy('Chaque photo reçoit une référence, comme TF-01. Le même identifiant reste visible dans la demande de prix.', 'Each photo gets a reference such as TF-01. The same code appears in the price enquiry.')],
@@ -192,7 +192,7 @@ export const caseStories = {
   },
   pycompressor: {
     title: copy('Compresser un lot sans bloquer la fenêtre', 'Compress a batch while keeping the window responsive'),
-    contribution: copy('J’ai développé l’utilitaire et repris le traitement par lot. Les fichiers de sortie existent avant que l’interface affiche le résultat, et les fichiers en échec restent disponibles pour un nouvel essai.', 'I built the utility and revised the batch workflow. The output files exist before the interface reports a result, and failed files stay available for another attempt.'),
+    contribution: copy('J’ai développé l’application de bureau et ses deux traitements, pour l’image et le PDF. J’ai aussi remanié la file de traitement par lot pour que l’interface reste utilisable, que les résultats correspondent à des fichiers écrits et qu’un fichier en échec puisse être relancé.', 'I built the desktop app and its image and PDF compression paths. I also reworked batch processing so the interface stays responsive, reported results correspond to files on disk and a failed file can be retried.'),
     steps: [
       [copy('Choisir les fichiers', 'Select files'), copy('Un même lot peut contenir des images et des PDF. Les noms de sortie sont réservés pour préserver les fichiers déjà présents.', 'A batch can contain both images and PDFs. Output names are reserved to protect existing files.')],
       [copy('Traiter le lot', 'Process the batch'), copy('Le traitement tourne en arrière-plan. Une file transmet les résultats au fil de l’interface, qui peut continuer à afficher la progression.', 'Processing runs in the background. A queue delivers results to the UI thread, which can keep displaying progress.')],
@@ -210,7 +210,7 @@ export const caseStories = {
   },
   'faso-pratique': {
     title: copy('Avant de perdre la connexion', 'Before the connection drops'),
-    contribution: copy('J’ai travaillé sur les fiches sourcées, la lecture hors connexion et l’export public de démonstration.', 'I worked on source-backed listings, offline reading and the public demonstration export.'),
+    contribution: copy('J’ai relié la recherche de proximité à des fiches sourcées et datées, puis relié leur publication à un export public. J’ai aussi développé la copie hors ligne des guides, avec une date d’expiration pour éviter de conserver indéfiniment une information périmée.', 'I connected local search to listings with sources and review dates, then connected their publication to a public export. I also built offline guide copies with an expiry date so outdated information does not stay on the device indefinitely.'),
     steps: [
       [copy('Trouver un atelier', 'Find a repair shop'), copy('Recherche « réparateur téléphone » à Bobo-Dioulasso et ouvre la fiche fictive de l’Atelier Déclic Mobile.', 'Search for “réparateur téléphone” in Bobo-Dioulasso and open the fictional Atelier Déclic Mobile listing.')],
       [copy('Regarder la source', 'Check the source'), copy('La fiche sépare la description des sources et des dates. Le lecteur voit quand l’information a été revue.', 'The listing separates its description from sources and dates. Readers can see when the information was reviewed.')],
@@ -219,7 +219,7 @@ export const caseStories = {
   },
   civilisation: {
     title: copy('Contourner l’eau, une case à la fois', 'Getting around water one tile at a time'),
-    contribution: copy('Dans ce projet d’équipe, j’ai travaillé sur l’IA, le déplacement des barbares par recherche en largeur et la compilation. J’ai ensuite porté le jeu SDL2 dans le navigateur.', 'In this team project I worked on AI, barbarian movement using breadth-first search, and the build. I later ported the SDL2 game to the browser.'),
+    contribution: copy('Pour ce jeu développé en équipe, j’ai programmé l’IA et le déplacement des barbares par recherche en largeur. J’ai aussi pris en charge la compilation et porté le jeu SDL2 dans le navigateur pour qu’il soit jouable depuis la fiche.', 'For this team game, I programmed the AI and used breadth-first search for barbarian movement. I also took care of the build and ported the SDL2 game to the browser so visitors can play it from the case study.'),
     steps: [
       [copy('Avancer d’un tour', 'Advance a turn'), copy('Lance une partie, puis passe au tour suivant avec N au clavier ou le bouton sur téléphone.', 'Start a game, then advance a turn with N on the keyboard or the button on a phone.')],
       [copy('Explorer les cases accessibles', 'Explore reachable tiles'), copy('Le déplacement des barbares s’appuie sur une recherche en largeur. Les tests vérifient notamment qu’une unité contourne un obstacle d’eau.', 'Barbarian movement uses breadth-first search. Tests include checking that a unit goes around a water obstacle.')],

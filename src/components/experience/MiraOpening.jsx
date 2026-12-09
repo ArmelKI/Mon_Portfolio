@@ -28,7 +28,7 @@ export default function MiraOpening({ project, language }) {
   const ready = useClientReady();
   const [selected, setSelected] = useState(0);
   const step = steps[selected];
-  const image = project.gallery[selected];
+  const image = project.gallery.find(item => item.reviewStep === step.id);
 
   return <section className="case-opening mira-opening" id="moderation" aria-labelledby="mira-title">
     <header className="mira-intro">
@@ -57,6 +57,7 @@ export default function MiraOpening({ project, language }) {
         {getText(project.demoLabel, language)} <ArrowUpRight size={17} aria-hidden="true" />
       </a>
       <a className="cross-link" href="#video">{fr ? 'Voir le parcours filmé' : 'Watch the walkthrough'} <ArrowDown size={16} aria-hidden="true" /></a>
+      <a className="cross-link" href="#captures">{fr ? 'Voir le catalogue et le panier' : 'See the catalogue and basket'} <ArrowDown size={16} aria-hidden="true" /></a>
     </div>
   </section>;
 }
