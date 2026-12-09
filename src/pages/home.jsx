@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { ArrowDown, ArrowRight, ArrowUpRight } from 'lucide-react';
+import { ArrowDown, ArrowRight, ArrowUpRight, Bus } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { useClientReady, useReducedMotion } from '../useBrowserState';
 import { journeyProfile } from '../data/chapters';
@@ -104,7 +104,9 @@ export default function PortfolioHome() {
         <h1 id="cover-title">Armel <em>KI</em></h1>
         <div className="cover-departure" ref={departure}>
           <a href={siteHref('/parcours/#escale-toussiana')}>Toussiana <small>· 2016</small></a>
-          <span className="cover-departure-track" aria-hidden="true"><i /></span>
+          <span className="cover-departure-track" aria-hidden="true">
+            <span className="cover-departure-trail"><Bus className="cover-departure-bus" size={24} strokeWidth={1.8} /></span>
+          </span>
           <span className="cover-departure-stop">Bobo-Dioulasso</span>
         </div>
         <p className="cover-lede">{journeyProfile.short[language]}</p>
